@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects | Patrik Vilbergsson</title>
+<meta name="description" content="Dashboard projects in Tableau and Power BI with the business question, method and key findings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow">Projects</p>
+      <h1>Dashboards built around a business question</h1>
+      <p class="lede">Both projects use the same Boston tech and fintech dataset: 60 companies, 28 lead investors and 197 deals from 2010 to 2026. Each one asks a different question and uses a different tool.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cards" style="margin-top:0">
+        <article class="card">
+          <span class="tool tableau">Tableau · Live dashboard</span>
+          <h3>Follow the Money</h3>
+          <p><strong>Question.</strong> When did capital peak, which sectors attract it, and which investors write the cheques that matter?</p>
+          <p><strong>Method.</strong> Star schema flattened for Tableau, with a field that splits funding rounds from M&amp;A exits, a stage order and valuation step ups.</p>
+          <p class="finding">Separating funding from exits changes the story. New funding peaked in 2024, not 2021, and VCs led 70% of deals but only 29% of the dollars.</p>
+          <div class="meta"><span class="chip">Tableau Public</span><span class="chip">Python</span><span class="chip">Excel</span></div>
+          <a class="more" href="follow-the-money.html">Open the project →</a>
+        </article>
+        <article class="card">
+          <span class="tool pbi">Power BI · Live dashboard</span>
+          <h3>From First Cheque to Exit</h3>
+          <p><strong>Question.</strong> What actually predicts a successful exit: the sector, the founding year, or the lead investor?</p>
+          <p><strong>Method.</strong> Power Query, a star schema with two one to many relationships, and DAX measures for exit rate, exit multiple and investor hit rate.</p>
+          <p class="finding">About one in five companies exits, at a median 4.5x the capital raised. Sector and lead investor both make a large difference.</p>
+          <div class="meta"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span></div>
+          <a class="more" href="first-cheque-to-exit.html">Open the project →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>All data on this site is fictional sample data shaped like a PitchBook export.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

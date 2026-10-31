@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Process | Patrik Vilbergsson</title>
+<meta name="description" content="The data model, DAX measures and check figures behind the dashboards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="process.html" aria-current="page">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow">Process</p>
+      <h1>What sits underneath the charts</h1>
+      <p class="lede">A dashboard is only as good as the model behind it. This page shows the data model, the DAX measures, and the check figures I use to prove the dashboards match the source data.</p>
+    </div>
+  </section>
+
+  <section id="model">
+    <div class="wrap stack">
+      <p class="eyebrow">01 · Data model</p>
+      <h2>A star schema with one fact table</h2>
+      <p>Each deal is one row in the fact table. It points to the company that raised the money and to the investor that led the round. Both relationships are one to many, so filters flow from the dimensions into the deals and every measure aggregates correctly.</p>
+      <div class="diagram" role="img" aria-label="Star schema: Companies and Investors dimension tables each relate one to many to the Deals fact table.">
+        <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg">
+          <!-- Companies -->
+          <rect class="box" x="10" y="20" width="250" height="290" rx="8"/>
+          <rect class="hdr" x="11" y="21" width="248" height="38" rx="7"/>
+          <text class="t" x="26" y="46">Companies</text>
+          <text x="196" y="46" class="card-lbl">60 rows</text>
+          <text class="k" x="26" y="84">Company ID  (key)</text>
+          <text x="26" y="108">Company Name</text>
+          <text x="26" y="132">Industry Group, Sector</text>
+          <text x="26" y="156">HQ City, Year Founded</text>
+          <text x="26" y="180">Outcome</text>
+          <text x="26" y="204">Funding Raised ($M)</text>
+          <text x="26" y="228">Exit Value ($M)</text>
+          <text x="26" y="252">Years to Exit</text>
+          <text x="26" y="276">Founding Cohort</text>
+          <!-- Deals -->
+          <rect class="box fact" x="325" y="20" width="250" height="290" rx="8"/>
+          <rect class="hdr" x="326" y="21" width="248" height="38" rx="7"/>
+          <text class="t" x="341" y="46">Deals (fact)</text>
+          <text x="505" y="46" class="card-lbl">197 rows</text>
+          <text x="341" y="84">Deal ID</text>
+          <text class="k" x="341" y="108">Company ID</text>
+          <text class="k" x="341" y="132">Lead Investor ID</text>
+          <text x="341" y="156">Deal Date, Deal Year</text>
+          <text x="341" y="180">Deal Type, Stage Order</text>
+          <text x="341" y="204">Deal Size ($M)</text>
+          <text x="341" y="228">Post Valuation ($M)</text>
+          <text x="341" y="252">Capital Type</text>
+          <text x="341" y="276">Step Up (x)</text>
+          <!-- Investors -->
+          <rect class="box" x="640" y="20" width="250" height="200" rx="8"/>
+          <rect class="hdr" x="641" y="21" width="248" height="38" rx="7"/>
+          <text class="t" x="656" y="46">Investors</text>
+          <text x="826" y="46" class="card-lbl">30 rows</text>
+          <text class="k" x="656" y="84">Investor ID  (key)</text>
+          <text x="656" y="108">Investor Name</text>
+          <text x="656" y="132">Primary Investor Type</text>
+          <text x="656" y="156">HQ City</text>
+          <text x="656" y="180">Year Founded</text>
+          <!-- links -->
+          <path class="link" d="M 260 80 C 292 80, 292 104, 325 104"/>
+          <text x="266" y="72" class="card-lbl">1</text>
+          <text x="310" y="98" class="card-lbl">*</text>
+          <path class="link" d="M 575 128 C 607 128, 607 80, 640 80"/>
+          <text x="580" y="122" class="card-lbl">*</text>
+          <text x="626" y="74" class="card-lbl">1</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="dax">
+    <div class="wrap stack">
+      <p class="eyebrow">02 · DAX measures</p>
+      <h2>The measures behind the Power BI report</h2>
+      <p>These are written in the semantic model, so every visual uses the same definition. A few of the important ones:</p>
+<pre><code><span class="measure-name">Exit Rate</span> =
+DIVIDE ( [Exited Companies], [Company Count] )
+
+<span class="measure-name">Exited Companies</span> =
+CALCULATE ( COUNTROWS ( Companies ), Companies[Outcome] = "Exited" ) + 0
+
+<span class="measure-name">Median Exit Multiple</span> =
+MEDIANX (
+    FILTER ( Companies,
+        Companies[Outcome] = "Exited" &amp;&amp; Companies[Funding Raised ($M)] &gt; 0 ),
+    DIVIDE ( Companies[Exit Value ($M)], Companies[Funding Raised ($M)] )
+)
+
+<span class="measure-name">Backed Companies</span> =
+CALCULATE ( DISTINCTCOUNT ( Deals[Company ID] ),
+    Deals[Capital Type] = "Funding Round" )
+
+<span class="measure-name">Backed Exit Rate</span> =
+DIVIDE (
+    CALCULATE ( [Backed Companies], Companies[Outcome] = "Exited" ) + 0,
+    [Backed Companies]
+)</code></pre>
+      <p class="note"><strong>Why "+ 0".</strong> Without it, a sector with no exits returns a blank instead of 0% and silently disappears from the chart. <strong>Why only funding rounds in Backed Companies.</strong> Acquirers appear as the lead on the acquisition itself, which would give them credit for exits they bought rather than backed.</p>
+    </div>
+  </section>
+
+  <section id="checks">
+    <div class="wrap stack">
+      <p class="eyebrow">03 · Check figures</p>
+      <h2>Every headline number reconciles to the source</h2>
+      <p>Before publishing, I recalculate the key figures independently in Python from the raw CSV files and compare them with what each dashboard shows.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Check</th><th class="num">Source (Python)</th><th class="num">Tableau</th><th class="num">Power BI</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Number of deals</td><td class="num">197</td><td class="num">197</td><td class="num">197</td><td class="ok">Ties</td></tr>
+            <tr><td>Total deal value ($M)</td><td class="num">8,481.5</td><td class="num">8,481.5</td><td class="num">8,481.5</td><td class="ok">Ties</td></tr>
+            <tr><td>Funding rounds ($M)</td><td class="num">5,320.2</td><td class="num">n/a</td><td class="num">5,320.2</td><td class="ok">Ties</td></tr>
+            <tr><td>Exit value ($M)</td><td class="num">3,161.3</td><td class="num">n/a</td><td class="num">3,161.3</td><td class="ok">Ties</td></tr>
+            <tr><td>Series A rounds</td><td class="num">58</td><td class="num">58</td><td class="num">n/a</td><td class="ok">Ties</td></tr>
+            <tr><td>Median Series A step up</td><td class="num">3.55x</td><td class="num">3.6x</td><td class="num">n/a</td><td class="ok">Ties (rounded)</td></tr>
+            <tr><td>Companies</td><td class="num">60</td><td class="num">n/a</td><td class="num">60</td><td class="ok">Ties</td></tr>
+            <tr><td>Exit rate</td><td class="num">22%</td><td class="num">n/a</td><td class="num">22%</td><td class="ok">Ties</td></tr>
+            <tr><td>Median exit multiple</td><td class="num">4.47x</td><td class="num">n/a</td><td class="num">4.47x</td><td class="ok">Ties</td></tr>
+            <tr><td>Median years to exit</td><td class="num">4.3</td><td class="num">n/a</td><td class="num">4.3</td><td class="ok">Ties</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--ink-soft);font-size:.95rem">n/a means the figure is not shown in that dashboard.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>All data on this site is fictional sample data shaped like a PitchBook export.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

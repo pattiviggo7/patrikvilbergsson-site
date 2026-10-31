@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From First Cheque to Exit | Patrik Vilbergsson</title>
+<meta name="description" content="Power BI dashboard: what separates Boston tech and fintech companies that reach an exit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow">Project 2 · Power BI</p>
+      <h1>From First Cheque to Exit: What Separates Boston's Winners</h1>
+      <p class="lede">Only about one in five Boston tech and fintech companies reached an exit. Which sector a company was in, and which investor led its rounds, made a large difference to whether it was one of them.</p>
+      <div class="meta"><span class="chip">60 companies</span><span class="chip">28 lead investors</span><span class="chip">13 DAX measures</span><span class="chip">Fictional data</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Business question</div>
+        <div class="body"><p>If you are an investor choosing where to put the next cheque, what actually predicts a successful exit? I asked three questions: how often companies exit and how much they return, which sectors convert to exits, and whether the lead investor matters.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Data</div>
+        <div class="body"><ul>
+          <li>60 companies, 28 lead investors and 197 deals from 2010 to 2026.</li>
+          <li>Three tables shaped like a PitchBook export: companies, investors and deals, loaded through Power Query.</li>
+          <li>The dataset is fictional sample data, so it is safe to share publicly.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body"><ol>
+          <li>Built a star schema in Power BI. The Deals fact table relates to Companies on Company ID and to Investors on Lead Investor ID, both one to many.</li>
+          <li>Added company level outcome fields: Outcome (Exited, Failed, Still Private), Funding Raised, Exit Value, Years to Exit and Founding Cohort.</li>
+          <li>Wrote the DAX measures in the semantic model, including Exit Rate, Median Exit Multiple and Backed Exit Rate. <a href="process.html#dax">See the DAX.</a></li>
+          <li>Reconciled every headline number in DAX query view against an independent Python calculation.</li>
+        </ol>
+        <p class="note" style="margin-top:1.25rem"><strong>A modelling decision worth explaining.</strong> My first investor measure showed PE firms with a 75% hit rate. PE and corporate buyers appear as the "lead investor" on the acquisitions themselves, so they got credit for every exit just by buying the company. I changed the measure to count only funding rounds an investor led. PE firms turned out to have led rounds for just two companies, neither of which has exited.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Key findings</div>
+        <div class="body"><ol class="findings">
+          <li><strong>About one in five companies exits, and the exits pay well.</strong> 13 of 60 companies (22%) were acquired, 5 (8%) failed and 42 are still private. Acquired companies sold for a median 4.5x the capital they raised, about 4.3 years after their first round.</li>
+          <li><strong>Sector makes the biggest difference.</strong> 55% of cybersecurity companies have exited, compared with 30% in AI and machine learning and 22% in wealth and asset management tech. Data and analytics, lending and SaaS have no exits yet.</li>
+          <li><strong>Younger companies simply have not had time.</strong> About a third of companies founded from 2010 to 2013 have exited, against roughly one in ten founded from 2018 onwards.</li>
+          <li><strong>Lead investors vary a lot within the same market.</strong> Among the seven VCs that led rounds for at least 10 companies, exit rates range from 0% to 40%.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Tools</div>
+        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Python (pandas)</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Live dashboard</p>
+      <h2 style="margin:.5rem 0 1.25rem">Explore it yourself</h2>
+      <div class="embed pbi">
+        <iframe title="From First Cheque to Exit dashboard" src="https://app.powerbi.com/view?r=eyJrIjoiZmJmNThhZGQtZjQ3MS00ZjAwLWE3NWEtMzI4MTZlNDA1NzllIiwidCI6ImQ1MjVhM2MwLWE5ZDgtNGQyOC05ZTU5LTQwMzU4Zjc3NGYwOSJ9" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <div class="embed-foot">
+        <span>Click any bar to filter the other visuals.</span>
+        <a href="https://app.powerbi.com/view?r=eyJrIjoiZmJmNThhZGQtZjQ3MS00ZjAwLWE3NWEtMzI4MTZlNDA1NzllIiwidCI6ImQ1MjVhM2MwLWE5ZDgtNGQyOC05ZTU5LTQwMzU4Zjc3NGYwOSJ9" target="_blank" rel="noopener">Open full screen →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">So what</div>
+        <div class="body"><p>For an LP or a fund analyst, sector selection and manager selection both show up clearly in the outcomes. For a founder, a lead investor's track record is worth checking alongside the market itself. The cohort view is a reminder to compare companies of a similar age before drawing conclusions.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What I would do next</div>
+        <div class="body"><ul>
+          <li>Add a time to exit distribution by sector and a survival curve by founding cohort.</li>
+          <li>Credit co-investors as well as the lead for a fairer investor scorecard.</li>
+          <li>Add slicers for investor type and founding cohort.</li>
+          <li>Test whether the investor differences are statistically meaningful, since several investors have fewer than 10 companies.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>All data on this site is fictional sample data shaped like a PitchBook export.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

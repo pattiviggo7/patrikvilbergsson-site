@@ -1,0 +1,8 @@
+.DS_Store
+.vercel
+__pycache__/
+*.pyc
+# Never commit licensed data
+pitchbook/
+*pitchbook*
+*PitchBook*

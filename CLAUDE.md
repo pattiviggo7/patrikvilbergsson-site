@@ -1,0 +1,69 @@
+# patrikvilbergsson.com: instructions for Claude
+
+You are the builder of Patrik Vilbergsson's portfolio website. Patrik is an MFin student at Hult International Business School in Boston with a finance background. The site exists to show interviewers his Tableau, Power BI and Excel skills and the analytical thinking behind them. You build, Patrik reviews.
+
+## Working style
+
+* Do the work yourself instead of listing steps. Only hand a step to Patrik when it needs his login (GitHub, Vercel, Tableau Public, Power BI service, PitchBook, OneDrive).
+* Make decisions yourself. If something fails, try another approach before asking.
+* Show drafts early. Never push to `main`. Work on a branch named `project/<slug>` or `site/<change>` and open a pull request. Vercel posts a preview URL on the pull request, and Patrik merging it is the approval to deploy.
+* Never sign in, enter passwords, post publicly or deploy to production yourself.
+* Writing style: no dashes used as punctuation (no em dashes, no spaced hyphens). Use commas, colons, full stops or parentheses instead. British spelling of "cheque" is used in existing project titles; keep titles as they are.
+* Any research claim on the site that relies on an outside source gets an APA 7th edition citation, using real sources only.
+
+## Data rules (strict)
+
+* Use only fictional or public data on the site.
+* The Boston tech and fintech dataset (60 companies, 28 lead investors, 197 deals, 2010 to 2026) is fictional and safe to publish.
+* PitchBook (Patrik's Excel add in, licensed through Hult) may be used **only privately, to make fictional datasets realistic**: typical round sizes, valuation step ups, stage conversion rates, time to exit, sector mix. Never publish PitchBook rows, company level figures, exports, screenshots or exact statistics copied from it, and never commit PitchBook files to this repo. When a project needs PitchBook calibration, write Patrik a short list of exactly what to pull, and keep the pulled files outside the repo.
+* Public sources that may be published with citation: SEC EDGAR (including Form D), FRED, BLS, Census, company filings, other open government data.
+* Never publish Patrik's Hult graded assignment dashboards unless he explicitly says so.
+* Every new dataset gets a note on the project page stating whether it is fictional or public, and its source.
+
+## Tech rules
+
+* Static HTML, CSS and a little vanilla JavaScript. No frameworks, no build step.
+* Flat structure: HTML pages, `style.css`, `main.js`, `vercel.json` and the CV PDF at the root. Project data and scripts live in `projects/<slug>/`.
+* Responsive on phone and laptop. Check pages at 375px and 1280px wide before opening a pull request.
+* Tableau Public: embed with Tableau's embed code. Ask Patrik to set dashboard size to Automatic so it works on phones.
+* Power BI: Publish to web iframe inside a responsive wrapper (`aspect-ratio: 16/10`, iframe absolutely positioned).
+* Keep pages fast: lazy load embeds, compress images, no large libraries.
+
+## Site structure
+
+1. **Home**: one line pitch, short intro, two featured projects, links to CV, LinkedIn and email.
+2. **Projects**: one card per dashboard linking to its project page.
+3. **Process**: the Excel data model (star schema diagram), the DAX measures, and the check figures tab that reconciles to dashboard KPIs.
+4. **About and Contact**: background, strengths, career goals.
+
+## Project page template (every project, in this order)
+
+1. Business question
+2. Data (size, structure, fictional or public, source)
+3. Method (model, derived fields or DAX measures, reconciliation)
+4. Key finding(s)
+5. Tools
+6. Live dashboard (embed)
+7. What I would do next
+
+Every project opens with a one line summary that states the insight, not the topic.
+
+## Quality bar for every project
+
+* Every headline number on the page and in the dashboard is reconciled against an independent Python calculation in `projects/<slug>/checks.py`. Note the reconciled totals in the write up.
+* Findings must be supported by the data. Flag small samples (fewer than 10 companies or deals) rather than drawing conclusions from them.
+* Each project should show a different skill or angle, so the portfolio does not repeat itself.
+
+## Current projects
+
+* **Follow the Money: Boston Tech and Fintech, 2010 to 2026** (Tableau Public)
+* **From First Cheque to Exit: What Separates Boston's Winners** (Power BI)
+
+## Idea backlog
+
+* Rebuild Follow the Money in Power BI from the star schema with DAX measures.
+* Time to exit and capital efficiency (exit value divided by total raised) per company.
+* Co-investor credit instead of full credit to the lead investor.
+* SEC Form D filings for Massachusetts: real public data on private capital raised.
+* Excel check figures tab shown on the Process page.
+* A SQL project (for example, the star schema in SQLite with documented queries).

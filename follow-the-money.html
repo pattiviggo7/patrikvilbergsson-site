@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Follow the Money | Patrik Vilbergsson</title>
+<meta name="description" content="Tableau dashboard: where Boston tech and fintech capital went from 2010 to 2026, and who controls it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow">Project 1 · Tableau</p>
+      <h1>Follow the Money: Boston Tech and Fintech, 2010 to 2026</h1>
+      <p class="lede">Headline deal totals tell the wrong story. Once you separate new funding from acquisitions, the real peak, the real sector leader and the real decision makers all look different.</p>
+      <div class="meta"><span class="chip">197 deals</span><span class="chip">60 companies</span><span class="chip">$8.5B deal value</span><span class="chip">Fictional data</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Business question</div>
+        <div class="body"><p>Where has venture and growth capital in the Boston area tech and fintech market gone since 2010, and who controls it? These are the first three questions an analyst at a fund or a corporate development team would ask: when did capital peak, which sectors attract it, and which investors write the cheques that matter.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Data</div>
+        <div class="body"><ul>
+          <li>197 deals across 60 companies and 28 lead investors, 2010 to 2026, worth $8.5B in total deal value.</li>
+          <li>Three tables shaped like a PitchBook export: companies, investors and a deal level fact table.</li>
+          <li>The dataset is fictional sample data that mirrors PitchBook's field structure. No licensed data is used.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body"><ol>
+          <li>Modelled the workbook as a star schema: one deal fact table joined to company and investor dimensions. <a href="process.html">See the model.</a></li>
+          <li>Flattened the model into one analysis table for Tableau.</li>
+          <li>Added four derived fields. <strong>Capital Type</strong> splits funding rounds from M&amp;A exits, which turned out to be the most important step. <strong>Stage Order</strong> sorts rounds from Seed to exit. <strong>Step Up</strong> is each round's post money valuation divided by the previous one. <strong>Era</strong> groups years into Build, Boom and Reset.</li>
+          <li>Reconciled every Tableau total against an independent Python check before publishing.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Key findings</div>
+        <div class="body"><ol class="findings">
+          <li><strong>Exits made 2021 look like the peak. New funding actually peaked in 2024.</strong> 2021 had the largest total deal value ($1.36B), but about $780M of it came from acquisitions. Funding rounds alone peaked in 2024 at $745M, around 30% above 2021.</li>
+          <li><strong>Cybersecurity leads, and dominates exits.</strong> It accounts for 35% of all deal value and is still first at 23% with exits removed. It produced 6 of the 13 acquisitions and over half of all exit value.</li>
+          <li><strong>The funnel narrows by roughly 40% at each stage.</strong> 58 Series A rounds fall to 37 Series B, 23 Series C and 13 Series D.</li>
+          <li><strong>Valuation step ups shrink as companies mature.</strong> The median Series A prices at 3.6x the previous round, falling to 2.6x at Series B and about 1.8x at Series C and D.</li>
+          <li><strong>VCs do most of the deals, but others write the big cheques.</strong> Venture capital firms led 70% of deals but only 29% of the dollars. Corporate venture and PE firms led 17% of deals but over half of the value.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Tools</div>
+        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">Tableau Public</span><span class="chip">Python (pandas)</span><span class="chip">Excel</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Live dashboard</p>
+      <h2 style="margin:.5rem 0 1.25rem">Explore it yourself</h2>
+      <div class="embed tableau">
+        <iframe title="Follow the Money: Boston Tech and Fintech dashboard" src="https://public.tableau.com/views/FollowtheMoneyBostonTechandFintech/BostonTechCapitalStory?:showVizHome=no&amp;:embed=y&amp;:toolbar=yes&amp;:display_count=no" style="min-width:1000px;height:1060px" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <div class="embed-foot">
+        <span>Hover any bar for exact values. On a phone, scroll sideways inside the dashboard.</span>
+        <a href="https://public.tableau.com/app/profile/patrik.vilbergsson/viz/FollowtheMoneyBostonTechandFintech/BostonTechCapitalStory" target="_blank" rel="noopener">Open full screen on Tableau Public →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">So what</div>
+        <div class="body"><p>For an investor, a headline "capital invested" figure mixes two very different things. Separating funding from exits changes which year looks strongest and where the liquidity really is. For a founder, the step up data argues for raising efficiently early, because valuation momentum fades quickly after Series B.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What I would do next</div>
+        <div class="body"><ul>
+          <li>Add time to exit and capital efficiency (exit value divided by total raised) per company. <a href="first-cheque-to-exit.html">I did this in the Power BI project.</a></li>
+          <li>Credit co-investors as well as the lead. Right now the full deal value is attributed to the lead investor.</li>
+          <li>Run the same analysis on real public data, for example SEC Form D filings.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>All data on this site is fictional sample data shaped like a PitchBook export.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
