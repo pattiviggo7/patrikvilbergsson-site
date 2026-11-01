@@ -1,0 +1,66 @@
+// DAX measures for "Massachusetts Private Capital: SEC Form D, 2019 to 2026" (Power BI)
+// Model: fact_offerings[cik] -> dim_issuer[cik], fact_offerings[industry] -> dim_industry[industry],
+//        fact_offerings[first_filed_date] -> dim_date[date]. All one to many, single direction.
+// Business combinations (shares issued to pay for an acquisition) are not new capital, so the
+// core measures leave them out, the same way Follow the Money split exits from funding rounds.
+
+// Capital sold in offerings first filed in the period, excluding business combinations, in $M
+Capital Raised ($M) =
+DIVIDE (
+    CALCULATE ( SUM ( fact_offerings[amount_sold_usd] ), fact_offerings[is_business_combination] = 0 ),
+    1000000
+)
+
+// Number of new offerings (new Form D notices), excluding business combinations
+Offerings =
+CALCULATE ( COUNTROWS ( fact_offerings ), fact_offerings[is_business_combination] = 0 )
+
+// Median amount sold per offering in $M; less distorted by a few very large raises than the average
+Median Offering ($M) =
+DIVIDE (
+    CALCULATE ( MEDIAN ( fact_offerings[amount_sold_usd] ), fact_offerings[is_business_combination] = 0 ),
+    1000000
+)
+
+// Offerings that sold $100M or more
+Offerings $100M+ =
+CALCULATE ( [Offerings], fact_offerings[amount_sold_usd] >= 100000000 )
+
+// Value of business combinations left out of the measures above, in $M (for the reconciliation card)
+Business Combinations Excluded ($M) =
+DIVIDE (
+    CALCULATE ( SUM ( fact_offerings[amount_sold_usd] ), fact_offerings[is_business_combination] = 1 ),
+    1000000
+)
+
+// Capital raised in January to September only, so 2026 (data to 30 September) compares like for like
+Capital Jan to Sep ($M) =
+CALCULATE ( [Capital Raised ($M)], dim_date[in_jan_to_sep] = 1 )
+
+// The same January to September window one year earlier
+Capital Jan to Sep Prior Year ($M) =
+VAR y = MAX ( dim_date[year] )
+RETURN
+    CALCULATE ( [Capital Jan to Sep ($M)], REMOVEFILTERS ( dim_date ), dim_date[year] = y - 1 )
+
+// Change against the same nine months of the prior year
+Jan to Sep Change % =
+DIVIDE ( [Capital Jan to Sep ($M)] - [Capital Jan to Sep Prior Year ($M)], [Capital Jan to Sep Prior Year ($M)] )
+
+// Share of capital in the current filter context that each industry group takes
+Share of Capital % =
+DIVIDE ( [Capital Raised ($M)], CALCULATE ( [Capital Raised ($M)], REMOVEFILTERS ( dim_industry ) ) )
+
+// Share of capital taken by the two largest offerings in context: how concentrated the year is
+Top 2 Offerings Share % =
+VAR core = FILTER ( fact_offerings, fact_offerings[is_business_combination] = 0 )
+VAR top2 = TOPN ( 2, core, fact_offerings[amount_sold_usd], DESC )
+RETURN
+    DIVIDE ( SUMX ( top2, fact_offerings[amount_sold_usd] ) / 1000000, [Capital Raised ($M)] )
+
+// Change in capital raised against the previous calendar year
+Capital YoY % =
+VAR y = MAX ( dim_date[year] )
+VAR prior = CALCULATE ( [Capital Raised ($M)], REMOVEFILTERS ( dim_date ), dim_date[year] = y - 1 )
+RETURN
+    DIVIDE ( [Capital Raised ($M)] - prior, prior )

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Massachusetts Private Capital in SEC Form D Filings | Patrik Vilbergsson</title>
+<meta name="description" content="Power BI project on real public data: 3,294 Massachusetts life sciences, technology and energy offerings from SEC Form D filings, 2019 to September 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow">Project 4 · Power BI on public SEC data</p>
+      <h1>Massachusetts Private Capital in SEC Form D Filings, 2019 to 2026</h1>
+      <p class="lede">Through September 2026, Massachusetts technology companies reported raising more than life sciences companies ($2.06B against $1.83B), more than double what tech raised in the same months of 2025, carried by seven raises of $100M or more.</p>
+      <div class="meta"><span class="chip">3,294 offerings</span><span class="chip">1,822 issuers</span><span class="chip">$50.5B sold</span><span class="chip">Power BI</span><span class="chip">Public data (SEC)</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Business question</div>
+        <div class="body"><p>A fund raising its next vehicle, or a corporate development team scouting the region, wants to know how much private capital Massachusetts companies are actually raising, which industries take it, and whether the post 2021 slowdown is over. Private rounds are not published like public deals, but most US companies selling securities under Regulation D must file a Form D notice with the SEC within 15 days of the first sale (U.S. Securities and Exchange Commission [SEC], n.d.). Those notices are public, so they give a real, if incomplete, view of the market.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Data</div>
+        <div class="body"><ul>
+          <li><strong>Public data.</strong> SEC Form D Data Sets, every quarter from 2019 Q1 to 2026 Q3 (SEC, 2026), retrieved 1 November 2026. 18,010 filings by issuers whose principal place of business is in Massachusetts.</li>
+          <li><strong>Scope.</strong> Operating companies only (pooled investment funds removed) in three industry groups built from the SEC's industry field: life sciences, technology, and energy and climate. That leaves 3,927 filings.</li>
+          <li><strong>One row per offering.</strong> A new notice (Form D) and its later amendments (Form D/A) describe one offering. Linking them gives 3,294 offerings by 1,822 issuers, first filed between January 2019 and 30 September 2026.</li>
+          <li>Four tables in a star schema: an offerings fact table with issuer, industry and date dimensions. Names of people in the filings were never downloaded.</li>
+          <li><strong>Limits.</strong> Form D is self reported and some raises are never filed or filed late. Amounts are cumulative to the latest filing, public companies selling shares privately also file, and 2026 covers nine months only.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body"><ol>
+          <li><strong>Pipeline.</strong> <code>fetch_form_d.py</code> downloads the quarterly zip files and joins the submission, issuer and offering tables on the accession number. <code>build.py</code> applies the scope rules and writes the star schema as CSV and as an Excel model.</li>
+          <li><strong>Linking amendments.</strong> Every Form D/A points to the filing it amends. Following those links back gives each offering its original filing date and its latest amount sold, so an offering amended three times counts once, not four times. 518 amendments were linked; 115 amend notices filed before 2019 and are left out.</li>
+          <li><strong>Separating acquisitions from fundraising.</strong> 89 offerings ($5.9B) were business combinations: shares issued to pay for an acquisition, not new capital. They are excluded from every measure, otherwise 2021 would include a single $2.2B acquisition filing.</li>
+          <li><strong>Like for like periods.</strong> Data ends on 30 September 2026, so 2026 is compared with January to September of earlier years, never with full years.</li>
+          <li><strong>DAX.</strong> 11 measures, including capital raised, median offering, offerings of $100M or more, January to September against the prior year and the share taken by the two largest offerings.</li>
+          <li><strong>Reconciliation.</strong> <code>checks.py</code> rebuilds the offerings from the raw filings with its own linking logic and compares 53 figures with the Power BI table: all tie. The Check figures tab in the Excel model recalculates the headline numbers with SUMIFS and COUNTIFS, and they tie as well.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Data model</div>
+        <div class="body"><img src="projects/ma-form-d/star-schema.svg" alt="Star schema: fact_offerings joined one to many to dim_issuer on cik, dim_industry on industry and dim_date on first filed date" width="640" height="330" loading="lazy" style="width:100%;height:auto"></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Key findings</div>
+        <div class="body"><ol class="findings">
+          <li><strong>Technology raised more than life sciences in 2026.</strong> From January to September 2026, technology companies reported $2,060.0M sold against $1,830.1M for life sciences. A year earlier, over the same months, technology raised $972.8M and life sciences $2,156.4M.</li>
+          <li><strong>Driven by a few very large rounds.</strong> Seven technology offerings sold $100M or more in the first nine months of 2026, more than in any full year since 2019 (the previous high was six, in 2021). The two largest alone account for 33% of the technology total, so one or two rounds can still swing the comparison.</li>
+          <li><strong>The 2021 peak has not come back.</strong> Capital raised fell from $12,617.7M in 2021 (498 offerings) to $4,251.6M in 2025 (344 offerings): 66% less money and 31% fewer offerings. Life sciences fell 59% over the same years.</li>
+          <li><strong>Life sciences still writes the bigger cheques.</strong> Over 2019 to 2026 the median life sciences offering sold $5.0M against $3.0M in technology, and life sciences took 59% of all capital raised.</li>
+          <li><strong>Energy and climate is too lumpy to trend.</strong> One 2021 offering made up 82% of that year's energy and climate total, and 2025 had only 6 offerings, so this group is shown for context only.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Reconciled totals</div>
+        <div class="body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Check</th><th class="num">Model</th><th class="num">Python</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Offerings excluding business combinations</td><td class="num">3,205</td><td class="num">3,205</td><td class="ok">Ties</td></tr>
+                <tr><td>Capital raised, 2019 to Sep 2026 ($M)</td><td class="num">50,455.7</td><td class="num">50,455.7</td><td class="ok">Ties</td></tr>
+                <tr><td>Business combinations left out ($M)</td><td class="num">5,945.1</td><td class="num">5,945.1</td><td class="ok">Ties</td></tr>
+                <tr><td>Capital raised 2021 ($M)</td><td class="num">12,617.7</td><td class="num">12,617.7</td><td class="ok">Ties</td></tr>
+                <tr><td>Capital raised 2025 ($M)</td><td class="num">4,251.6</td><td class="num">4,251.6</td><td class="ok">Ties</td></tr>
+                <tr><td>Technology, Jan to Sep 2026 ($M)</td><td class="num">2,060.0</td><td class="num">2,060.0</td><td class="ok">Ties</td></tr>
+                <tr><td>Life sciences, Jan to Sep 2026 ($M)</td><td class="num">1,830.1</td><td class="num">1,830.1</td><td class="ok">Ties</td></tr>
+                <tr><td>Technology offerings of $100M or more, 2026</td><td class="num">7</td><td class="num">7</td><td class="ok">Ties</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Tools</div>
+        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Python (pandas)</span><span class="chip">Excel</span><span class="chip">SEC EDGAR data</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Live dashboard</p>
+      <h2 style="margin:.5rem 0 1.25rem">Explore it yourself</h2>
+      <!-- EMBED PLACEHOLDER: replace this div with the Power BI Publish to web iframe:
+           <div class="embed pbi"><iframe title="Massachusetts Form D dashboard" src="PUBLISH_TO_WEB_URL" loading="lazy" allowfullscreen></iframe></div> -->
+      <div class="embed embed-placeholder" role="note">
+        <p><strong>Dashboard coming soon.</strong> The Power BI report is being published. The data, DAX measures and checks behind it are finished, and every figure on this page is reconciled.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">So what</div>
+        <div class="body"><p>For a fund or corporate development team, Massachusetts is no longer only a life sciences story: in 2026 the largest new rounds in the filings are technology companies. But the rebound is narrow. Total capital is still about a third of the 2021 level, and a handful of large rounds explain most of the technology gain, so it is worth watching whether the number of mid sized offerings recovers too.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What I would do next</div>
+        <div class="body"><ul>
+          <li>Match issuers to their later filings to see which 2019 to 2021 raisers came back for another round, a real world version of the graduation rates in <a href="next-round.html">Is It Harder to Raise the Next Round?</a></li>
+          <li>Add the other New England states and New York as a benchmark.</li>
+          <li>Split technology into AI, software and hardware using the issuer descriptions in company filings.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">References</div>
+        <div class="body"><ul class="refs">
+          <li>U.S. Securities and Exchange Commission. (n.d.). <em>Filing a Form D notice</em>. Retrieved November 1, 2026, from https://www.sec.gov/resources-small-businesses/exempt-offerings/filing-form-d-notice</li>
+          <li>U.S. Securities and Exchange Commission. (2026). <em>Form D data sets</em> [Data set]. Retrieved November 1, 2026, from https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>Data on this page: public SEC Form D filings. Other projects use fictional sample data.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
