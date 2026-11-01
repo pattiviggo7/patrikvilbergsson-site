@@ -2,8 +2,9 @@
 
     python3 build_twb.py
 
-Writes tableau/next-round.twbx: a packaged workbook (next-round.twb plus the CSV
-extracts it reads, under Data/extracts/).
+Writes tableau/next-round.twbx: a packaged workbook (next-round.twb, the CSV files under
+Data/csv/ and the Hyper extracts Tableau Public requires under Data/Extracts/).
+Needs the Tableau Hyper API: pip install tableauhyperapi
 Patrik opens the .twbx in Tableau Public, signs in and saves to Tableau Public.
 
 The workbook follows build-spec.md: six sheets and one dashboard sized Automatic.
@@ -17,8 +18,8 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "tableau"
-VERSION = "26.1"
-DATA_DIR = "Data/extracts"
+VERSION = "18.1"  # Tableau 2026.2 still writes workbook format 18.1; a newer number fails to load
+DATA_DIR = "Data/csv"
 
 BLUE, GOLD, RED = "#3f6c9b", "#c9a227", "#b5524a"
 ERAS = ["Pre boom (2014 to 2019)", "Boom (2020 to 2021)", "Reset (2022 onward)"]
@@ -102,6 +103,50 @@ def inst(source, field, deriv, kind):
     return f"[{DS_NAME[source]}].[{deriv}:{field}:{kind}]"
 
 
+HYPER_DIR = "Data/Extracts"
+HYPER_REMOTE = {"string": 129, "integer": 20, "real": 5, "date": 133}
+
+
+def extract_xml(source):
+    """Tableau Public only opens workbooks whose data sits in Hyper extracts."""
+    out = ["<extract count='-1' enabled='true' object-id='' units='records' user-specific='false'>",
+           f"<connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='{HYPER_DIR}/{source}.hyper' "
+           "default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' "
+           "update-time='11/01/2026 12:00:00 PM' username='tableau_internal_user'>",
+           "<relation name='Extract' table='[Extract].[Extract]' type='table' />", "<metadata-records>"]
+    for i, (f, dt, role, _) in enumerate(SOURCES[source]):
+        out.append("<metadata-record class='column'>"
+                   f"<remote-name>{f}</remote-name><remote-type>{HYPER_REMOTE[dt]}</remote-type>"
+                   f"<local-name>[{f}]</local-name><parent-name>[Extract]</parent-name>"
+                   f"<remote-alias>{f}</remote-alias><ordinal>{i}</ordinal><family>{source}.csv</family>"
+                   f"<local-type>{dt}</local-type><aggregation>{'Sum' if role == 'measure' else 'Count'}</aggregation>"
+                   "<contains-null>true</contains-null></metadata-record>")
+    out += ["</metadata-records>", "</connection>", "</extract>"]
+    return out
+
+
+def build_hyper(source, path):
+    """Write extracts/<source>.csv into a Hyper file, table Extract.Extract."""
+    import csv
+    from datetime import date
+    from tableauhyperapi import (HyperProcess, Telemetry, Connection, CreateMode, TableDefinition,
+                                 TableName, SqlType, Inserter, Nullability)
+    sql = {"string": SqlType.text(), "integer": SqlType.big_int(), "real": SqlType.double(), "date": SqlType.date()}
+    conv = {"string": str, "integer": lambda v: int(float(v)), "real": float, "date": date.fromisoformat}
+    cols = SOURCES[source]
+    table = TableDefinition(TableName("Extract", "Extract"),
+                            [TableDefinition.Column(f, sql[dt], Nullability.NULLABLE) for f, dt, _, _ in cols])
+    with HyperProcess(Telemetry.DO_NOT_SEND_USAGE_DATA_TO_TABLEAU) as hp:
+        with Connection(hp.endpoint, str(path), CreateMode.CREATE_AND_REPLACE) as con:
+            con.catalog.create_schema("Extract")
+            con.catalog.create_table(table)
+            with open(HERE / "extracts" / f"{source}.csv", newline="") as fh, Inserter(con, table) as ins:
+                for row in csv.DictReader(fh):
+                    ins.add_row([None if row[f] in ("", None) else conv[dt](row[f][:10] if dt == "date" else row[f])
+                                 for f, dt, _, _ in cols])
+                ins.execute()
+
+
 def datasource_xml(source):
     ds, tc = DS_NAME[source], "textscan." + DS_NAME[source].split(".")[1]
     cols = SOURCES[source]
@@ -130,6 +175,7 @@ def datasource_xml(source):
         out.append(f"<column caption={quoteattr(cap)} datatype='{dt}'{f_attr} name='[{internal}]' "
                    f"role='{role}' type='{typ}'><calculation class='tableau' formula={quoteattr(formula)} />"
                    "</column>")
+    out += extract_xml(source)
     out.append("<layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />")
     # Era colours shared by every sheet that colours by era.
     if source in ("stage_cohorts", "seed_curve"):
@@ -357,11 +403,23 @@ def workbook_xml():
              "<card type='marks' /></strip></edge><edge name='top'><strip size='2147483647'>"
              "<card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip>"
              "<strip size='31'><card type='title' /></strip></edge></cards>")
+    viewpoints = "".join(f"<viewpoint name={quoteattr(n)}><zoom type='entire-view' /></viewpoint>" for n in SHEET_NAMES)
     windows = "\n".join(f"<window class='worksheet' name={quoteattr(n)}>{cards}</window>" for n in SHEET_NAMES)
     return f"""<?xml version='1.0' encoding='utf-8' ?>
-<workbook original-version='{VERSION}' source-build='0.0.0 (0000.0.0.0)' source-platform='win' version='{VERSION}' xmlns:user='http://www.tableausoftware.com/xml/user'>
+<workbook original-version='{VERSION}' source-build='2026.2.3 (20262.26.0912.1023)' source-platform='mac' version='{VERSION}' xmlns:user='http://www.tableausoftware.com/xml/user'>
 <document-format-change-manifest>
-<ManifestByVersion />
+<AccessibleZoneTabOrder />
+<AnimationOnByDefault />
+<MarkAnimation />
+<ObjectModelEncapsulateLegacy />
+<ObjectModelExtractV2 />
+<ObjectModelTableType />
+<SchemaViewerObjectModel />
+<SetMembershipControl />
+<SheetIdentifierTracking />
+<SortTagCleanup />
+<VConnDownstreamExtractsWithWarnings />
+
 </document-format-change-manifest>
 <datasources>
 {chr(10).join(datasource_xml(s) for s in SOURCES)}
@@ -373,10 +431,9 @@ def workbook_xml():
 {dashboard_xml()}
 </dashboards>
 <windows>
-<window class='dashboard' maximized='true' name='Next Round'><viewpoints /><active id='-1' /></window>
+<window class='dashboard' maximized='true' name='Next Round'><viewpoints>{viewpoints}</viewpoints><active id='-1' /></window>
 {windows}
 </windows>
-<explain-data enabled-for-viewer='false' extreme-values-enabled-for-all='false'><explanation-types /></explain-data>
 </workbook>
 """
 
@@ -386,8 +443,12 @@ def main():
     twb = workbook_xml()
     with zipfile.ZipFile(OUT / "next-round.twbx", "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("next-round.twb", twb)
-        for s in SOURCES:
-            z.write(HERE / "extracts" / f"{s}.csv", f"{DATA_DIR}/{s}.csv")
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            for s in SOURCES:
+                z.write(HERE / "extracts" / f"{s}.csv", f"{DATA_DIR}/{s}.csv")
+                build_hyper(s, Path(tmp) / f"{s}.hyper")
+                z.write(Path(tmp) / f"{s}.hyper", f"{HYPER_DIR}/{s}.hyper")
     print(f"Wrote {OUT / 'next-round.twbx'} ({len(SHEETS)} sheets, 1 dashboard)")
 
 
