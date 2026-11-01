@@ -1,0 +1,14 @@
+industry,industry_group,group_order
+Biotechnology,Life sciences,1
+Pharmaceuticals,Life sciences,1
+Other Health Care,Life sciences,1
+Hospitals and Physicians,Life sciences,1
+Health Insurance,Life sciences,1
+Other Technology,Technology,2
+Computers,Technology,2
+Telecommunications,Technology,2
+Other Energy,Energy and climate,3
+Energy Conservation,Energy and climate,3
+Electric Utilities,Energy and climate,3
+Environmental Services,Energy and climate,3
+Oil and Gas,Energy and climate,3

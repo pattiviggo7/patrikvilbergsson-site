@@ -28,7 +28,7 @@
     <div class="wrap stack">
       <p class="eyebrow">Projects</p>
       <h1>Dashboards built around a business question</h1>
-      <p class="lede">The first two projects use the same Boston tech and fintech dataset: 60 companies, 28 lead investors and 197 deals from 2010 to 2026. The third uses a larger fictional dataset of 1,235 companies, modelled in SQL. Each one asks a different question and uses a different tool.</p>
+      <p class="lede">The first two projects use the same fictional Boston tech and fintech dataset: 60 companies, 28 lead investors and 197 deals from 2010 to 2026. The third uses a larger fictional dataset of 1,235 companies, modelled in SQL. The fourth uses real public data: every SEC Form D filing by a Massachusetts company since 2019. Each one asks a different question and uses a different tool.</p>
     </div>
   </section>
 
@@ -62,6 +62,15 @@
           <div class="meta"><span class="chip">SQL</span><span class="chip">Tableau Public</span><span class="chip">Python</span></div>
           <a class="more" href="next-round.html">Open the project →</a>
         </article>
+        <article class="card">
+          <span class="tool pbi">Power BI · Public SEC data · Live dashboard</span>
+          <h3>Massachusetts Private Capital in Form D Filings</h3>
+          <p><strong>Question.</strong> How much private capital do Massachusetts life sciences, technology and energy companies really raise, and is the post 2021 slowdown over?</p>
+          <p><strong>Method.</strong> 18,010 SEC filings from 31 quarterly files, amendments linked into 3,294 offerings, acquisitions separated from fundraising, and DAX measures that compare January to September like for like.</p>
+          <p class="finding">Through September 2026, Massachusetts tech companies raised more than life sciences ($2.06B against $1.83B), carried by seven raises of $100M or more.</p>
+          <div class="meta"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Python</span><span class="chip">SEC data</span></div>
+          <a class="more" href="ma-form-d.html">Open the project →</a>
+        </article>
       </div>
     </div>
   </section>
@@ -70,7 +79,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
-    <span>All data on this site is fictional sample data shaped like a PitchBook export.</span>
+    <span>Project data is fictional sample data shaped like a PitchBook export, unless a page says it uses public data.</span>
   </div>
 </footer>
 <script src="main.js"></script>
