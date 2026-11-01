@@ -1,0 +1,13 @@
+from_stage,stage_id,era,first_vintage,last_vintage,cohort_size,graduated_24m,graduation_rate_24m
+Seed,1,Pre boom (2014 to 2019),2014,2019,545,222,0.4073
+Seed,1,Boom (2020 to 2021),2020,2021,290,127,0.4379
+Seed,1,Reset (2022 onward),2022,2024,295,65,0.2203
+Series A,2,Pre boom (2014 to 2019),2014,2019,239,115,0.4812
+Series A,2,Boom (2020 to 2021),2020,2021,187,87,0.4652
+Series A,2,Reset (2022 onward),2022,2024,146,52,0.3562
+Series B,3,Pre boom (2014 to 2019),2015,2019,88,43,0.4886
+Series B,3,Boom (2020 to 2021),2020,2021,127,53,0.4173
+Series B,3,Reset (2022 onward),2022,2024,91,34,0.3736
+Series C,4,Pre boom (2014 to 2019),2016,2019,22,10,0.4545
+Series C,4,Boom (2020 to 2021),2020,2021,59,22,0.3729
+Series C,4,Reset (2022 onward),2022,2024,70,24,0.3429
