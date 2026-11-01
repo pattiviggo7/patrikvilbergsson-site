@@ -58,6 +58,7 @@ Every project opens with a one line summary that states the insight, not the top
 
 * **Follow the Money: Boston Tech and Fintech, 2010 to 2026** (Tableau Public)
 * **From First Cheque to Exit: What Separates Boston's Winners** (Power BI)
+* **Is It Harder to Raise the Next Round? Venture Graduation Rates in SQL** (SQL and Tableau Public, `projects/next-round/`, fictional 1,235 company dataset)
 
 ## Idea backlog
 
@@ -66,4 +67,3 @@ Every project opens with a one line summary that states the insight, not the top
 * Co-investor credit instead of full credit to the lead investor.
 * SEC Form D filings for Massachusetts: real public data on private capital raised.
 * Excel check figures tab shown on the Process page.
-* A SQL project (for example, the star schema in SQLite with documented queries).

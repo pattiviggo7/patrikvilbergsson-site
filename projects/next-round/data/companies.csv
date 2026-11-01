@@ -1,0 +1,1236 @@
+company_id,company_name,sector,hq_region,year_founded,status,status_date
+C0001,Quinara Systems,AI Infrastructure,Boston,2014,Shut Down,2016-08-10
+C0002,Novara Labs,Cybersecurity,Boston,2013,Acquired,2018-02-17
+C0003,Iraeta AI,Consumer,New York,2011,Active,
+C0004,Zanix AI,Enterprise SaaS,Boston,2013,Shut Down,2017-12-14
+C0005,Galio Pay,Enterprise SaaS,Boston,2012,Active,
+C0006,Iraar Data,Health IT,Boston,2011,Shut Down,2015-03-18
+C0007,Lumara AI,Enterprise SaaS,Bay Area,2013,Shut Down,2019-09-08
+C0008,Kelar Cloud,Cybersecurity,Boston,2013,Shut Down,2019-01-15
+C0009,Ostis Pay,Consumer,Bay Area,2011,Acquired,2019-03-12
+C0010,Halio Health,Enterprise SaaS,New York,2013,Shut Down,2020-09-07
+C0011,Solex Data,Fintech,Boston,2011,Active,
+C0012,Kelio Systems,Health IT,New York,2013,Acquired,2024-03-20
+C0013,Quinova Health,Health IT,New York,2013,Acquired,2020-01-08
+C0014,Enoex,Fintech,Bay Area,2013,Active,
+C0015,Kelis Data,Enterprise SaaS,Boston,2013,Acquired,2019-08-26
+C0016,Daxix Bio,Health IT,Boston,2011,Acquired,2021-04-12
+C0017,Torora Systems,Fintech,Bay Area,2012,Shut Down,2023-10-04
+C0018,Roson AI,Consumer,Bay Area,2014,Active,
+C0019,Novora,Health IT,Other US,2014,Active,
+C0020,Coris Health,Enterprise SaaS,Boston,2012,Shut Down,2022-11-28
+C0021,Ulmova Pay,Consumer,Boston,2014,Shut Down,2019-11-25
+C0022,Ariis,Fintech,Boston,2012,Shut Down,2023-03-05
+C0023,Solly Data,Consumer,Boston,2013,Active,
+C0024,Galova,Enterprise SaaS,Boston,2013,Shut Down,2015-09-25
+C0025,Halum,AI Infrastructure,Bay Area,2011,Acquired,2017-07-14
+C0026,Coron Cloud,Climate Tech,Boston,2012,Active,
+C0027,Kelova Cloud,Health IT,Boston,2011,Acquired,2018-06-16
+C0028,Ulmon Data,Enterprise SaaS,Bay Area,2012,Active,
+C0029,Enoum,Health IT,Boston,2011,Shut Down,2018-12-28
+C0030,Rosara AI,Climate Tech,New York,2013,Acquired,2026-03-11
+C0031,Novio Health,Enterprise SaaS,Other US,2013,Active,
+C0032,Belar,AI Infrastructure,Other US,2012,Shut Down,2023-04-14
+C0033,Novum,Climate Tech,Boston,2012,Shut Down,2023-11-25
+C0034,Fenix Systems,AI Infrastructure,New York,2013,Active,
+C0035,Feneta Pay,Consumer,Boston,2013,Active,
+C0036,Halix Cloud,Enterprise SaaS,Bay Area,2013,Acquired,2017-09-07
+C0037,Galon,Health IT,Other US,2013,Active,
+C0038,Torent Labs,Fintech,Boston,2013,Shut Down,2015-12-18
+C0039,Kelent Labs,Health IT,New York,2011,Acquired,2016-10-26
+C0040,Enoara Health,Consumer,Bay Area,2011,Acquired,2017-04-04
+C0041,Ostly,Fintech,Boston,2011,Shut Down,2022-04-16
+C0042,Junora Bio,Fintech,New York,2011,Acquired,2025-12-27
+C0043,Galara Cloud,Cybersecurity,Bay Area,2013,Shut Down,2017-05-06
+C0044,Coron Labs,Fintech,Other US,2014,Acquired,2020-11-03
+C0045,Ulmum Labs,AI Infrastructure,Boston,2014,Shut Down,2023-01-24
+C0046,Morar Data,Cybersecurity,Other US,2011,Acquired,2019-12-10
+C0047,Quinex Pay,Health IT,Boston,2014,Shut Down,2025-12-24
+C0048,Iraum Bio,Cybersecurity,Bay Area,2013,Active,
+C0049,Fenar,Fintech,Bay Area,2013,Shut Down,2019-11-11
+C0050,Quinara,AI Infrastructure,Bay Area,2011,Active,
+C0051,Daxly Bio,AI Infrastructure,Bay Area,2013,Shut Down,2020-08-12
+C0052,Junum Labs,Consumer,Boston,2014,Acquired,2019-08-17
+C0053,Zanora Labs,Enterprise SaaS,Other US,2014,Shut Down,2021-01-14
+C0054,Zanora Data,Cybersecurity,New York,2013,Shut Down,2024-08-16
+C0055,Kelis Systems,Cybersecurity,Boston,2014,Acquired,2019-12-04
+C0056,Halio,Enterprise SaaS,Other US,2014,Shut Down,2020-08-24
+C0057,Galent Bio,Enterprise SaaS,Boston,2012,Acquired,2025-09-18
+C0058,Halara Health,Fintech,Other US,2013,Shut Down,2024-03-11
+C0059,Rosio,Health IT,Bay Area,2011,Active,
+C0060,Iraon Systems,Enterprise SaaS,New York,2012,Active,
+C0061,Beleta,Fintech,New York,2011,Acquired,2020-11-22
+C0062,Quinium Labs,Consumer,New York,2013,Active,
+C0063,Daxova Systems,Enterprise SaaS,Other US,2011,Active,
+C0064,Enoara Cloud,Fintech,Bay Area,2012,Shut Down,2023-06-11
+C0065,Galum Pay,Health IT,Boston,2013,Acquired,2018-02-12
+C0066,Halium Labs,Cybersecurity,Boston,2013,Shut Down,2025-02-15
+C0067,Ostium Health,Climate Tech,New York,2013,Shut Down,2023-12-28
+C0068,Enoeta,Enterprise SaaS,Other US,2013,Shut Down,2023-01-11
+C0069,Halora AI,Consumer,New York,2013,Shut Down,2018-09-02
+C0070,Junar Health,Enterprise SaaS,Bay Area,2013,Active,
+C0071,Arient,Enterprise SaaS,Boston,2014,Active,
+C0072,Pelis Cloud,Fintech,Other US,2014,Active,
+C0073,Enoara AI,Fintech,Boston,2012,Acquired,2026-08-11
+C0074,Ulmly,Fintech,Boston,2014,Active,
+C0075,Novent Data,Enterprise SaaS,Bay Area,2012,Active,
+C0076,Solent Labs,Enterprise SaaS,Boston,2015,Active,
+C0077,Wexova AI,Enterprise SaaS,Other US,2013,Active,
+C0078,Torent Cloud,Cybersecurity,Other US,2015,Shut Down,2019-12-13
+C0079,Kelum Cloud,Health IT,Boston,2014,Shut Down,2025-02-19
+C0080,Ariex Health,Health IT,New York,2012,Active,
+C0081,Arion,Cybersecurity,Bay Area,2014,Active,
+C0082,Lumon Data,Cybersecurity,Bay Area,2015,Shut Down,2020-05-11
+C0083,Morly,Health IT,Other US,2015,Active,
+C0084,Oston Bio,Health IT,Bay Area,2014,Shut Down,2024-05-25
+C0085,Lumium AI,Climate Tech,Boston,2014,Active,
+C0086,Lumora Cloud,Fintech,Bay Area,2012,Acquired,2024-10-16
+C0087,Solum Bio,Climate Tech,Other US,2014,Active,
+C0088,Lumly Labs,AI Infrastructure,Bay Area,2013,Shut Down,2023-02-05
+C0089,Belora Cloud,Health IT,Other US,2013,Active,
+C0090,Quinar Data,Enterprise SaaS,Boston,2014,Active,
+C0091,Pelex Data,Consumer,Other US,2015,Shut Down,2020-11-12
+C0092,Ostara Data,Health IT,Bay Area,2014,Active,
+C0093,Ariio Health,Health IT,Boston,2012,Shut Down,2017-04-27
+C0094,Enoium,Fintech,Other US,2015,Acquired,2022-01-10
+C0095,Solly Cloud,Cybersecurity,Bay Area,2014,Shut Down,2024-03-05
+C0096,Wexon Labs,Health IT,Boston,2014,Shut Down,2016-05-25
+C0097,Novar AI,AI Infrastructure,New York,2015,Shut Down,2019-03-04
+C0098,Fenent AI,Health IT,Other US,2014,Shut Down,2018-07-23
+C0099,Corly,AI Infrastructure,Bay Area,2013,Active,
+C0100,Venio Data,Enterprise SaaS,Bay Area,2014,Active,
+C0101,Rosum,Enterprise SaaS,Bay Area,2012,Shut Down,2025-01-06
+C0102,Ostara Cloud,Cybersecurity,Other US,2012,Shut Down,2022-09-05
+C0103,Keleta Health,Health IT,Bay Area,2014,Active,
+C0104,Galeta Cloud,Health IT,Bay Area,2013,Active,
+C0105,Halon AI,AI Infrastructure,New York,2014,Shut Down,2022-09-03
+C0106,Venova,Health IT,Boston,2014,Shut Down,2017-12-13
+C0107,Ulment Labs,Health IT,Bay Area,2013,Shut Down,2024-07-10
+C0108,Coreta Data,Enterprise SaaS,Other US,2014,Active,
+C0109,Morova,Consumer,Bay Area,2014,Active,
+C0110,Daxum Cloud,Enterprise SaaS,Bay Area,2015,Shut Down,2018-12-17
+C0111,Galio Bio,Enterprise SaaS,Bay Area,2012,Shut Down,2024-05-13
+C0112,Ariova Labs,Enterprise SaaS,New York,2014,Acquired,2026-09-01
+C0113,Keleta Pay,Health IT,Boston,2013,Acquired,2023-08-03
+C0114,Torent Health,Enterprise SaaS,Boston,2015,Active,
+C0115,Arieta Health,AI Infrastructure,New York,2012,Shut Down,2024-11-17
+C0116,Galio,AI Infrastructure,New York,2015,Active,
+C0117,Kelora Data,Enterprise SaaS,Bay Area,2014,Shut Down,2022-09-05
+C0118,Ariex Bio,Enterprise SaaS,Boston,2012,Shut Down,2020-05-15
+C0119,Morix Systems,Enterprise SaaS,Boston,2013,Active,
+C0120,Kelar Health,Enterprise SaaS,Bay Area,2014,Shut Down,2023-09-19
+C0121,Kelora Bio,Climate Tech,Boston,2013,Acquired,2021-02-11
+C0122,Lumar Data,Fintech,Boston,2014,Active,
+C0123,Zaneta Cloud,Consumer,Boston,2013,Shut Down,2017-01-22
+C0124,Lumium Pay,Cybersecurity,New York,2014,Shut Down,2017-11-16
+C0125,Moris Systems,Fintech,Other US,2012,Active,
+C0126,Galis,AI Infrastructure,New York,2012,Acquired,2016-11-22
+C0127,Novex Bio,Health IT,Boston,2014,Active,
+C0128,Halent Labs,Health IT,Boston,2015,Shut Down,2024-02-12
+C0129,Torium Pay,Enterprise SaaS,Boston,2015,Shut Down,2023-12-03
+C0130,Ulmon,Cybersecurity,Other US,2014,Shut Down,2026-03-21
+C0131,Morly Systems,Climate Tech,Bay Area,2015,Shut Down,2019-04-23
+C0132,Junly Cloud,Fintech,New York,2014,Active,
+C0133,Ariex Cloud,Climate Tech,Other US,2014,Shut Down,2024-12-01
+C0134,Iraly Bio,Consumer,Boston,2014,Shut Down,2023-07-01
+C0135,Quinly Systems,Cybersecurity,New York,2014,Active,
+C0136,Venly Systems,AI Infrastructure,New York,2014,Acquired,2023-05-15
+C0137,Veneta Labs,Consumer,Other US,2012,Acquired,2019-11-27
+C0138,Zaneta Systems,Cybersecurity,Boston,2013,Acquired,2021-11-09
+C0139,Solova Health,Consumer,Boston,2015,Shut Down,2017-05-14
+C0140,Rosova,Cybersecurity,Other US,2013,Active,
+C0141,Zanio AI,Cybersecurity,Other US,2014,Shut Down,2025-10-24
+C0142,Hally Labs,AI Infrastructure,Bay Area,2012,Shut Down,2026-04-07
+C0143,Corix,Climate Tech,New York,2014,Shut Down,2019-09-27
+C0144,Juneta Systems,Health IT,New York,2012,Shut Down,2019-08-21
+C0145,Junum Cloud,Consumer,Bay Area,2012,Active,
+C0146,Wexora,Cybersecurity,Boston,2012,Active,
+C0147,Venar,Fintech,Other US,2012,Acquired,2026-04-28
+C0148,Venis Bio,Enterprise SaaS,New York,2013,Shut Down,2025-08-26
+C0149,Quinio Pay,Enterprise SaaS,New York,2014,Shut Down,2020-04-11
+C0150,Kelly Systems,Enterprise SaaS,Boston,2013,Acquired,2019-04-07
+C0151,Morium AI,Cybersecurity,Boston,2015,Acquired,2022-09-01
+C0152,Zanio,Cybersecurity,Boston,2014,Shut Down,2025-03-28
+C0153,Solio AI,Climate Tech,Bay Area,2014,Acquired,2025-06-12
+C0154,Novara AI,Cybersecurity,Boston,2015,Active,
+C0155,Galum Cloud,Climate Tech,Boston,2013,Active,
+C0156,Fenly,Enterprise SaaS,Bay Area,2015,Acquired,2024-06-15
+C0157,Iraum,Consumer,Bay Area,2015,Acquired,2024-05-12
+C0158,Corly AI,Consumer,Other US,2014,Active,
+C0159,Ariova Data,Fintech,New York,2016,Acquired,2025-04-22
+C0160,Novora Labs,Fintech,Boston,2015,Active,
+C0161,Pelar Cloud,Cybersecurity,New York,2013,Acquired,2022-12-04
+C0162,Iraum AI,Fintech,Other US,2014,Acquired,2020-04-28
+C0163,Fenio Systems,Health IT,Bay Area,2015,Active,
+C0164,Coron AI,Health IT,Bay Area,2016,Active,
+C0165,Novix Bio,Enterprise SaaS,Boston,2014,Active,
+C0166,Torly Systems,Cybersecurity,Other US,2014,Acquired,2022-12-05
+C0167,Fenium Systems,AI Infrastructure,Bay Area,2016,Shut Down,2020-05-22
+C0168,Kelora Systems,Consumer,Boston,2013,Shut Down,2024-09-06
+C0169,Wexix Cloud,Cybersecurity,New York,2015,Acquired,2023-04-27
+C0170,Halon Data,Consumer,New York,2015,Shut Down,2021-03-12
+C0171,Venis Cloud,Cybersecurity,New York,2013,Active,
+C0172,Daxix Labs,Consumer,Bay Area,2014,Shut Down,2020-06-13
+C0173,Fenon Data,Fintech,Boston,2015,Acquired,2020-02-16
+C0174,Pelara Systems,Consumer,Other US,2015,Acquired,2026-02-24
+C0175,Rosova Cloud,Enterprise SaaS,Boston,2014,Acquired,2023-12-06
+C0176,Ariora Pay,Enterprise SaaS,Bay Area,2014,Active,
+C0177,Junova Data,AI Infrastructure,Boston,2015,Acquired,2020-12-03
+C0178,Wexio Pay,Fintech,Other US,2013,Shut Down,2023-09-10
+C0179,Morix Data,Fintech,New York,2014,Active,
+C0180,Zanium Data,Health IT,New York,2016,Active,
+C0181,Venara Cloud,Health IT,Bay Area,2015,Active,
+C0182,Haleta AI,Health IT,Other US,2016,Active,
+C0183,Wexar Health,Enterprise SaaS,New York,2013,Acquired,2021-06-15
+C0184,Lument Bio,Consumer,New York,2015,Acquired,2020-04-11
+C0185,Arient Cloud,Fintech,Bay Area,2016,Acquired,2021-01-21
+C0186,Lumeta AI,Enterprise SaaS,Bay Area,2013,Active,
+C0187,Zanio Systems,Enterprise SaaS,Bay Area,2014,Active,
+C0188,Lumeta Data,Consumer,Bay Area,2014,Acquired,2023-03-28
+C0189,Junly AI,Climate Tech,Bay Area,2013,Acquired,2022-10-13
+C0190,Kelara Health,Enterprise SaaS,Boston,2014,Shut Down,2023-06-12
+C0191,Fenent Systems,AI Infrastructure,Other US,2015,Shut Down,2025-04-03
+C0192,Belio Bio,Enterprise SaaS,Boston,2015,Shut Down,2025-12-02
+C0193,Iraara AI,Health IT,New York,2016,Active,
+C0194,Belio Pay,Enterprise SaaS,Bay Area,2013,Shut Down,2017-11-25
+C0195,Solora Systems,AI Infrastructure,Other US,2014,Active,
+C0196,Pelex Health,Consumer,Other US,2016,Active,
+C0197,Halora Health,AI Infrastructure,Boston,2013,Acquired,2021-04-26
+C0198,Quinio Bio,Enterprise SaaS,Bay Area,2015,Acquired,2023-03-09
+C0199,Novio Data,Fintech,Boston,2015,Shut Down,2022-07-21
+C0200,Pelly Bio,Enterprise SaaS,Boston,2014,Active,
+C0201,Rosly Health,AI Infrastructure,Boston,2015,Shut Down,2021-07-27
+C0202,Halar Pay,Cybersecurity,Boston,2015,Active,
+C0203,Corum Bio,Enterprise SaaS,Bay Area,2013,Shut Down,2019-09-19
+C0204,Galar AI,AI Infrastructure,Boston,2015,Acquired,2022-01-21
+C0205,Morio Systems,Cybersecurity,Boston,2013,Acquired,2017-06-25
+C0206,Rosly Cloud,Enterprise SaaS,Other US,2015,Shut Down,2023-03-04
+C0207,Belio Systems,Enterprise SaaS,Boston,2015,Active,
+C0208,Irais AI,Consumer,Boston,2013,Active,
+C0209,Ariio,Cybersecurity,Bay Area,2014,Shut Down,2024-12-12
+C0210,Fenora Pay,AI Infrastructure,Boston,2015,Shut Down,2022-06-09
+C0211,Galent Labs,Consumer,New York,2016,Active,
+C0212,Moron Labs,Enterprise SaaS,New York,2014,Shut Down,2025-02-23
+C0213,Lumio Bio,Health IT,Boston,2016,Shut Down,2024-09-19
+C0214,Morar Cloud,Fintech,Bay Area,2015,Active,
+C0215,Quinium,Fintech,New York,2016,Active,
+C0216,Kelent Health,Enterprise SaaS,Bay Area,2015,Active,
+C0217,Junio Bio,Cybersecurity,New York,2014,Active,
+C0218,Quinar Labs,Health IT,New York,2015,Active,
+C0219,Corora AI,Climate Tech,Bay Area,2014,Shut Down,2019-02-12
+C0220,Rosly Data,Enterprise SaaS,New York,2016,Shut Down,2020-05-22
+C0221,Torix Systems,Enterprise SaaS,Bay Area,2015,Active,
+C0222,Galar Health,AI Infrastructure,Boston,2013,Active,
+C0223,Rosix,Climate Tech,Bay Area,2016,Active,
+C0224,Ostly AI,Climate Tech,Boston,2014,Shut Down,2020-08-15
+C0225,Ariix Cloud,Health IT,Other US,2015,Shut Down,2025-05-05
+C0226,Corix Cloud,Enterprise SaaS,Boston,2015,Active,
+C0227,Ariova Pay,Health IT,New York,2014,Acquired,2018-09-13
+C0228,Ulmio Systems,Cybersecurity,Bay Area,2015,Acquired,2022-03-06
+C0229,Zanon Systems,Enterprise SaaS,Bay Area,2015,Acquired,2024-07-10
+C0230,Ostent AI,Consumer,Bay Area,2014,Shut Down,2025-05-06
+C0231,Galex Bio,AI Infrastructure,Other US,2016,Shut Down,2026-08-19
+C0232,Kelio AI,Enterprise SaaS,Bay Area,2015,Active,
+C0233,Solio Data,Cybersecurity,Boston,2013,Shut Down,2023-03-19
+C0234,Solium Cloud,Consumer,Other US,2016,Active,
+C0235,Juneta Pay,Fintech,New York,2014,Active,
+C0236,Novent,Cybersecurity,Other US,2017,Acquired,2023-07-01
+C0237,Venora Cloud,AI Infrastructure,Other US,2016,Active,
+C0238,Corora Pay,Climate Tech,Bay Area,2016,Shut Down,2023-09-02
+C0239,Ostio Systems,Health IT,Bay Area,2015,Acquired,2022-06-08
+C0240,Daxara,Enterprise SaaS,New York,2014,Acquired,2023-10-24
+C0241,Corova Health,Fintech,Bay Area,2017,Active,
+C0242,Lumara Labs,Enterprise SaaS,Boston,2016,Shut Down,2020-01-19
+C0243,Venio AI,AI Infrastructure,Other US,2017,Active,
+C0244,Novon Bio,Cybersecurity,Boston,2016,Shut Down,2021-07-10
+C0245,Halum Labs,Enterprise SaaS,Other US,2016,Shut Down,2022-05-02
+C0246,Novon Data,Cybersecurity,Bay Area,2015,Active,
+C0247,Venium Health,Consumer,Boston,2014,Acquired,2026-05-01
+C0248,Peleta Data,AI Infrastructure,Other US,2014,Shut Down,2023-03-25
+C0249,Quinex AI,Fintech,New York,2017,Shut Down,2025-09-24
+C0250,Ariix AI,Fintech,Other US,2017,Shut Down,2023-05-11
+C0251,Novora AI,Fintech,Bay Area,2016,Shut Down,2025-07-08
+C0252,Rosio Systems,Climate Tech,New York,2014,Shut Down,2019-11-11
+C0253,Halar,Climate Tech,Bay Area,2015,Acquired,2023-03-13
+C0254,Quinium Systems,Fintech,Boston,2015,Acquired,2019-02-28
+C0255,Junent,Enterprise SaaS,New York,2015,Shut Down,2026-09-20
+C0256,Rosium Cloud,Enterprise SaaS,Other US,2015,Active,
+C0257,Rosar Pay,Fintech,Boston,2017,Shut Down,2020-10-21
+C0258,Enoio Data,Enterprise SaaS,Boston,2016,Active,
+C0259,Quinora Data,Health IT,Other US,2016,Shut Down,2019-06-05
+C0260,Enoova Health,Climate Tech,Boston,2017,Shut Down,2019-07-18
+C0261,Ulmara Health,AI Infrastructure,Boston,2017,Acquired,2021-06-15
+C0262,Wexix AI,Consumer,Boston,2016,Active,
+C0263,Quinent Systems,Consumer,New York,2015,Acquired,2024-07-07
+C0264,Quinium AI,Consumer,Bay Area,2014,Active,
+C0265,Rosis,Enterprise SaaS,Bay Area,2017,Active,
+C0266,Ulmora AI,Health IT,Other US,2016,Acquired,2023-11-02
+C0267,Junon Health,Enterprise SaaS,Boston,2015,Shut Down,2020-09-15
+C0268,Daxent Bio,Fintech,Bay Area,2017,Acquired,2019-08-06
+C0269,Iraent,Enterprise SaaS,Boston,2016,Active,
+C0270,Iraova Cloud,Fintech,Boston,2016,Acquired,2022-11-04
+C0271,Roseta Cloud,Enterprise SaaS,New York,2014,Active,
+C0272,Haleta Data,AI Infrastructure,Bay Area,2014,Active,
+C0273,Daxis Bio,Cybersecurity,New York,2016,Active,
+C0274,Ulmora Cloud,Enterprise SaaS,Boston,2015,Active,
+C0275,Rosar Data,Consumer,Boston,2015,Shut Down,2023-09-12
+C0276,Belora Labs,Enterprise SaaS,Boston,2016,Acquired,2019-11-10
+C0277,Morova Health,Enterprise SaaS,Other US,2016,Active,
+C0278,Venara,Enterprise SaaS,Boston,2015,Active,
+C0279,Lumium,Consumer,Bay Area,2016,Shut Down,2024-12-08
+C0280,Belon,Cybersecurity,Boston,2014,Shut Down,2024-02-06
+C0281,Veneta,Consumer,Boston,2017,Active,
+C0282,Enoar Health,Climate Tech,Boston,2015,Active,
+C0283,Wexon Cloud,Consumer,Bay Area,2016,Acquired,2020-08-09
+C0284,Wexix,Enterprise SaaS,Bay Area,2015,Active,
+C0285,Junon Systems,Health IT,New York,2016,Acquired,2026-06-23
+C0286,Belon Data,Fintech,Bay Area,2016,Shut Down,2023-05-25
+C0287,Enoova Systems,Fintech,Bay Area,2016,Shut Down,2024-07-07
+C0288,Belova,Fintech,Bay Area,2016,Active,
+C0289,Torix AI,Cybersecurity,Other US,2016,Shut Down,2021-02-11
+C0290,Torar AI,Fintech,Boston,2016,Shut Down,2020-01-10
+C0291,Ulment Pay,Enterprise SaaS,New York,2014,Shut Down,2022-06-05
+C0292,Daxis,Fintech,Other US,2016,Active,
+C0293,Ulmon Systems,Enterprise SaaS,Boston,2016,Acquired,2019-08-01
+C0294,Lumova AI,Cybersecurity,Boston,2014,Active,
+C0295,Venio Pay,Fintech,Bay Area,2014,Shut Down,2022-05-19
+C0296,Rosly,Health IT,Other US,2017,Shut Down,2024-09-10
+C0297,Junix Bio,AI Infrastructure,Other US,2017,Active,
+C0298,Iraent Systems,Enterprise SaaS,New York,2015,Active,
+C0299,Lumar,Fintech,New York,2016,Acquired,2021-11-05
+C0300,Enoara,Consumer,Boston,2016,Shut Down,2021-12-21
+C0301,Ulmio,Consumer,Boston,2014,Acquired,2025-03-13
+C0302,Iraent Pay,Climate Tech,Other US,2014,Shut Down,2025-11-26
+C0303,Quinly Data,Fintech,Bay Area,2015,Shut Down,2018-10-17
+C0304,Novium Data,Cybersecurity,Other US,2014,Active,
+C0305,Pelix Labs,Fintech,Bay Area,2016,Shut Down,2025-01-24
+C0306,Corent Health,Cybersecurity,Bay Area,2014,Active,
+C0307,Novara,Fintech,Other US,2014,Active,
+C0308,Morio Labs,Enterprise SaaS,New York,2014,Shut Down,2024-06-23
+C0309,Kelora Cloud,Health IT,Other US,2016,Shut Down,2026-03-20
+C0310,Toreta Cloud,Consumer,Other US,2016,Acquired,2023-07-22
+C0311,Novent Pay,AI Infrastructure,New York,2016,Active,
+C0312,Ariium Cloud,AI Infrastructure,New York,2017,Shut Down,2023-01-17
+C0313,Quinon Systems,Consumer,Boston,2015,Shut Down,2021-09-03
+C0314,Kelova AI,Enterprise SaaS,New York,2015,Shut Down,2022-09-01
+C0315,Quinium Data,Health IT,Bay Area,2017,Active,
+C0316,Quinora Bio,Cybersecurity,Bay Area,2014,Acquired,2020-09-07
+C0317,Rosora Data,Fintech,Bay Area,2014,Shut Down,2023-08-14
+C0318,Wexova Data,Enterprise SaaS,Bay Area,2016,Acquired,2018-07-22
+C0319,Venent AI,AI Infrastructure,Bay Area,2014,Active,
+C0320,Wexora Data,Consumer,Other US,2015,Shut Down,2022-11-13
+C0321,Solar Labs,Consumer,Other US,2016,Acquired,2019-02-28
+C0322,Ariara Labs,Fintech,Bay Area,2014,Shut Down,2023-07-14
+C0323,Junix Systems,Health IT,Boston,2016,Acquired,2019-07-08
+C0324,Ulmio Health,AI Infrastructure,New York,2016,Active,
+C0325,Torara Labs,Cybersecurity,Boston,2014,Active,
+C0326,Lumora Systems,Health IT,New York,2015,Acquired,2021-05-19
+C0327,Novora Data,Fintech,Boston,2017,Shut Down,2024-03-02
+C0328,Halar Data,Consumer,New York,2016,Shut Down,2020-09-09
+C0329,Belix AI,Enterprise SaaS,Bay Area,2015,Acquired,2022-02-25
+C0330,Junova,Enterprise SaaS,Bay Area,2016,Shut Down,2023-05-03
+C0331,Fenova,Cybersecurity,Other US,2017,Active,
+C0332,Ariio AI,Fintech,Boston,2017,Shut Down,2023-06-27
+C0333,Lumeta Cloud,Cybersecurity,Other US,2018,Shut Down,2023-08-17
+C0334,Rosly AI,Fintech,New York,2015,Shut Down,2024-05-02
+C0335,Novis Data,Enterprise SaaS,Bay Area,2017,Shut Down,2022-02-18
+C0336,Fenon,Cybersecurity,Other US,2017,Active,
+C0337,Daxeta,Fintech,Boston,2018,Shut Down,2023-08-16
+C0338,Enoix Bio,Climate Tech,Other US,2017,Acquired,2024-11-10
+C0339,Novum AI,Health IT,Bay Area,2018,Active,
+C0340,Halara Labs,Cybersecurity,Boston,2018,Active,
+C0341,Venum Systems,Health IT,Other US,2016,Shut Down,2025-05-20
+C0342,Zanon,Enterprise SaaS,New York,2015,Acquired,2026-07-26
+C0343,Solon Pay,Climate Tech,Bay Area,2017,Acquired,2023-01-22
+C0344,Daxar Data,Cybersecurity,Boston,2017,Shut Down,2024-05-10
+C0345,Belent,Fintech,Bay Area,2015,Active,
+C0346,Daxix Pay,Fintech,New York,2017,Shut Down,2022-06-09
+C0347,Venova AI,Climate Tech,Boston,2017,Active,
+C0348,Enoora Data,Climate Tech,New York,2015,Active,
+C0349,Juneta Bio,Consumer,Other US,2017,Active,
+C0350,Kelium,Cybersecurity,Boston,2017,Acquired,2023-09-27
+C0351,Kelix AI,Consumer,New York,2015,Active,
+C0352,Rosix Data,Health IT,Boston,2017,Active,
+C0353,Lumly Pay,Cybersecurity,Bay Area,2017,Active,
+C0354,Rosent Labs,Fintech,Bay Area,2016,Active,
+C0355,Junis Pay,Enterprise SaaS,Other US,2017,Active,
+C0356,Pelara,Enterprise SaaS,Boston,2015,Acquired,2020-09-24
+C0357,Galio Health,Consumer,Other US,2017,Active,
+C0358,Galora Data,Cybersecurity,Boston,2016,Acquired,2022-01-08
+C0359,Coron Health,Consumer,Boston,2016,Shut Down,2020-07-10
+C0360,Ostium Bio,Climate Tech,New York,2017,Active,
+C0361,Zanix Cloud,Climate Tech,Bay Area,2015,Active,
+C0362,Belara Labs,Enterprise SaaS,Other US,2018,Active,
+C0363,Quinar Systems,Cybersecurity,Other US,2018,Active,
+C0364,Zanum Bio,Health IT,Boston,2018,Acquired,2026-01-07
+C0365,Ariara Bio,Enterprise SaaS,Other US,2017,Acquired,2025-04-10
+C0366,Lumar Systems,Cybersecurity,Bay Area,2018,Acquired,2022-05-10
+C0367,Galis Health,Health IT,New York,2018,Shut Down,2021-09-26
+C0368,Rosex Systems,Fintech,Bay Area,2017,Shut Down,2026-07-20
+C0369,Rosova Systems,Enterprise SaaS,Other US,2017,Active,
+C0370,Novent AI,Enterprise SaaS,Other US,2018,Active,
+C0371,Solova Pay,Consumer,Boston,2016,Active,
+C0372,Quinix Pay,Climate Tech,Bay Area,2016,Shut Down,2019-07-03
+C0373,Daxium Health,Health IT,Bay Area,2015,Active,
+C0374,Kelum,Consumer,Bay Area,2015,Shut Down,2025-11-05
+C0375,Gally Cloud,Health IT,Other US,2015,Acquired,2026-01-12
+C0376,Ostum,Cybersecurity,Boston,2015,Active,
+C0377,Halium Pay,Fintech,Boston,2017,Active,
+C0378,Arient Labs,Health IT,Bay Area,2015,Active,
+C0379,Junova Labs,Enterprise SaaS,Other US,2015,Active,
+C0380,Iraora Bio,Climate Tech,Other US,2016,Acquired,2021-04-28
+C0381,Venent Data,Enterprise SaaS,Bay Area,2016,Shut Down,2026-03-07
+C0382,Morio Data,Enterprise SaaS,Other US,2017,Active,
+C0383,Iraum Systems,Fintech,Bay Area,2017,Active,
+C0384,Lumis Pay,Climate Tech,Other US,2017,Active,
+C0385,Fenix Cloud,Enterprise SaaS,Bay Area,2017,Active,
+C0386,Solis Systems,Fintech,Bay Area,2018,Active,
+C0387,Solent AI,AI Infrastructure,New York,2015,Active,
+C0388,Ulmora Labs,Fintech,Bay Area,2016,Active,
+C0389,Enoly Bio,Consumer,Bay Area,2015,Shut Down,2024-08-22
+C0390,Ostium Data,Enterprise SaaS,New York,2017,Acquired,2024-07-17
+C0391,Ulmis Labs,AI Infrastructure,Other US,2015,Active,
+C0392,Coron Bio,AI Infrastructure,Other US,2017,Active,
+C0393,Fenly Cloud,Consumer,Boston,2017,Shut Down,2023-12-19
+C0394,Solent Bio,AI Infrastructure,Boston,2017,Active,
+C0395,Corent Cloud,Fintech,New York,2017,Active,
+C0396,Venio,Consumer,New York,2015,Acquired,2023-06-07
+C0397,Corar,Enterprise SaaS,Bay Area,2018,Shut Down,2024-02-28
+C0398,Coris Pay,Cybersecurity,Boston,2018,Shut Down,2025-05-04
+C0399,Novara Pay,Cybersecurity,New York,2017,Shut Down,2021-03-17
+C0400,Zanium Health,Cybersecurity,Other US,2015,Shut Down,2021-02-24
+C0401,Belora Data,Health IT,New York,2016,Active,
+C0402,Daxova,Consumer,Other US,2015,Shut Down,2024-11-22
+C0403,Corora,Consumer,Boston,2015,Active,
+C0404,Enoent Pay,Health IT,Boston,2017,Active,
+C0405,Novora Pay,Cybersecurity,Other US,2017,Active,
+C0406,Ulmis Pay,Fintech,Bay Area,2017,Active,
+C0407,Wexix Bio,Enterprise SaaS,Bay Area,2017,Active,
+C0408,Fenara Bio,Health IT,Boston,2017,Shut Down,2022-06-02
+C0409,Zanova Pay,Enterprise SaaS,New York,2017,Acquired,2023-10-17
+C0410,Pelar Pay,AI Infrastructure,Other US,2017,Shut Down,2020-02-17
+C0411,Novly Health,Cybersecurity,Other US,2016,Shut Down,2026-03-18
+C0412,Novon Labs,Cybersecurity,Boston,2015,Acquired,2026-02-14
+C0413,Juneta AI,Health IT,Bay Area,2017,Active,
+C0414,Solium Health,Consumer,Boston,2017,Shut Down,2022-07-26
+C0415,Iraova Health,Enterprise SaaS,Boston,2017,Active,
+C0416,Morara Data,Consumer,Other US,2016,Acquired,2020-04-20
+C0417,Belio,Enterprise SaaS,Boston,2016,Active,
+C0418,Pelis Labs,Fintech,Boston,2015,Shut Down,2026-06-05
+C0419,Belium AI,Consumer,Boston,2018,Shut Down,2022-01-09
+C0420,Halent Data,Health IT,Boston,2015,Shut Down,2023-03-01
+C0421,Fenum Systems,Enterprise SaaS,Boston,2015,Acquired,2021-05-21
+C0422,Enoent Systems,Fintech,Boston,2017,Active,
+C0423,Quinora Labs,Enterprise SaaS,Boston,2017,Active,
+C0424,Wexis,Health IT,Bay Area,2016,Active,
+C0425,Rosora Pay,AI Infrastructure,New York,2018,Active,
+C0426,Iraium Pay,Health IT,Boston,2015,Active,
+C0427,Halova Cloud,Enterprise SaaS,Other US,2018,Shut Down,2025-08-12
+C0428,Pelova AI,Consumer,Bay Area,2017,Active,
+C0429,Solix Cloud,Enterprise SaaS,New York,2018,Shut Down,2026-04-08
+C0430,Junent Data,Enterprise SaaS,Bay Area,2015,Active,
+C0431,Ulmis Data,Enterprise SaaS,Bay Area,2016,Shut Down,2024-03-12
+C0432,Corex,AI Infrastructure,Boston,2018,Active,
+C0433,Quinis Health,AI Infrastructure,Other US,2017,Acquired,2023-09-28
+C0434,Enoent AI,Fintech,Bay Area,2016,Active,
+C0435,Daxix Health,Cybersecurity,Bay Area,2017,Shut Down,2024-07-04
+C0436,Fenora Bio,Climate Tech,Boston,2019,Acquired,2023-03-14
+C0437,Corar AI,AI Infrastructure,Bay Area,2018,Acquired,2022-06-13
+C0438,Corio Labs,Consumer,Boston,2018,Active,
+C0439,Quinent Data,Fintech,New York,2018,Shut Down,2026-08-04
+C0440,Enoex Data,Climate Tech,New York,2018,Shut Down,2022-12-03
+C0441,Quinent Cloud,AI Infrastructure,Boston,2018,Shut Down,2023-01-18
+C0442,Enoly AI,Fintech,Boston,2018,Active,
+C0443,Daxly Labs,Fintech,New York,2017,Shut Down,2023-04-12
+C0444,Galium Bio,Consumer,Boston,2016,Shut Down,2022-05-09
+C0445,Iraova Bio,Climate Tech,Bay Area,2016,Acquired,2020-06-18
+C0446,Torix Cloud,Climate Tech,Bay Area,2016,Active,
+C0447,Torova Cloud,Consumer,Bay Area,2018,Shut Down,2024-08-06
+C0448,Enoium Data,Health IT,Boston,2018,Shut Down,2023-09-07
+C0449,Iraara Data,Health IT,Boston,2018,Active,
+C0450,Corix Health,Climate Tech,Boston,2019,Shut Down,2021-11-14
+C0451,Quinly Pay,Health IT,Bay Area,2016,Shut Down,2023-08-28
+C0452,Torova Bio,Enterprise SaaS,Boston,2019,Acquired,2022-12-28
+C0453,Fenix Data,Enterprise SaaS,Bay Area,2018,Active,
+C0454,Quinium Health,Fintech,Bay Area,2018,Active,
+C0455,Daxio Labs,Climate Tech,Boston,2018,Acquired,2026-01-13
+C0456,Quinix Bio,Fintech,Other US,2016,Active,
+C0457,Ostly Systems,Enterprise SaaS,Boston,2016,Active,
+C0458,Wexly AI,Enterprise SaaS,Boston,2018,Acquired,2024-03-13
+C0459,Galeta Pay,Cybersecurity,Boston,2019,Acquired,2024-09-08
+C0460,Daxis Data,Climate Tech,Bay Area,2018,Acquired,2020-07-01
+C0461,Torara AI,Consumer,Boston,2019,Active,
+C0462,Belly Cloud,Health IT,Other US,2018,Shut Down,2023-01-03
+C0463,Zanara Health,AI Infrastructure,Boston,2019,Shut Down,2024-01-05
+C0464,Zanon Cloud,AI Infrastructure,New York,2018,Shut Down,2026-05-27
+C0465,Morova Pay,Fintech,Other US,2018,Active,
+C0466,Junium Health,Fintech,Boston,2016,Active,
+C0467,Enoeta Systems,Enterprise SaaS,New York,2018,Shut Down,2024-10-21
+C0468,Wexar,Enterprise SaaS,Bay Area,2018,Shut Down,2024-12-05
+C0469,Lument AI,Climate Tech,Boston,2018,Active,
+C0470,Kelum Data,Enterprise SaaS,Bay Area,2018,Acquired,2023-05-22
+C0471,Morum Health,Climate Tech,Boston,2019,Active,
+C0472,Venora Bio,Health IT,Bay Area,2018,Active,
+C0473,Ulmum,Fintech,Boston,2016,Active,
+C0474,Lumar AI,Cybersecurity,Bay Area,2016,Active,
+C0475,Ostix,Cybersecurity,Other US,2016,Active,
+C0476,Galis Systems,AI Infrastructure,New York,2019,Shut Down,2024-08-15
+C0477,Moris Cloud,Enterprise SaaS,Bay Area,2018,Shut Down,2021-05-23
+C0478,Enoent Bio,Health IT,Bay Area,2018,Active,
+C0479,Galora Systems,Enterprise SaaS,Bay Area,2017,Active,
+C0480,Galium AI,Enterprise SaaS,Bay Area,2018,Active,
+C0481,Ulmly Bio,Consumer,Bay Area,2019,Active,
+C0482,Wexeta Labs,Health IT,New York,2018,Acquired,2023-10-20
+C0483,Daxis AI,Enterprise SaaS,Boston,2016,Shut Down,2026-05-05
+C0484,Ariium Pay,Cybersecurity,Bay Area,2016,Shut Down,2026-01-25
+C0485,Kelara Systems,Cybersecurity,Boston,2017,Shut Down,2020-06-04
+C0486,Pelix AI,Consumer,Bay Area,2019,Shut Down,2023-06-08
+C0487,Corova Bio,Health IT,Boston,2017,Active,
+C0488,Halon Cloud,Consumer,Bay Area,2016,Active,
+C0489,Iraio Health,Climate Tech,Boston,2019,Active,
+C0490,Toris Bio,Fintech,Other US,2017,Shut Down,2023-08-15
+C0491,Morly Labs,Fintech,Boston,2018,Active,
+C0492,Zanis,Fintech,Boston,2018,Active,
+C0493,Kelex,AI Infrastructure,Bay Area,2018,Active,
+C0494,Solora,Cybersecurity,Boston,2016,Active,
+C0495,Kelly Labs,Fintech,Boston,2018,Active,
+C0496,Kelium Bio,Health IT,Other US,2017,Acquired,2023-02-02
+C0497,Wexova,Consumer,Bay Area,2016,Active,
+C0498,Pelex Labs,Consumer,Other US,2017,Active,
+C0499,Quinum,Fintech,New York,2018,Active,
+C0500,Irais,Consumer,Bay Area,2017,Active,
+C0501,Venara Data,Cybersecurity,Boston,2017,Acquired,2026-07-15
+C0502,Solum AI,Health IT,Boston,2016,Shut Down,2026-09-07
+C0503,Feneta Bio,Health IT,Boston,2018,Active,
+C0504,Beleta Systems,Fintech,Bay Area,2019,Shut Down,2024-04-28
+C0505,Venum Labs,Consumer,Bay Area,2018,Shut Down,2023-10-19
+C0506,Ulmly AI,Cybersecurity,New York,2017,Shut Down,2026-04-28
+C0507,Belium Cloud,Climate Tech,Other US,2019,Active,
+C0508,Zanar,Consumer,Boston,2018,Shut Down,2024-05-08
+C0509,Coreta Systems,Cybersecurity,Boston,2017,Active,
+C0510,Galent AI,Enterprise SaaS,Boston,2016,Shut Down,2024-01-03
+C0511,Enoar Pay,Enterprise SaaS,Bay Area,2018,Active,
+C0512,Lumon,Cybersecurity,New York,2017,Shut Down,2023-09-19
+C0513,Arium Health,Enterprise SaaS,Bay Area,2018,Active,
+C0514,Belent Systems,Consumer,Boston,2017,Shut Down,2023-02-07
+C0515,Junix Labs,Consumer,Bay Area,2018,Shut Down,2022-12-13
+C0516,Rosis Data,Cybersecurity,Boston,2018,Active,
+C0517,Rosum Systems,Consumer,Boston,2019,Active,
+C0518,Halium Health,Enterprise SaaS,Bay Area,2018,Shut Down,2023-12-04
+C0519,Torix Labs,Fintech,Other US,2018,Active,
+C0520,Belium Pay,Enterprise SaaS,Other US,2017,Shut Down,2024-08-07
+C0521,Zanar AI,AI Infrastructure,Boston,2019,Active,
+C0522,Fenon Health,AI Infrastructure,Bay Area,2018,Active,
+C0523,Fenent Labs,Fintech,Boston,2018,Acquired,2024-01-06
+C0524,Pelova Labs,Enterprise SaaS,Boston,2019,Active,
+C0525,Pelio Data,Cybersecurity,Boston,2018,Shut Down,2024-11-09
+C0526,Iraex Health,Cybersecurity,Bay Area,2019,Shut Down,2026-04-02
+C0527,Zanis Labs,Enterprise SaaS,Boston,2018,Shut Down,2021-10-28
+C0528,Kelara,Consumer,New York,2018,Acquired,2021-07-11
+C0529,Toris Cloud,Health IT,New York,2018,Active,
+C0530,Daxara Pay,Enterprise SaaS,New York,2018,Acquired,2023-07-28
+C0531,Ulmum AI,Health IT,Boston,2019,Active,
+C0532,Ostex Pay,Enterprise SaaS,Other US,2018,Active,
+C0533,Ariex,Cybersecurity,Other US,2018,Active,
+C0534,Daxum Systems,Fintech,Other US,2018,Active,
+C0535,Kelova Bio,Health IT,Boston,2016,Active,
+C0536,Keleta Cloud,Fintech,Boston,2018,Shut Down,2025-05-03
+C0537,Ulmex AI,Cybersecurity,Boston,2016,Active,
+C0538,Enoon Cloud,Enterprise SaaS,Boston,2016,Active,
+C0539,Venum,AI Infrastructure,Other US,2016,Active,
+C0540,Fenora AI,Fintech,Other US,2018,Active,
+C0541,Zanon Data,Cybersecurity,Boston,2018,Active,
+C0542,Belova Labs,Enterprise SaaS,Other US,2018,Active,
+C0543,Ariex Pay,Fintech,Boston,2018,Shut Down,2022-02-12
+C0544,Novium Health,Enterprise SaaS,Boston,2017,Active,
+C0545,Kelar,Enterprise SaaS,Other US,2017,Shut Down,2023-10-10
+C0546,Daxium Systems,Fintech,New York,2019,Shut Down,2024-06-12
+C0547,Morent Pay,Enterprise SaaS,New York,2017,Shut Down,2025-01-04
+C0548,Junent Pay,Enterprise SaaS,Boston,2017,Active,
+C0549,Fenar Labs,Cybersecurity,Boston,2017,Shut Down,2026-03-09
+C0550,Enoar,Consumer,Boston,2018,Acquired,2025-08-12
+C0551,Solora Labs,Health IT,Other US,2020,Active,
+C0552,Pelora Cloud,Fintech,Bay Area,2020,Acquired,2025-06-24
+C0553,Iraium Health,Climate Tech,Boston,2017,Active,
+C0554,Rosent Data,Climate Tech,Bay Area,2019,Acquired,2025-07-25
+C0555,Novio Systems,Cybersecurity,Boston,2019,Active,
+C0556,Quinly Cloud,Climate Tech,Bay Area,2017,Active,
+C0557,Quinio Data,Health IT,New York,2020,Shut Down,2023-10-12
+C0558,Zanix Data,Fintech,Boston,2019,Shut Down,2025-08-05
+C0559,Coris AI,Cybersecurity,Bay Area,2017,Shut Down,2024-05-11
+C0560,Solex Cloud,Cybersecurity,Bay Area,2018,Active,
+C0561,Torex Bio,Consumer,Boston,2019,Active,
+C0562,Iraeta Cloud,AI Infrastructure,New York,2019,Shut Down,2023-11-16
+C0563,Ostex,Fintech,Bay Area,2017,Active,
+C0564,Coreta Health,Health IT,Bay Area,2019,Active,
+C0565,Quinora,Fintech,Boston,2020,Shut Down,2022-06-21
+C0566,Wexon Bio,Fintech,Bay Area,2018,Active,
+C0567,Torum Data,Health IT,Boston,2019,Active,
+C0568,Corly Data,Fintech,Bay Area,2018,Active,
+C0569,Novex Labs,Cybersecurity,Other US,2018,Shut Down,2026-07-11
+C0570,Pelon Pay,Health IT,Bay Area,2020,Acquired,2026-04-22
+C0571,Pelora Health,Cybersecurity,Bay Area,2018,Active,
+C0572,Venex AI,Enterprise SaaS,Bay Area,2018,Shut Down,2024-02-22
+C0573,Daxix Systems,Cybersecurity,New York,2019,Active,
+C0574,Rosium,AI Infrastructure,New York,2019,Active,
+C0575,Zanis Data,AI Infrastructure,Boston,2020,Acquired,2022-03-26
+C0576,Torium Health,Cybersecurity,Boston,2017,Shut Down,2026-03-27
+C0577,Enoium Bio,Cybersecurity,Boston,2017,Shut Down,2026-05-03
+C0578,Rosis Systems,AI Infrastructure,Bay Area,2018,Active,
+C0579,Belis Labs,Consumer,New York,2019,Active,
+C0580,Moron,Cybersecurity,Bay Area,2018,Active,
+C0581,Ulmex Labs,Cybersecurity,Other US,2018,Shut Down,2023-12-06
+C0582,Iraeta Systems,Consumer,Other US,2019,Shut Down,2024-02-19
+C0583,Ostara Pay,Enterprise SaaS,Bay Area,2019,Active,
+C0584,Junora Cloud,Enterprise SaaS,Boston,2018,Active,
+C0585,Wexova Systems,Consumer,Boston,2018,Active,
+C0586,Enoix AI,AI Infrastructure,Bay Area,2018,Active,
+C0587,Ostova Pay,Consumer,Bay Area,2019,Acquired,2024-03-10
+C0588,Torar,Health IT,Bay Area,2019,Acquired,2023-03-10
+C0589,Osteta Bio,Enterprise SaaS,Bay Area,2018,Acquired,2025-10-13
+C0590,Roseta Health,Health IT,New York,2017,Shut Down,2022-05-16
+C0591,Lumon AI,Fintech,Boston,2020,Active,
+C0592,Rosium Health,Consumer,Bay Area,2018,Active,
+C0593,Iraon Data,Fintech,Bay Area,2017,Active,
+C0594,Peleta Health,Fintech,Other US,2017,Shut Down,2023-12-01
+C0595,Daxix AI,Fintech,New York,2017,Active,
+C0596,Belara AI,Climate Tech,New York,2017,Active,
+C0597,Pelar Data,AI Infrastructure,Bay Area,2019,Shut Down,2026-02-05
+C0598,Arient AI,Fintech,Bay Area,2019,Shut Down,2024-08-03
+C0599,Kelex Pay,AI Infrastructure,New York,2019,Acquired,2023-03-21
+C0600,Oston Cloud,Enterprise SaaS,Bay Area,2018,Shut Down,2025-02-28
+C0601,Zanium Systems,Health IT,Bay Area,2019,Active,
+C0602,Lumio,Consumer,Bay Area,2018,Active,
+C0603,Torex,Enterprise SaaS,Bay Area,2018,Acquired,2026-05-14
+C0604,Corium Health,Cybersecurity,New York,2020,Active,
+C0605,Solly,Cybersecurity,New York,2019,Shut Down,2025-05-21
+C0606,Coris Bio,Enterprise SaaS,Boston,2019,Shut Down,2025-01-16
+C0607,Fenora Data,Climate Tech,Bay Area,2020,Active,
+C0608,Junio,Cybersecurity,Boston,2017,Shut Down,2022-12-27
+C0609,Daxex Systems,Enterprise SaaS,Other US,2019,Active,
+C0610,Noveta Health,Consumer,Other US,2018,Shut Down,2023-10-06
+C0611,Arient Data,Cybersecurity,Bay Area,2020,Active,
+C0612,Iraly Systems,Climate Tech,Boston,2018,Shut Down,2025-08-07
+C0613,Iraara Pay,Consumer,Bay Area,2017,Shut Down,2023-08-06
+C0614,Lumar Labs,Cybersecurity,New York,2019,Shut Down,2026-06-15
+C0615,Quineta Systems,Cybersecurity,New York,2020,Active,
+C0616,Zanis AI,Enterprise SaaS,New York,2019,Shut Down,2023-08-10
+C0617,Pelum Labs,Fintech,New York,2017,Shut Down,2022-09-02
+C0618,Morium Data,AI Infrastructure,Boston,2020,Active,
+C0619,Soleta AI,Health IT,Boston,2018,Acquired,2025-12-13
+C0620,Corar Pay,Enterprise SaaS,Bay Area,2017,Acquired,2024-07-02
+C0621,Rosara Labs,AI Infrastructure,New York,2017,Shut Down,2022-06-15
+C0622,Rosent,Fintech,Other US,2019,Active,
+C0623,Solar,Enterprise SaaS,Boston,2019,Shut Down,2025-07-02
+C0624,Gally Labs,Consumer,Other US,2020,Active,
+C0625,Kelly Bio,Cybersecurity,Bay Area,2017,Shut Down,2026-07-12
+C0626,Ostova Systems,Health IT,New York,2020,Shut Down,2025-10-02
+C0627,Ulmova Labs,Enterprise SaaS,Boston,2017,Shut Down,2023-03-08
+C0628,Novix Labs,Cybersecurity,New York,2017,Active,
+C0629,Torar Health,Cybersecurity,New York,2019,Acquired,2023-12-24
+C0630,Corent,Fintech,New York,2018,Active,
+C0631,Venon Bio,Cybersecurity,Bay Area,2017,Acquired,2026-01-01
+C0632,Moris AI,Cybersecurity,Bay Area,2018,Acquired,2026-06-02
+C0633,Kelly,Enterprise SaaS,Other US,2018,Shut Down,2024-06-19
+C0634,Rosly Systems,Cybersecurity,Other US,2019,Shut Down,2023-03-07
+C0635,Solova Bio,Enterprise SaaS,Boston,2018,Shut Down,2023-08-24
+C0636,Enoly,Consumer,New York,2020,Active,
+C0637,Ariara Pay,Consumer,Boston,2018,Shut Down,2023-09-17
+C0638,Iraar Labs,Fintech,Bay Area,2017,Acquired,2026-04-26
+C0639,Quinent,Consumer,Bay Area,2020,Acquired,2025-03-05
+C0640,Ulmeta Health,Fintech,Bay Area,2019,Acquired,2024-07-08
+C0641,Venex Systems,Health IT,Other US,2020,Shut Down,2022-11-24
+C0642,Arient Bio,Enterprise SaaS,Other US,2019,Active,
+C0643,Iraar Pay,Enterprise SaaS,Other US,2019,Shut Down,2024-05-08
+C0644,Belix Systems,AI Infrastructure,Other US,2019,Active,
+C0645,Wexio Data,Consumer,Boston,2017,Active,
+C0646,Iraio Cloud,Cybersecurity,New York,2019,Active,
+C0647,Corio AI,Climate Tech,New York,2019,Active,
+C0648,Venon Health,Enterprise SaaS,Other US,2019,Active,
+C0649,Junar,AI Infrastructure,Other US,2019,Active,
+C0650,Novis Cloud,Cybersecurity,Bay Area,2019,Active,
+C0651,Ostix Cloud,Enterprise SaaS,Boston,2018,Shut Down,2023-01-19
+C0652,Arieta Labs,Cybersecurity,New York,2019,Active,
+C0653,Novon AI,Cybersecurity,Bay Area,2020,Shut Down,2023-10-26
+C0654,Junly,Enterprise SaaS,Boston,2020,Shut Down,2023-07-11
+C0655,Ulmium Labs,Climate Tech,New York,2020,Active,
+C0656,Daxum Bio,Consumer,New York,2019,Active,
+C0657,Halio Pay,Fintech,Boston,2018,Shut Down,2024-01-05
+C0658,Kelium Health,Cybersecurity,Bay Area,2018,Shut Down,2026-02-20
+C0659,Iraara Cloud,Cybersecurity,Bay Area,2019,Active,
+C0660,Quinent Labs,Health IT,Bay Area,2018,Active,
+C0661,Pelara Health,Climate Tech,Bay Area,2020,Acquired,2025-09-01
+C0662,Junara,Climate Tech,Other US,2020,Active,
+C0663,Lumora Pay,Consumer,Bay Area,2020,Active,
+C0664,Halara,Climate Tech,Bay Area,2020,Active,
+C0665,Junio Labs,Fintech,New York,2019,Active,
+C0666,Enoar Labs,Fintech,Bay Area,2018,Active,
+C0667,Venium Data,Climate Tech,Boston,2020,Shut Down,2024-09-23
+C0668,Iraora,Climate Tech,Bay Area,2020,Shut Down,2025-11-08
+C0669,Novix AI,Enterprise SaaS,New York,2019,Shut Down,2025-11-06
+C0670,Torio,Enterprise SaaS,Bay Area,2020,Shut Down,2023-12-17
+C0671,Kelio Health,Fintech,New York,2020,Active,
+C0672,Venum AI,Enterprise SaaS,New York,2020,Active,
+C0673,Halio Data,AI Infrastructure,New York,2018,Shut Down,2023-03-27
+C0674,Ulmly Cloud,Fintech,Other US,2021,Active,
+C0675,Zanent Data,Consumer,Bay Area,2018,Active,
+C0676,Zanon Health,Enterprise SaaS,New York,2018,Active,
+C0677,Corio Pay,Fintech,New York,2020,Active,
+C0678,Quinent AI,Health IT,Bay Area,2021,Active,
+C0679,Ostova,AI Infrastructure,Boston,2021,Active,
+C0680,Ulmara,Climate Tech,Bay Area,2021,Shut Down,2025-01-24
+C0681,Pelix,Climate Tech,Bay Area,2021,Active,
+C0682,Coreta Pay,Health IT,Other US,2018,Active,
+C0683,Rosent Cloud,Fintech,Boston,2018,Active,
+C0684,Fenly Labs,Fintech,Boston,2018,Active,
+C0685,Wexly Cloud,Fintech,Boston,2020,Active,
+C0686,Toreta Labs,Climate Tech,Boston,2018,Active,
+C0687,Corent Data,Fintech,Bay Area,2020,Active,
+C0688,Lumis Labs,Cybersecurity,Other US,2018,Shut Down,2024-04-13
+C0689,Enoent,Fintech,Bay Area,2018,Active,
+C0690,Lument Systems,Consumer,New York,2018,Active,
+C0691,Daxara Systems,Fintech,Boston,2018,Active,
+C0692,Novis,AI Infrastructure,Boston,2019,Acquired,2025-12-25
+C0693,Fenara,Enterprise SaaS,Other US,2021,Active,
+C0694,Ariex Systems,Fintech,Other US,2020,Shut Down,2025-08-15
+C0695,Novly,Health IT,Bay Area,2019,Active,
+C0696,Rosio Labs,Health IT,New York,2018,Active,
+C0697,Pelex AI,Enterprise SaaS,New York,2020,Active,
+C0698,Toreta Bio,Health IT,Bay Area,2021,Active,
+C0699,Coreta,Enterprise SaaS,Other US,2020,Shut Down,2024-01-10
+C0700,Halar AI,Enterprise SaaS,Other US,2018,Shut Down,2022-11-27
+C0701,Zanly Bio,Cybersecurity,Other US,2019,Shut Down,2025-03-09
+C0702,Galora,Fintech,Boston,2018,Shut Down,2024-06-06
+C0703,Morly Health,Cybersecurity,Bay Area,2019,Active,
+C0704,Wexis Systems,Cybersecurity,Other US,2020,Shut Down,2025-04-01
+C0705,Kelex Systems,Enterprise SaaS,New York,2020,Active,
+C0706,Enoly Cloud,Fintech,Boston,2020,Shut Down,2025-06-10
+C0707,Rosora,Health IT,Boston,2018,Shut Down,2025-08-23
+C0708,Ulmex Pay,Health IT,Other US,2020,Shut Down,2025-04-16
+C0709,Morara Bio,Cybersecurity,Other US,2020,Active,
+C0710,Quinix,Climate Tech,Other US,2020,Acquired,2023-01-27
+C0711,Toris AI,Cybersecurity,Boston,2020,Acquired,2026-08-21
+C0712,Lumio Health,Consumer,Other US,2020,Active,
+C0713,Toreta AI,Health IT,Boston,2019,Shut Down,2026-07-14
+C0714,Galix Data,Consumer,Other US,2020,Acquired,2024-03-18
+C0715,Zanium,Health IT,Boston,2019,Shut Down,2024-06-13
+C0716,Novova Labs,AI Infrastructure,New York,2021,Active,
+C0717,Ulmon Cloud,Enterprise SaaS,Bay Area,2020,Shut Down,2023-06-02
+C0718,Daxora,Enterprise SaaS,Boston,2019,Shut Down,2023-04-18
+C0719,Venon Pay,Cybersecurity,New York,2020,Shut Down,2023-06-28
+C0720,Kelix Data,Cybersecurity,New York,2020,Acquired,2025-08-06
+C0721,Iraon AI,Enterprise SaaS,Boston,2020,Active,
+C0722,Zanum Systems,Cybersecurity,Bay Area,2019,Active,
+C0723,Pelent AI,Cybersecurity,Boston,2019,Active,
+C0724,Fenex Systems,AI Infrastructure,New York,2020,Active,
+C0725,Iraora Cloud,Fintech,Boston,2020,Acquired,2024-04-13
+C0726,Pelent Cloud,Health IT,Bay Area,2021,Active,
+C0727,Galex AI,Fintech,Other US,2019,Active,
+C0728,Oston AI,Health IT,Boston,2020,Acquired,2024-03-28
+C0729,Enoeta Labs,Fintech,Bay Area,2021,Active,
+C0730,Iraent Data,Cybersecurity,Bay Area,2020,Shut Down,2026-07-24
+C0731,Enoum Systems,Cybersecurity,Boston,2021,Acquired,2025-08-27
+C0732,Belum,Enterprise SaaS,Boston,2020,Shut Down,2026-05-01
+C0733,Moron Data,Enterprise SaaS,New York,2019,Active,
+C0734,Corix Bio,Fintech,Boston,2018,Active,
+C0735,Novis Health,Fintech,Boston,2020,Shut Down,2022-12-17
+C0736,Novum Health,Enterprise SaaS,Boston,2020,Shut Down,2023-03-19
+C0737,Roson Cloud,AI Infrastructure,Bay Area,2019,Shut Down,2025-11-17
+C0738,Ariara,Enterprise SaaS,New York,2018,Active,
+C0739,Ostium AI,Consumer,New York,2020,Active,
+C0740,Quinum Cloud,Health IT,Boston,2021,Active,
+C0741,Ulmis AI,Fintech,New York,2019,Shut Down,2023-03-17
+C0742,Pelora Bio,Fintech,Bay Area,2020,Active,
+C0743,Peleta Labs,Fintech,Other US,2021,Active,
+C0744,Haleta,Cybersecurity,New York,2019,Active,
+C0745,Iraora Systems,Health IT,Bay Area,2019,Active,
+C0746,Venix,Enterprise SaaS,New York,2020,Shut Down,2024-11-20
+C0747,Enoon,Fintech,Boston,2020,Active,
+C0748,Lumeta,Cybersecurity,Bay Area,2020,Shut Down,2024-05-24
+C0749,Rosova Bio,Health IT,Boston,2020,Acquired,2023-12-21
+C0750,Daxon Health,Health IT,Bay Area,2020,Active,
+C0751,Pelara Bio,Fintech,Bay Area,2018,Shut Down,2024-03-14
+C0752,Wexly,Climate Tech,Bay Area,2020,Shut Down,2022-07-19
+C0753,Fenex Data,Fintech,Boston,2018,Shut Down,2026-03-28
+C0754,Gally AI,Cybersecurity,New York,2019,Active,
+C0755,Junent Bio,AI Infrastructure,Bay Area,2020,Active,
+C0756,Belly,Fintech,Other US,2021,Active,
+C0757,Junis,Cybersecurity,Other US,2020,Active,
+C0758,Novex,Cybersecurity,Bay Area,2021,Active,
+C0759,Lumly Systems,Health IT,New York,2020,Active,
+C0760,Enoar Cloud,Health IT,Boston,2020,Active,
+C0761,Ulmio Data,Enterprise SaaS,Boston,2021,Active,
+C0762,Rosar Cloud,Health IT,New York,2019,Active,
+C0763,Solent Cloud,Cybersecurity,Other US,2018,Shut Down,2026-05-17
+C0764,Halora Cloud,Health IT,New York,2021,Active,
+C0765,Daxova Data,Enterprise SaaS,New York,2020,Active,
+C0766,Kelio Labs,AI Infrastructure,New York,2021,Active,
+C0767,Halix Systems,Climate Tech,Boston,2018,Active,
+C0768,Novar Bio,Enterprise SaaS,Bay Area,2020,Shut Down,2025-02-08
+C0769,Pelio,AI Infrastructure,Boston,2021,Active,
+C0770,Novova Data,Consumer,Boston,2020,Active,
+C0771,Moreta Cloud,Health IT,Other US,2018,Active,
+C0772,Fenly Bio,Climate Tech,Bay Area,2021,Active,
+C0773,Hally Data,Enterprise SaaS,Boston,2020,Active,
+C0774,Ariora Bio,Cybersecurity,Bay Area,2021,Acquired,2025-05-01
+C0775,Corex Cloud,Climate Tech,Bay Area,2020,Active,
+C0776,Novum Cloud,Enterprise SaaS,Bay Area,2019,Shut Down,2024-05-02
+C0777,Enois,Health IT,Bay Area,2021,Active,
+C0778,Torex Labs,Enterprise SaaS,Boston,2020,Active,
+C0779,Quinova Labs,Consumer,Boston,2020,Active,
+C0780,Belis Systems,Enterprise SaaS,Bay Area,2021,Shut Down,2025-05-25
+C0781,Quinon Pay,Fintech,New York,2019,Active,
+C0782,Pelium,Health IT,Boston,2021,Active,
+C0783,Ariora Labs,Climate Tech,Boston,2021,Active,
+C0784,Torium Data,Enterprise SaaS,Other US,2019,Active,
+C0785,Lumora Health,Cybersecurity,Other US,2021,Acquired,2023-03-04
+C0786,Halova,Fintech,Bay Area,2021,Active,
+C0787,Fenent,Fintech,New York,2020,Shut Down,2026-01-05
+C0788,Daxis Health,Cybersecurity,Boston,2020,Active,
+C0789,Pelara Data,Fintech,Bay Area,2020,Shut Down,2023-02-14
+C0790,Belium,Climate Tech,Boston,2020,Active,
+C0791,Galent Data,Health IT,Boston,2020,Shut Down,2025-10-13
+C0792,Wexeta Bio,Consumer,Boston,2020,Active,
+C0793,Coron Data,Enterprise SaaS,Boston,2020,Shut Down,2022-10-16
+C0794,Venova Labs,Health IT,Boston,2018,Active,
+C0795,Ostis Cloud,AI Infrastructure,Bay Area,2020,Shut Down,2024-07-26
+C0796,Morora Bio,Fintech,Other US,2020,Acquired,2025-05-10
+C0797,Corar Labs,Fintech,Other US,2020,Active,
+C0798,Ulmar Labs,AI Infrastructure,New York,2020,Active,
+C0799,Zanio Pay,Fintech,Bay Area,2018,Shut Down,2025-01-12
+C0800,Junum,Fintech,Bay Area,2020,Active,
+C0801,Zanara Labs,Fintech,New York,2021,Active,
+C0802,Wexar Cloud,Enterprise SaaS,New York,2020,Acquired,2023-12-18
+C0803,Torora AI,Enterprise SaaS,Boston,2020,Acquired,2024-09-18
+C0804,Gally,Cybersecurity,Other US,2021,Shut Down,2024-02-03
+C0805,Lumix Labs,Consumer,New York,2019,Active,
+C0806,Pelix Systems,AI Infrastructure,Bay Area,2021,Active,
+C0807,Wexium,Health IT,Boston,2018,Active,
+C0808,Galum Health,Consumer,Other US,2018,Active,
+C0809,Arily Health,Health IT,Other US,2018,Shut Down,2023-04-17
+C0810,Belix Data,Fintech,Bay Area,2020,Acquired,2024-01-25
+C0811,Rosora Bio,Health IT,Other US,2020,Active,
+C0812,Ostium Pay,Fintech,Boston,2021,Acquired,2022-06-05
+C0813,Wexum Data,Enterprise SaaS,New York,2019,Shut Down,2023-11-13
+C0814,Iraix AI,Cybersecurity,New York,2020,Active,
+C0815,Morex AI,Cybersecurity,New York,2020,Active,
+C0816,Junix Data,Fintech,Bay Area,2021,Active,
+C0817,Kelum Pay,Climate Tech,Bay Area,2018,Shut Down,2025-02-02
+C0818,Quinex,Enterprise SaaS,Bay Area,2020,Active,
+C0819,Enoly Data,Cybersecurity,New York,2020,Active,
+C0820,Fenix Pay,Climate Tech,Bay Area,2020,Active,
+C0821,Fenio Cloud,Climate Tech,New York,2020,Active,
+C0822,Quinis Cloud,Fintech,Bay Area,2018,Active,
+C0823,Solon AI,AI Infrastructure,New York,2021,Active,
+C0824,Zanix,Consumer,Bay Area,2018,Active,
+C0825,Arieta,AI Infrastructure,Bay Area,2019,Active,
+C0826,Osteta Systems,Enterprise SaaS,Boston,2020,Active,
+C0827,Daxar AI,Health IT,Boston,2018,Active,
+C0828,Corum Labs,Health IT,Boston,2021,Active,
+C0829,Ulmix,Fintech,Bay Area,2020,Active,
+C0830,Solio Cloud,Consumer,Bay Area,2021,Active,
+C0831,Ulmum Data,Enterprise SaaS,Other US,2021,Shut Down,2023-03-11
+C0832,Venio Bio,Health IT,Other US,2021,Active,
+C0833,Morly Pay,Climate Tech,Boston,2020,Shut Down,2025-02-08
+C0834,Iraio,Cybersecurity,New York,2020,Active,
+C0835,Junium Systems,Consumer,New York,2019,Active,
+C0836,Daxum AI,Health IT,Bay Area,2021,Active,
+C0837,Ulmix Health,Consumer,Bay Area,2021,Active,
+C0838,Galum,Cybersecurity,Bay Area,2021,Shut Down,2023-07-14
+C0839,Corium Pay,Cybersecurity,Other US,2020,Active,
+C0840,Corum,Fintech,Other US,2021,Active,
+C0841,Enoar Data,Cybersecurity,Bay Area,2022,Active,
+C0842,Ostar Systems,Enterprise SaaS,Boston,2019,Shut Down,2023-01-20
+C0843,Solium Data,Climate Tech,Boston,2020,Shut Down,2023-06-18
+C0844,Zanis Health,Health IT,Other US,2021,Shut Down,2026-09-11
+C0845,Fenar Data,Health IT,Boston,2021,Active,
+C0846,Wexara Systems,Enterprise SaaS,Other US,2022,Shut Down,2023-11-19
+C0847,Zanio Cloud,AI Infrastructure,Bay Area,2022,Shut Down,2023-08-01
+C0848,Ulment AI,Consumer,Bay Area,2022,Shut Down,2025-03-01
+C0849,Wexum Systems,AI Infrastructure,Bay Area,2021,Active,
+C0850,Corio,Enterprise SaaS,Other US,2019,Shut Down,2023-11-22
+C0851,Pelium Labs,Consumer,New York,2021,Active,
+C0852,Roson Pay,Enterprise SaaS,New York,2020,Shut Down,2023-09-07
+C0853,Ulment,Fintech,New York,2019,Active,
+C0854,Rosix Cloud,Cybersecurity,Boston,2019,Active,
+C0855,Iraova Labs,Enterprise SaaS,New York,2021,Shut Down,2023-05-01
+C0856,Junly Pay,Health IT,Boston,2021,Active,
+C0857,Junent Health,Health IT,Boston,2021,Shut Down,2025-01-01
+C0858,Ulmly Health,Cybersecurity,New York,2021,Active,
+C0859,Ulmio Pay,Consumer,Boston,2021,Active,
+C0860,Daxly Cloud,Consumer,Boston,2021,Shut Down,2023-11-05
+C0861,Junum Bio,AI Infrastructure,Other US,2020,Active,
+C0862,Torio Health,Enterprise SaaS,New York,2019,Shut Down,2024-07-05
+C0863,Beleta AI,Enterprise SaaS,Bay Area,2019,Active,
+C0864,Beleta Labs,Enterprise SaaS,New York,2021,Active,
+C0865,Quinon Bio,Fintech,Bay Area,2021,Shut Down,2024-02-20
+C0866,Halar Bio,Health IT,New York,2022,Active,
+C0867,Venent Health,Fintech,Bay Area,2020,Shut Down,2023-04-14
+C0868,Belis AI,Climate Tech,Boston,2020,Active,
+C0869,Pelix Pay,Cybersecurity,Boston,2020,Active,
+C0870,Junora AI,Consumer,Boston,2020,Active,
+C0871,Pelon Labs,Fintech,Bay Area,2021,Active,
+C0872,Halis Pay,Enterprise SaaS,New York,2022,Active,
+C0873,Galium Data,Fintech,New York,2019,Acquired,2026-09-08
+C0874,Iraeta Bio,Fintech,Bay Area,2021,Shut Down,2023-12-19
+C0875,Solex,Enterprise SaaS,Boston,2022,Active,
+C0876,Halora Data,Climate Tech,Boston,2021,Active,
+C0877,Iraium Data,Cybersecurity,Bay Area,2022,Active,
+C0878,Daxara Bio,Climate Tech,Bay Area,2021,Shut Down,2024-08-06
+C0879,Galis Bio,Consumer,Bay Area,2022,Active,
+C0880,Junis Systems,Health IT,Boston,2021,Shut Down,2025-03-16
+C0881,Zanova Bio,Climate Tech,Boston,2022,Active,
+C0882,Enoex Bio,Enterprise SaaS,Boston,2019,Shut Down,2024-03-04
+C0883,Daxium AI,Cybersecurity,Bay Area,2021,Active,
+C0884,Peleta AI,Enterprise SaaS,Boston,2019,Active,
+C0885,Junon Pay,AI Infrastructure,Other US,2021,Active,
+C0886,Enoio Bio,Health IT,Bay Area,2019,Active,
+C0887,Galium,Fintech,New York,2021,Active,
+C0888,Lumova Pay,Enterprise SaaS,Bay Area,2020,Active,
+C0889,Pelex Pay,Fintech,Boston,2021,Active,
+C0890,Keleta,Enterprise SaaS,Boston,2021,Active,
+C0891,Belio Health,Cybersecurity,Bay Area,2021,Acquired,2025-11-02
+C0892,Pelova Bio,Enterprise SaaS,Bay Area,2022,Active,
+C0893,Pelis,Climate Tech,Boston,2019,Active,
+C0894,Zanex Bio,Health IT,Bay Area,2020,Active,
+C0895,Fenum Pay,Enterprise SaaS,Bay Area,2021,Active,
+C0896,Torora Data,Health IT,Boston,2021,Active,
+C0897,Ulmis Cloud,Enterprise SaaS,Bay Area,2021,Active,
+C0898,Ulmar Pay,Health IT,Boston,2019,Shut Down,2025-10-14
+C0899,Ulmar AI,Fintech,Boston,2021,Shut Down,2024-03-12
+C0900,Halium Systems,Cybersecurity,Bay Area,2021,Active,
+C0901,Quinum Systems,Cybersecurity,New York,2022,Active,
+C0902,Lumium Systems,Fintech,Boston,2021,Shut Down,2024-03-17
+C0903,Pelum,Health IT,Bay Area,2020,Active,
+C0904,Quinix Data,Fintech,Boston,2021,Active,
+C0905,Ariex Data,Fintech,Boston,2021,Active,
+C0906,Ostora Systems,Climate Tech,Boston,2021,Shut Down,2024-12-18
+C0907,Junova Systems,Fintech,Boston,2021,Active,
+C0908,Rosis Pay,Fintech,Other US,2022,Active,
+C0909,Junara Labs,Consumer,New York,2021,Active,
+C0910,Rosium Pay,Enterprise SaaS,New York,2021,Active,
+C0911,Belon Cloud,Climate Tech,Boston,2021,Active,
+C0912,Pelora,Fintech,New York,2020,Active,
+C0913,Ostly Cloud,Health IT,Other US,2020,Active,
+C0914,Enoora Pay,Consumer,Bay Area,2021,Active,
+C0915,Torix,Consumer,Bay Area,2020,Shut Down,2024-07-19
+C0916,Solis,Fintech,Bay Area,2021,Shut Down,2023-10-06
+C0917,Iraly,Fintech,Other US,2019,Active,
+C0918,Feneta Cloud,Fintech,Boston,2021,Active,
+C0919,Halum Pay,Enterprise SaaS,New York,2019,Active,
+C0920,Corio Cloud,Climate Tech,Boston,2021,Active,
+C0921,Solio Systems,Health IT,Boston,2022,Active,
+C0922,Galio AI,Health IT,Other US,2022,Active,
+C0923,Enoio,Consumer,Boston,2020,Active,
+C0924,Zaneta AI,Consumer,Other US,2020,Active,
+C0925,Enoium Cloud,Enterprise SaaS,Bay Area,2021,Active,
+C0926,Zanex AI,AI Infrastructure,Boston,2019,Active,
+C0927,Torio AI,Cybersecurity,Bay Area,2022,Active,
+C0928,Morent Cloud,Enterprise SaaS,Bay Area,2022,Active,
+C0929,Kelara Data,Climate Tech,New York,2022,Active,
+C0930,Ostly Data,Cybersecurity,Bay Area,2021,Active,
+C0931,Novon,Enterprise SaaS,Boston,2020,Active,
+C0932,Venio Labs,Enterprise SaaS,Other US,2022,Active,
+C0933,Venix Data,Cybersecurity,New York,2021,Active,
+C0934,Lumium Health,Enterprise SaaS,Bay Area,2019,Active,
+C0935,Arily AI,Cybersecurity,Boston,2020,Shut Down,2025-09-20
+C0936,Lumara,Fintech,Boston,2019,Active,
+C0937,Iraora Health,Consumer,New York,2021,Active,
+C0938,Daxara AI,Enterprise SaaS,Boston,2021,Active,
+C0939,Daxon Cloud,AI Infrastructure,Boston,2022,Acquired,2025-12-27
+C0940,Novium Pay,AI Infrastructure,Bay Area,2019,Active,
+C0941,Kelix,Consumer,Bay Area,2021,Active,
+C0942,Torum,Enterprise SaaS,New York,2021,Shut Down,2025-09-22
+C0943,Enois Labs,Fintech,New York,2021,Active,
+C0944,Torara,Health IT,Boston,2020,Acquired,2026-07-18
+C0945,Ulmon Labs,AI Infrastructure,Other US,2019,Active,
+C0946,Enoix,Fintech,Boston,2022,Active,
+C0947,Rosio Pay,AI Infrastructure,Other US,2019,Active,
+C0948,Morum Data,Health IT,Bay Area,2020,Active,
+C0949,Quinum Labs,Fintech,Boston,2021,Shut Down,2024-12-15
+C0950,Lumeta Pay,AI Infrastructure,Bay Area,2021,Active,
+C0951,Solar Data,Fintech,Bay Area,2021,Active,
+C0952,Quinix AI,Fintech,Bay Area,2022,Active,
+C0953,Corium Cloud,AI Infrastructure,Boston,2022,Shut Down,2026-08-15
+C0954,Ulmis Bio,Enterprise SaaS,New York,2020,Active,
+C0955,Galium Systems,Enterprise SaaS,New York,2019,Active,
+C0956,Wexent,Fintech,Other US,2020,Active,
+C0957,Solon Data,Fintech,Boston,2019,Active,
+C0958,Iraova Systems,Fintech,Other US,2021,Shut Down,2026-02-15
+C0959,Torum Systems,AI Infrastructure,Bay Area,2021,Active,
+C0960,Enoent Labs,Consumer,New York,2019,Active,
+C0961,Soleta Bio,Consumer,Bay Area,2021,Active,
+C0962,Daxix Data,Enterprise SaaS,Other US,2021,Active,
+C0963,Wexex Cloud,Cybersecurity,Other US,2020,Active,
+C0964,Ariium Health,Enterprise SaaS,Bay Area,2020,Active,
+C0965,Enoium Labs,Fintech,Boston,2019,Active,
+C0966,Solum Cloud,Climate Tech,Bay Area,2023,Active,
+C0967,Iraium Bio,Enterprise SaaS,Boston,2022,Active,
+C0968,Venora Systems,Consumer,Other US,2022,Acquired,2026-04-10
+C0969,Kelent Pay,Enterprise SaaS,Boston,2022,Active,
+C0970,Wexum Labs,Consumer,Other US,2023,Shut Down,2025-11-06
+C0971,Galeta,Consumer,Boston,2022,Active,
+C0972,Galix Systems,Fintech,Bay Area,2023,Active,
+C0973,Ariara AI,Health IT,Bay Area,2021,Active,
+C0974,Moris Labs,Cybersecurity,Other US,2022,Active,
+C0975,Wexum AI,Health IT,Boston,2022,Active,
+C0976,Haleta Pay,Climate Tech,Boston,2020,Active,
+C0977,Ulmly Pay,Enterprise SaaS,New York,2021,Shut Down,2024-03-23
+C0978,Novova Health,Enterprise SaaS,Other US,2022,Active,
+C0979,Ostix Pay,Health IT,Boston,2022,Active,
+C0980,Daxio Cloud,Enterprise SaaS,Other US,2020,Active,
+C0981,Halis Data,AI Infrastructure,New York,2020,Acquired,2026-06-08
+C0982,Halex Bio,Fintech,Boston,2022,Active,
+C0983,Zanix Pay,Consumer,Other US,2022,Active,
+C0984,Solara Cloud,Climate Tech,Other US,2022,Active,
+C0985,Zanio Health,Enterprise SaaS,Bay Area,2022,Active,
+C0986,Lumio Labs,Enterprise SaaS,Bay Area,2021,Active,
+C0987,Zanis Bio,Fintech,Bay Area,2020,Active,
+C0988,Beleta Cloud,Climate Tech,Bay Area,2021,Active,
+C0989,Ulmeta Bio,Fintech,Other US,2020,Active,
+C0990,Hally Bio,Climate Tech,Bay Area,2020,Active,
+C0991,Venar Health,Health IT,Other US,2021,Active,
+C0992,Zanex,Cybersecurity,Bay Area,2021,Active,
+C0993,Zanio Bio,Climate Tech,Bay Area,2022,Active,
+C0994,Oston Pay,Enterprise SaaS,Other US,2022,Active,
+C0995,Rosent AI,AI Infrastructure,Boston,2023,Active,
+C0996,Wexum Cloud,Fintech,Boston,2023,Active,
+C0997,Wexex,Fintech,Boston,2020,Shut Down,2026-06-12
+C0998,Morix Health,Enterprise SaaS,Bay Area,2022,Active,
+C0999,Zanent,Enterprise SaaS,New York,2020,Active,
+C1000,Pelova Cloud,Cybersecurity,Bay Area,2022,Active,
+C1001,Daxis Pay,Consumer,Bay Area,2021,Active,
+C1002,Ostora Pay,Cybersecurity,New York,2022,Active,
+C1003,Ariova,Fintech,Boston,2022,Active,
+C1004,Ostly Pay,Climate Tech,Boston,2020,Active,
+C1005,Belara Bio,Consumer,Bay Area,2020,Active,
+C1006,Ulmova,Fintech,New York,2022,Shut Down,2026-03-04
+C1007,Iraex Bio,Cybersecurity,Boston,2020,Active,
+C1008,Solent Pay,AI Infrastructure,Bay Area,2023,Acquired,2025-10-02
+C1009,Daxum Labs,Fintech,Boston,2021,Active,
+C1010,Corly Systems,AI Infrastructure,Boston,2023,Active,
+C1011,Ulmex Bio,Enterprise SaaS,New York,2021,Active,
+C1012,Hally Health,Enterprise SaaS,Boston,2023,Active,
+C1013,Halara AI,Cybersecurity,New York,2023,Active,
+C1014,Kelora Health,Fintech,New York,2021,Active,
+C1015,Ostly Health,Enterprise SaaS,New York,2020,Shut Down,2024-07-26
+C1016,Daxova Labs,Climate Tech,Bay Area,2023,Active,
+C1017,Enoium AI,Consumer,Boston,2023,Shut Down,2024-08-13
+C1018,Morex Pay,Cybersecurity,Boston,2023,Shut Down,2025-01-19
+C1019,Wexora Cloud,Enterprise SaaS,Other US,2021,Active,
+C1020,Halara Cloud,Consumer,Bay Area,2022,Active,
+C1021,Pelora Data,Health IT,New York,2020,Active,
+C1022,Morium Systems,Fintech,Bay Area,2022,Active,
+C1023,Pelis Pay,AI Infrastructure,Boston,2022,Active,
+C1024,Enoio AI,Enterprise SaaS,Boston,2022,Active,
+C1025,Novis Labs,Fintech,Boston,2022,Active,
+C1026,Lumora,Climate Tech,Boston,2022,Shut Down,2026-06-08
+C1027,Halio AI,Health IT,Bay Area,2021,Active,
+C1028,Halar Systems,Enterprise SaaS,Boston,2020,Shut Down,2025-09-17
+C1029,Quinova Data,Enterprise SaaS,Other US,2020,Active,
+C1030,Enoara Labs,AI Infrastructure,New York,2023,Active,
+C1031,Corex AI,Cybersecurity,New York,2022,Active,
+C1032,Iraova,Enterprise SaaS,New York,2021,Active,
+C1033,Halium Data,Cybersecurity,Other US,2020,Active,
+C1034,Quinara Bio,Health IT,Bay Area,2022,Active,
+C1035,Wexis Health,Cybersecurity,New York,2022,Active,
+C1036,Arily,Climate Tech,Boston,2020,Active,
+C1037,Keleta Labs,Health IT,New York,2023,Shut Down,2024-09-11
+C1038,Corum AI,Climate Tech,Bay Area,2022,Active,
+C1039,Moron Cloud,Consumer,Boston,2022,Active,
+C1040,Iraly Cloud,Health IT,Other US,2023,Active,
+C1041,Hally,Climate Tech,Other US,2022,Active,
+C1042,Belon Bio,AI Infrastructure,Bay Area,2023,Active,
+C1043,Fenent Pay,Enterprise SaaS,Bay Area,2022,Active,
+C1044,Solix Bio,Enterprise SaaS,New York,2022,Active,
+C1045,Coron,Climate Tech,Boston,2021,Shut Down,2025-04-19
+C1046,Ostix Systems,Fintech,New York,2023,Active,
+C1047,Rosex Health,Cybersecurity,Bay Area,2023,Shut Down,2025-06-27
+C1048,Belora Health,Enterprise SaaS,Bay Area,2022,Shut Down,2025-05-13
+C1049,Ostent Systems,Enterprise SaaS,Bay Area,2021,Active,
+C1050,Halium,Enterprise SaaS,Boston,2022,Active,
+C1051,Corex Health,Cybersecurity,New York,2023,Shut Down,2026-01-02
+C1052,Fenio,Consumer,Bay Area,2022,Active,
+C1053,Toron Systems,Health IT,Bay Area,2022,Active,
+C1054,Quinon AI,Fintech,Boston,2023,Active,
+C1055,Arily Bio,Cybersecurity,New York,2022,Active,
+C1056,Corium Systems,Fintech,Bay Area,2020,Active,
+C1057,Torora Cloud,Consumer,New York,2021,Shut Down,2025-03-02
+C1058,Quinex Data,AI Infrastructure,Other US,2022,Active,
+C1059,Novent Health,Climate Tech,Bay Area,2022,Shut Down,2025-05-03
+C1060,Novum Bio,Fintech,Boston,2022,Active,
+C1061,Iraora Labs,Cybersecurity,Boston,2024,Active,
+C1062,Ostio,Cybersecurity,New York,2022,Active,
+C1063,Kelova,Fintech,Boston,2022,Active,
+C1064,Kelix Labs,AI Infrastructure,New York,2021,Active,
+C1065,Iraex Pay,Fintech,Bay Area,2023,Active,
+C1066,Halium Bio,Health IT,Other US,2023,Active,
+C1067,Roseta AI,AI Infrastructure,Bay Area,2023,Shut Down,2026-09-10
+C1068,Roson,Enterprise SaaS,Bay Area,2022,Active,
+C1069,Kelio Bio,Consumer,New York,2021,Shut Down,2025-05-11
+C1070,Kelent Bio,Fintech,Boston,2023,Active,
+C1071,Pelex Bio,Fintech,Other US,2023,Active,
+C1072,Quinova Bio,Cybersecurity,Bay Area,2024,Active,
+C1073,Morex,Enterprise SaaS,New York,2023,Active,
+C1074,Belent Labs,Consumer,Boston,2023,Active,
+C1075,Ulmova Systems,Climate Tech,Other US,2023,Active,
+C1076,Kelon AI,Enterprise SaaS,New York,2022,Active,
+C1077,Wexis Data,Enterprise SaaS,Boston,2023,Active,
+C1078,Wexly Bio,Fintech,Other US,2022,Active,
+C1079,Venix Systems,AI Infrastructure,Other US,2023,Active,
+C1080,Morium Bio,Fintech,New York,2021,Active,
+C1081,Halex Cloud,AI Infrastructure,New York,2024,Active,
+C1082,Fenis Data,Cybersecurity,Boston,2022,Active,
+C1083,Belent Data,Cybersecurity,Other US,2022,Active,
+C1084,Morara,Consumer,Boston,2023,Active,
+C1085,Rosis Labs,Fintech,Bay Area,2022,Active,
+C1086,Rosio Health,Cybersecurity,Other US,2022,Active,
+C1087,Kelon Data,Fintech,Bay Area,2022,Active,
+C1088,Enoova Data,AI Infrastructure,New York,2023,Active,
+C1089,Junara Data,Consumer,New York,2023,Active,
+C1090,Iraon,Cybersecurity,Bay Area,2022,Acquired,2025-10-15
+C1091,Solar Pay,Climate Tech,New York,2023,Active,
+C1092,Solum,Climate Tech,Other US,2022,Active,
+C1093,Fenex,Fintech,Boston,2022,Active,
+C1094,Halora,Cybersecurity,Bay Area,2024,Active,
+C1095,Quinara AI,Cybersecurity,Bay Area,2024,Active,
+C1096,Enoium Pay,Enterprise SaaS,Bay Area,2023,Active,
+C1097,Iraium Cloud,Climate Tech,Boston,2023,Active,
+C1098,Junis Health,Fintech,New York,2023,Shut Down,2026-04-06
+C1099,Fenent Cloud,Fintech,Boston,2023,Active,
+C1100,Torly Bio,Consumer,New York,2021,Active,
+C1101,Quinova,Cybersecurity,Other US,2024,Active,
+C1102,Corar Bio,Enterprise SaaS,New York,2022,Shut Down,2026-02-19
+C1103,Belium Labs,Health IT,Bay Area,2024,Active,
+C1104,Zanly Labs,Cybersecurity,New York,2023,Active,
+C1105,Morar Bio,Enterprise SaaS,New York,2021,Active,
+C1106,Kelis,Cybersecurity,Other US,2021,Active,
+C1107,Arieta Data,Health IT,Boston,2024,Active,
+C1108,Novium,Consumer,Other US,2024,Active,
+C1109,Wexar Labs,Health IT,Boston,2022,Active,
+C1110,Wexon Data,Enterprise SaaS,Bay Area,2023,Active,
+C1111,Solly Health,Consumer,New York,2023,Active,
+C1112,Solly Labs,Fintech,Bay Area,2024,Active,
+C1113,Solum Data,Cybersecurity,Bay Area,2024,Active,
+C1114,Torova AI,Health IT,Other US,2022,Active,
+C1115,Corara,Enterprise SaaS,Other US,2021,Active,
+C1116,Wexora Health,Consumer,Boston,2024,Active,
+C1117,Daxly Pay,Enterprise SaaS,New York,2022,Active,
+C1118,Solis Data,Consumer,New York,2024,Active,
+C1119,Toris Data,Health IT,Bay Area,2024,Active,
+C1120,Iraeta,Health IT,Boston,2023,Active,
+C1121,Fenis Cloud,Enterprise SaaS,Boston,2024,Active,
+C1122,Novum Systems,Health IT,Other US,2023,Active,
+C1123,Venent Cloud,Fintech,Other US,2024,Active,
+C1124,Wexium Systems,Cybersecurity,Other US,2023,Active,
+C1125,Torium Cloud,Climate Tech,Bay Area,2024,Active,
+C1126,Junum Pay,Fintech,Other US,2023,Active,
+C1127,Galix,Enterprise SaaS,Other US,2021,Active,
+C1128,Quinly Health,Cybersecurity,Bay Area,2023,Active,
+C1129,Fenent Health,Enterprise SaaS,Bay Area,2024,Active,
+C1130,Daxum,Health IT,New York,2023,Active,
+C1131,Torix Pay,Fintech,Bay Area,2023,Active,
+C1132,Pelis Data,Health IT,Other US,2023,Active,
+C1133,Novon Systems,Fintech,Boston,2023,Active,
+C1134,Rosar Bio,Health IT,New York,2022,Active,
+C1135,Fenora,AI Infrastructure,Other US,2023,Active,
+C1136,Lumis,Enterprise SaaS,Boston,2024,Acquired,2024-12-08
+C1137,Ulment Cloud,Cybersecurity,Boston,2021,Active,
+C1138,Junex Cloud,Health IT,New York,2023,Acquired,2026-08-25
+C1139,Zanex Pay,Enterprise SaaS,Other US,2022,Active,
+C1140,Zanova,Fintech,Boston,2022,Active,
+C1141,Junova Cloud,Enterprise SaaS,Boston,2022,Active,
+C1142,Kelar Bio,AI Infrastructure,Boston,2023,Active,
+C1143,Ariar,Health IT,Bay Area,2022,Active,
+C1144,Juneta,Cybersecurity,New York,2024,Active,
+C1145,Fenix,Cybersecurity,Bay Area,2023,Shut Down,2026-08-19
+C1146,Roseta Data,Climate Tech,Other US,2023,Active,
+C1147,Galex Labs,Consumer,Other US,2023,Active,
+C1148,Zanova AI,Enterprise SaaS,Other US,2021,Active,
+C1149,Venio Systems,Cybersecurity,Bay Area,2023,Active,
+C1150,Morium Pay,Health IT,Boston,2022,Active,
+C1151,Zanova Health,Consumer,New York,2022,Active,
+C1152,Lumex Health,Consumer,Boston,2024,Active,
+C1153,Ostex Data,Enterprise SaaS,Bay Area,2024,Active,
+C1154,Soleta,Cybersecurity,Bay Area,2023,Active,
+C1155,Galar Labs,Fintech,Other US,2025,Active,
+C1156,Lumara Data,Health IT,Bay Area,2025,Active,
+C1157,Galora AI,Health IT,Other US,2022,Active,
+C1158,Toreta Systems,Enterprise SaaS,Boston,2023,Active,
+C1159,Fenova Cloud,Health IT,New York,2024,Active,
+C1160,Ulmum Bio,Consumer,New York,2022,Active,
+C1161,Solio Health,Climate Tech,Boston,2025,Active,
+C1162,Quinio,Cybersecurity,Boston,2024,Active,
+C1163,Ostio Cloud,Fintech,Boston,2024,Active,
+C1164,Venium Systems,Climate Tech,Other US,2024,Active,
+C1165,Kelly Health,AI Infrastructure,New York,2024,Active,
+C1166,Kelium Data,Health IT,Boston,2024,Active,
+C1167,Quinara Pay,Fintech,Boston,2025,Active,
+C1168,Corix AI,AI Infrastructure,New York,2024,Active,
+C1169,Enois Data,Enterprise SaaS,Boston,2023,Active,
+C1170,Morent Data,Consumer,Bay Area,2024,Active,
+C1171,Keleta AI,Fintech,New York,2022,Active,
+C1172,Oston Systems,Enterprise SaaS,Boston,2025,Active,
+C1173,Wexio AI,Health IT,Boston,2023,Active,
+C1174,Enoio Health,AI Infrastructure,Other US,2022,Acquired,2026-01-24
+C1175,Venara AI,Fintech,New York,2024,Active,
+C1176,Venar AI,Climate Tech,Other US,2025,Active,
+C1177,Wexis Labs,Climate Tech,Boston,2025,Active,
+C1178,Quinio Systems,Cybersecurity,Bay Area,2024,Active,
+C1179,Ariix Data,Climate Tech,Other US,2023,Acquired,2026-08-28
+C1180,Belix,Enterprise SaaS,New York,2022,Active,
+C1181,Lumum,AI Infrastructure,Other US,2023,Active,
+C1182,Pelora Pay,Enterprise SaaS,Boston,2024,Active,
+C1183,Coris,Enterprise SaaS,Boston,2023,Active,
+C1184,Fenis AI,Fintech,New York,2024,Active,
+C1185,Feneta Health,Enterprise SaaS,Bay Area,2025,Active,
+C1186,Fenum Cloud,Consumer,Other US,2022,Active,
+C1187,Solon,Fintech,Bay Area,2023,Active,
+C1188,Pelix Data,Consumer,Boston,2023,Active,
+C1189,Peleta Pay,Health IT,Other US,2023,Active,
+C1190,Daxium,AI Infrastructure,Other US,2024,Active,
+C1191,Pelon Bio,Cybersecurity,Bay Area,2024,Active,
+C1192,Corium,Climate Tech,Bay Area,2023,Active,
+C1193,Daxly,Cybersecurity,New York,2024,Shut Down,2026-08-28
+C1194,Zanum Labs,Enterprise SaaS,Other US,2024,Active,
+C1195,Lumeta Bio,Cybersecurity,Boston,2024,Active,
+C1196,Enoara Data,Consumer,Boston,2024,Active,
+C1197,Zanara Cloud,AI Infrastructure,Boston,2023,Active,
+C1198,Enoeta Cloud,Consumer,Other US,2024,Active,
+C1199,Corix Systems,Enterprise SaaS,Other US,2024,Active,
+C1200,Ostum Systems,Cybersecurity,Boston,2024,Active,
+C1201,Junis Data,Climate Tech,Boston,2023,Active,
+C1202,Junova Pay,Consumer,Other US,2023,Active,
+C1203,Venis Systems,AI Infrastructure,New York,2025,Active,
+C1204,Ulmova Cloud,Fintech,Bay Area,2023,Active,
+C1205,Daxix,Enterprise SaaS,Other US,2024,Active,
+C1206,Kelon Systems,AI Infrastructure,New York,2024,Active,
+C1207,Venum Pay,AI Infrastructure,Bay Area,2022,Active,
+C1208,Wexly Systems,Climate Tech,Bay Area,2024,Active,
+C1209,Enois Systems,Enterprise SaaS,Boston,2024,Active,
+C1210,Ariova Systems,Fintech,Bay Area,2023,Active,
+C1211,Wexent Labs,Fintech,Boston,2025,Active,
+C1212,Solova AI,Health IT,Bay Area,2023,Active,
+C1213,Lumix Health,Fintech,Boston,2024,Active,
+C1214,Belon Systems,Health IT,Boston,2023,Active,
+C1215,Zanara,Enterprise SaaS,New York,2024,Active,
+C1216,Junis AI,Fintech,Boston,2025,Active,
+C1217,Zanum,Enterprise SaaS,Other US,2024,Active,
+C1218,Quinar Pay,Enterprise SaaS,Other US,2023,Active,
+C1219,Oston Health,Climate Tech,New York,2022,Active,
+C1220,Rosova AI,Fintech,Bay Area,2024,Active,
+C1221,Zanly Health,Consumer,Bay Area,2025,Active,
+C1222,Halex,AI Infrastructure,Boston,2024,Active,
+C1223,Novex AI,Enterprise SaaS,New York,2025,Active,
+C1224,Solon Bio,Consumer,Boston,2023,Active,
+C1225,Daxio Pay,Health IT,Bay Area,2023,Active,
+C1226,Solio Pay,Health IT,Boston,2024,Active,
+C1227,Venent Pay,Fintech,New York,2023,Active,
+C1228,Enoova,Health IT,Boston,2025,Active,
+C1229,Belova Systems,Fintech,New York,2022,Active,
+C1230,Pelium Cloud,Climate Tech,New York,2024,Active,
+C1231,Roson Data,Climate Tech,Bay Area,2024,Active,
+C1232,Zaneta Labs,Consumer,Bay Area,2025,Active,
+C1233,Belis Data,Health IT,Bay Area,2025,Active,
+C1234,Belix Health,Health IT,Other US,2024,Active,
+C1235,Pelent Systems,Fintech,New York,2022,Active,

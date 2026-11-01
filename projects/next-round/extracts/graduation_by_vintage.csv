@@ -1,0 +1,42 @@
+from_stage,stage_id,vintage,era,cohort_size,graduated_24m,graduation_rate_24m,sample_flag
+Seed,1,2014,Pre boom (2014 to 2019),70,25,0.3571,
+Seed,1,2015,Pre boom (2014 to 2019),80,25,0.3125,
+Seed,1,2016,Pre boom (2014 to 2019),85,39,0.4588,
+Seed,1,2017,Pre boom (2014 to 2019),95,41,0.4316,
+Seed,1,2018,Pre boom (2014 to 2019),105,34,0.3238,
+Seed,1,2019,Pre boom (2014 to 2019),110,58,0.5273,
+Seed,1,2020,Boom (2020 to 2021),115,57,0.4957,
+Seed,1,2021,Boom (2020 to 2021),175,70,0.4,
+Seed,1,2022,Reset (2022 onward),130,24,0.1846,
+Seed,1,2023,Reset (2022 onward),95,22,0.2316,
+Seed,1,2024,Reset (2022 onward),70,19,0.2714,
+Series A,2,2014,Pre boom (2014 to 2019),3,0,0.0,Small sample
+Series A,2,2015,Pre boom (2014 to 2019),15,7,0.4667,
+Series A,2,2016,Pre boom (2014 to 2019),43,21,0.4884,
+Series A,2,2017,Pre boom (2014 to 2019),44,19,0.4318,
+Series A,2,2018,Pre boom (2014 to 2019),62,33,0.5323,
+Series A,2,2019,Pre boom (2014 to 2019),72,35,0.4861,
+Series A,2,2020,Boom (2020 to 2021),75,43,0.5733,
+Series A,2,2021,Boom (2020 to 2021),112,44,0.3929,
+Series A,2,2022,Reset (2022 onward),73,23,0.3151,
+Series A,2,2023,Reset (2022 onward),33,10,0.303,
+Series A,2,2024,Reset (2022 onward),40,19,0.475,
+Series B,3,2015,Pre boom (2014 to 2019),1,1,1.0,Small sample
+Series B,3,2016,Pre boom (2014 to 2019),6,5,0.8333,Small sample
+Series B,3,2017,Pre boom (2014 to 2019),16,5,0.3125,
+Series B,3,2018,Pre boom (2014 to 2019),31,13,0.4194,
+Series B,3,2019,Pre boom (2014 to 2019),34,19,0.5588,
+Series B,3,2020,Boom (2020 to 2021),44,21,0.4773,
+Series B,3,2021,Boom (2020 to 2021),83,32,0.3855,
+Series B,3,2022,Reset (2022 onward),42,15,0.3571,
+Series B,3,2023,Reset (2022 onward),29,8,0.2759,
+Series B,3,2024,Reset (2022 onward),20,11,0.55,
+Series C,4,2016,Pre boom (2014 to 2019),2,1,0.5,Small sample
+Series C,4,2017,Pre boom (2014 to 2019),4,1,0.25,Small sample
+Series C,4,2018,Pre boom (2014 to 2019),5,3,0.6,Small sample
+Series C,4,2019,Pre boom (2014 to 2019),11,5,0.4545,
+Series C,4,2020,Boom (2020 to 2021),23,9,0.3913,
+Series C,4,2021,Boom (2020 to 2021),36,13,0.3611,
+Series C,4,2022,Reset (2022 onward),31,13,0.4194,
+Series C,4,2023,Reset (2022 onward),24,5,0.2083,
+Series C,4,2024,Reset (2022 onward),15,6,0.4,

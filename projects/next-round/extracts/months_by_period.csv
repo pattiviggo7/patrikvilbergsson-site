@@ -1,0 +1,13 @@
+transition,to_stage_id,period,rounds,median_months
+Seed to Series A,2,2016 to 2021,408,16.9
+Seed to Series A,2,2022 to 2023,106,13.7
+Seed to Series A,2,2024 to 2026,144,25.1
+Series A to Series B,3,2016 to 2021,214,14.1
+Series A to Series B,3,2022 to 2023,71,15.0
+Series A to Series B,3,2024 to 2026,83,19.8
+Series B to Series C,4,2016 to 2021,81,13.6
+Series B to Series C,4,2022 to 2023,55,19.3
+Series B to Series C,4,2024 to 2026,60,20.6
+Series C to Series D+,5,2016 to 2021,23,11.0
+Series C to Series D+,5,2022 to 2023,25,8.3
+Series C to Series D+,5,2024 to 2026,37,17.1
