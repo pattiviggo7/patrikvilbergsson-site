@@ -2,6 +2,12 @@
 
 Goal: one report page that answers "how much private capital do Massachusetts life sciences, technology and energy companies raise, and is the post 2021 slowdown over?"
 
+## As built (1 November 2026)
+
+Built in the Power BI service in Chrome: report "Massachusetts Private Capital, SEC Form D" on semantic model "Massachusetts Form D Offerings" in My workspace. The model reads `ma_form_d_model.xlsx` from OneDrive (Website/ma-form-d). Measures and relationships were added as a TMDL script; `dim_date[year]`, `month`, `in_jan_to_sep` and `dim_industry[group_order]` are set to Don't summarize, `month_name` sorts by `month` and `industry_group` by `group_order`. Verified with a DAX query against `checks.py`: every figure ties.
+
+Layout (1280 x 720): title and source line; one card with four KPIs and an industry group slicer; stacked column of capital by year; clustered column of January to September capital; $100M+ offerings by year; line of new offerings; table of largest issuers sorted by capital (total 50,455.7).
+
 ## Model
 
 1. Get data from `ma_form_d_model.xlsx`: tables `fact_offerings`, `dim_issuer`, `dim_industry`, `dim_date` (leave out the Check figures sheet and the helper columns `industry_group`, `year`, `month` in `fact_offerings` if you like; the measures do not use them).

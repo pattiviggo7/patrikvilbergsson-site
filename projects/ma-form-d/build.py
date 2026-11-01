@@ -141,8 +141,9 @@ def write_excel(fact, issuers, industry, dates):
     f["industry_group"] = f["industry"].map(GROUPS)  # helper column so SUMIFS needs no lookup
     f["year"] = pd.to_datetime(f["first_filed_date"]).dt.year
     f["month"] = pd.to_datetime(f["first_filed_date"]).dt.month
+    sheets = {"fact_offerings": "Offerings", "dim_issuer": "Issuers", "dim_industry": "Industries", "dim_date": "Dates"}
     for name, df in [("fact_offerings", f), ("dim_issuer", issuers), ("dim_industry", industry), ("dim_date", dates)]:
-        ws = wb.create_sheet(name)
+        ws = wb.create_sheet(sheets[name])  # sheet names differ from table names so Power Query lists clean table names
         ws.append(list(df.columns))
         for row in df.itertuples(index=False):
             ws.append([None if pd.isna(v) else (v.item() if hasattr(v, "item") else v) for v in row])
@@ -152,6 +153,10 @@ def write_excel(fact, issuers, industry, dates):
         ws.add_table(t)
         for i, c in enumerate(df.columns, 1):
             ws.column_dimensions[get_column_letter(i)].width = max(12, min(40, len(c) + 4))
+            if "date" in c:  # real Excel dates, so Power BI types them as dates
+                for cell in ws.iter_cols(min_col=i, max_col=i, min_row=2):
+                    for x in cell:
+                        x.number_format = "yyyy-mm-dd"
         ws.freeze_panes = "A2"
 
     ws = wb.create_sheet("Check figures", 0)

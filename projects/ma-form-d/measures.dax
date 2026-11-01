@@ -64,3 +64,9 @@ VAR y = MAX ( dim_date[year] )
 VAR prior = CALCULATE ( [Capital Raised ($M)], REMOVEFILTERS ( dim_date ), dim_date[year] = y - 1 )
 RETURN
     DIVIDE ( [Capital Raised ($M)] - prior, prior )
+
+// Card labels. Power BI's new card abbreviates numbers (50.5K), so the KPI card shows these text versions instead.
+Capital raised, excl. acquisitions = FORMAT ( [Capital Raised ($M)], "$#,##0.0" ) & "M"
+New offerings = FORMAT ( [Offerings], "#,##0" )
+Median offering = FORMAT ( [Median Offering ($M)], "$#,##0.0" ) & "M"
+Acquisition filings left out = FORMAT ( [Business Combinations Excluded ($M)], "$#,##0.0" ) & "M"

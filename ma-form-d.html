@@ -56,8 +56,8 @@
           <li><strong>Linking amendments.</strong> Every Form D/A points to the filing it amends. Following those links back gives each offering its original filing date and its latest amount sold, so an offering amended three times counts once, not four times. 518 amendments were linked; 115 amend notices filed before 2019 and are left out.</li>
           <li><strong>Separating acquisitions from fundraising.</strong> 89 offerings ($5.9B) were business combinations: shares issued to pay for an acquisition, not new capital. They are excluded from every measure, otherwise 2021 would include a single $2.2B acquisition filing.</li>
           <li><strong>Like for like periods.</strong> Data ends on 30 September 2026, so 2026 is compared with January to September of earlier years, never with full years.</li>
-          <li><strong>DAX.</strong> 11 measures, including capital raised, median offering, offerings of $100M or more, January to September against the prior year and the share taken by the two largest offerings.</li>
-          <li><strong>Reconciliation.</strong> <code>checks.py</code> rebuilds the offerings from the raw filings with its own linking logic and compares 53 figures with the Power BI table: all tie. The Check figures tab in the Excel model recalculates the headline numbers with SUMIFS and COUNTIFS, and they tie as well.</li>
+          <li><strong>DAX.</strong> 11 measures (plus four text labels for the KPI card), including capital raised, median offering, offerings of $100M or more, January to September against the prior year and the share taken by the two largest offerings.</li>
+          <li><strong>Reconciliation.</strong> <code>checks.py</code> rebuilds the offerings from the raw filings with its own linking logic and compares 53 figures with the Power BI table: all tie. A DAX query run against the Power BI model returns the same figures. The Check figures tab in the Excel model recalculates the headline numbers with SUMIFS and COUNTIFS, and they tie as well.</li>
         </ol></div>
       </div>
       <div class="grid-2">
