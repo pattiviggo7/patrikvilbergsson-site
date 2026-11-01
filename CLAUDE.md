@@ -17,6 +17,7 @@ You are the builder of Patrik Vilbergsson's portfolio website. Patrik is an MFin
 * The Boston tech and fintech dataset (60 companies, 28 lead investors, 197 deals, 2010 to 2026) is fictional and safe to publish.
 * PitchBook (Patrik's Excel add in, licensed through Hult) may be used **only privately, to make fictional datasets realistic**: typical round sizes, valuation step ups, stage conversion rates, time to exit, sector mix. Never publish PitchBook rows, company level figures, exports, screenshots or exact statistics copied from it, and never commit PitchBook files to this repo. When a project needs PitchBook calibration, write Patrik a short list of exactly what to pull, and keep the pulled files outside the repo.
 * Public sources that may be published with citation: SEC EDGAR (including Form D), FRED, BLS, Census, company filings, other open government data.
+* Single company deep dives are welcome. The published numbers must come from public sources (10-K, 10-Q, S-1, earnings releases, Form D, state regulator data). PitchBook may be used privately to choose the company, find comparables or sanity check, but its company level figures never appear on the site, in the repo or in a dashboard.
 * Never publish Patrik's Hult graded assignment dashboards unless he explicitly says so.
 * Every new dataset gets a note on the project page stating whether it is fictional or public, and its source.
 
@@ -55,6 +56,7 @@ Every project opens with a one line summary that states the insight, not the top
 * Each project should show a different skill or angle, so the portfolio does not repeat itself.
 
 ### Choosing the project
+* Interesting beats broad. A sharp question about one company ("Is Toast's path to profit real once stock based pay is counted?") can be stronger than another market overview. Prefer questions with a tension, a surprise or a decision behind them, and mix industry wide projects with single company deep dives.
 * Before building, weigh at least three candidate ideas from the backlog (or new ones). For each, state the question a VC associate, PE analyst or corporate development hiring manager would care about, the decision it informs, the data, the tool and the new skill it shows. Pick one, and record the comparison and the reason in the pull request.
 * Aim for impressive, not just competent: say in the pull request what makes this project stand out.
 
@@ -90,3 +92,8 @@ Every project opens with a one line summary that states the insight, not the top
 * Time to exit and capital efficiency (exit value divided by total raised) per company.
 * Co-investor credit instead of full credit to the lead investor.
 * Excel check figures tab shown on the Process page.
+* Company deep dive, Toast: is the path to profitability real once stock based compensation and dilution are counted? (10-K and 10-Q filings.)
+* Company deep dive, HubSpot or Klaviyo: what drives growth, new customers or more revenue per customer, and is it slowing? (10-K filings and earnings releases.)
+* Company deep dive, DraftKings: does each new state launch pay back, and how fast? (10-K filings plus public state gaming regulator revenue reports.)
+* Company deep dive, Wayfair: what the pandemic boom and hangover did to active customers versus revenue per customer. (10-K filings.)
+* Funding detective: rebuild one Boston private company's funding history from its public Form D filings alone, then explain what the filings reveal and hide. (PitchBook only to check privately how close the reconstruction gets; never published.)
