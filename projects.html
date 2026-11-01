@@ -28,7 +28,7 @@
     <div class="wrap stack">
       <p class="eyebrow">Projects</p>
       <h1>Dashboards built around a business question</h1>
-      <p class="lede">Both projects use the same Boston tech and fintech dataset: 60 companies, 28 lead investors and 197 deals from 2010 to 2026. Each one asks a different question and uses a different tool.</p>
+      <p class="lede">The first two projects use the same Boston tech and fintech dataset: 60 companies, 28 lead investors and 197 deals from 2010 to 2026. The third uses a larger fictional dataset of 1,235 companies, modelled in SQL. Each one asks a different question and uses a different tool.</p>
     </div>
   </section>
 
@@ -52,6 +52,15 @@
           <p class="finding">About one in five companies exits, at a median 4.5x the capital raised. Sector and lead investor both make a large difference.</p>
           <div class="meta"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span></div>
           <a class="more" href="first-cheque-to-exit.html">Open the project →</a>
+        </article>
+        <article class="card">
+          <span class="tool tableau">SQL and Tableau · Live dashboard</span>
+          <h3>Is It Harder to Raise the Next Round?</h3>
+          <p><strong>Question.</strong> What share of venture backed companies raise their next round within two years, and has that changed since the 2021 boom?</p>
+          <p><strong>Method.</strong> A star schema in SQLite, window functions to pair each round with the one before it, and stage cohorts that only count companies with 24 months of history.</p>
+          <p class="finding">Seed companies from 2022 onward reached Series A within two years about half as often as earlier cohorts: 22% against 41% to 44%.</p>
+          <div class="meta"><span class="chip">SQL</span><span class="chip">Tableau Public</span><span class="chip">Python</span></div>
+          <a class="more" href="next-round.html">Open the project →</a>
         </article>
       </div>
     </div>

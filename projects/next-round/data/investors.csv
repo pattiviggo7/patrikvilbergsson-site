@@ -1,0 +1,53 @@
+investor_id,investor_name,investor_type,hq_region
+I001,Sterling Partners,Venture Capital,Bay Area
+I002,Meridian Partners,Venture Capital,Other US
+I003,Charles Ventures,Venture Capital,Boston
+I004,Lantern Partners,Venture Capital,Boston
+I005,Charles Partners,Venture Capital,Boston
+I006,Meridian Capital,Venture Capital,Bay Area
+I007,Lantern Growth,Venture Capital,Other US
+I008,Beacon Growth,Venture Capital,Other US
+I009,Elm Ventures,Venture Capital,New York
+I010,Northline Growth,Venture Capital,New York
+I011,Orchard Growth,Venture Capital,Bay Area
+I012,Pilot Partners,Venture Capital,Other US
+I013,Pilot Capital,Venture Capital,Other US
+I014,Copper Capital,Venture Capital,Bay Area
+I015,Harbor Partners,Venture Capital,Boston
+I016,Quarry Partners,Venture Capital,Boston
+I017,Northline Partners,Venture Capital,Bay Area
+I018,Juniper Fund,Venture Capital,Boston
+I019,Quarry Fund,Venture Capital,New York
+I020,Granite Fund,Venture Capital,New York
+I021,Juniper Partners,Venture Capital,Bay Area
+I022,Ridge Fund,Venture Capital,Boston
+I023,Juniper Growth,Venture Capital,Bay Area
+I024,Orchard Ventures,Venture Capital,Other US
+I025,Foundry Capital,Venture Capital,New York
+I026,Keystone Partners,Venture Capital,Bay Area
+I027,Granite Partners,Venture Capital,Other US
+I028,Lantern Fund,Venture Capital,New York
+I029,Keystone Growth,Venture Capital,Bay Area
+I030,Elm Capital,Venture Capital,New York
+I031,Charles Fund,Corporate Venture,Other US
+I032,Northline Fund,Corporate Venture,New York
+I033,Atlas Partners,Corporate Venture,Other US
+I034,Summit Ventures,Corporate Venture,Boston
+I035,Atlas Fund,Corporate Venture,Boston
+I036,Pilot Growth,Corporate Venture,Other US
+I037,Sterling Fund,Corporate Venture,New York
+I038,Ridge Growth,Corporate Venture,Bay Area
+I039,Copper Ventures,Angel Group,Boston
+I040,Beacon Ventures,Angel Group,New York
+I041,Pilot Ventures,Angel Group,New York
+I042,Meridian Ventures,Angel Group,Bay Area
+I043,Orchard Capital,Angel Group,Bay Area
+I044,Foundry Fund,Angel Group,Boston
+I045,Sterling Capital,Growth Equity,Other US
+I046,Northline Capital,Growth Equity,Bay Area
+I047,Copper Growth,Growth Equity,Bay Area
+I048,Quarry Ventures,Growth Equity,Other US
+I049,Tidewater Ventures,Growth Equity,Other US
+I050,Tidewater Fund,Growth Equity,New York
+I051,Elm Growth,Growth Equity,Bay Area
+I052,Tidewater Growth,Growth Equity,Other US
