@@ -54,6 +54,29 @@ Every project opens with a one line summary that states the insight, not the top
 * Findings must be supported by the data. Flag small samples (fewer than 10 companies or deals) rather than drawing conclusions from them.
 * Each project should show a different skill or angle, so the portfolio does not repeat itself.
 
+### Choosing the project
+* Before building, weigh at least three candidate ideas from the backlog (or new ones). For each, state the question a VC associate, PE analyst or corporate development hiring manager would care about, the decision it informs, the data, the tool and the new skill it shows. Pick one, and record the comparison and the reason in the pull request.
+* Aim for impressive, not just competent: say in the pull request what makes this project stand out.
+
+### Designing the dashboard
+* Start from the one decision a viewer should be able to make within 10 seconds, and put that answer at the top.
+* Every chart must earn its place: write down the question each one answers, and remove any chart that does not change a conclusion.
+* Chart titles state the finding, not the metric name ("Seed graduation halved after 2021", not "Graduation rate by era"). Annotate the key points.
+* Consistent colours across sheets, sorted axes, readable on a phone.
+
+### Challenging the findings
+* Before a finding goes on the page, attack it: could a small sample, an outlier, survivorship, the time window, censoring or the way fictional data was generated explain it? Would it hold with a different cut off or grouping?
+* Put the robustness checks in `checks.py`. Drop or soften any finding that does not survive, and say so in the write up. Three solid findings beat five shaky ones.
+
+### Working on your own
+* When something fails, find the cause and try at least two other approaches before asking Patrik.
+* Make the judgement calls yourself (scope, chart types, which finding leads) and list each decision with its reason under "Decisions" in the pull request.
+* Before opening the pull request, review your own work as a hiring manager would: list the three weakest things about it and fix them.
+* End every pull request with what you would do differently with another day.
+
+### Making Patrik able to defend it
+* Every project pull request includes a short interview prep section: a 30 second pitch, the three hardest questions an interviewer could ask with strong answers, and the limitations to admit up front.
+
 ## Current projects
 
 * **Follow the Money: Boston Tech and Fintech, 2010 to 2026** (Tableau Public)
