@@ -1,0 +1,10 @@
+year,customers,avg_subscription_revenue_per_customer_usd,net_revenue_retention_pct,retention_metric,source_10k_fiscal_year,definition_note
+2017,41593,10180,100.5,Subscription Dollar Retention Rate,2018,Total Customers (business entities or individuals)
+2018,56628,9904,100.7,Subscription Dollar Retention Rate,2020,Total Customers (business entities or individuals)
+2019,73483,9920,99.9,Net Revenue Retention,2021,Customers (business entities)
+2020,103994,9582,102.3,Net Revenue Retention,2022,Customers (business entities)
+2021,135442,10486,115.2,Net Revenue Retention,2023,Customers (business entities)
+2022,167386,11163,110.3,Net Revenue Retention,2024,Customers (business entities)
+2023,205091,11384,103.0,Net Revenue Retention,2025,Customers (business entities); NRR restated in FY2025 10-K
+2024,247939,11343,101.8,Net Revenue Retention,2025,Customers (business entities); NRR restated in FY2025 10-K
+2025,288706,11414,103.5,Net Revenue Retention,2025,Customers (business entities)
