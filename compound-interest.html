@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compound Interest Calculator | Patrik Vilbergsson</title>
+<meta name="description" content="Interactive compound interest calculator: how much of a long term balance is money paid in, how much is growth, what fees cost and what it is worth in today's money.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow">Tool · Interactive calculator · Plain JavaScript</p>
+      <h1>Compound Interest Calculator</h1>
+      <p class="lede">Save $500 a month for 30 years and 68% of the final $596,000 is growth, not money paid in. Pay the same $190,000 over 15 years instead and you end with $323,000. A 1.5% annual fee takes 37% of the growth. Change the inputs and see it for yourself.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="ci">
+        <form id="ci-form" class="ci-form" novalidate>
+          <label>Starting amount ($)<input id="ci-initial" type="number" inputmode="decimal" min="0" step="1000"></label>
+          <label>Monthly contribution ($)<input id="ci-monthly" type="number" inputmode="decimal" min="0" step="50"></label>
+          <label>Annual return before fees (%)<input id="ci-return" type="number" inputmode="decimal" step="0.1"></label>
+          <label>Years<input id="ci-years" type="number" inputmode="numeric" min="1" max="60" step="1"></label>
+          <label>Annual fees (%)<input id="ci-fees" type="number" inputmode="decimal" min="0" max="5" step="0.05"></label>
+          <label>Inflation (%)<input id="ci-inflation" type="number" inputmode="decimal" step="0.1"></label>
+          <label>Yearly raise in contribution (%)<input id="ci-stepup" type="number" inputmode="decimal" min="0" max="20" step="0.5"></label>
+        </form>
+
+        <div class="ci-out">
+          <div class="ci-scenarios" role="group" aria-label="Example scenarios">
+            <span>Examples:</span>
+            <button type="button" class="btn" data-scenario="saver">Monthly saver</button>
+            <button type="button" class="btn" data-scenario="lump">Lump sum</button>
+            <button type="button" class="btn" data-scenario="fees">High fees</button>
+            <button type="button" class="btn" data-scenario="late">Late starter</button>
+          </div>
+          <p id="ci-headline" class="ci-headline" aria-live="polite"></p>
+          <p id="ci-sub" class="ci-sub"></p>
+          <dl class="ci-kpis">
+            <div><dt>Final balance</dt><dd id="ci-k-final"></dd></div>
+            <div><dt>Paid in</dt><dd id="ci-k-paid"></dd></div>
+            <div><dt>Growth</dt><dd id="ci-k-growth"></dd></div>
+            <div><dt>In today's money</dt><dd id="ci-k-real"></dd></div>
+            <div><dt>Cost of fees</dt><dd id="ci-k-fees"></dd></div>
+          </dl>
+          <div id="ci-chart" class="ci-chart"></div>
+          <div class="ci-legend"><span class="ci-sw paid"></span>Paid in <span class="ci-sw growth"></span>Growth <span class="ci-sw real"></span>Balance in today's money</div>
+          <div class="ci-actions">
+            <button type="button" class="btn" id="ci-link">Copy link to this scenario</button>
+            <button type="button" class="btn" id="ci-csv">Download the table (CSV)</button>
+          </div>
+        </div>
+      </div>
+
+      <details class="ci-table">
+        <summary>Year by year table</summary>
+        <p id="ci-check"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th class="num">Year</th><th class="num">Opening</th><th class="num">Contributions</th><th class="num">Growth</th><th class="num">Closing</th><th class="num">Today's money</th><th>Check</th></tr></thead>
+            <tbody id="ci-rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body"><ol>
+          <li><strong>Monthly compounding.</strong> The annual return is converted to an equivalent monthly rate. Contributions are paid at the end of each month and rise once a year by the yearly raise.</li>
+          <li><strong>Fees on the balance.</strong> Fees are charged on the money invested, so a year's growth factor is (1 + return) × (1 − fee), the same convention the SEC uses in its investor bulletin on fees (U.S. Securities and Exchange Commission [SEC], 2025). The cost of fees is the difference between the balance with and without them.</li>
+          <li><strong>Today's money.</strong> The closing balance is divided by (1 + inflation) raised to the number of years.</li>
+          <li><strong>Reconciliation.</strong> Every row checks that opening balance plus contributions plus growth equals the closing balance. <code>projects/compound-interest/checks.py</code> recomputes the four example scenarios in Python, without sharing code with the page, and reproduces the SEC bulletin's example: $100,000 growing at 4% a year for 20 years ends at about $208,000 with a 0.25% fee, $198,000 with 0.50% and $179,000 with 1.00% (SEC, 2025).</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What it leaves out</div>
+        <div class="body"><ul>
+          <li>Taxes, which depend on the account type and the country.</li>
+          <li>Uneven market returns. Real returns vary from year to year, and the order of good and bad years matters when money goes in every month. A constant return is a planning assumption, not a forecast.</li>
+          <li>Withdrawals before the end of the period.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Tools</div>
+        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python (checks)</span></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">References</div>
+        <div class="body"><ul class="refs">
+          <li>U.S. Securities and Exchange Commission. (2025, July 23). <em>How fees and expenses affect your investment portfolio: Investor bulletin</em>. Investor.gov. https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>Illustrations only, not financial advice. Example inputs are hypothetical.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="projects/compound-interest/calculator.js"></script>
+</body>
+</html>
