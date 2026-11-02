@@ -177,3 +177,6 @@ code { font-family: var(--font-data); font-size: 0.9em; }
   .card { transition: border-color 0.15s ease, transform 0.15s ease; }
   .card:hover { border-color: var(--ink-soft); transform: translateY(-2px); }
 }
+
+/* Long reference URLs wrap instead of widening the page on phones */
+.refs li { overflow-wrap: anywhere; }

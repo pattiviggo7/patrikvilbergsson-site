@@ -1,0 +1,41 @@
+year,basis,metric,margin
+2016,Stock pay counted,Free cash flow margin,-0.128602
+2016,Stock pay counted,Operating margin,-0.164824
+2016,Stock pay ignored,Free cash flow margin,-0.008016
+2016,Stock pay ignored,Operating margin,-0.044238
+2017,Stock pay counted,Free cash flow margin,-0.066691
+2017,Stock pay counted,Operating margin,-0.106855
+2017,Stock pay ignored,Free cash flow margin,0.059282
+2017,Stock pay ignored,Operating margin,0.019118
+2018,Stock pay counted,Free cash flow margin,-0.048507
+2018,Stock pay counted,Operating margin,-0.094074
+2018,Stock pay ignored,Free cash flow margin,0.100156
+2018,Stock pay ignored,Operating margin,0.054589
+2019,Stock pay counted,Free cash flow margin,-0.048346
+2019,Stock pay counted,Operating margin,-0.069631
+2019,Stock pay ignored,Free cash flow margin,0.096504
+2019,Stock pay ignored,Operating margin,0.075220
+2020,Stock pay counted,Free cash flow margin,-0.103562
+2020,Stock pay counted,Operating margin,-0.057561
+2020,Stock pay ignored,Free cash flow margin,0.034019
+2020,Stock pay ignored,Operating margin,0.080020
+2021,Stock pay counted,Free cash flow margin,0.007767
+2021,Stock pay counted,Operating margin,-0.042132
+2021,Stock pay ignored,Free cash flow margin,0.135980
+2021,Stock pay ignored,Operating margin,0.086081
+2022,Stock pay counted,Free cash flow margin,-0.048785
+2022,Stock pay counted,Operating margin,-0.059425
+2022,Stock pay ignored,Free cash flow margin,0.110576
+2022,Stock pay ignored,Operating margin,0.099937
+2023,Stock pay counted,Free cash flow margin,-0.083581
+2023,Stock pay counted,Operating margin,-0.092584
+2023,Stock pay ignored,Free cash flow margin,0.115601
+2023,Stock pay ignored,Operating margin,0.106598
+2024,Stock pay counted,Free cash flow margin,-0.012843
+2024,Stock pay counted,Operating margin,-0.025728
+2024,Stock pay ignored,Free cash flow margin,0.179264
+2024,Stock pay ignored,Operating margin,0.166379
+2025,Stock pay counted,Free cash flow margin,0.015577
+2025,Stock pay counted,Operating margin,0.002357
+2025,Stock pay ignored,Free cash flow margin,0.184248
+2025,Stock pay ignored,Operating margin,0.171027
