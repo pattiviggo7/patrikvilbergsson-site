@@ -180,3 +180,38 @@ code { font-family: var(--font-data); font-size: 0.9em; }
 
 /* Long reference URLs wrap instead of widening the page on phones */
 .refs li { overflow-wrap: anywhere; }
+
+/* Compound interest calculator */
+.ci { display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 32px; align-items: start; }
+.ci-form { display: grid; gap: 14px; }
+.ci-form label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--ink-soft); }
+.ci-form input { font: 500 1rem var(--font-data); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; width: 100%; }
+.ci-form input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.ci-scenarios { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.9rem; color: var(--ink-soft); }
+.ci-scenarios .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ci-headline { font-family: var(--font-display); font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.25; margin: 18px 0 6px; }
+.ci-sub { color: var(--ink-soft); margin: 0 0 16px; }
+.ci-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 0 0 18px; }
+.ci-kpis div { background: var(--panel); border-radius: 8px; padding: 10px 12px; }
+.ci-kpis dt { font-size: 0.75rem; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em; }
+.ci-kpis dd { margin: 2px 0 0; font: 500 1.05rem var(--font-data); font-variant-numeric: tabular-nums; }
+.ci-chart svg { display: block; width: 100%; height: auto; }
+.ci-grid { stroke: var(--rule); stroke-width: 1; }
+.ci-tick { fill: var(--ink-soft); font: 11px var(--font-data); }
+.ci-paid { fill: var(--blue); opacity: 0.85; }
+.ci-growth { fill: var(--gold); opacity: 0.75; }
+.ci-real { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 5 4; }
+.ci-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 0.85rem; color: var(--ink-soft); margin-top: 6px; }
+.ci-sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 2px; }
+.ci-sw.paid { background: var(--blue); }
+.ci-sw.growth { background: var(--gold); }
+.ci-sw.real { height: 0; border-top: 2px dashed var(--ink); }
+.ci-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.ci-table { margin-top: 28px; }
+.ci-table summary { cursor: pointer; font-weight: 600; }
+
+.ci-table .bad { color: #b5524a; }
+@media (max-width: 760px) {
+  .ci { grid-template-columns: 1fr; gap: 24px; }
+  .ci-form { grid-template-columns: 1fr 1fr; align-items: end; }
+}
