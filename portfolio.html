@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio Analyzer | Patrik Vilbergsson</title>
+<meta name="description" content="Build a portfolio from 22 public asset class and sector return series since 1990, or upload your own prices, and see return, volatility, Sharpe ratio, beta, drawdowns, correlations and where the risk comes from.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="tools.html" aria-current="page">Tools</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow"><a href="tools.html">Tools</a> · Interactive analyzer · Plain JavaScript on public data</p>
+      <h1>Portfolio Analyzer</h1>
+      <p class="lede">A 60/40 portfolio puts 40% of its money in Treasury bonds, yet the bonds carry only 6% of its risk: 94% comes from the stocks. Since 1990 it earned 8.9% a year against 11.1% for US stocks, with less than two thirds of the volatility and a worst fall of 28% instead of 50%. Build your own mix from 22 public return series, or upload your own prices.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="pa">
+        <div class="pa-in">
+          <div class="ci-scenarios" role="group" aria-label="Example portfolios">
+            <span>Examples:</span>
+            <button type="button" class="btn" data-preset="sixty">60/40</button>
+            <button type="button" class="btn" data-preset="global">Global stocks</button>
+            <button type="button" class="btn" data-preset="three">Three fund</button>
+            <button type="button" class="btn" data-preset="tech">Tech heavy</button>
+            <button type="button" class="btn" data-preset="defensive">Defensive</button>
+          </div>
+          <h2 class="pa-h3">Holdings</h2>
+          <div id="pa-rows" class="pa-rows"></div>
+          <div class="pa-under">
+            <button type="button" class="btn" id="pa-add">+ Add holding</button>
+            <span id="pa-total" class="pa-total" aria-live="polite"></span>
+          </div>
+          <div class="pa-opts ci-form">
+            <label>From<select id="pa-start"></select></label>
+            <label>To<select id="pa-end"></select></label>
+            <label>Rebalancing<select id="pa-rebal">
+              <option value="m">Every month</option>
+              <option value="y">Once a year</option>
+              <option value="n">Never (buy and hold)</option>
+            </select></label>
+          </div>
+          <details class="pa-upload">
+            <summary>Use your own holdings (CSV)</summary>
+            <p>One date column, then one column per holding with its price (or monthly return in %). Daily, weekly or monthly rows all work: the last price in each month is used. The file is read in your browser and never uploaded. <a href="#" id="pa-template">Download a template</a>.</p>
+            <div class="pa-uprow ci-form">
+              <label>The file contains<select id="pa-kind"><option value="prices">Prices (adjusted close)</option><option value="returns">Monthly returns in %</option></select></label>
+              <label>File<input type="file" id="pa-file" accept=".csv,.txt,text/csv"></label>
+            </div>
+            <p id="pa-upload-msg" class="pa-msg" aria-live="polite"></p>
+            <button type="button" class="btn" id="pa-clear">Remove uploaded data</button>
+          </details>
+        </div>
+
+        <div class="pa-out">
+          <p id="pa-error" class="pa-msg warn" aria-live="polite"></p>
+          <div id="pa-results">
+            <p id="pa-headline" class="ci-headline" aria-live="polite"></p>
+            <p id="pa-sub" class="ci-sub"></p>
+            <dl id="pa-kpis" class="ci-kpis pa-kpis"></dl>
+          </div>
+        </div>
+      </div>
+
+      <div id="pa-more">
+        <h2 class="be-h2">Growth of $10,000</h2>
+        <div id="pa-growth" class="pa-chart"></div>
+        <div class="ci-legend"><span class="ci-sw pa-sw-port"></span>Your portfolio <span class="ci-sw pa-sw-mkt"></span>US stock market <span class="pa-scale">Log scale: equal steps are equal percentage changes.</span></div>
+
+        <h2 class="be-h2">How far it fell from each high</h2>
+        <div id="pa-dd" class="pa-chart"></div>
+        <div class="ci-legend"><span class="ci-sw pa-sw-dd"></span>Your portfolio <span class="ci-sw pa-sw-mkt"></span>US stock market</div>
+        <p id="pa-ddnote" class="be-test"></p>
+
+        <h2 class="be-h2" id="pa-risk-title">Where the risk comes from</h2>
+        <p class="ci-sub">Each holding's share of the money against its share of the portfolio's variance (weight times its covariance with the portfolio). A holding whose risk bar is longer than its money bar adds more risk than its size suggests.</p>
+        <div class="ci-legend" style="margin:0 0 10px"><span class="ci-sw pa-sw-w"></span>Share of money <span class="ci-sw pa-sw-r"></span>Share of risk</div>
+        <div id="pa-risk" class="pa-risk"></div>
+
+        <h2 class="be-h2" id="pa-corr-title">How the holdings move together</h2>
+        <p class="ci-sub">Correlation of monthly returns: 1 means they always move together, 0 means unrelated, below 0 means they tend to move in opposite directions.</p>
+        <div id="pa-corr" class="table-wrap pa-corr"></div>
+
+        <details class="ci-table" open>
+          <summary>All statistics</summary>
+          <div class="table-wrap">
+            <table class="pa-table">
+              <thead><tr><th>Measure</th><th class="num">Portfolio</th><th class="num">US market</th></tr></thead>
+              <tbody id="pa-stats"></tbody>
+            </table>
+          </div>
+        </details>
+        <details class="ci-table">
+          <summary>Calendar year returns</summary>
+          <div class="table-wrap">
+            <table class="pa-table">
+              <thead><tr><th class="num">Year</th><th class="num">Portfolio</th><th class="num">US market</th><th class="num">Difference (points)</th></tr></thead>
+              <tbody id="pa-years"></tbody>
+            </table>
+          </div>
+        </details>
+        <div class="ci-actions">
+          <button type="button" class="btn" id="pa-link">Copy link to this portfolio</button>
+          <button type="button" class="btn" id="pa-csv">Download monthly returns (CSV)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Data</div>
+        <div class="body"><ul>
+          <li><strong>Public data.</strong> Monthly total returns (dividends included, in US dollars) from July 1990 to September 2026, 435 months. Stocks, sectors and regions come from the Kenneth R. French Data Library (French, n.d.): the whole US market, the largest and smallest 30% of US companies, value and growth (the cheapest and most expensive 30% on book to market), nine of the 12 industry portfolios, and the developed ex US, Europe, Japan, Asia Pacific ex Japan and emerging market portfolios. Cash is the one month Treasury bill rate from the same library.</li>
+          <li><strong>Bonds.</strong> FRED publishes Treasury yields, not returns (Board of Governors of the Federal Reserve System, 2026a, 2026b), so I rebuilt monthly returns for 10 year and 2 year Treasuries: buy a new par bond each month at the current yield, hold it a month, and sell it at the next month's yield. Swinkels (2019) shows this tracks published bond index returns closely.</li>
+          <li><strong>Limits.</strong> These are index portfolios, with no fees, taxes or trading costs. The industry and size portfolios are value weighted groups of stocks, not specific funds. FRED yields are monthly averages, which smooths bond returns a little.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body"><ol>
+          <li><strong>Return</strong> is the compound annual growth rate. <strong>Volatility (sigma)</strong> is the standard deviation of monthly returns times the square root of 12.</li>
+          <li><strong>Sharpe ratio</strong> is the average monthly return above Treasury bills, divided by the standard deviation of that excess return, annualised (Sharpe, 1994). <strong>Beta</strong> is the covariance of the portfolio with the US market divided by the market's variance.</li>
+          <li><strong>Maximum drawdown</strong> is the largest fall from a previous high in month end values. Calendar years count only when all 12 months are in the chosen period.</li>
+          <li><strong>Risk contribution.</strong> Each holding's share of portfolio variance is its weight times its covariance with the portfolio, divided by the portfolio's variance; the shares add up to 100% (Maillard et al., 2010).</li>
+          <li><strong>Reconciliation.</strong> <code>projects/portfolio-analyzer/checks.py</code> recomputes every statistic with pandas for each example portfolio, two periods and all three rebalancing rules, and compares it with this page's code: 932 checks, all tie. It also recomputes the bond returns with Swinkels' duration and convexity formula; the two methods differ by 0.01 percentage points a month on average.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Reconciled totals</div>
+        <div class="body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>60/40, Jul 1990 to Sep 2026, monthly rebalancing</th><th class="num">Page</th><th class="num">Python</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>$10,000 grew to</td><td class="num">$221,571</td><td class="num">$221,571</td><td class="ok">Ties</td></tr>
+                <tr><td>Return a year</td><td class="num">8.9%</td><td class="num">8.9%</td><td class="ok">Ties</td></tr>
+                <tr><td>Volatility</td><td class="num">9.3%</td><td class="num">9.3%</td><td class="ok">Ties</td></tr>
+                <tr><td>Sharpe ratio (US market 0.60)</td><td class="num">0.68</td><td class="num">0.68</td><td class="ok">Ties</td></tr>
+                <tr><td>Maximum drawdown (US market 50.3%)</td><td class="num">28.4%</td><td class="num">28.4%</td><td class="ok">Ties</td></tr>
+                <tr><td>Bonds' share of risk</td><td class="num">6%</td><td class="num">6%</td><td class="ok">Ties</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What it leaves out</div>
+        <div class="body"><ul>
+          <li>The future. Statistics from 1990 to 2026 describe one history, including a long bond bull market as yields fell from 8% to near zero; they are not forecasts.</li>
+          <li>Fees, taxes, trading costs and currency hedging.</li>
+          <li>Risk that monthly data hides: falls inside a month, and assets that are hard to sell in a crisis.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Tools</div>
+        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python (pandas, checks)</span><span class="chip">Public data</span></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">References</div>
+        <div class="body"><ul class="refs">
+          <li>Board of Governors of the Federal Reserve System. (2026a). <em>Market yield on U.S. Treasury securities at 2-year constant maturity, quoted on an investment basis</em> [Data set, GS2]. Federal Reserve Bank of St. Louis, FRED. Retrieved November 4, 2026, from https://fred.stlouisfed.org/series/GS2</li>
+          <li>Board of Governors of the Federal Reserve System. (2026b). <em>Market yield on U.S. Treasury securities at 10-year constant maturity, quoted on an investment basis</em> [Data set, GS10]. Federal Reserve Bank of St. Louis, FRED. Retrieved November 4, 2026, from https://fred.stlouisfed.org/series/GS10</li>
+          <li>French, K. R. (n.d.). <em>Data library</em> [Data set]. Tuck School of Business at Dartmouth. Retrieved November 4, 2026, from https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html</li>
+          <li>Maillard, S., Roncalli, T., &amp; Teïletche, J. (2010). The properties of equally weighted risk contribution portfolios. <em>The Journal of Portfolio Management, 36</em>(4), 60–70. https://doi.org/10.3905/jpm.2010.36.4.060</li>
+          <li>Sharpe, W. F. (1994). The Sharpe ratio. <em>The Journal of Portfolio Management, 21</em>(1), 49–58. https://doi.org/10.3905/jpm.1994.409501</li>
+          <li>Swinkels, L. (2019). Treasury bond return data starting in 1962. <em>Data, 4</em>(3), Article 91. https://doi.org/10.3390/data4030091</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>Illustrations only, not financial advice. Past returns do not predict future returns.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="projects/portfolio-analyzer/data.js"></script>
+<script src="projects/portfolio-analyzer/analyzer.js"></script>
+</body>
+</html>
