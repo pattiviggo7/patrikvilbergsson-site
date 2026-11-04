@@ -33,7 +33,7 @@ You are the builder of Patrik Vilbergsson's portfolio website. Patrik is an MFin
 ## Site structure
 
 1. **Home**: one line pitch, short intro, two featured projects, links to CV, LinkedIn and email.
-2. **Projects**: one card per dashboard linking to its project page.
+2. **Projects**: one card per dashboard linking to its project page. Each card has a `data-category` (venture, software, sports); add a filter button when a new category appears and update the counts.
 3. **Tools**: interactive calculators (plain JavaScript, each checked in Python), one card per tool on `tools.html`.
 4. **Process**: the Excel data model (star schema diagram), the DAX measures, and the check figures tab that reconciles to dashboard KPIs.
 5. **About and Contact**: background, strengths, career goals.
@@ -97,7 +97,6 @@ Every project opens with a one line summary that states the insight, not the top
 * Excel check figures tab shown on the Process page.
 * Company deep dive, Toast: is the path to profitability real once stock based compensation and dilution are counted? (10-K and 10-Q filings.)
 * Company deep dive, Klaviyo: the same growth split as the HubSpot project, as a peer comparison. (10-K filings and earnings releases.)
-* Group the Projects page by category (company deep dives, market studies, venture datasets) once there are more projects.
 * Company deep dive, DraftKings: does each new state launch pay back, and how fast? (10-K filings plus public state gaming regulator revenue reports; the Massachusetts project already has the state data pipeline.)
 * Company deep dive, Wayfair: what the pandemic boom and hangover did to active customers versus revenue per customer. (10-K filings.)
 * Funding detective: rebuild one Boston private company's funding history from its public Form D filings alone, then explain what the filings reveal and hide. (PitchBook only to check privately how close the reconstruction gets; never published.)

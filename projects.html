@@ -29,14 +29,20 @@
     <div class="wrap stack">
       <p class="eyebrow">Projects</p>
       <h1>Dashboards built around a business question</h1>
-      <p class="lede">The first two projects use the same fictional Boston tech and fintech dataset: 60 companies, 28 lead investors and 197 deals from 2010 to 2026. The third uses a larger fictional dataset of 1,235 companies, modelled in SQL. The fourth uses real public data: every SEC Form D filing by a Massachusetts company since 2019. The fifth is a single company deep dive on HubSpot's own SEC filings, and the sixth uses the Massachusetts Gaming Commission's monthly reports on every sports betting operator. Each one asks a different question and uses a different tool.</p>
+      <p class="lede">Six dashboards, each built around a business question and a different tool or technique. Three use fictional venture datasets shaped like real deal data; three use public data from the SEC and the Massachusetts Gaming Commission. Filter them by industry below.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
+      <div class="filter-bar" role="group" aria-label="Filter projects by category" data-filter-bar hidden>
+        <button type="button" class="btn" data-filter="all" aria-pressed="true">All <span>6</span></button>
+        <button type="button" class="btn" data-filter="venture" aria-pressed="false">Venture and private capital <span>4</span></button>
+        <button type="button" class="btn" data-filter="software" aria-pressed="false">Software companies <span>1</span></button>
+        <button type="button" class="btn" data-filter="sports" aria-pressed="false">Sports and betting <span>1</span></button>
+      </div>
       <div class="cards" style="margin-top:0">
-        <article class="card">
+        <article class="card" data-category="venture">
           <span class="tool tableau">Tableau · Live dashboard</span>
           <h3>Follow the Money</h3>
           <p><strong>Question.</strong> When did capital peak, which sectors attract it, and which investors write the cheques that matter?</p>
@@ -45,7 +51,7 @@
           <div class="meta"><span class="chip">Tableau Public</span><span class="chip">Python</span><span class="chip">Excel</span></div>
           <a class="more" href="follow-the-money.html">Open the project →</a>
         </article>
-        <article class="card">
+        <article class="card" data-category="venture">
           <span class="tool pbi">Power BI · Live dashboard</span>
           <h3>From First Cheque to Exit</h3>
           <p><strong>Question.</strong> What actually predicts a successful exit: the sector, the founding year, or the lead investor?</p>
@@ -54,7 +60,7 @@
           <div class="meta"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span></div>
           <a class="more" href="first-cheque-to-exit.html">Open the project →</a>
         </article>
-        <article class="card">
+        <article class="card" data-category="venture">
           <span class="tool tableau">SQL and Tableau · Live dashboard</span>
           <h3>Is It Harder to Raise the Next Round?</h3>
           <p><strong>Question.</strong> What share of venture backed companies raise their next round within two years, and has that changed since the 2021 boom?</p>
@@ -63,7 +69,7 @@
           <div class="meta"><span class="chip">SQL</span><span class="chip">Tableau Public</span><span class="chip">Python</span></div>
           <a class="more" href="next-round.html">Open the project →</a>
         </article>
-        <article class="card">
+        <article class="card" data-category="venture">
           <span class="tool pbi">Power BI · Public SEC data · Live dashboard</span>
           <h3>Massachusetts Private Capital in Form D Filings</h3>
           <p><strong>Question.</strong> How much private capital do Massachusetts life sciences, technology and energy companies really raise, and is the post 2021 slowdown over?</p>
@@ -72,7 +78,7 @@
           <div class="meta"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Python</span><span class="chip">SEC data</span></div>
           <a class="more" href="ma-form-d.html">Open the project →</a>
         </article>
-        <article class="card">
+        <article class="card" data-category="software">
           <span class="tool tableau">Tableau · Company deep dive · Public SEC data</span>
           <h3>HubSpot: Growing on New Customers, Breaking Even on Stock Pay</h3>
           <p><strong>Question.</strong> Is HubSpot's growth still coming from customers spending more, and is its free cash flow real once stock based pay is counted?</p>
@@ -81,7 +87,7 @@
           <div class="meta"><span class="chip">Tableau Public</span><span class="chip">Excel</span><span class="chip">Python</span><span class="chip">SEC data</span></div>
           <a class="more" href="hubspot.html">Open the project →</a>
         </article>
-        <article class="card">
+        <article class="card" data-category="sports">
           <span class="tool tableau">Tableau · Public state regulator data</span>
           <h3>DraftKings at Home: Who Is Winning Massachusetts Sports Betting?</h3>
           <p><strong>Question.</strong> Is DraftKings holding its home state, who is Fanatics taking share from, and is the market still growing?</p>
