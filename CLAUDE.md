@@ -34,8 +34,9 @@ You are the builder of Patrik Vilbergsson's portfolio website. Patrik is an MFin
 
 1. **Home**: one line pitch, short intro, two featured projects, links to CV, LinkedIn and email.
 2. **Projects**: one card per dashboard linking to its project page.
-3. **Process**: the Excel data model (star schema diagram), the DAX measures, and the check figures tab that reconciles to dashboard KPIs.
-4. **About and Contact**: background, strengths, career goals.
+3. **Tools**: interactive calculators (plain JavaScript, each checked in Python), one card per tool on `tools.html`.
+4. **Process**: the Excel data model (star schema diagram), the DAX measures, and the check figures tab that reconciles to dashboard KPIs.
+5. **About and Contact**: background, strengths, career goals.
 
 ## Project page template (every project, in this order)
 
