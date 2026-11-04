@@ -1,0 +1,8 @@
+operator,printed,used,reason
+Fanatics,July 2027,July 2026,year misprinted; row sits between June and August 2026
+FanDuel,July 2027,July 2026,year misprinted; row sits between June and August 2026
+theScore Bet,July 2027,July 2026,year misprinted; row sits between June and August 2026
+Caesars,May 2023,May 2024,year misprinted; row sits between April and June 2024
+theScore Bet,Fabruary 2026,February 2026,"month misspelt, so the parser missed the row; values copied from the report"
+MGM Springfield,April 2025,April 2025,"win printed as '-', so the parser missed the row; added with zero win and tax"
+Plainridge Park Casino,Augustus 2025,August 2025,month misspelt; read correctly by the parser

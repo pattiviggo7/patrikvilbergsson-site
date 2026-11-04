@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DraftKings at Home: Massachusetts Sports Betting | Patrik Vilbergsson</title>
+<meta name="description" content="Tableau project on public state regulator data: market share of every Massachusetts sports betting operator, March 2023 to September 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow">Project 6 · Market study · Tableau on public state regulator data</p>
+      <h1>DraftKings at Home: Who Is Winning Massachusetts Sports Betting?</h1>
+      <p class="lede">Online betting in Massachusetts has almost stopped growing (handle up 2.2% in the first nine months of 2026, after 16.4% a year earlier), so Fanatics' rise to 10% of the market is coming out of rivals: mostly FanDuel, while Boston based DraftKings still takes half of every dollar bet.</p>
+      <div class="meta"><span class="chip">7 online operators</span><span class="chip">43 months</span><span class="chip">$26.3B bet online</span><span class="chip">Tableau Public</span><span class="chip">Public data (state regulator)</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Business question</div>
+        <div class="body"><p>DraftKings is headquartered in Boston, and Massachusetts is its home market. Fanatics, a newer entrant, has been spending to win customers. An investor in DraftKings, or a strategy team at a rival, would ask: is DraftKings' share in its home state holding, who is Fanatics actually taking customers from, and is there still market growth to share? If the market is no longer growing, every point of share is a point someone else loses.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Data</div>
+        <div class="body"><ul>
+          <li><strong>Public data.</strong> The Massachusetts Gaming Commission publishes a monthly Sports Wagering Revenue Report for every licensee (Massachusetts Gaming Commission [MGC], 2026). I used the reports updated on 20 October 2026, covering January 2023 to September 2026.</li>
+          <li><strong>Size.</strong> 418 operator months: seven online sportsbooks (DraftKings, FanDuel, BetMGM, Fanatics, Caesars, theScore Bet and Bally's) and three casino sportsbooks (Encore Boston Harbor, MGM Springfield, Plainridge Park). For each month: handle (money bet), win (revenue kept after paying out winners), taxable revenue and tax paid.</li>
+          <li><strong>Scope.</strong> The analysis covers online betting. Casino sportsbooks are 1.8% of all handle, so they are counted in the state tax total only.</li>
+          <li><strong>Limits.</strong> The reports give handle and win, not customers, promotions or marketing spend, so this shows who is winning share, not what it cost them. Operators can restate earlier months, and the reports carry the latest figures.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body"><ol>
+          <li><strong>Extraction.</strong> The reports are PDFs. I extracted the text of all ten with pdf.js and parsed every month into one table, keeping the figures exactly as printed.</li>
+          <li><strong>Cleaning, in the open.</strong> The reports contain typos that would silently break a time series: three operators label July 2026 as "July 2027", Caesars prints May 2024 as "May 2023", theScore Bet prints "Fabruary 2026", and one MGM Springfield month shows its win as "-". Each fix is listed in <code>data/corrections.csv</code> with its reason.</li>
+          <li><strong>Reconciliation to the source.</strong> After the fixes, every operator's months add up to the TOTAL line printed in its own report, to the cent, for handle, win, taxable revenue and tax. That proves no month is missing or counted twice.</li>
+          <li><strong>Like for like.</strong> Data ends in September 2026 and betting is seasonal (football), so 2026 is compared with January to September of earlier years, never with full years.</li>
+          <li><strong>Checks.</strong> <code>checks.py</code> rebuilds every figure from the raw file with its own code (277 checks, all tie) and tests each finding against other cut offs.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Key findings</div>
+        <div class="body"><ol class="findings">
+          <li><strong>DraftKings has held half of the market since launch.</strong> Its share of online handle stayed between 48.6% and 56.2% in every quarter from March 2023 to September 2026, and was 50.1% in January to September 2026. On revenue the picture is the same: 51% of online win in 2026.</li>
+          <li><strong>Fanatics is growing at FanDuel's expense, not DraftKings'.</strong> From January to September 2024 to the same months of 2026, Fanatics went from 4.0% to 10.0% of handle (+6.0 points). FanDuel lost 4.0 points, theScore Bet 2.1 and DraftKings only 1.3. The pattern is the same measured from 2023.</li>
+          <li><strong>The market has almost stopped growing.</strong> Online handle rose 16.4% in January to September 2025 and only 2.2% in the same months of 2026. Revenue still grew 6.2%, because operators kept more of each dollar bet. The market is highly concentrated (an HHI of 3,327 on 2026 handle, far above the 1,800 level the U.S. antitrust agencies treat as highly concentrated; U.S. Department of Justice &amp; Federal Trade Commission, 2023), so share gains now come straight out of a rival.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Robustness</div>
+        <div class="body"><ul>
+          <li><strong>Is the slowdown a quirk of the cut off?</strong> No. January to June 2026 grew 0.5% and January to August 3.0% against the same months of 2025.</li>
+          <li><strong>Is DraftKings' share an artefact of measuring handle?</strong> No. Its share of revenue (win) was 49% to 53% in every year, close to its share of handle.</li>
+          <li><strong>Small operators.</strong> Bally's launched in July 2024 and has under 1% of the market, so it is shown but no conclusion is drawn from it. Fanatics launched on 25 May 2023, so its 2023 figures are a part year.</li>
+          <li><strong>Hold is noisy.</strong> One month's hold swings with game results (DraftKings ranged from 6.3% to 14.0%), so hold is compared over nine months, not month by month.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Reconciled totals</div>
+        <div class="body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Check</th><th class="num">Model</th><th class="num">Python</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>DraftKings handle since launch ($M, matches report TOTAL)</td><td class="num">13,422.9</td><td class="num">13,422.9</td><td class="ok">Ties</td></tr>
+                <tr><td>FanDuel handle since launch ($M, matches report TOTAL)</td><td class="num">7,237.0</td><td class="num">7,237.0</td><td class="ok">Ties</td></tr>
+                <tr><td>Online handle, Jan to Sep 2026 ($B)</td><td class="num">5.92</td><td class="num">5.92</td><td class="ok">Ties</td></tr>
+                <tr><td>Online revenue (win), Jan to Sep 2026 ($M)</td><td class="num">623.2</td><td class="num">623.2</td><td class="ok">Ties</td></tr>
+                <tr><td>DraftKings share of handle, Jan to Sep 2026</td><td class="num">50.1%</td><td class="num">50.1%</td><td class="ok">Ties</td></tr>
+                <tr><td>Fanatics share of handle, Jan to Sep 2026</td><td class="num">10.0%</td><td class="num">10.0%</td><td class="ok">Ties</td></tr>
+                <tr><td>State tax since launch, all operators ($M)</td><td class="num">512.8</td><td class="num">512.8</td><td class="ok">Ties</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Tools</div>
+        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">Tableau Public</span><span class="chip">Python (pandas)</span><span class="chip">PDF extraction</span><span class="chip">Market share and HHI</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Live dashboard</p>
+      <h2 style="margin:.5rem 0 1.25rem">Explore it yourself</h2>
+      <div class="embed tableau embed-placeholder">
+        <p>The Tableau Public dashboard appears here once it is published.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">So what</div>
+        <div class="body"><p>For a DraftKings investor, the home market looks like a defended position: half the market, stable for three and a half years, and the best hold rate after FanDuel. The risk is elsewhere. With growth near zero, the state's betting market is now a share game, and Fanatics has shown it can take 6 points in two years. If its next gains come from DraftKings rather than FanDuel, that would be the signal to watch.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What I would do next</div>
+        <div class="body"><ul>
+          <li>Add other states that publish operator level reports (New Jersey, Pennsylvania) to see whether the Massachusetts pattern is local or national.</li>
+          <li>Bring in DraftKings' and Fanatics' promotional spending from their filings to estimate what each share point cost.</li>
+          <li>Rebuild the extraction as a monthly scheduled job, so the dashboard updates when the Commission posts a new report.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">References</div>
+        <div class="body"><ul class="refs">
+          <li>Massachusetts Gaming Commission. (2026). <em>Revenue: Sports wagering revenue reports</em> [Data set]. Retrieved November 3, 2026, from https://massgaming.com/regulations/revenue/</li>
+          <li>U.S. Department of Justice &amp; Federal Trade Commission. (2023). <em>Merger guidelines</em>. https://www.justice.gov/atr/2023-merger-guidelines</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>Data on this page: public Massachusetts Gaming Commission reports. Other projects use fictional sample data.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

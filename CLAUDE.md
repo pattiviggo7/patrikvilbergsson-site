@@ -86,6 +86,7 @@ Every project opens with a one line summary that states the insight, not the top
 * **Is It Harder to Raise the Next Round? Venture Graduation Rates in SQL** (SQL and Tableau Public, `projects/next-round/`, fictional 1,235 company dataset)
 * **Massachusetts Private Capital in SEC Form D Filings, 2019 to 2026** (Power BI, `projects/ma-form-d/`, public SEC data)
 * **HubSpot: Growing on New Customers, Breaking Even on Stock Pay** (Tableau Public, `projects/hubspot/`, company deep dive on public SEC filings)
+* **DraftKings at Home: Who Is Winning Massachusetts Sports Betting?** (Tableau Public, `projects/ma-sports-betting/`, public Massachusetts Gaming Commission reports)
 
 ## Idea backlog
 
@@ -96,6 +97,6 @@ Every project opens with a one line summary that states the insight, not the top
 * Company deep dive, Toast: is the path to profitability real once stock based compensation and dilution are counted? (10-K and 10-Q filings.)
 * Company deep dive, Klaviyo: the same growth split as the HubSpot project, as a peer comparison. (10-K filings and earnings releases.)
 * Group the Projects page by category (company deep dives, market studies, venture datasets) once there are more projects.
-* Company deep dive, DraftKings: does each new state launch pay back, and how fast? (10-K filings plus public state gaming regulator revenue reports.)
+* Company deep dive, DraftKings: does each new state launch pay back, and how fast? (10-K filings plus public state gaming regulator revenue reports; the Massachusetts project already has the state data pipeline.)
 * Company deep dive, Wayfair: what the pandemic boom and hangover did to active customers versus revenue per customer. (10-K filings.)
 * Funding detective: rebuild one Boston private company's funding history from its public Form D filings alone, then explain what the filings reveal and hide. (PitchBook only to check privately how close the reconstruction gets; never published.)
