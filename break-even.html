@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Break Even and Leverage Calculator | Patrik Vilbergsson</title>
+<meta name="description" content="Interactive break even and leverage calculator: break even point, margin of safety, and degrees of operating, financial and total leverage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="tools.html" aria-current="page">Tools</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow"><a href="tools.html">Tools</a> · Interactive calculator · Plain JavaScript</p>
+      <h1>Break Even and Leverage Calculator</h1>
+      <p class="lede">A café selling 70,000 coffees a year could lose 29% of its sales before it stops making money, and a 10% change in sales moves its operating profit by 35%. At 55,000 coffees, with only 9% to spare, the same 10% moves profit by 110%. The closer a business runs to break even, the more its profit swings. Try your own numbers.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="ci">
+        <form id="be-form" class="ci-form" novalidate>
+          <label>Price per unit ($)<input id="be-price" type="number" inputmode="decimal" min="0" step="0.5"></label>
+          <label>Variable cost per unit ($)<input id="be-variable" type="number" inputmode="decimal" min="0" step="0.5"></label>
+          <label>Fixed costs per year ($)<input id="be-fixed" type="number" inputmode="decimal" min="0" step="5000"></label>
+          <label>Expected units sold<input id="be-units" type="number" inputmode="numeric" min="0" step="1000"></label>
+          <label>Interest per year ($)<input id="be-interest" type="number" inputmode="decimal" min="0" step="5000"></label>
+          <label>Target operating profit ($)<input id="be-target" type="number" inputmode="decimal" min="0" step="5000"></label>
+          <label>Test a change in sales (%)<input id="be-change" type="number" inputmode="decimal" step="1"></label>
+        </form>
+
+        <div class="ci-out">
+          <div class="ci-scenarios" role="group" aria-label="Example businesses">
+            <span>Examples:</span>
+            <button type="button" class="btn" data-scenario="cafe">Café</button>
+            <button type="button" class="btn" data-scenario="edge">Café near break even</button>
+            <button type="button" class="btn" data-scenario="software">Software company</button>
+            <button type="button" class="btn" data-scenario="factory">Manufacturer</button>
+          </div>
+          <p id="be-headline" class="ci-headline" aria-live="polite"></p>
+          <p id="be-sub" class="ci-sub"></p>
+          <dl class="ci-kpis">
+            <div><dt>Break even</dt><dd id="be-k-be"></dd></div>
+            <div><dt>Margin of safety</dt><dd id="be-k-mos"></dd></div>
+            <div><dt>Operating income</dt><dd id="be-k-ebit"></dd></div>
+            <div><dt>Operating leverage</dt><dd id="be-k-dol"></dd></div>
+            <div><dt>Financial leverage</dt><dd id="be-k-dfl"></dd></div>
+            <div><dt>Total leverage</dt><dd id="be-k-dtl"></dd></div>
+          </dl>
+          <div id="be-cvp" class="ci-chart"></div>
+          <div class="ci-legend"><span class="ci-sw be-sw-rev"></span>Revenue <span class="ci-sw be-sw-cost"></span>Total cost <span class="ci-sw be-sw-fixed"></span>Fixed costs <span class="ci-sw be-sw-profit"></span>Profit <span class="ci-sw be-sw-loss"></span>Loss</div>
+          <p class="be-test" id="be-test"></p>
+          <div class="ci-actions">
+            <button type="button" class="btn" id="be-link">Copy link to this scenario</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="be-h2">Operating leverage falls as sales rise above break even</h2>
+      <div id="be-dol" class="ci-chart"></div>
+
+      <details class="ci-table" open>
+        <summary>The workings</summary>
+        <div class="table-wrap">
+          <table><tbody id="be-rows"></tbody></table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body"><ol>
+          <li><strong>Contribution margin.</strong> Price minus variable cost per unit is what each sale contributes to fixed costs and profit. Break even units are fixed costs divided by that margin; margin of safety is how far expected sales sit above break even sales (Garrison et al., 2021).</li>
+          <li><strong>Operating leverage</strong> (DOL) is contribution margin divided by operating income: the percentage change in operating profit for a 1% change in sales. With no interest it equals one divided by the margin of safety, which is why it explodes near break even (Garrison et al., 2021).</li>
+          <li><strong>Financial leverage</strong> (DFL) is operating income divided by profit before tax, the effect of fixed interest. <strong>Total leverage</strong> (DTL) is the two multiplied together (Clayman et al., 2012).</li>
+          <li><strong>Reconciliation.</strong> The page tests its own leverage numbers: it predicts the change in profit for the sales change you enter, then recomputes the income statement at the new volume and shows whether the two tie. <code>projects/break-even/checks.py</code> recomputes the four examples in Python, without sharing code with the page.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What it leaves out</div>
+        <div class="body"><ul>
+          <li>One product, or a constant sales mix. Several products with different margins need a weighted contribution margin.</li>
+          <li>Costs that are really fixed only within a range: a café selling twice as much would need more staff and space.</li>
+          <li>Taxes. Profit before tax is used, so the financial leverage figure is not affected; preferred dividends are left out.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Tools</div>
+        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python (checks)</span></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">References</div>
+        <div class="body"><ul class="refs">
+          <li>Clayman, M. R., Fridson, M. S., &amp; Troughton, G. H. (2012). <em>Corporate finance: A practical approach</em> (2nd ed.). Wiley.</li>
+          <li>Garrison, R. H., Noreen, E. W., &amp; Brewer, P. C. (2021). <em>Managerial accounting</em> (17th ed.). McGraw Hill.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>Illustrations only, not financial advice. Example inputs are hypothetical.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="projects/break-even/calculator.js"></script>
+</body>
+</html>
