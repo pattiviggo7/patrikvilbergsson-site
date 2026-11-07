@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mockup A, Ledger | Patrik Vilbergsson</title>
+<style>
+@font-face { font-family: "Plex Sans"; src: url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url(../fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url(../fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+:root {
+  --bg: #0b0f14; --band: #10161d; --line: #1f2a35; --text: #e6ebf0; --muted: #8d9aa8; --accent: #e8a33d;
+  --sans: "Plex Sans", "Helvetica Neue", Arial, sans-serif; --mono: "Plex Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { --bg: #fbfaf7; --band: #f1efe9; --line: #dcd8cf; --text: #15191e; --muted: #5b6470; --accent: #a8640a; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.6 var(--sans); }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+header { border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; align-items: center; gap: 24px; min-height: 60px; flex-wrap: wrap; }
+.brand { font-weight: 600; text-decoration: none; margin-right: auto; }
+nav { display: flex; gap: 20px; font-size: .95rem; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a[aria-current] { color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+.theme { background: none; border: 1px solid var(--line); color: var(--muted); font: 500 .8rem var(--mono); padding: 4px 8px; border-radius: 4px; cursor: pointer; }
+
+/* Intro: statement left, facts right */
+.intro { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 56px; padding: 56px 0 48px; align-items: end; }
+.intro h1 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 500; line-height: 1.25; letter-spacing: -.01em; margin: 0; max-width: 30ch; }
+.intro h1 b { font-weight: 600; }
+.facts { border-top: 2px solid var(--accent); }
+.facts div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; text-align: right; }
+
+/* Featured project */
+.featured { background: var(--band); border-block: 1px solid var(--line); padding: 48px 0; }
+.featured .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.shot { aspect-ratio: 16 / 10; background: #121a22; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; position: relative; }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.pending { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 6px; color: var(--muted); font: .8rem var(--mono);
+  background: repeating-linear-gradient(0deg, transparent 0 31px, var(--line) 31px 32px); }
+.pending b { font-size: 2rem; color: var(--text); font-weight: 500; }
+.kicker { font: 500 .85rem var(--mono); color: var(--accent); margin: 0 0 8px; }
+.featured h2 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 16px; font-weight: 600; }
+.big { display: flex; gap: 28px; margin: 20px 0; }
+.big div b { display: block; font: 500 2.4rem/1 var(--mono); color: var(--accent); }
+.big div span { font-size: .85rem; color: var(--muted); }
+.cta { font-weight: 600; }
+
+/* Work index: dense rows */
+.section { padding: 56px 0; }
+.section + .section { border-top: 1px solid var(--line); }
+h2.h { font-size: 1.35rem; font-weight: 600; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 24px; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.rows li { display: grid; grid-template-columns: 168px minmax(0, 1fr) 150px; gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.rows .shot { aspect-ratio: 16 / 10; }
+.rows .pending b { font-size: 1.1rem; }
+.rows h3 { font-size: 1.05rem; margin: 0 0 4px; font-weight: 600; }
+.rows h3 a { text-decoration: none; }
+.rows h3 a:hover { text-decoration: underline; }
+.rows p { margin: 0; color: var(--muted); }
+.rows .tool { font: .82rem var(--mono); color: var(--muted); text-align: right; }
+.group { font: 500 .85rem var(--mono); color: var(--muted); margin: 32px 0 8px; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+.skill { padding: 16px 0; border-top: 1px solid var(--line); }
+.skill h3 { font-size: 1rem; margin: 0 0 4px; font-weight: 600; }
+.skill p { margin: 0; color: var(--muted); font-size: .95rem; }
+.skill a { color: var(--text); }
+
+/* Recent and contact */
+.two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; }
+.log { list-style: none; margin: 0; padding: 0; }
+.log li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.log time { font: .85rem var(--mono); color: var(--muted); padding-top: 2px; }
+.contact { border-left: 2px solid var(--accent); padding-left: 24px; }
+.contact a { display: block; padding: 6px 0; font-size: 1.05rem; }
+
+footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 860px) {
+  .intro, .featured .wrap, .two { grid-template-columns: 1fr; gap: 28px; }
+  .intro { padding: 36px 0 32px; }
+  .skills { grid-template-columns: 1fr; }
+  .rows li { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
+  .rows .tool { grid-column: 2; text-align: left; order: -1; }
+  nav { gap: 14px; font-size: .9rem; order: 3; width: 100%; padding-bottom: 10px; }
+  header .wrap { gap: 10px; padding-top: 10px; }
+  .big div b { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#">Patrik Vilbergsson</a>
+  <nav aria-label="Main"><a href="#" aria-current="page">Home</a><a href="#">Projects</a><a href="#">Tools</a><a href="#">Process</a><a href="#">About</a></nav>
+  <button class="theme" type="button" data-theme-toggle>Light</button>
+</div></header>
+
+<main>
+  <div class="wrap intro">
+    <h1><b>Patrik Vilbergsson.</b> MFin student at Hult in Boston, two years in finance at Reykjavík Energy in Iceland, looking for analyst roles in asset management, investment banking and private markets from 2027.</h1>
+    <dl class="facts">
+      <div><dt>Dashboards</dt><dd class="num" data-count="projects">6</dd></div>
+      <div><dt>Finance tools</dt><dd class="num" data-count="tools">3</dd></div>
+      <div><dt>Public data sources</dt><dd>SEC, FRED, MA Gaming Commission</dd></div>
+      <div><dt>Contact</dt><dd><a href="#contact">Email, LinkedIn, CV</a></dd></div>
+    </dl>
+  </div>
+
+  <section class="featured" aria-labelledby="f-title">
+    <div class="wrap">
+      <a class="shot" href="#" aria-label="HubSpot dashboard">
+        <span class="pending"><b>HubSpot</b>Tableau screenshot goes here</span>
+      </a>
+      <div>
+        <p class="kicker">Company deep dive · Tableau · SEC 10-K data</p>
+        <h2 id="f-title">HubSpot: growing on new customers, breaking even on stock pay</h2>
+        <div class="big">
+          <div><b class="num">73%</b><span>more customers since 2022</span></div>
+          <div><b class="num">2%</b><span>more revenue per customer</span></div>
+        </div>
+        <p>Stock based pay absorbs 92% of the 18% free cash flow margin. 13 years of filings, 169 checks against the 10-K.</p>
+        <p><a class="cta" href="#">Read the case and open the dashboard</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section"><div class="wrap">
+    <h2 class="h">Selected work</h2>
+    <p class="sub">Each one starts from a question and ends with a number that ties back to its source.</p>
+    <p class="group">Dashboards</p>
+    <ul class="rows">
+      <li><a class="shot" href="#"><span class="pending"><b>DraftKings</b></span></a>
+        <div><h3><a href="#">DraftKings at Home: Massachusetts sports betting</a></h3><p>Growth fell to 2% in 2026. Fanatics went from 4% to 10% of the market, mostly at FanDuel's expense, while DraftKings held 50%.</p></div>
+        <span class="tool">Tableau</span></li>
+      <li><a class="shot" href="#"><span class="pending"><b>Form D</b></span></a>
+        <div><h3><a href="#">Massachusetts private capital in SEC Form D filings</a></h3><p>18,010 filings. Through September 2026 tech companies raised $2.06B against $1.83B for life sciences.</p></div>
+        <span class="tool">Power BI, DAX</span></li>
+      <li><a class="shot" href="#"><span class="pending"><b>Next round</b></span></a>
+        <div><h3><a href="#">Is it harder to raise the next round?</a></h3><p>Seed companies from 2022 onward reached Series A within two years 22% of the time, against 41% to 44% before.</p></div>
+        <span class="tool">SQL, Tableau</span></li>
+      <li><a class="shot" href="#"><span class="pending"><b>Exits</b></span></a>
+        <div><h3><a href="#">From First Cheque to Exit</a></h3><p>22% of companies exited, at a median 4.5x the capital raised. In cybersecurity it was 55%.</p></div>
+        <span class="tool">Power BI, DAX</span></li>
+      <li><a class="shot" href="#"><span class="pending"><b>Capital</b></span></a>
+        <div><h3><a href="#">Follow the Money</a></h3><p>Exits made 2021 look like the peak. New funding actually peaked in 2024, about 30% higher.</p></div>
+        <span class="tool">Tableau</span></li>
+    </ul>
+    <p class="group">Tools you can use</p>
+    <ul class="rows">
+      <li><a class="shot" href="#"><img src="../img/thumbs/portfolio.webp" alt="Portfolio analyzer showing growth of $10,000 and risk statistics for a 60/40 mix" loading="lazy" width="1200" height="750"></a>
+        <div><h3><a href="#">Portfolio analyzer</a></h3><p>In a 60/40 portfolio the bonds are 40% of the money but only 6% of the risk.</p></div>
+        <span class="tool">JavaScript, Python</span></li>
+      <li><a class="shot" href="#"><img src="../img/thumbs/break-even.webp" alt="Break even chart with revenue and cost lines and leverage figures" loading="lazy" width="1200" height="750"></a>
+        <div><h3><a href="#">Break even and leverage calculator</a></h3><p>A café with 29% margin of safety sees profit move 3.5 times as much as sales.</p></div>
+        <span class="tool">JavaScript, Python</span></li>
+      <li><a class="shot" href="#"><img src="../img/thumbs/compound-interest.webp" alt="Compound interest chart splitting a balance into money paid in and growth" loading="lazy" width="1200" height="750"></a>
+        <div><h3><a href="#">Compound interest calculator</a></h3><p>$500 a month for 30 years ends near $596,000. A 1.5% fee takes 37% of the growth.</p></div>
+        <span class="tool">JavaScript, Python</span></li>
+    </ul>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <h2 class="h">Skills, with the work that shows them</h2>
+    <p class="sub">No ratings. Each skill links to where you can check it.</p>
+    <div class="skills">
+      <div class="skill"><h3>Tableau</h3><p>Four published dashboards: <a href="#">HubSpot</a>, <a href="#">DraftKings</a>, <a href="#">Next round</a>, <a href="#">Follow the Money</a>.</p></div>
+      <div class="skill"><h3>Power BI and DAX</h3><p>Star schemas and measures for exit rates and like for like periods: <a href="#">First Cheque to Exit</a>, <a href="#">Form D</a>.</p></div>
+      <div class="skill"><h3>Excel modelling</h3><p>Formula driven models with check tabs: <a href="#">HubSpot</a>, <a href="#">Form D</a>, <a href="#">the data model</a>.</p></div>
+      <div class="skill"><h3>SQL</h3><p>Window functions and cohorts in SQLite: <a href="#">Next round</a>.</p></div>
+      <div class="skill"><h3>Python reconciliation</h3><p>Every headline number recomputed independently: 932 checks in the <a href="#">portfolio analyzer</a>, 277 in <a href="#">DraftKings</a>.</p></div>
+      <div class="skill"><h3>Reading SEC filings</h3><p>10-K statements and XBRL for <a href="#">HubSpot</a>, 18,010 Form D filings for <a href="#">Massachusetts</a>.</p></div>
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap two">
+    <div>
+      <h2 class="h">Recent work</h2>
+      <ol class="log">
+        <li><time datetime="2026-11-04">4 Nov 2026</time><span>Portfolio analyzer, built on 22 public return series</span></li>
+        <li><time datetime="2026-11-04">4 Nov 2026</time><span>Break even and leverage calculator</span></li>
+        <li><time datetime="2026-11-04">4 Nov 2026</time><span>DraftKings at Home, from ten Gaming Commission reports</span></li>
+        <li><time datetime="2026-11-01">1 Nov 2026</time><span>HubSpot deep dive, from 13 years of SEC filings</span></li>
+        <li><time datetime="2026-11-01">1 Nov 2026</time><span>Massachusetts Form D dashboard in Power BI</span></li>
+      </ol>
+    </div>
+    <div class="contact" id="contact">
+      <h2 class="h">Contact</h2>
+      <p class="sub">Happy to walk through any dashboard.</p>
+      <a href="mailto:pattiviggo7@gmail.com">pattiviggo7@gmail.com</a>
+      <a href="https://www.linkedin.com/in/patrikvilbergsson/">LinkedIn</a>
+      <a href="#">CV (PDF)</a>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap">© 2026 Patrik Vilbergsson. Fictional sample data unless a page says it uses public data.</div></footer>
+<script>
+document.querySelector('[data-theme-toggle]').addEventListener('click', function () {
+  var r = document.documentElement, light = r.dataset.theme !== 'light';
+  r.dataset.theme = light ? 'light' : 'dark'; this.textContent = light ? 'Dark' : 'Light';
+});
+</script>
+</body>
+</html>
