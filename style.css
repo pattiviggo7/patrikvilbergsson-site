@@ -398,3 +398,25 @@ td.neg { color: var(--bad); }
   .pa-table th, .pa-table td { padding: 8px 8px; font-size: 0.85rem; }
   .pa-table td { white-space: normal; }
 }
+
+/* DCF valuation tool */
+.dcf-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 20px; }
+.dcf-in fieldset { border: 0; border-top: 1px solid var(--rule); margin: 0; padding: 12px 0 0; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.dcf-in legend { font-weight: 600; padding: 0 8px 0 0; }
+.dcf-in label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--ink-soft); }
+.dcf-in label[hidden] { display: none; }
+#dcf-form input[type="number"] { font: 500 1rem var(--font-data); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; width: 100%; min-width: 0; }
+.dcf-radio { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.dcf-radio label { display: flex; align-items: center; gap: 6px; color: var(--ink); font-size: 0.95rem; }
+.dcf-years td { padding: 6px; min-width: 84px; }
+.dcf-years th { white-space: nowrap; }
+.dcf-out { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.dcf-total td { font-weight: 600; color: var(--ink); }
+.dcf-sens td.dcf-mid { background: var(--gold-soft); color: var(--ink); font-weight: 600; }
+.dcf-sens tbody tr:first-child th { color: var(--ink-soft); }
+#dcf-form + .ci-headline { margin-top: 32px; }
+@media (max-width: 860px) {
+  .dcf-in, .dcf-out { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+.dcf-years td { min-width: 64px; }
+#dcf-bridge td:first-child, .dcf-fc td:first-child { white-space: normal; min-width: 150px; }
