@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Is It Harder to Raise the Next Round? | Patrik Vilbergsson</title>
 <meta name="description" content="SQL and Tableau project: venture graduation rates by vintage, from Seed to Series D, with right censoring handled in SQL.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <a class="brand" href="index.html">Patrik Vilbergsson</a>
     <nav class="nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="projects.html" aria-current="page">Projects</a>
@@ -21,6 +20,7 @@
       <a href="process.html">Process</a>
       <a href="about.html">About</a>
     </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">Light</button>
   </div>
 </header>
 
@@ -31,6 +31,7 @@
       <h1>Is It Harder to Raise the Next Round? Venture Graduation Rates in SQL</h1>
       <p class="lede">Seed companies from 2022 onward reached Series A within two years about half as often as earlier cohorts (22% against 41% to 44%), and Series A rounds raised since 2024 came a median 25 months after the Seed, against 17 months in 2016 to 2021.</p>
       <div class="meta"><span class="chip">1,235 companies</span><span class="chip">2,561 equity rounds</span><span class="chip">$53.8B raised</span><span class="chip">SQLite</span><span class="chip">Fictional data</span></div>
+      <p><a class="jump" href="#dashboard">Jump to the live dashboard</a></p>
     </div>
   </section>
 
@@ -112,10 +113,9 @@ GROUP BY era;</code></pre>
     </div>
   </section>
 
-  <section>
+  <section class="band" id="dashboard">
     <div class="wrap">
-      <p class="eyebrow">Live dashboard</p>
-      <h2 style="margin:.5rem 0 1.25rem">Explore it yourself</h2>
+      <h2 style="margin:0 0 1.25rem">Live dashboard</h2>
       <div class="embed tableau">
         <iframe title="Is It Harder to Raise the Next Round? dashboard" src="https://public.tableau.com/views/HardertoRaisetheNextRound/NextRound?:showVizHome=no&amp;:embed=y&amp;:toolbar=yes&amp;:display_count=no" style="height:1000px" loading="lazy" allowfullscreen></iframe>
       </div>

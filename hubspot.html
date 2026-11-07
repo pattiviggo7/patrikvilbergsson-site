@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HubSpot: Growing on New Customers, Breaking Even on Stock Pay | Patrik Vilbergsson</title>
 <meta name="description" content="Company deep dive in Tableau on public SEC filings: where HubSpot's growth comes from, and how much of its free cash flow is left once stock based pay is counted.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <a class="brand" href="index.html">Patrik Vilbergsson</a>
     <nav class="nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="projects.html" aria-current="page">Projects</a>
@@ -21,6 +20,7 @@
       <a href="process.html">Process</a>
       <a href="about.html">About</a>
     </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">Light</button>
   </div>
 </header>
 
@@ -31,6 +31,7 @@
       <h1>HubSpot: Growing on New Customers, Breaking Even on Stock Pay</h1>
       <p class="lede">HubSpot's 19% revenue growth in 2025 came almost entirely from signing more customers, while revenue per customer has barely moved since 2022. Its free cash flow looks like 18% of revenue, but stock based pay absorbs 92% of it, leaving 1.6%.</p>
       <div class="meta"><span class="chip">13 fiscal years</span><span class="chip">7 Form 10-K filings</span><span class="chip">$3.13B revenue (2025)</span><span class="chip">Tableau Public</span><span class="chip">Public data (SEC)</span></div>
+      <p><a class="jump" href="#dashboard">Jump to the live dashboard</a></p>
     </div>
   </section>
 
@@ -103,10 +104,9 @@
     </div>
   </section>
 
-  <section>
+  <section class="band" id="dashboard">
     <div class="wrap">
-      <p class="eyebrow">Live dashboard</p>
-      <h2 style="margin:.5rem 0 1.25rem">Explore it yourself</h2>
+      <h2 style="margin:0 0 1.25rem">Live dashboard</h2>
       <div class="embed tableau">
         <iframe title="HubSpot: Growing on New Customers, Breaking Even on Stock Pay dashboard" src="https://public.tableau.com/views/HubSpotDeepDive/HubSpot?:showVizHome=no&amp;:embed=y&amp;:toolbar=yes&amp;:display_count=no" style="height:1000px;min-width:900px" loading="lazy" allowfullscreen></iframe>
       </div>

@@ -1,0 +1,98 @@
+"""Site checks for the redesign. Run from the repo root: python3 projects/site/checks.py
+
+Every figure on the home page must also appear on the page it links to, the home page
+counts must match the Projects and Tools pages, every thumbnail must exist, be WebP under
+100 KB and carry alt text, and no page may use dashes as punctuation.
+"""
+import glob, os, re, sys
+from html.parser import HTMLParser
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.chdir(ROOT)
+results = []
+
+def check(name, ok, detail=""):
+    results.append((name, ok, detail))
+
+def read(p):
+    return open(p, encoding="utf-8").read()
+
+class Text(HTMLParser):
+    """Visible text, skipping script, style and svg."""
+    def __init__(self):
+        super().__init__(); self.skip = 0; self.parts = []
+    def handle_starttag(self, tag, a):
+        if tag in ("script", "style", "svg", "pre", "code"): self.skip += 1
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "svg", "pre", "code") and self.skip: self.skip -= 1
+    def handle_data(self, d):
+        if not self.skip: self.parts.append(d)
+
+def text(html):
+    t = Text(); t.feed(html); return " ".join(" ".join(t.parts).split())
+
+pages = sorted(glob.glob("*.html"))
+home, projects, tools = read("index.html"), read("projects.html"), read("tools.html")
+
+# 1. Counts on the home page match the rows on Projects and Tools
+n_proj = len(re.findall(r'class="row" data-category=', projects))
+n_tool = len(re.findall(r'class="row" data-tool=', tools))
+fb_proj = re.search(r'data-count="projects">(\d+)<', home).group(1)
+fb_tool = re.search(r'data-count="tools">(\d+)<', home).group(1)
+check("Home dashboards count matches projects.html", int(fb_proj) == n_proj, f"{fb_proj} vs {n_proj}")
+check("Home tools count matches tools.html", int(fb_tool) == n_tool, f"{fb_tool} vs {n_tool}")
+
+# 2. Filter button counts match the categories
+cats = re.findall(r'data-category="(\w+)"', projects)
+for cat, n in re.findall(r'data-filter="(\w+)"[^>]*>[^<]*<span>(\d+)</span>', projects):
+    want = len(cats) if cat == "all" else cats.count(cat)
+    check(f"Filter count '{cat}'", int(n) == want, f"{n} vs {want}")
+
+# 3. Every project and tool appears on the home page
+linked = set(re.findall(r'class="row"[^>]*>\s*<a class="thumb" href="([^"]+)"', projects + tools))
+home_links = set(re.findall(r'<a class="thumb" href="([^"]+)"', home))
+check("Home links every project and tool", linked <= home_links, ", ".join(sorted(linked - home_links)))
+
+# 4. Every figure in a home row or the featured block appears on the page it links to
+blocks = re.findall(r'<li class="row">.*?</li>', home, re.S)
+blocks.append(re.search(r'<section class="band" aria-labelledby="featured-title">.*?</section>', home, re.S).group(0))
+blocks += re.findall(r'<div class="skill">.*?</div>', home, re.S)
+num_re = re.compile(r'\$?\d[\d,]*(?:\.\d+)?(?:%|x|B|M)?')
+for b in blocks:
+    targets = sorted(set(re.findall(r'href="([a-z-]+\.html)"', b)))
+    body = " ".join(text(read(t)) for t in targets)
+    for n in set(num_re.findall(text(b))):
+        if n in ("2026", "2022", "2024", "2021", "1") or n.endswith(","): continue
+        bare = n.rstrip("%xBM").lstrip("$")
+        ok = n in body or bare in body
+        if not ok and n.endswith("%"):
+            # a rounded percentage is fine if the page has the unrounded figure (72.5% shown as 73%)
+            ok = any(int(float(v) + 0.5) == float(bare) for v in re.findall(r"(\d+\.\d+)%", body))
+        check(f"Home figure {n} found on {', '.join(targets)}", ok)
+
+# 5. Thumbnails: exist, WebP, under 100 KB, alt text, size attributes
+for p in pages:
+    for tag in re.findall(r"<img[^>]*>", read(p)):
+        src = re.search(r'src="([^"]+)"', tag).group(1)
+        alt = re.search(r'alt="([^"]*)"', tag)
+        check(f"{p}: {src} has alt text", bool(alt and alt.group(1).strip()))
+        check(f"{p}: {src} has width and height", "width=" in tag and "height=" in tag)
+        if src.startswith("img/"):
+            ok = os.path.exists(src) and src.endswith(".webp") and os.path.getsize(src) < 100_000
+            check(f"{p}: {src} is WebP under 100 KB", ok, f"{os.path.getsize(src) if os.path.exists(src) else 'missing'} bytes")
+
+# 6. Every page: no dashes as punctuation, no Google Fonts, theme toggle present
+for p in pages:
+    h = read(p); t = text(h)
+    # en dashes in APA page ranges (60–70) are correct and allowed
+    bad = [m for m in re.findall(r".{0,20}(?:—|–| - ).{0,20}", t) if not re.search(r"\d–\d", m)]
+    check(f"{p}: no dashes as punctuation", not bad, " | ".join(bad[:3]))
+    check(f"{p}: no Google Fonts", "fonts.googleapis" not in h)
+    check(f"{p}: theme toggle", "data-theme-toggle" in h)
+
+failed = [r for r in results if not r[1]]
+for name, ok, detail in results:
+    if not ok or "-v" in sys.argv:
+        print(("PASS " if ok else "FAIL ") + name + (f"  ({detail})" if detail and not ok else ""))
+print(f"{len(results) - len(failed)} of {len(results)} checks pass")
+sys.exit(1 if failed else 0)

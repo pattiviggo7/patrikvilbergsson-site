@@ -23,7 +23,7 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   var bar = document.querySelector('[data-filter-bar]');
   if (!bar) return;
   var buttons = bar.querySelectorAll('[data-filter]');
-  var cards = document.querySelectorAll('.card[data-category]');
+  var cards = document.querySelectorAll('[data-category]');
   function apply(cat) {
     if (!bar.querySelector('[data-filter="' + cat + '"]')) cat = 'all';
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === cat ? 'true' : 'false'); });
@@ -38,4 +38,41 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   });
   bar.hidden = false;
   apply(location.hash.slice(1) || 'all');
+})();
+
+// Theme: dark by default. The header button switches to light and the choice is
+// remembered in localStorage. A small script in each page's <head> applies it before paint.
+(function () {
+  var btn = document.querySelector('[data-theme-toggle]');
+  if (!btn) return;
+  var root = document.documentElement;
+  function label() {
+    var light = root.getAttribute('data-theme') === 'light';
+    btn.textContent = light ? 'Dark' : 'Light';
+    btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+  }
+  btn.addEventListener('click', function () {
+    var light = root.getAttribute('data-theme') !== 'light';
+    if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+    label();
+  });
+  label();
+})();
+
+// Home page counts: read the Projects and Tools pages and count their cards, so the
+// numbers on the home page never go stale. The HTML holds the same numbers as a fallback,
+// and projects/site/checks.py fails if the fallback and the pages disagree.
+(function () {
+  var targets = document.querySelectorAll('[data-count]');
+  if (!targets.length || !window.fetch || !window.DOMParser) return;
+  var sources = { projects: ['projects.html', '.row[data-category]'], tools: ['tools.html', '.row[data-tool]'] };
+  Object.keys(sources).forEach(function (key) {
+    var els = document.querySelectorAll('[data-count="' + key + '"]');
+    if (!els.length) return;
+    fetch(sources[key][0]).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (html) {
+      var n = new DOMParser().parseFromString(html, 'text/html').querySelectorAll(sources[key][1]).length;
+      if (n > 0) els.forEach(function (el) { el.textContent = n; });
+    }).catch(function () {});
+  });
 })();

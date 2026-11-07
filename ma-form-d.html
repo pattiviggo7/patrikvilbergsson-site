@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Massachusetts Private Capital in SEC Form D Filings | Patrik Vilbergsson</title>
 <meta name="description" content="Power BI project on real public data: 3,294 Massachusetts life sciences, technology and energy offerings from SEC Form D filings, 2019 to September 2026.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <a class="brand" href="index.html">Patrik Vilbergsson</a>
     <nav class="nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="projects.html" aria-current="page">Projects</a>
@@ -21,6 +20,7 @@
       <a href="process.html">Process</a>
       <a href="about.html">About</a>
     </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">Light</button>
   </div>
 </header>
 
@@ -31,6 +31,7 @@
       <h1>Massachusetts Private Capital in SEC Form D Filings, 2019 to 2026</h1>
       <p class="lede">Through September 2026, Massachusetts technology companies reported raising more than life sciences companies ($2.06B against $1.83B), more than double what tech raised in the same months of 2025, carried by seven raises of $100M or more.</p>
       <div class="meta"><span class="chip">3,294 offerings</span><span class="chip">1,822 issuers</span><span class="chip">$50.5B sold</span><span class="chip">Power BI</span><span class="chip">Public data (SEC)</span></div>
+      <p><a class="jump" href="#dashboard">Jump to the live dashboard</a></p>
     </div>
   </section>
 
@@ -102,10 +103,9 @@
     </div>
   </section>
 
-  <section>
+  <section class="band" id="dashboard">
     <div class="wrap">
-      <p class="eyebrow">Live dashboard</p>
-      <h2 style="margin:.5rem 0 1.25rem">Explore it yourself</h2>
+      <h2 style="margin:0 0 1.25rem">Live dashboard</h2>
       <div class="embed pbi">
         <iframe title="Massachusetts Private Capital in SEC Form D Filings dashboard" src="https://app.powerbi.com/view?r=eyJrIjoiZTBjNDc4OWQtMDhjZi00ZTdjLWI1ZWMtYTBhOWU3NTVmNjY3IiwidCI6ImQ1MjVhM2MwLWE5ZDgtNGQyOC05ZTU5LTQwMzU4Zjc3NGYwOSJ9" loading="lazy" allowfullscreen></iframe>
       </div>
