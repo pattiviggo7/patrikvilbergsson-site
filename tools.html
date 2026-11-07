@@ -5,15 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tools | Patrik Vilbergsson</title>
 <meta name="description" content="Interactive finance tools by Patrik Vilbergsson, built in plain JavaScript and checked in Python.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="index.html">Patrik Vilbergsson <span>· Portfolio</span></a>
+    <a class="brand" href="index.html">Patrik Vilbergsson</a>
     <nav class="nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="projects.html">Projects</a>
@@ -21,49 +20,55 @@
       <a href="process.html">Process</a>
       <a href="about.html">About</a>
     </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">Light</button>
   </div>
 </header>
 
 <main>
   <section class="hero">
     <div class="wrap stack">
-      <p class="eyebrow">Tools</p>
-      <h1>Small finance tools you can use</h1>
-      <p class="lede">Interactive calculators built in plain JavaScript. Every tool shows its method, reconciles its own numbers and is checked against an independent Python calculation.</p>
+      <h1>Finance tools</h1>
+      <p class="lede">Calculators you can use and share by link, built in plain JavaScript. Each one shows its method and is checked against an independent Python calculation.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="cards" style="margin-top:0">
-        <article class="card">
-          <span class="tool">Interactive tool · JavaScript</span>
-          <h3>Compound Interest Calculator</h3>
-          <p><strong>Question.</strong> How much of a long term balance is money paid in, how much is growth, and what do fees and a late start really cost?</p>
-          <p><strong>Method.</strong> Monthly compounding with fees charged on the balance, results in today's money, a year by year table that reconciles every row, shareable links and a CSV download. Checked in Python against the SEC's example on fees.</p>
-          <p class="finding">Saving $500 a month for 30 years ends at about $596,000, of which 68% is growth. A 1.5% fee takes 37% of the growth.</p>
-          <div class="meta"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python</span></div>
-          <a class="more" href="compound-interest.html">Open the calculator →</a>
-        </article>
-        <article class="card">
-          <span class="tool">Interactive tool · JavaScript</span>
-          <h3>Break Even and Leverage Calculator</h3>
-          <p><strong>Question.</strong> How many units does a business need to sell to cover its costs, and how hard does a change in sales hit profit?</p>
-          <p><strong>Method.</strong> Cost volume profit model with break even, margin of safety, target profit and the degrees of operating, financial and total leverage. The page tests its own leverage figures against a recomputed income statement.</p>
-          <p class="finding">A café that could lose 29% of its sales before breaking even sees profit move 3.5 times as much as sales. With only 9% to spare, it moves 11 times as much.</p>
-          <div class="meta"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python</span></div>
-          <a class="more" href="break-even.html">Open the calculator →</a>
-        </article>
-        <article class="card">
-          <span class="tool">Interactive tool · JavaScript · Public data</span>
-          <h3>Portfolio Analyzer</h3>
-          <p><strong>Question.</strong> How has a mix of stocks, sectors, regions and bonds behaved since 1990, and which holdings really carry its risk?</p>
-          <p><strong>Method.</strong> 22 public monthly return series (Kenneth French Data Library, Treasury returns rebuilt from FRED yields) or your own price file. Return, volatility, Sharpe ratio, beta, drawdowns, correlations and each holding's share of risk, checked in Python with 932 tests.</p>
-          <p class="finding">In a 60/40 portfolio the bonds are 40% of the money but only 6% of the risk. It still fell 28% at worst, against 50% for US stocks.</p>
-          <div class="meta"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python</span></div>
-          <a class="more" href="portfolio.html">Open the analyzer →</a>
-        </article>
-      </div>
+      <ul class="rows">
+        <li class="row" data-tool="portfolio">
+          <a class="thumb" href="portfolio.html" tabindex="-1"><img src="img/thumbs/portfolio.webp" alt="Portfolio analyzer: growth of $10,000 in a 60/40 mix against US stocks, with risk statistics" loading="lazy" width="1200" height="750"></a>
+          <div>
+            <h3><a href="portfolio.html">Portfolio Analyzer</a></h3>
+            <p><strong>Question.</strong> How has a mix of stocks, sectors, regions and bonds behaved since 1990, and which holdings really carry its risk?</p>
+            <p><strong>Method.</strong> 22 public monthly return series (Kenneth French Data Library, Treasury returns rebuilt from FRED yields) or your own price file. Return, volatility, Sharpe ratio, beta, drawdowns, correlations and each holding's share of risk, checked in Python with 932 tests.</p>
+            <p class="finding">In a 60/40 portfolio the bonds are 40% of the money but only 6% of the risk. It still fell 28% at worst, against 50% for US stocks.</p>
+            <div class="meta"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python</span></div>
+          </div>
+          <span class="tool">JavaScript<br>Public data</span>
+        </li>
+        <li class="row" data-tool="break-even">
+          <a class="thumb" href="break-even.html" tabindex="-1"><img src="img/thumbs/break-even.webp" alt="Break even calculator: revenue and total cost lines crossing at the break even point" loading="lazy" width="1200" height="750"></a>
+          <div>
+            <h3><a href="break-even.html">Break Even and Leverage Calculator</a></h3>
+            <p><strong>Question.</strong> How many units does a business need to sell to cover its costs, and how hard does a change in sales hit profit?</p>
+            <p><strong>Method.</strong> Cost volume profit model with break even, margin of safety, target profit and the degrees of operating, financial and total leverage. The page tests its own leverage figures against a recomputed income statement.</p>
+            <p class="finding">A café that could lose 29% of its sales before breaking even sees profit move 3.5 times as much as sales. With only 9% to spare, it moves 11 times as much.</p>
+            <div class="meta"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python</span></div>
+          </div>
+          <span class="tool">JavaScript<br>Checked in Python</span>
+        </li>
+        <li class="row" data-tool="compound-interest">
+          <a class="thumb" href="compound-interest.html" tabindex="-1"><img src="img/thumbs/compound-interest.webp" alt="Compound interest calculator: balance split into money paid in and growth over 30 years" loading="lazy" width="1200" height="750"></a>
+          <div>
+            <h3><a href="compound-interest.html">Compound Interest Calculator</a></h3>
+            <p><strong>Question.</strong> How much of a long term balance is money paid in, how much is growth, and what do fees and a late start really cost?</p>
+            <p><strong>Method.</strong> Monthly compounding with fees charged on the balance, results in today's money, a year by year table that reconciles every row, shareable links and a CSV download. Checked in Python against the SEC's example on fees.</p>
+            <p class="finding">Saving $500 a month for 30 years ends at about $596,000, of which 68% is growth. A 1.5% fee takes 37% of the growth.</p>
+            <div class="meta"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python</span></div>
+          </div>
+          <span class="tool">JavaScript<br>Checked in Python</span>
+        </li>
+      </ul>
     </div>
   </section>
 </main>
