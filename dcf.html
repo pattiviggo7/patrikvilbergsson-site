@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DCF Valuation Tool | Patrik Vilbergsson</title>
+<meta name="description" content="Interactive discounted cash flow model: enterprise value, equity value, value per share and a WACC sensitivity table, opened on HubSpot's 2025 10-K.">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="tools.html" aria-current="page">Tools</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">Light</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow"><a href="tools.html">Tools</a> · Interactive valuation · Plain JavaScript on public SEC data</p>
+      <h1>DCF Valuation Tool</h1>
+      <p class="lede">Starting from HubSpot's 2025 10-K, with growth slowing from 18% to 10% and the operating margin (after stock pay) rising from 4% to 16%, a 9.5% WACC and 3.5% terminal growth value the equity at $13.0B, or $246.47 a share. 84% of that value comes from the years after 2030, and moving the WACC one point either way moves it from $213 to $293 a share.</p>
+      <p class="note"><strong>These assumptions are illustrations, not a forecast</strong> and not investment advice. Only the 2025 starting figures come from HubSpot's filing; every number for 2026 onward is an input you can change.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <form id="dcf-form" novalidate>
+        <div class="ci-scenarios" role="group" aria-label="Example assumptions">
+          <span>Examples:</span>
+          <button type="button" class="btn" data-scenario="base">Base case</button>
+          <button type="button" class="btn" data-scenario="slower">Slower growth</button>
+          <button type="button" class="btn" data-scenario="margin">Higher margins</button>
+          <button type="button" class="btn" data-scenario="exit">Exit multiple</button>
+        </div>
+        <div class="dcf-in">
+          <fieldset>
+            <legend>Starting point and cash flow</legend>
+            <label>Revenue, 2025 ($M)<input id="dcf-rev" type="number" inputmode="decimal" step="1"></label>
+            <label>Tax rate on EBIT (%)<input id="dcf-tax" type="number" inputmode="decimal" step="0.5"></label>
+            <label>D&amp;A (% of revenue)<input id="dcf-da" type="number" inputmode="decimal" step="0.1"></label>
+            <label>Capex (% of revenue)<input id="dcf-capex" type="number" inputmode="decimal" step="0.1"></label>
+            <label>Increase in working capital (% of revenue)<input id="dcf-nwc" type="number" inputmode="decimal" step="0.5"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Discounting and terminal value</legend>
+            <label>WACC (%)<input id="dcf-wacc" type="number" inputmode="decimal" step="0.25"></label>
+            <div class="dcf-radio" role="radiogroup" aria-label="Terminal value method">
+              <label><input type="radio" name="dcf-method" id="dcf-method-growth" value="growth"> Terminal growth</label>
+              <label><input type="radio" name="dcf-method" id="dcf-method-mult" value="multiple"> Exit multiple</label>
+            </div>
+            <label>Terminal growth (%)<input id="dcf-tg" type="number" inputmode="decimal" step="0.25"></label>
+            <label>Exit multiple (EV / EBITDA)<input id="dcf-mult" type="number" inputmode="decimal" step="0.5"></label>
+          </fieldset>
+          <fieldset>
+            <legend>From enterprise to equity value</legend>
+            <label>Net debt ($M, negative is net cash)<input id="dcf-debt" type="number" inputmode="decimal" step="10"></label>
+            <label>Shares outstanding (millions)<input id="dcf-shares" type="number" inputmode="decimal" step="0.01"></label>
+          </fieldset>
+        </div>
+        <h2 class="be-h2">Growth and margin by year</h2>
+        <div class="table-wrap dcf-years"><table><tbody id="dcf-years"></tbody></table></div>
+      </form>
+
+      <p id="dcf-headline" class="ci-headline" aria-live="polite"></p>
+      <p id="dcf-sub" class="ci-sub"></p>
+      <dl class="ci-kpis">
+        <div><dt>Enterprise value</dt><dd id="dcf-k-ev"></dd></div>
+        <div><dt>Cash and debt</dt><dd id="dcf-k-debt"></dd></div>
+        <div><dt>Equity value</dt><dd id="dcf-k-eq"></dd></div>
+        <div><dt>Value per share</dt><dd id="dcf-k-ps"></dd></div>
+        <div><dt>From terminal value</dt><dd id="dcf-k-tv"></dd></div>
+        <div><dt>Cross check</dt><dd id="dcf-k-impl"></dd></div>
+      </dl>
+      <div class="ci-actions"><button type="button" class="btn" id="dcf-link">Copy link to these assumptions</button></div>
+
+      <div class="dcf-out">
+        <div>
+          <h2 class="be-h2" id="dcf-sens-title">Value per share by WACC and terminal growth</h2>
+          <div class="table-wrap"><table class="dcf-sens"><tbody id="dcf-sens"></tbody></table></div>
+          <p class="be-test">The centre cell is your case. Each step is half a point of WACC across the rows.</p>
+        </div>
+        <div>
+          <h2 class="be-h2">From cash flows to a share price</h2>
+          <div class="table-wrap"><table><tbody id="dcf-bridge"></tbody></table></div>
+        </div>
+      </div>
+
+      <h2 class="be-h2">The forecast</h2>
+      <div class="table-wrap"><table class="dcf-fc"><tbody id="dcf-rows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Where the 2025 figures come from</div>
+        <div class="body">
+          <p>All from HubSpot's Form 10-K for 2025 (HubSpot, Inc., 2026), in $ millions. The same revenue, cash flow, capex and share figures also tie to the SEC XBRL data used in the <a href="hubspot.html">HubSpot deep dive</a>.</p>
+          <div class="table-wrap" style="margin-top:1rem"><table>
+            <tbody>
+              <tr><th>Item</th><th class="num">2025</th><th>Used for</th></tr>
+              <tr><td>Revenue</td><td class="num">3,131.3</td><td>Starting revenue</td></tr>
+              <tr><td>Income from operations</td><td class="num">7.4</td><td>0.2% margin, the starting point for the margin path</td></tr>
+              <tr><td>Depreciation and amortization</td><td class="num">136.3</td><td>D&amp;A at 4.4% of revenue</td></tr>
+              <tr><td>Purchases of property and equipment</td><td class="num">53.2</td><td rowspan="2">Capex at 5.9% of revenue</td></tr>
+              <tr><td>Capitalized software development</td><td class="num">130.6</td></tr>
+              <tr><td>Changes in operating assets and liabilities</td><td class="num">95.5</td><td>A cash inflow of 3.1% of revenue, mostly deferred revenue</td></tr>
+              <tr><td>Cash and cash equivalents</td><td class="num">882.2</td><td rowspan="3">Net cash of 1,840.5 (no debt after the 2025 convertible notes were repaid in June 2025)</td></tr>
+              <tr><td>Short term investments</td><td class="num">821.6</td></tr>
+              <tr><td>Securities due after one year</td><td class="num">136.7</td></tr>
+              <tr><td>Shares outstanding, 6 February 2026 (millions)</td><td class="num">52.74</td><td>Shares</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body"><ol>
+          <li><strong>Free cash flow to the firm.</strong> Each year's revenue grows at the rate you set, EBIT is revenue times the margin, and tax is charged on EBIT. Adding back D&amp;A and taking off capex and the increase in working capital gives unlevered free cash flow (Koller et al., 2020).</li>
+          <li><strong>Stock pay counts as a cost.</strong> The margins are GAAP operating margins, after stock based compensation, so the value is not flattered by adding back a real cost to shareholders. This follows from the <a href="hubspot.html">HubSpot deep dive</a>, where stock pay absorbs 92% of free cash flow.</li>
+          <li><strong>Discounting.</strong> Cash flows are discounted at the WACC from the end of each year, with 31 December 2025 as the valuation date.</li>
+          <li><strong>Terminal value.</strong> Either the 2030 free cash flow grown forever at the terminal growth rate (Gordon growth), or a multiple of 2030 EBITDA. Each method shows what it implies in the other's terms, so an exit multiple that needs implausible perpetual growth stands out (Damodaran, 2012; Rosenbaum &amp; Pearl, 2020).</li>
+          <li><strong>Equity value.</strong> Enterprise value plus net cash (minus net debt), divided by shares outstanding.</li>
+          <li><strong>Reconciliation.</strong> <code>projects/dcf/checks.py</code> rebuilds every example in Python without sharing code with the page, values the terminal value a second way (discounting the growing cash flows for 600 years), and ties the 2025 inputs back to the filing.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What it leaves out</div>
+        <div class="body"><ul>
+          <li>Dilution from options and restricted stock units. Using basic shares overstates value per share for a company that pays heavily in stock.</li>
+          <li>Operating leases are treated as operating costs, not debt, and strategic investments in private companies ($123.1M) are left out of net cash.</li>
+          <li>Losses get no tax credit and there is no tax loss carryforward. The 21% rate is the federal statutory rate; HubSpot's 2025 effective rate was distorted by research credits and valuation allowances.</li>
+          <li>Year end discounting. A mid year convention would raise the value by about half a year of discounting.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Tools</div>
+        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">JavaScript</span><span class="chip">Python (checks)</span><span class="chip">SEC 10-K</span></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">References</div>
+        <div class="body"><ul class="refs">
+          <li>Damodaran, A. (2012). <em>Investment valuation: Tools and techniques for determining the value of any asset</em> (3rd ed.). Wiley.</li>
+          <li>HubSpot, Inc. (2026). <em>Form 10-K for the fiscal year ended December 31, 2025</em>. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1404655/0001193125-26-046646-index.html</li>
+          <li>Koller, T., Goedhart, M., &amp; Wessels, D. (2020). <em>Valuation: Measuring and managing the value of companies</em> (7th ed.). Wiley.</li>
+          <li>Rosenbaum, J., &amp; Pearl, J. (2020). <em>Investment banking: Valuation, LBOs, M&amp;A, and IPOs</em> (3rd ed.). Wiley.</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>Illustrations only, not a forecast and not investment advice. 2025 figures: HubSpot's Form 10-K.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="projects/dcf/calculator.js"></script>
+</body>
+</html>
