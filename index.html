@@ -25,8 +25,11 @@
 </header>
 
 <main>
-  <div class="wrap intro">
-    <h1><b>Patrik Vilbergsson.</b> MFin student at Hult in Boston, two years in finance at Reykjavík Energy in Iceland, looking for analyst roles in asset management, investment banking and private markets from 2027.</h1>
+  <div class="wrap intro reveal">
+    <div>
+      <h1>Patrik Vilbergsson</h1>
+      <p class="intro-line">MFin student at Hult in Boston, two years in finance at Reykjavík Energy in Iceland, looking for analyst roles in asset management, investment banking and private markets from 2027.</p>
+    </div>
     <dl class="ataglance" aria-label="Portfolio at a glance">
       <div><dt>Dashboards</dt><dd class="num" data-count="projects">6</dd></div>
       <div><dt>Finance tools</dt><dd class="num" data-count="tools">3</dd></div>
@@ -36,17 +39,35 @@
   </div>
 
   <section class="band" aria-labelledby="featured-title">
-    <div class="wrap featured">
-      <a class="thumb" href="hubspot.html" tabindex="-1"><img src="img/thumbs/hubspot.webp" alt="HubSpot dashboard: customer count against revenue per customer, and free cash flow with and without stock pay" width="1200" height="750"></a>
-      <div>
-        <p class="eyebrow">Company deep dive · Tableau · SEC filings</p>
-        <h2 id="featured-title">HubSpot: growing on new customers, breaking even on stock pay</h2>
-        <div class="bignums">
-          <div><b>73%</b><span>more customers since 2022</span></div>
-          <div><b>2%</b><span>more revenue per customer</span></div>
-        </div>
-        <p>Stock based pay absorbs 92% of the 18% free cash flow margin. Built from 13 years of 10-K filings, with 169 checks against the source.</p>
-        <p><a class="more" href="hubspot.html">Read the case and open the dashboard</a></p>
+    <div class="wrap">
+      <h2 class="sr-only" id="featured-title">Featured work</h2>
+      <div class="feature-grid">
+        <article class="feature lead">
+          <a class="thumb" href="hubspot.html" tabindex="-1"><img src="img/thumbs/hubspot.webp" alt="HubSpot dashboard: customer count against revenue per customer, and free cash flow with and without stock pay" width="960" height="600"></a>
+          <p class="eyebrow">Company deep dive · Tableau · SEC filings</p>
+          <h3><a href="hubspot.html">HubSpot: growing on new customers, breaking even on stock pay</a></h3>
+          <div class="bignums">
+            <div><b>73%</b><span>more customers since 2022</span></div>
+            <div><b>2%</b><span>more revenue per customer</span></div>
+          </div>
+          <p>Stock based pay absorbs 92% of the 18% free cash flow margin. Built from 13 years of 10-K filings, with 169 checks against the source.</p>
+        </article>
+        <article class="feature">
+          <a class="thumb" href="ma-sports-betting.html" tabindex="-1"><img src="img/thumbs/ma-sports-betting.webp" alt="DraftKings at Home dashboard: Massachusetts online betting handle and market share by operator" width="480" height="300"></a>
+          <div>
+            <p class="eyebrow">State regulator data · Tableau</p>
+            <h3><a href="ma-sports-betting.html">DraftKings at Home: who is winning Massachusetts sports betting?</a></h3>
+            <p class="stat"><b>50%</b> of every dollar bet online goes to DraftKings. Growth fell to 2% in 2026, and Fanatics went from 4% to 10%, mostly at FanDuel's expense.</p>
+          </div>
+        </article>
+        <article class="feature">
+          <a class="thumb" href="portfolio.html" tabindex="-1"><img src="img/thumbs/portfolio.webp" alt="Portfolio analyzer: growth of $10,000 in a 60/40 mix against US stocks, with risk statistics" width="1200" height="750"></a>
+          <div>
+            <p class="eyebrow">Tool · JavaScript, checked in Python</p>
+            <h3><a href="portfolio.html">Portfolio analyzer</a></h3>
+            <p class="stat"><b>6%</b> of the risk in a 60/40 portfolio comes from the bonds, though they are 40% of the money.</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -59,27 +80,21 @@
       </div>
       <p class="group">Dashboards</p>
       <ul class="rows compact">
-        <li class="row"><a class="thumb" href="ma-sports-betting.html" tabindex="-1"><img src="img/thumbs/ma-sports-betting.webp" alt="DraftKings at Home dashboard: Massachusetts online betting handle and market share by operator" loading="lazy" width="1200" height="750"></a>
-          <div><h3><a href="ma-sports-betting.html">DraftKings at Home: who is winning Massachusetts sports betting?</a></h3><p>Growth fell to 2% in 2026. Fanatics went from 4% to 10% of the market, mostly at FanDuel's expense, while DraftKings held 50%.</p></div>
-          <span class="tool">Tableau</span></li>
-        <li class="row"><a class="thumb" href="ma-form-d.html" tabindex="-1"><img src="img/thumbs/ma-form-d.webp" alt="Massachusetts Form D dashboard: private capital raised by sector and quarter" loading="lazy" width="1200" height="750"></a>
+        <li class="row"><a class="thumb" href="ma-form-d.html" tabindex="-1"><img src="img/thumbs/ma-form-d.webp" alt="Massachusetts Form D dashboard: private capital raised by sector and quarter" loading="lazy" width="480" height="300"></a>
           <div><h3><a href="ma-form-d.html">Massachusetts private capital in SEC Form D filings</a></h3><p>From 18,010 filings. Through September 2026 tech companies raised $2.06B against $1.83B for life sciences.</p></div>
           <span class="tool">Power BI, DAX</span></li>
-        <li class="row"><a class="thumb" href="next-round.html" tabindex="-1"><img src="img/thumbs/next-round.webp" alt="Next round dashboard: share of seed companies reaching Series A within two years, by vintage" loading="lazy" width="1200" height="750"></a>
+        <li class="row"><a class="thumb" href="next-round.html" tabindex="-1"><img src="img/thumbs/next-round.webp" alt="Next round dashboard: share of seed companies reaching Series A within two years, by vintage" loading="lazy" width="480" height="300"></a>
           <div><h3><a href="next-round.html">Is it harder to raise the next round?</a></h3><p>Seed companies from 2022 onward reached Series A within two years 22% of the time, against 41% to 44% for earlier cohorts.</p></div>
           <span class="tool">SQL, Tableau</span></li>
-        <li class="row"><a class="thumb" href="first-cheque-to-exit.html" tabindex="-1"><img src="img/thumbs/first-cheque-to-exit.webp" alt="First Cheque to Exit dashboard: exit rate and exit multiple by sector and lead investor" loading="lazy" width="1200" height="750"></a>
+        <li class="row"><a class="thumb" href="first-cheque-to-exit.html" tabindex="-1"><img src="img/thumbs/first-cheque-to-exit.webp" alt="First Cheque to Exit dashboard: exit rate and exit multiple by sector and lead investor" loading="lazy" width="480" height="300"></a>
           <div><h3><a href="first-cheque-to-exit.html">From First Cheque to Exit</a></h3><p>22% of companies exited, at a median 4.5x the capital they raised. In cybersecurity it was 55%.</p></div>
           <span class="tool">Power BI, DAX</span></li>
-        <li class="row"><a class="thumb" href="follow-the-money.html" tabindex="-1"><img src="img/thumbs/follow-the-money.webp" alt="Follow the Money dashboard: Boston deal value by year split into funding and exits" loading="lazy" width="1200" height="750"></a>
+        <li class="row"><a class="thumb" href="follow-the-money.html" tabindex="-1"><img src="img/thumbs/follow-the-money.webp" alt="Follow the Money dashboard: Boston deal value by year split into funding and exits" loading="lazy" width="480" height="300"></a>
           <div><h3><a href="follow-the-money.html">Follow the Money</a></h3><p>Exits made 2021 look like the peak. New funding actually peaked in 2024, about 30% higher.</p></div>
           <span class="tool">Tableau</span></li>
       </ul>
       <p class="group">Tools you can use</p>
       <ul class="rows compact">
-        <li class="row"><a class="thumb" href="portfolio.html" tabindex="-1"><img src="img/thumbs/portfolio.webp" alt="Portfolio analyzer: growth of $10,000 in a 60/40 mix against US stocks, with risk statistics" loading="lazy" width="1200" height="750"></a>
-          <div><h3><a href="portfolio.html">Portfolio analyzer</a></h3><p>In a 60/40 portfolio the bonds are 40% of the money but only 6% of the risk.</p></div>
-          <span class="tool">JavaScript, Python</span></li>
         <li class="row"><a class="thumb" href="break-even.html" tabindex="-1"><img src="img/thumbs/break-even.webp" alt="Break even calculator: revenue and total cost lines crossing at the break even point" loading="lazy" width="1200" height="750"></a>
           <div><h3><a href="break-even.html">Break even and leverage calculator</a></h3><p>A café that could lose 29% of its sales before breaking even sees a 10% change in sales move its profit by 35%.</p></div>
           <span class="tool">JavaScript, Python</span></li>
