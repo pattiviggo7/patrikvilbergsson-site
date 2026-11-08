@@ -89,6 +89,7 @@ for p in pages:
     check(f"{p}: no dashes as punctuation", not bad, " | ".join(bad[:3]))
     check(f"{p}: no Google Fonts", "fonts.googleapis" not in h)
     check(f"{p}: theme toggle", "data-theme-toggle" in h)
+    check(f"{p}: no placeholder text", not re.search(r"screenshot pending|placeholder", t, re.I))
 
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:

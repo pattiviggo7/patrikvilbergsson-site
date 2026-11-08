@@ -1,0 +1,80 @@
+# patrikvilbergsson.com design system ("Ledger")
+
+Every page and tool on this site follows this file. If a new page needs something that is not here, add it here first, then build it.
+
+The idea: a serious financial publication's data pages. A strict grid, confident type, numbers as the hero, almost no decoration. The reader is a recruiter or hiring manager in PE, IB, asset management or corporate finance, and they spend under a minute on the site.
+
+## Typefaces
+
+* **IBM Plex Sans** (400, 500, 600) for all text. Chosen because it was drawn for IBM's corporate and technical documents: it reads as institutional rather than trendy, has real tabular figures and is not one of the faces AI tools reach for by default.
+* **IBM Plex Mono** (400, 500) for figures, eyebrows, table numbers and code. It is the same family, so the two never fight.
+* Both are self hosted in `/fonts` (SIL Open Font License). No Google Fonts, no other families.
+
+## Colour tokens (in `style.css` `:root`)
+
+| Token | Dark (default) | Light | Use |
+|---|---|---|---|
+| `--paper` | #0b0f14 | #fbfaf7 | Page background |
+| `--band` | #10161d | #f2f0ea | Alternating section bands |
+| `--panel` | #151d26 | #ebe8e1 | Thumbnail and input backgrounds |
+| `--rule` | #222d39 | #d9d4ca | Hairlines and borders |
+| `--ink` | #e6ebf0 | #15191e | Main text |
+| `--ink-soft` | #95a2b0 | #56606c | Secondary text |
+| `--gold` | #e8a33d | #a35f06 | **The one accent**: the key number, the active nav item, link underlines |
+| `--blue` | #7fa6cc | #3f6c9b | Second data series inside charts only |
+| `--good`, `--bad` | green, red | darker | Check passed or failed, gain or loss |
+
+Dark is the default. The Light button in the header sets `data-theme="light"` on `<html>` and stores the choice in `localStorage.theme`.
+
+## Type scale
+
+Body is 1.0625rem (17px). Headlines are at least three times body on a laptop.
+
+| Element | Size | Weight |
+|---|---|---|
+| Home name (`.intro h1`) | clamp(2.75rem, 7vw, 4.5rem) | 600 |
+| Page h1 | clamp(2.25rem, 4.6vw, 3.25rem) | 600 |
+| h2 | clamp(1.3rem, 2.2vw, 1.5rem) | 600 |
+| h3 | 1.15rem | 600 |
+| Lede | 1.15rem, `--ink-soft` | 400 |
+| Body | 1.0625rem, line height 1.6, max 68ch | 400 |
+| Eyebrow and small labels | 0.85rem Plex Mono, `--gold`, sentence case | 400 |
+| Big figures (`.bignums b`) | 2.4rem Plex Mono, `--gold` | 500 |
+
+## Spacing and grid
+
+* Content width 1160px (`.wrap`), side padding 20px minimum.
+* Sections: 56px top and bottom. Bands alternate `--paper` and `--band`; never two bands of the same colour in a row.
+* Gaps come from 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56.
+* Corners: 4px everywhere. Borders: 1px `--rule`.
+* Breakpoints: 860px (two columns become one) and 480px (row thumbnails go full width).
+
+## Components
+
+* **Header**: name on the left, five nav links, Light/Dark button. The active page gets a 2px gold underline.
+* **Intro (home only)**: large name, one plain sentence, an "at a glance" list whose counts are read from the Projects and Tools pages by `main.js`.
+* **Feature grid (home only)**: one large project with two big figures, two smaller pieces stacked beside it. Each one leads with a number.
+* **Work rows** (`.rows` / `.row`): thumbnail, question as the title, one line finding, tool and data type on the right. Used on Home, Projects and Tools.
+* **Thumbnails**: real screenshots only, 16:10, WebP under 100 KB, `width` and `height` set, `loading="lazy"` below the fold, alt text that says what the chart shows.
+* **Skills**: a skill name and the links that prove it. No ratings, no bars, no icons.
+* **Project page**: the template in CLAUDE.md, with the live dashboard in a `section.band#dashboard` and a "Jump to the live dashboard" link in the opening.
+* **Tools**: inputs on the left or top, results with the key figure in gold, a method section and APA 7th references at the bottom.
+
+## Motion
+
+One load reveal on the home intro (`.reveal`, 0.5s rise). Hover changes colour or underline thickness only. Everything respects `prefers-reduced-motion`.
+
+## Never do
+
+* Gradients over large areas, glass or blur panels, glows, drop shadows.
+* Purple, or any second accent colour.
+* Small uppercase labels above headings, or letter spaced capitals.
+* Rows of pill buttons or tags.
+* Three identical cards in a row, or a four box stats strip.
+* Centring everything. Text aligns left; only figures in tables align right.
+* Stock photos, illustrations, emoji or icon sets.
+* Placeholder or mock screenshots on the live site.
+* Words: leverage, unlock, passionate, seamless, cutting edge, "I turn data into decisions".
+* Dashes as punctuation (see CLAUDE.md).
+* A number on Home that does not also appear on the page it links to (checked by `projects/site/checks.py`).
+* Hardcoded counts of projects or tools.
