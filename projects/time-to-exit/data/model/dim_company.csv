@@ -1,0 +1,901 @@
+company_id,company_name,sector,year_founded,hq_region,first_round_date,first_round_year,cohort
+C0001,Wharf Metrics,Fintech,2016,Greater Boston,2017-10-25,2017,2017 to 2021
+C0002,Ledger Analytics,Health IT,2015,Greater Boston,2015-11-18,2015,2013 to 2016
+C0003,Charles Genomics IT,Cybersecurity,2014,Greater Boston,2016-12-03,2016,2013 to 2016
+C0004,Mystic Data,Cybersecurity,2010,Greater Boston,2012-06-27,2012,2009 to 2012
+C0005,Granite Vision,Health IT,2018,Greater Boston,2020-01-18,2020,2017 to 2021
+C0006,Fort Point Finance,AI and Data,2018,Greater Boston,2018-02-05,2018,2017 to 2021
+C0007,Arbor Identity,Fintech,2014,Greater Boston,2015-03-23,2015,2013 to 2016
+C0008,Granite Markets,Health IT,2017,Greater Boston,2019-02-21,2019,2017 to 2021
+C0009,Meridian Studio,Fintech,2011,Greater Boston,2014-04-25,2014,2013 to 2016
+C0010,Pilot Vision,Fintech,2013,Greater Boston,2014-11-30,2014,2013 to 2016
+C0011,Longwood Ledger,Enterprise SaaS,2017,Greater Boston,2018-09-28,2018,2017 to 2021
+C0012,Neponset Dynamics,Health IT,2011,Greater Boston,2013-05-14,2013,2013 to 2016
+C0013,Orchard Software,Cybersecurity,2009,Greater Boston,2012-10-18,2012,2009 to 2012
+C0014,Wharf Ops,Health IT,2019,Greater Boston,2020-01-06,2020,2017 to 2021
+C0015,Lantern Finance,Fintech,2014,Greater Boston,2014-09-01,2014,2013 to 2016
+C0016,Summit Vision,Cybersecurity,2010,Greater Boston,2011-04-28,2011,2009 to 2012
+C0017,Pilot Care,AI and Data,2018,Greater Boston,2019-03-07,2019,2017 to 2021
+C0018,Signal Software,Enterprise SaaS,2013,Greater Boston,2013-12-24,2013,2013 to 2016
+C0019,Juniper Robotics,Enterprise SaaS,2018,Greater Boston,2020-09-05,2020,2017 to 2021
+C0020,Summit Bio IT,Enterprise SaaS,2017,Greater Boston,2017-01-25,2017,2017 to 2021
+C0021,Tremont Analytics,Enterprise SaaS,2017,Greater Boston,2018-01-19,2018,2017 to 2021
+C0022,Back Bay Health,Health IT,2019,Greater Boston,2021-07-09,2021,2017 to 2021
+C0023,Anchor Analytics,Enterprise SaaS,2008,Greater Boston,2010-07-21,2010,2009 to 2012
+C0024,Compass Care,Enterprise SaaS,2016,Greater Boston,2019-03-04,2019,2017 to 2021
+C0025,Keystone Systems,AI and Data,2017,Greater Boston,2019-12-10,2019,2017 to 2021
+C0026,Vector Networks,Enterprise SaaS,2009,Greater Boston,2012-10-05,2012,2009 to 2012
+C0027,Harbor Bio IT,Health IT,2017,Greater Boston,2017-03-10,2017,2017 to 2021
+C0028,Wharf Commerce,Fintech,2010,Greater Boston,2012-07-28,2012,2009 to 2012
+C0029,Compass Data,Enterprise SaaS,2015,Greater Boston,2017-12-16,2017,2017 to 2021
+C0030,Ledger Studio,Enterprise SaaS,2019,Greater Boston,2021-05-26,2021,2017 to 2021
+C0031,Tremont Identity,Cybersecurity,2010,Greater Boston,2012-10-20,2012,2009 to 2012
+C0032,Anchor Grid,AI and Data,2020,Greater Boston,2021-12-21,2021,2017 to 2021
+C0033,Compass Systems,Health IT,2011,Greater Boston,2012-02-09,2012,2009 to 2012
+C0034,Seaport Platforms,Fintech,2018,Greater Boston,2020-09-28,2020,2017 to 2021
+C0035,Harbor Insights,Health IT,2017,Greater Boston,2018-05-25,2018,2017 to 2021
+C0036,Kendall Commerce,Enterprise SaaS,2012,Greater Boston,2014-10-13,2014,2013 to 2016
+C0037,Meridian Works,Enterprise SaaS,2015,Greater Boston,2016-10-19,2016,2013 to 2016
+C0038,North End Analytics,AI and Data,2012,Greater Boston,2013-07-18,2013,2013 to 2016
+C0039,Commonwealth Metrics,Enterprise SaaS,2015,Greater Boston,2017-02-04,2017,2017 to 2021
+C0040,Fenway Identity,Health IT,2017,Greater Boston,2019-11-08,2019,2017 to 2021
+C0041,Lantern Supply,Enterprise SaaS,2015,Greater Boston,2016-01-26,2016,2013 to 2016
+C0042,Neponset Logic,Fintech,2014,Greater Boston,2016-10-31,2016,2013 to 2016
+C0043,Back Bay Supply,Enterprise SaaS,2018,Greater Boston,2019-04-08,2019,2017 to 2021
+C0044,Cobalt Care,AI and Data,2020,Greater Boston,2021-09-23,2021,2017 to 2021
+C0045,Harbor Platforms,Enterprise SaaS,2012,Greater Boston,2014-06-16,2014,2013 to 2016
+C0046,Keystone Networks,Enterprise SaaS,2015,Greater Boston,2018-08-19,2018,2017 to 2021
+C0047,Atlas Labs,Health IT,2019,Greater Boston,2020-06-09,2020,2017 to 2021
+C0048,Meridian Robotics,Enterprise SaaS,2016,Greater Boston,2019-06-25,2019,2017 to 2021
+C0049,Kendall AI,Cybersecurity,2014,Greater Boston,2017-04-16,2017,2017 to 2021
+C0050,Longwood Ops,Fintech,2020,Greater Boston,2021-08-26,2021,2017 to 2021
+C0051,Granite Systems,Fintech,2018,Greater Boston,2020-03-16,2020,2017 to 2021
+C0052,Seaport Ops,Consumer,2017,Greater Boston,2019-10-27,2019,2017 to 2021
+C0053,Quincy Works,Enterprise SaaS,2019,Greater Boston,2021-09-16,2021,2017 to 2021
+C0054,Atlas Genomics IT,Enterprise SaaS,2009,Greater Boston,2009-12-22,2009,2009 to 2012
+C0055,Anchor Identity,AI and Data,2018,Greater Boston,2019-06-08,2019,2017 to 2021
+C0056,Signal Networks,Fintech,2016,Greater Boston,2018-12-20,2018,2017 to 2021
+C0057,Commonwealth Learning,AI and Data,2020,Greater Boston,2021-09-02,2021,2017 to 2021
+C0058,Copley Analytics,Enterprise SaaS,2012,Greater Boston,2015-01-08,2015,2013 to 2016
+C0059,Charles Labs,Cybersecurity,2016,Greater Boston,2018-01-22,2018,2017 to 2021
+C0060,Pilot Insights,Fintech,2020,Greater Boston,2020-09-25,2020,2017 to 2021
+C0061,Signal Finance,Enterprise SaaS,2014,Greater Boston,2016-01-23,2016,2013 to 2016
+C0062,Charles Dynamics,Consumer,2008,Greater Boston,2009-06-23,2009,2009 to 2012
+C0063,Cobalt Networks,Consumer,2016,Greater Boston,2017-04-03,2017,2017 to 2021
+C0064,Signal Ledger,Fintech,2012,Greater Boston,2015-07-05,2015,2013 to 2016
+C0065,Ledger Health Tech,Enterprise SaaS,2018,Greater Boston,2020-08-19,2020,2017 to 2021
+C0066,Neponset Genomics IT,Enterprise SaaS,2010,Greater Boston,2011-02-03,2011,2009 to 2012
+C0067,Wharf Logic,Enterprise SaaS,2019,Greater Boston,2021-12-23,2021,2017 to 2021
+C0068,Keystone Grid,Consumer,2013,Greater Boston,2014-03-02,2014,2013 to 2016
+C0069,Kendall Works,Enterprise SaaS,2018,Greater Boston,2021-11-10,2021,2017 to 2021
+C0070,Orchard Security,Health IT,2015,Greater Boston,2015-08-25,2015,2013 to 2016
+C0071,Vector Bio IT,Enterprise SaaS,2016,Greater Boston,2018-05-08,2018,2017 to 2021
+C0072,Pilot Security,Consumer,2019,Greater Boston,2020-12-05,2020,2017 to 2021
+C0073,Cobalt Robotics,Enterprise SaaS,2009,Greater Boston,2012-10-30,2012,2009 to 2012
+C0074,Fort Point Ops,Enterprise SaaS,2018,Greater Boston,2020-02-02,2020,2017 to 2021
+C0075,North End Markets,Fintech,2009,Greater Boston,2011-07-27,2011,2009 to 2012
+C0076,Beacon Grid,Health IT,2014,Greater Boston,2016-11-19,2016,2013 to 2016
+C0077,Beacon Cloud,Consumer,2018,Greater Boston,2020-05-24,2020,2017 to 2021
+C0078,Wharf Labs,Health IT,2019,Greater Boston,2021-08-03,2021,2017 to 2021
+C0079,Tremont Software,Health IT,2019,Greater Boston,2019-01-08,2019,2017 to 2021
+C0080,Meridian Signals,Health IT,2009,Greater Boston,2010-03-13,2010,2009 to 2012
+C0081,North End AI,Health IT,2017,Greater Boston,2019-12-21,2019,2017 to 2021
+C0082,Beacon Genomics IT,Cybersecurity,2009,Greater Boston,2009-01-18,2009,2009 to 2012
+C0083,Neponset Insights,AI and Data,2016,Greater Boston,2016-05-28,2016,2013 to 2016
+C0084,Quincy Cloud,Enterprise SaaS,2019,Greater Boston,2020-05-16,2020,2017 to 2021
+C0085,Neponset Bio IT,AI and Data,2008,Greater Boston,2009-06-29,2009,2009 to 2012
+C0086,Juniper Grid,Fintech,2017,Greater Boston,2018-07-22,2018,2017 to 2021
+C0087,Ledger Pay,Enterprise SaaS,2015,Greater Boston,2018-05-03,2018,2017 to 2021
+C0088,Kendall Care,Fintech,2015,Greater Boston,2016-06-29,2016,2013 to 2016
+C0089,Meridian Data,Enterprise SaaS,2008,Greater Boston,2011-04-19,2011,2009 to 2012
+C0090,Tremont Commerce,Fintech,2020,Greater Boston,2020-12-25,2020,2017 to 2021
+C0091,Orchard Finance,Fintech,2019,Greater Boston,2019-08-30,2019,2017 to 2021
+C0092,Fenway Works,Health IT,2019,Greater Boston,2021-10-08,2021,2017 to 2021
+C0093,Orchard Labs,Enterprise SaaS,2014,Greater Boston,2017-11-21,2017,2017 to 2021
+C0094,Keystone Genomics IT,AI and Data,2009,Greater Boston,2010-12-30,2010,2009 to 2012
+C0095,Vector Vision,Health IT,2010,Greater Boston,2012-12-12,2012,2009 to 2012
+C0096,Summit Insights,AI and Data,2008,Greater Boston,2009-08-30,2009,2009 to 2012
+C0097,Longwood Capital Tech,AI and Data,2009,Greater Boston,2011-04-04,2011,2009 to 2012
+C0098,Commonwealth Genomics IT,Enterprise SaaS,2016,Greater Boston,2017-12-12,2017,2017 to 2021
+C0099,Back Bay Identity,Enterprise SaaS,2018,Greater Boston,2019-03-31,2019,2017 to 2021
+C0100,Signal AI,Enterprise SaaS,2009,Greater Boston,2012-09-18,2012,2009 to 2012
+C0101,Granite Works,Fintech,2015,Greater Boston,2017-07-14,2017,2017 to 2021
+C0102,Pilot Metrics,AI and Data,2017,Greater Boston,2019-10-02,2019,2017 to 2021
+C0103,Keystone Security,Fintech,2008,Greater Boston,2009-02-26,2009,2009 to 2012
+C0104,Pilot Labs,Fintech,2017,Greater Boston,2019-05-28,2019,2017 to 2021
+C0105,Vector Identity,Enterprise SaaS,2019,Greater Boston,2020-02-19,2020,2017 to 2021
+C0106,Fort Point Platforms,Consumer,2019,Greater Boston,2021-06-30,2021,2017 to 2021
+C0107,Vector Studio,Cybersecurity,2015,Greater Boston,2015-12-03,2015,2013 to 2016
+C0108,Summit Grid,Consumer,2014,Greater Boston,2017-01-06,2017,2017 to 2021
+C0109,Back Bay Grid,Cybersecurity,2016,Greater Boston,2018-01-30,2018,2017 to 2021
+C0110,Anchor Finance,Enterprise SaaS,2015,Greater Boston,2017-02-12,2017,2017 to 2021
+C0111,Cobalt Health Tech,Enterprise SaaS,2012,Greater Boston,2013-08-03,2013,2013 to 2016
+C0112,Fort Point Systems,Enterprise SaaS,2014,Greater Boston,2014-05-13,2014,2013 to 2016
+C0113,Pilot Data,Enterprise SaaS,2018,Greater Boston,2020-07-23,2020,2017 to 2021
+C0114,Lantern Pay,Health IT,2016,Greater Boston,2016-11-13,2016,2013 to 2016
+C0115,Summit Analytics,Consumer,2010,Greater Boston,2011-03-22,2011,2009 to 2012
+C0116,Keystone Identity,Cybersecurity,2008,Greater Boston,2009-11-21,2009,2009 to 2012
+C0117,Kendall Capital Tech,Enterprise SaaS,2018,Greater Boston,2020-06-04,2020,2017 to 2021
+C0118,Fort Point Health,Consumer,2016,Greater Boston,2016-06-14,2016,2013 to 2016
+C0119,Meridian Supply,Consumer,2017,Greater Boston,2018-09-27,2018,2017 to 2021
+C0120,Wharf Supply,Fintech,2015,Greater Boston,2016-12-05,2016,2013 to 2016
+C0121,Granite Platforms,Health IT,2018,Greater Boston,2019-02-22,2019,2017 to 2021
+C0122,Signal Cloud,Cybersecurity,2016,Greater Boston,2017-02-28,2017,2017 to 2021
+C0123,Beacon Finance,Health IT,2009,Greater Boston,2012-02-24,2012,2009 to 2012
+C0124,Anchor Platforms,Consumer,2020,Greater Boston,2021-09-27,2021,2017 to 2021
+C0125,Signal Logic,Enterprise SaaS,2014,Greater Boston,2015-07-29,2015,2013 to 2016
+C0126,Vector Learning,Fintech,2020,Greater Boston,2021-04-22,2021,2017 to 2021
+C0127,Juniper Platforms,Enterprise SaaS,2008,Greater Boston,2010-07-27,2010,2009 to 2012
+C0128,Atlas Health,Cybersecurity,2013,Greater Boston,2014-04-22,2014,2013 to 2016
+C0129,Back Bay Metrics,Health IT,2013,Greater Boston,2014-08-28,2014,2013 to 2016
+C0130,Quincy Commerce,Enterprise SaaS,2011,Greater Boston,2012-08-29,2012,2009 to 2012
+C0131,Longwood Software,Enterprise SaaS,2020,Greater Boston,2020-12-04,2020,2017 to 2021
+C0132,Beacon Metrics,Consumer,2012,Greater Boston,2013-02-13,2013,2013 to 2016
+C0133,Esplanade Security,AI and Data,2012,Greater Boston,2015-11-23,2015,2013 to 2016
+C0134,Seaport Insights,Consumer,2015,Greater Boston,2015-10-12,2015,2013 to 2016
+C0135,Lantern Robotics,Fintech,2017,Greater Boston,2019-10-06,2019,2017 to 2021
+C0136,Fort Point Security,Consumer,2019,Greater Boston,2021-04-26,2021,2017 to 2021
+C0137,Fort Point Vision,Enterprise SaaS,2014,Greater Boston,2016-01-04,2016,2013 to 2016
+C0138,Beacon Care,Cybersecurity,2012,Greater Boston,2014-02-22,2014,2013 to 2016
+C0139,Atlas Pay,Enterprise SaaS,2010,Greater Boston,2010-12-09,2010,2009 to 2012
+C0140,Granite Analytics,Enterprise SaaS,2007,Greater Boston,2009-10-13,2009,2009 to 2012
+C0141,Harbor Ops,Enterprise SaaS,2018,Greater Boston,2019-07-30,2019,2017 to 2021
+C0142,Copley Ops,Health IT,2016,Greater Boston,2019-08-02,2019,2017 to 2021
+C0143,Quincy Health,Enterprise SaaS,2013,Greater Boston,2015-11-26,2015,2013 to 2016
+C0144,Compass Signals,AI and Data,2016,Greater Boston,2019-07-21,2019,2017 to 2021
+C0145,Fenway Learning,Fintech,2011,Greater Boston,2012-11-13,2012,2009 to 2012
+C0146,Signal Vision,Health IT,2010,Greater Boston,2010-04-30,2010,2009 to 2012
+C0147,Pilot Logic,Enterprise SaaS,2011,Greater Boston,2013-09-03,2013,2013 to 2016
+C0148,Cobalt Data,Cybersecurity,2018,Greater Boston,2018-02-16,2018,2017 to 2021
+C0149,Tremont Markets,Enterprise SaaS,2011,Greater Boston,2014-08-24,2014,2013 to 2016
+C0150,Lantern Studio,Consumer,2013,Greater Boston,2015-12-29,2015,2013 to 2016
+C0151,Juniper Systems,Consumer,2013,Greater Boston,2014-12-01,2014,2013 to 2016
+C0152,Fort Point Capital Tech,Health IT,2008,Greater Boston,2009-12-22,2009,2009 to 2012
+C0153,Vector Metrics,Health IT,2010,Greater Boston,2011-11-02,2011,2009 to 2012
+C0154,Arbor Analytics,Consumer,2012,Greater Boston,2015-05-27,2015,2013 to 2016
+C0155,Arbor Signals,Enterprise SaaS,2021,Greater Boston,2021-01-01,2021,2017 to 2021
+C0156,Mystic Capital Tech,Fintech,2020,Greater Boston,2021-08-02,2021,2017 to 2021
+C0157,Charles Capital Tech,Consumer,2016,Greater Boston,2018-12-28,2018,2017 to 2021
+C0158,Pilot Grid,Enterprise SaaS,2017,Greater Boston,2018-12-06,2018,2017 to 2021
+C0159,Juniper Supply,Enterprise SaaS,2018,Greater Boston,2019-07-23,2019,2017 to 2021
+C0160,Meridian Systems,Fintech,2013,Greater Boston,2016-04-15,2016,2013 to 2016
+C0161,Signal Analytics,Health IT,2019,Greater Boston,2021-05-30,2021,2017 to 2021
+C0162,Tremont Studio,AI and Data,2013,Greater Boston,2014-09-01,2014,2013 to 2016
+C0163,Fort Point Identity,Health IT,2016,Greater Boston,2018-01-17,2018,2017 to 2021
+C0164,Neponset Markets,Fintech,2012,Greater Boston,2014-04-26,2014,2013 to 2016
+C0165,Commonwealth Dynamics,Fintech,2014,Greater Boston,2017-07-28,2017,2017 to 2021
+C0166,Compass Labs,AI and Data,2009,Greater Boston,2011-09-25,2011,2009 to 2012
+C0167,Summit Supply,Cybersecurity,2016,Greater Boston,2019-10-13,2019,2017 to 2021
+C0168,Kendall Data,Cybersecurity,2012,Greater Boston,2012-04-03,2012,2009 to 2012
+C0169,Fenway Ledger,Enterprise SaaS,2017,Greater Boston,2019-05-25,2019,2017 to 2021
+C0170,Ledger Care,Enterprise SaaS,2016,Greater Boston,2016-02-25,2016,2013 to 2016
+C0171,Summit Works,Fintech,2010,Greater Boston,2013-11-04,2013,2013 to 2016
+C0172,Keystone Ledger,Enterprise SaaS,2016,Greater Boston,2018-09-12,2018,2017 to 2021
+C0173,Quincy Signals,Cybersecurity,2016,Greater Boston,2019-06-12,2019,2017 to 2021
+C0174,Tremont Systems,Enterprise SaaS,2015,Greater Boston,2015-04-19,2015,2013 to 2016
+C0175,Tremont Robotics,Enterprise SaaS,2011,Greater Boston,2013-02-24,2013,2013 to 2016
+C0176,Compass Capital Tech,Enterprise SaaS,2019,Greater Boston,2020-04-03,2020,2017 to 2021
+C0177,Keystone Insights,Health IT,2015,Greater Boston,2018-12-30,2018,2017 to 2021
+C0178,Juniper Data,Fintech,2019,Greater Boston,2020-07-19,2020,2017 to 2021
+C0179,Granite Capital Tech,AI and Data,2009,Greater Boston,2010-05-31,2010,2009 to 2012
+C0180,North End Ledger,Cybersecurity,2006,Greater Boston,2009-06-06,2009,2009 to 2012
+C0181,Fenway AI,Enterprise SaaS,2012,Greater Boston,2014-07-06,2014,2013 to 2016
+C0182,Keystone Logic,Cybersecurity,2010,Greater Boston,2011-11-23,2011,2009 to 2012
+C0183,Neponset Security,Health IT,2021,Greater Boston,2021-08-01,2021,2017 to 2021
+C0184,Signal Grid,Enterprise SaaS,2017,Greater Boston,2019-07-21,2019,2017 to 2021
+C0185,Beacon Networks,AI and Data,2016,Greater Boston,2017-11-23,2017,2017 to 2021
+C0186,Mystic Platforms,Consumer,2010,Greater Boston,2011-04-12,2011,2009 to 2012
+C0187,Signal Health,Fintech,2010,Greater Boston,2011-03-30,2011,2009 to 2012
+C0188,Keystone Learning,Enterprise SaaS,2008,Greater Boston,2010-03-03,2010,2009 to 2012
+C0189,Arbor Markets,Consumer,2013,Greater Boston,2016-02-03,2016,2013 to 2016
+C0190,Arbor Systems,Cybersecurity,2016,Greater Boston,2019-03-17,2019,2017 to 2021
+C0191,Lantern Commerce,Enterprise SaaS,2014,Greater Boston,2016-11-19,2016,2013 to 2016
+C0192,Juniper Health,Fintech,2015,Greater Boston,2016-05-28,2016,2013 to 2016
+C0193,Bridge Vision,Cybersecurity,2012,Greater Boston,2014-02-06,2014,2013 to 2016
+C0194,Juniper Logic,Fintech,2015,Greater Boston,2015-05-05,2015,2013 to 2016
+C0195,Cobalt Security,AI and Data,2018,Greater Boston,2020-11-09,2020,2017 to 2021
+C0196,Longwood Cloud,Enterprise SaaS,2019,Greater Boston,2020-01-17,2020,2017 to 2021
+C0197,Vector Genomics IT,Health IT,2018,Greater Boston,2019-07-05,2019,2017 to 2021
+C0198,North End Genomics IT,Enterprise SaaS,2017,Greater Boston,2020-06-24,2020,2017 to 2021
+C0199,Harbor Ledger,Consumer,2018,Greater Boston,2021-03-22,2021,2017 to 2021
+C0200,Quincy Learning,Consumer,2015,Greater Boston,2015-10-03,2015,2013 to 2016
+C0201,Vector Grid,Cybersecurity,2010,Greater Boston,2011-06-22,2011,2009 to 2012
+C0202,Harbor Robotics,Fintech,2017,Greater Boston,2018-04-02,2018,2017 to 2021
+C0203,Granite Pay,Enterprise SaaS,2012,Greater Boston,2013-01-18,2013,2013 to 2016
+C0204,Commonwealth Systems,Fintech,2009,Greater Boston,2011-08-23,2011,2009 to 2012
+C0205,Fenway Markets,Enterprise SaaS,2010,Greater Boston,2011-05-17,2011,2009 to 2012
+C0206,Meridian Ledger,Enterprise SaaS,2018,Greater Boston,2020-01-01,2020,2017 to 2021
+C0207,Seaport Grid,Fintech,2012,Greater Boston,2013-07-19,2013,2013 to 2016
+C0208,Vector Robotics,Cybersecurity,2019,Greater Boston,2021-02-19,2021,2017 to 2021
+C0209,Juniper Signals,Fintech,2009,Greater Boston,2011-11-29,2011,2009 to 2012
+C0210,Beacon Platforms,Fintech,2014,Greater Boston,2016-07-23,2016,2013 to 2016
+C0211,North End Care,AI and Data,2018,Greater Boston,2020-05-10,2020,2017 to 2021
+C0212,Compass Bio IT,AI and Data,2013,Greater Boston,2013-01-31,2013,2013 to 2016
+C0213,Cobalt Markets,Cybersecurity,2011,Greater Boston,2012-12-03,2012,2009 to 2012
+C0214,Commonwealth Cloud,Consumer,2013,Greater Boston,2014-07-14,2014,2013 to 2016
+C0215,North End Labs,Cybersecurity,2016,Greater Boston,2019-01-18,2019,2017 to 2021
+C0216,Kendall Health Tech,Fintech,2012,Greater Boston,2015-06-23,2015,2013 to 2016
+C0217,Cobalt Pay,Fintech,2016,Greater Boston,2018-09-28,2018,2017 to 2021
+C0218,Commonwealth Grid,Enterprise SaaS,2016,Greater Boston,2018-10-19,2018,2017 to 2021
+C0219,Granite Insights,Enterprise SaaS,2021,Greater Boston,2021-09-23,2021,2017 to 2021
+C0220,Pilot Mobility,Enterprise SaaS,2020,Greater Boston,2020-04-12,2020,2017 to 2021
+C0221,Vector Dynamics,Fintech,2020,Greater Boston,2021-11-07,2021,2017 to 2021
+C0222,Orchard Bio IT,AI and Data,2014,Greater Boston,2015-03-22,2015,2013 to 2016
+C0223,Longwood Robotics,Cybersecurity,2019,Greater Boston,2021-01-09,2021,2017 to 2021
+C0224,Lantern Dynamics,Enterprise SaaS,2014,Greater Boston,2015-07-10,2015,2013 to 2016
+C0225,Harbor Identity,Enterprise SaaS,2009,Greater Boston,2011-01-12,2011,2009 to 2012
+C0226,Arbor Vision,Fintech,2011,Greater Boston,2014-01-10,2014,2013 to 2016
+C0227,Mystic Grid,Enterprise SaaS,2020,Greater Boston,2020-02-16,2020,2017 to 2021
+C0228,Seaport Finance,Consumer,2014,Greater Boston,2016-11-08,2016,2013 to 2016
+C0229,Compass Metrics,Fintech,2011,Greater Boston,2011-05-15,2011,2009 to 2012
+C0230,Bridge Networks,Health IT,2010,Greater Boston,2012-08-29,2012,2009 to 2012
+C0231,Atlas Mobility,Fintech,2020,Greater Boston,2021-10-25,2021,2017 to 2021
+C0232,Seaport Security,Fintech,2018,Greater Boston,2019-06-02,2019,2017 to 2021
+C0233,Lantern Care,Enterprise SaaS,2017,Greater Boston,2020-01-16,2020,2017 to 2021
+C0234,Vector AI,Enterprise SaaS,2006,Greater Boston,2009-01-13,2009,2009 to 2012
+C0235,Cobalt Cloud,AI and Data,2011,Greater Boston,2014-05-27,2014,2013 to 2016
+C0236,Anchor Commerce,Enterprise SaaS,2013,Greater Boston,2014-09-21,2014,2013 to 2016
+C0237,Wharf Grid,Fintech,2011,Greater Boston,2012-02-12,2012,2009 to 2012
+C0238,Seaport Metrics,Consumer,2016,Greater Boston,2018-04-14,2018,2017 to 2021
+C0239,Ledger Signals,Health IT,2019,Greater Boston,2019-11-27,2019,2017 to 2021
+C0240,Signal Studio,Cybersecurity,2015,Greater Boston,2017-09-06,2017,2017 to 2021
+C0241,Kendall Ops,Enterprise SaaS,2012,Greater Boston,2013-11-12,2013,2013 to 2016
+C0242,Quincy Labs,AI and Data,2019,Greater Boston,2020-12-23,2020,2017 to 2021
+C0243,Pilot AI,Consumer,2009,Greater Boston,2011-12-14,2011,2009 to 2012
+C0244,Longwood Identity,Health IT,2020,Greater Boston,2021-09-10,2021,2017 to 2021
+C0245,Mystic Metrics,Enterprise SaaS,2015,Greater Boston,2018-06-24,2018,2017 to 2021
+C0246,Arbor Health Tech,Enterprise SaaS,2008,Greater Boston,2011-04-03,2011,2009 to 2012
+C0247,Juniper Identity,Health IT,2019,Greater Boston,2019-01-10,2019,2017 to 2021
+C0248,Summit Logic,Consumer,2018,Greater Boston,2020-04-29,2020,2017 to 2021
+C0249,Seaport Robotics,Consumer,2014,Greater Boston,2015-11-15,2015,2013 to 2016
+C0250,Summit Metrics,Fintech,2015,Greater Boston,2016-09-15,2016,2013 to 2016
+C0251,Juniper Metrics,Health IT,2018,Greater Boston,2020-07-20,2020,2017 to 2021
+C0252,Atlas Studio,Fintech,2010,Greater Boston,2012-05-20,2012,2009 to 2012
+C0253,Anchor Labs,Consumer,2018,Greater Boston,2018-09-14,2018,2017 to 2021
+C0254,Anchor Dynamics,Cybersecurity,2011,Greater Boston,2013-02-21,2013,2013 to 2016
+C0255,Kendall Markets,AI and Data,2013,Greater Boston,2014-03-29,2014,2013 to 2016
+C0256,Atlas Learning,Enterprise SaaS,2013,Greater Boston,2014-03-31,2014,2013 to 2016
+C0257,Granite Logic,Enterprise SaaS,2009,Greater Boston,2011-05-12,2011,2009 to 2012
+C0258,Neponset Cloud,Health IT,2017,Greater Boston,2018-05-03,2018,2017 to 2021
+C0259,Summit Signals,Health IT,2019,Greater Boston,2020-10-30,2020,2017 to 2021
+C0260,Esplanade Software,Cybersecurity,2011,Greater Boston,2013-12-03,2013,2013 to 2016
+C0261,Bridge Finance,AI and Data,2016,Greater Boston,2019-03-26,2019,2017 to 2021
+C0262,Commonwealth Commerce,AI and Data,2016,Greater Boston,2017-06-22,2017,2017 to 2021
+C0263,Seaport Pay,Enterprise SaaS,2011,Greater Boston,2011-05-21,2011,2009 to 2012
+C0264,Harbor Commerce,Enterprise SaaS,2010,Greater Boston,2012-03-09,2012,2009 to 2012
+C0265,Bridge Cloud,Enterprise SaaS,2015,Greater Boston,2016-07-29,2016,2013 to 2016
+C0266,Back Bay Ops,Enterprise SaaS,2010,Greater Boston,2011-07-10,2011,2009 to 2012
+C0267,Cobalt Health,Fintech,2017,Greater Boston,2018-02-27,2018,2017 to 2021
+C0268,Mystic Networks,Fintech,2012,Greater Boston,2013-02-09,2013,2013 to 2016
+C0269,Charles Cloud,Cybersecurity,2013,Greater Boston,2016-04-09,2016,2013 to 2016
+C0270,Bridge Mobility,Cybersecurity,2014,Greater Boston,2015-07-24,2015,2013 to 2016
+C0271,Fenway Labs,Enterprise SaaS,2019,Greater Boston,2021-10-12,2021,2017 to 2021
+C0272,Neponset Robotics,Fintech,2014,Greater Boston,2015-06-02,2015,2013 to 2016
+C0273,North End Signals,Cybersecurity,2016,Greater Boston,2019-07-09,2019,2017 to 2021
+C0274,Fenway Mobility,Fintech,2017,Greater Boston,2019-08-25,2019,2017 to 2021
+C0275,Bridge Signals,Fintech,2016,Greater Boston,2019-08-19,2019,2017 to 2021
+C0276,Longwood Data,AI and Data,2018,Greater Boston,2019-05-05,2019,2017 to 2021
+C0277,Copley Genomics IT,AI and Data,2016,Greater Boston,2018-08-09,2018,2017 to 2021
+C0278,Seaport Networks,Consumer,2011,Greater Boston,2013-07-16,2013,2013 to 2016
+C0279,Pilot Dynamics,Enterprise SaaS,2009,Greater Boston,2011-03-08,2011,2009 to 2012
+C0280,Keystone Supply,AI and Data,2013,Greater Boston,2016-08-18,2016,2013 to 2016
+C0281,Granite Ledger,Health IT,2009,Greater Boston,2010-04-08,2010,2009 to 2012
+C0282,Lantern Grid,Consumer,2015,Greater Boston,2018-07-09,2018,2017 to 2021
+C0283,Neponset Software,Enterprise SaaS,2020,Greater Boston,2021-07-29,2021,2017 to 2021
+C0284,Quincy Security,Cybersecurity,2012,Greater Boston,2015-07-16,2015,2013 to 2016
+C0285,Meridian Markets,Consumer,2015,Greater Boston,2015-10-06,2015,2013 to 2016
+C0286,Meridian Bio IT,AI and Data,2018,Greater Boston,2020-01-15,2020,2017 to 2021
+C0287,Copley AI,Health IT,2017,Greater Boston,2019-05-15,2019,2017 to 2021
+C0288,Wharf Studio,Consumer,2014,Greater Boston,2016-03-11,2016,2013 to 2016
+C0289,Seaport Data,Consumer,2016,Greater Boston,2018-02-27,2018,2017 to 2021
+C0290,Esplanade Capital Tech,Cybersecurity,2013,Greater Boston,2015-04-27,2015,2013 to 2016
+C0291,Copley Data,Cybersecurity,2015,Greater Boston,2017-02-18,2017,2017 to 2021
+C0292,Anchor Health Tech,Enterprise SaaS,2011,Greater Boston,2013-05-21,2013,2013 to 2016
+C0293,Esplanade Supply,Health IT,2008,Greater Boston,2009-08-16,2009,2009 to 2012
+C0294,Charles Metrics,Health IT,2015,Greater Boston,2017-06-19,2017,2017 to 2021
+C0295,Esplanade Platforms,Cybersecurity,2009,Greater Boston,2011-01-27,2011,2009 to 2012
+C0296,Commonwealth Ops,Health IT,2008,Greater Boston,2010-12-03,2010,2009 to 2012
+C0297,Summit AI,Consumer,2010,Greater Boston,2012-10-06,2012,2009 to 2012
+C0298,Lantern Analytics,AI and Data,2019,Greater Boston,2021-01-10,2021,2017 to 2021
+C0299,Seaport Supply,AI and Data,2007,Greater Boston,2010-08-06,2010,2009 to 2012
+C0300,Lantern Vision,AI and Data,2013,Greater Boston,2014-08-22,2014,2013 to 2016
+C0301,Signal Identity,Fintech,2019,Greater Boston,2021-02-06,2021,2017 to 2021
+C0302,North End Health,AI and Data,2019,Greater Boston,2021-10-22,2021,2017 to 2021
+C0303,Pilot Software,Cybersecurity,2016,Greater Boston,2016-10-21,2016,2013 to 2016
+C0304,Keystone Labs,Health IT,2011,Greater Boston,2014-07-29,2014,2013 to 2016
+C0305,Signal Insights,Enterprise SaaS,2014,Greater Boston,2016-11-28,2016,2013 to 2016
+C0306,Anchor Vision,Enterprise SaaS,2016,Greater Boston,2016-05-15,2016,2013 to 2016
+C0307,Lantern Identity,AI and Data,2006,Greater Boston,2009-11-12,2009,2009 to 2012
+C0308,Esplanade Ledger,Fintech,2011,Greater Boston,2012-12-11,2012,2009 to 2012
+C0309,Compass Learning,Consumer,2007,Greater Boston,2009-05-11,2009,2009 to 2012
+C0310,Compass Vision,AI and Data,2007,Greater Boston,2010-05-06,2010,2009 to 2012
+C0311,Copley Health,AI and Data,2018,Greater Boston,2020-11-14,2020,2017 to 2021
+C0312,Kendall Finance,Enterprise SaaS,2019,Greater Boston,2021-08-20,2021,2017 to 2021
+C0313,Harbor Labs,AI and Data,2011,Greater Boston,2011-12-31,2011,2009 to 2012
+C0314,Bridge Capital Tech,Fintech,2008,Greater Boston,2010-12-24,2010,2009 to 2012
+C0315,Wharf Signals,Consumer,2019,Greater Boston,2021-04-11,2021,2017 to 2021
+C0316,Compass Health,Consumer,2007,Greater Boston,2009-03-04,2009,2009 to 2012
+C0317,Harbor Works,Enterprise SaaS,2012,Greater Boston,2014-05-16,2014,2013 to 2016
+C0318,Harbor Data,Enterprise SaaS,2008,Greater Boston,2009-07-12,2009,2009 to 2012
+C0319,Compass Networks,Cybersecurity,2010,Greater Boston,2010-09-17,2010,2009 to 2012
+C0320,Summit Networks,Health IT,2015,Greater Boston,2015-05-28,2015,2013 to 2016
+C0321,Tremont Finance,Cybersecurity,2017,Greater Boston,2017-02-22,2017,2017 to 2021
+C0322,Back Bay AI,Cybersecurity,2017,Greater Boston,2020-11-02,2020,2017 to 2021
+C0323,Kendall Health,Cybersecurity,2017,Greater Boston,2019-11-24,2019,2017 to 2021
+C0324,Arbor Studio,Fintech,2014,Greater Boston,2017-02-07,2017,2017 to 2021
+C0325,Pilot Learning,AI and Data,2012,Greater Boston,2012-02-12,2012,2009 to 2012
+C0326,Orchard Markets,Fintech,2019,Greater Boston,2020-03-26,2020,2017 to 2021
+C0327,Charles Data,Enterprise SaaS,2018,Greater Boston,2021-07-03,2021,2017 to 2021
+C0328,Bridge Care,Fintech,2018,Greater Boston,2020-12-16,2020,2017 to 2021
+C0329,Kendall Networks,Enterprise SaaS,2019,Greater Boston,2021-05-25,2021,2017 to 2021
+C0330,Summit Systems,Cybersecurity,2019,Greater Boston,2020-06-04,2020,2017 to 2021
+C0331,Bridge Labs,Enterprise SaaS,2014,Greater Boston,2015-08-05,2015,2013 to 2016
+C0332,Summit Platforms,Cybersecurity,2011,Greater Boston,2011-06-06,2011,2009 to 2012
+C0333,Beacon Health Tech,Fintech,2015,Greater Boston,2015-03-02,2015,2013 to 2016
+C0334,Atlas Analytics,Fintech,2020,Greater Boston,2021-06-16,2021,2017 to 2021
+C0335,Anchor Logic,Enterprise SaaS,2019,Greater Boston,2021-10-04,2021,2017 to 2021
+C0336,Quincy Insights,Consumer,2012,Greater Boston,2014-03-16,2014,2013 to 2016
+C0337,North End Logic,Health IT,2014,Greater Boston,2014-07-20,2014,2013 to 2016
+C0338,Wharf Data,Consumer,2010,Greater Boston,2012-01-27,2012,2009 to 2012
+C0339,Juniper Security,Fintech,2016,Greater Boston,2016-11-09,2016,2013 to 2016
+C0340,Commonwealth Robotics,Fintech,2019,Greater Boston,2021-05-24,2021,2017 to 2021
+C0341,Orchard Studio,Health IT,2017,Greater Boston,2019-06-20,2019,2017 to 2021
+C0342,Ledger Systems,Enterprise SaaS,2012,Greater Boston,2013-06-16,2013,2013 to 2016
+C0343,Esplanade Learning,Enterprise SaaS,2009,Greater Boston,2009-07-02,2009,2009 to 2012
+C0344,Wharf Identity,Cybersecurity,2011,Greater Boston,2012-02-19,2012,2009 to 2012
+C0345,Pilot Ledger,AI and Data,2020,Greater Boston,2020-11-24,2020,2017 to 2021
+C0346,Lantern Works,Enterprise SaaS,2015,Greater Boston,2018-11-05,2018,2017 to 2021
+C0347,Kendall Signals,Cybersecurity,2016,Greater Boston,2018-02-18,2018,2017 to 2021
+C0348,Atlas Markets,Fintech,2014,Greater Boston,2015-04-28,2015,2013 to 2016
+C0349,Meridian Pay,Health IT,2016,Greater Boston,2019-03-17,2019,2017 to 2021
+C0350,Neponset Ops,Fintech,2018,Greater Boston,2019-09-23,2019,2017 to 2021
+C0351,Juniper Software,Consumer,2014,Greater Boston,2014-10-14,2014,2013 to 2016
+C0352,Pilot Analytics,Enterprise SaaS,2007,Greater Boston,2010-01-04,2010,2009 to 2012
+C0353,Fort Point Dynamics,Enterprise SaaS,2011,Greater Boston,2013-07-01,2013,2013 to 2016
+C0354,Longwood Genomics IT,Cybersecurity,2009,Greater Boston,2009-03-16,2009,2009 to 2012
+C0355,Wharf Software,Enterprise SaaS,2018,Greater Boston,2018-04-04,2018,2017 to 2021
+C0356,Pilot Signals,Health IT,2008,Greater Boston,2009-08-26,2009,2009 to 2012
+C0357,Copley Platforms,Consumer,2015,Greater Boston,2016-01-13,2016,2013 to 2016
+C0358,Arbor Pay,Cybersecurity,2018,Greater Boston,2019-10-31,2019,2017 to 2021
+C0359,Cobalt Studio,Cybersecurity,2014,Greater Boston,2016-04-20,2016,2013 to 2016
+C0360,Kendall Supply,Enterprise SaaS,2015,Greater Boston,2017-02-18,2017,2017 to 2021
+C0361,Beacon Systems,Enterprise SaaS,2013,Greater Boston,2015-07-23,2015,2013 to 2016
+C0362,Compass Works,Consumer,2013,Greater Boston,2015-04-21,2015,2013 to 2016
+C0363,Fenway Finance,Consumer,2017,Greater Boston,2018-03-29,2018,2017 to 2021
+C0364,Orchard Works,Consumer,2012,Greater Boston,2013-08-01,2013,2013 to 2016
+C0365,Longwood Networks,Consumer,2012,Greater Boston,2015-12-25,2015,2013 to 2016
+C0366,Fenway Health Tech,Enterprise SaaS,2017,Greater Boston,2018-01-22,2018,2017 to 2021
+C0367,Neponset Pay,Health IT,2012,Greater Boston,2014-05-01,2014,2013 to 2016
+C0368,Mystic Ledger,Fintech,2018,Greater Boston,2020-07-12,2020,2017 to 2021
+C0369,Neponset Health Tech,Enterprise SaaS,2011,Greater Boston,2012-10-12,2012,2009 to 2012
+C0370,Compass Genomics IT,Health IT,2010,Greater Boston,2012-06-28,2012,2009 to 2012
+C0371,Granite Mobility,AI and Data,2011,Greater Boston,2011-03-01,2011,2009 to 2012
+C0372,Wharf Markets,AI and Data,2016,Greater Boston,2017-05-28,2017,2017 to 2021
+C0373,Harbor Studio,Cybersecurity,2015,Greater Boston,2018-08-24,2018,2017 to 2021
+C0374,Compass Commerce,Health IT,2015,Greater Boston,2016-12-26,2016,2013 to 2016
+C0375,Cobalt Commerce,Enterprise SaaS,2010,Greater Boston,2011-08-30,2011,2009 to 2012
+C0376,Atlas Platforms,Cybersecurity,2014,Greater Boston,2015-12-05,2015,2013 to 2016
+C0377,Quincy AI,Consumer,2012,Greater Boston,2015-05-29,2015,2013 to 2016
+C0378,Granite Commerce,Consumer,2019,Greater Boston,2021-05-02,2021,2017 to 2021
+C0379,Lantern Markets,Consumer,2009,Greater Boston,2010-01-08,2010,2009 to 2012
+C0380,Juniper Insights,Health IT,2012,Greater Boston,2014-12-26,2014,2013 to 2016
+C0381,Longwood Learning,Enterprise SaaS,2016,Greater Boston,2016-04-21,2016,2013 to 2016
+C0382,Back Bay Capital Tech,Fintech,2008,Greater Boston,2010-06-16,2010,2009 to 2012
+C0383,Mystic Health Tech,AI and Data,2019,Greater Boston,2019-05-23,2019,2017 to 2021
+C0384,Esplanade Robotics,AI and Data,2015,Greater Boston,2016-04-20,2016,2013 to 2016
+C0385,Tremont Genomics IT,AI and Data,2017,Greater Boston,2019-05-03,2019,2017 to 2021
+C0386,Vector Works,AI and Data,2007,Greater Boston,2010-09-10,2010,2009 to 2012
+C0387,Orchard Learning,Enterprise SaaS,2009,Greater Boston,2012-07-15,2012,2009 to 2012
+C0388,Tremont Bio IT,Fintech,2016,Greater Boston,2018-01-28,2018,2017 to 2021
+C0389,Signal Dynamics,Fintech,2021,Greater Boston,2021-03-25,2021,2017 to 2021
+C0390,Ledger Mobility,Cybersecurity,2012,Greater Boston,2014-03-26,2014,2013 to 2016
+C0391,Keystone Health Tech,Enterprise SaaS,2014,Greater Boston,2014-01-19,2014,2013 to 2016
+C0392,Esplanade Logic,Enterprise SaaS,2016,Greater Boston,2016-11-11,2016,2013 to 2016
+C0393,Back Bay Platforms,Enterprise SaaS,2013,Greater Boston,2015-11-09,2015,2013 to 2016
+C0394,Mystic Works,AI and Data,2011,Greater Boston,2012-09-17,2012,2009 to 2012
+C0395,Harbor Vision,Cybersecurity,2021,Greater Boston,2021-04-08,2021,2017 to 2021
+C0396,Vector Mobility,Consumer,2017,Greater Boston,2019-05-30,2019,2017 to 2021
+C0397,Meridian Platforms,Enterprise SaaS,2016,Greater Boston,2018-11-21,2018,2017 to 2021
+C0398,Esplanade Vision,Fintech,2020,Greater Boston,2020-11-10,2020,2017 to 2021
+C0399,Quincy Systems,AI and Data,2019,Greater Boston,2020-05-02,2020,2017 to 2021
+C0400,Copley Robotics,Cybersecurity,2019,Greater Boston,2020-12-24,2020,2017 to 2021
+C0401,Copley Logic,Cybersecurity,2015,Greater Boston,2017-02-17,2017,2017 to 2021
+C0402,Orchard Cloud,Health IT,2021,Greater Boston,2021-06-13,2021,2017 to 2021
+C0403,Ledger AI,Fintech,2019,Greater Boston,2019-07-22,2019,2017 to 2021
+C0404,Mystic Logic,Consumer,2010,Greater Boston,2011-01-09,2011,2009 to 2012
+C0405,North End Data,Cybersecurity,2011,Greater Boston,2014-02-25,2014,2013 to 2016
+C0406,Pilot Capital Tech,Consumer,2020,Greater Boston,2021-09-22,2021,2017 to 2021
+C0407,Vector Health Tech,AI and Data,2008,Greater Boston,2010-07-24,2010,2009 to 2012
+C0408,Back Bay Robotics,Enterprise SaaS,2010,Greater Boston,2011-03-17,2011,2009 to 2012
+C0409,Meridian Security,Consumer,2010,Greater Boston,2010-12-05,2010,2009 to 2012
+C0410,North End Capital Tech,AI and Data,2010,Greater Boston,2010-06-18,2010,2009 to 2012
+C0411,Orchard Grid,Fintech,2014,Greater Boston,2015-03-18,2015,2013 to 2016
+C0412,Bridge Learning,Consumer,2013,Greater Boston,2014-05-27,2014,2013 to 2016
+C0413,Copley Finance,Fintech,2008,Greater Boston,2011-09-03,2011,2009 to 2012
+C0414,Fort Point Works,Enterprise SaaS,2008,Greater Boston,2010-01-14,2010,2009 to 2012
+C0415,Compass Ledger,Health IT,2015,Greater Boston,2016-02-10,2016,2013 to 2016
+C0416,Keystone Capital Tech,Fintech,2008,Greater Boston,2010-12-05,2010,2009 to 2012
+C0417,Mystic Cloud,Fintech,2012,Greater Boston,2013-11-11,2013,2013 to 2016
+C0418,North End Supply,Health IT,2013,Greater Boston,2015-06-14,2015,2013 to 2016
+C0419,North End Learning,Enterprise SaaS,2010,Greater Boston,2012-06-03,2012,2009 to 2012
+C0420,Seaport Dynamics,Fintech,2014,Greater Boston,2016-01-26,2016,2013 to 2016
+C0421,Commonwealth Labs,Fintech,2015,Greater Boston,2016-10-28,2016,2013 to 2016
+C0422,Quincy Identity,Consumer,2017,Greater Boston,2018-06-05,2018,2017 to 2021
+C0423,Longwood Pay,Cybersecurity,2012,Greater Boston,2014-11-29,2014,2013 to 2016
+C0424,Harbor Security,AI and Data,2018,Greater Boston,2018-06-05,2018,2017 to 2021
+C0425,Arbor Ops,Cybersecurity,2018,Greater Boston,2021-01-03,2021,2017 to 2021
+C0426,Seaport Health,Fintech,2017,Greater Boston,2020-11-08,2020,2017 to 2021
+C0427,Lantern Insights,Fintech,2008,Greater Boston,2011-07-04,2011,2009 to 2012
+C0428,Meridian Analytics,Consumer,2013,Greater Boston,2016-11-08,2016,2013 to 2016
+C0429,Charles Commerce,AI and Data,2011,Greater Boston,2012-05-03,2012,2009 to 2012
+C0430,Wharf Mobility,Enterprise SaaS,2012,Greater Boston,2014-11-25,2014,2013 to 2016
+C0431,Beacon Data,Fintech,2013,Greater Boston,2014-05-08,2014,2013 to 2016
+C0432,Atlas Robotics,Cybersecurity,2015,Greater Boston,2018-05-01,2018,2017 to 2021
+C0433,Anchor Pay,Fintech,2015,Greater Boston,2018-03-11,2018,2017 to 2021
+C0434,Ledger Networks,Fintech,2019,Greater Boston,2021-03-19,2021,2017 to 2021
+C0435,Neponset Supply,AI and Data,2015,Greater Boston,2017-08-17,2017,2017 to 2021
+C0436,North End Pay,Fintech,2010,Greater Boston,2011-05-01,2011,2009 to 2012
+C0437,Lantern Ops,Fintech,2014,Greater Boston,2014-09-15,2014,2013 to 2016
+C0438,Granite AI,Fintech,2015,Greater Boston,2018-09-17,2018,2017 to 2021
+C0439,Bridge Dynamics,Enterprise SaaS,2007,Greater Boston,2009-07-13,2009,2009 to 2012
+C0440,Seaport Works,Cybersecurity,2008,Greater Boston,2009-05-30,2009,2009 to 2012
+C0441,Cobalt Finance,AI and Data,2015,Greater Boston,2017-12-15,2017,2017 to 2021
+C0442,Meridian Dynamics,AI and Data,2012,Greater Boston,2013-08-04,2013,2013 to 2016
+C0443,Ledger Ledger,Cybersecurity,2008,Greater Boston,2009-07-26,2009,2009 to 2012
+C0444,Fenway Health,Cybersecurity,2011,Greater Boston,2012-06-27,2012,2009 to 2012
+C0445,Lantern Capital Tech,Enterprise SaaS,2020,Greater Boston,2020-02-18,2020,2017 to 2021
+C0446,Kendall Bio IT,Enterprise SaaS,2016,Greater Boston,2017-03-15,2017,2017 to 2021
+C0447,Atlas Finance,Fintech,2014,Greater Boston,2016-05-17,2016,2013 to 2016
+C0448,Neponset Analytics,Consumer,2014,Greater Boston,2014-10-06,2014,2013 to 2016
+C0449,Signal Systems,Cybersecurity,2015,Greater Boston,2015-12-13,2015,2013 to 2016
+C0450,Granite Health Tech,AI and Data,2012,Greater Boston,2012-02-10,2012,2009 to 2012
+C0451,Fenway Signals,Consumer,2009,Greater Boston,2010-07-14,2010,2009 to 2012
+C0452,Beacon Security,Fintech,2017,Greater Boston,2018-07-08,2018,2017 to 2021
+C0453,Vector Markets,Consumer,2009,Greater Boston,2011-01-15,2011,2009 to 2012
+C0454,Esplanade Studio,Health IT,2015,Greater Boston,2016-10-25,2016,2013 to 2016
+C0455,Orchard Identity,Health IT,2007,Greater Boston,2009-04-08,2009,2009 to 2012
+C0456,Meridian Finance,Health IT,2018,Greater Boston,2018-04-10,2018,2017 to 2021
+C0457,Neponset Systems,Health IT,2013,Greater Boston,2014-02-22,2014,2013 to 2016
+C0458,Orchard Data,Cybersecurity,2012,Greater Boston,2013-09-06,2013,2013 to 2016
+C0459,Quincy Supply,AI and Data,2015,Greater Boston,2015-01-23,2015,2013 to 2016
+C0460,Bridge Genomics IT,Enterprise SaaS,2011,Greater Boston,2013-06-15,2013,2013 to 2016
+C0461,Bridge Security,Enterprise SaaS,2015,Greater Boston,2015-12-11,2015,2013 to 2016
+C0462,Longwood Platforms,Cybersecurity,2016,Greater Boston,2018-04-06,2018,2017 to 2021
+C0463,North End Mobility,Fintech,2013,Greater Boston,2014-01-13,2014,2013 to 2016
+C0464,Beacon Pay,Health IT,2009,Greater Boston,2012-11-09,2012,2009 to 2012
+C0465,Kendall Labs,Fintech,2016,Greater Boston,2018-06-04,2018,2017 to 2021
+C0466,Lantern Metrics,Health IT,2014,Greater Boston,2015-03-21,2015,2013 to 2016
+C0467,Orchard Systems,Health IT,2018,Greater Boston,2020-05-13,2020,2017 to 2021
+C0468,Meridian Software,Enterprise SaaS,2013,Greater Boston,2013-12-28,2013,2013 to 2016
+C0469,Ledger Ops,AI and Data,2017,Greater Boston,2017-04-23,2017,2017 to 2021
+C0470,Longwood Care,Enterprise SaaS,2015,Greater Boston,2018-09-06,2018,2017 to 2021
+C0471,Commonwealth AI,Enterprise SaaS,2014,Greater Boston,2015-09-09,2015,2013 to 2016
+C0472,Fort Point Analytics,Consumer,2007,Greater Boston,2010-03-10,2010,2009 to 2012
+C0473,Juniper Genomics IT,Consumer,2020,Greater Boston,2020-10-13,2020,2017 to 2021
+C0474,Kendall Security,Fintech,2015,Greater Boston,2016-08-16,2016,2013 to 2016
+C0475,Wharf Health,Fintech,2011,Greater Boston,2012-01-24,2012,2009 to 2012
+C0476,Harbor Learning,Cybersecurity,2014,Greater Boston,2014-10-05,2014,2013 to 2016
+C0477,Cobalt Signals,Consumer,2016,Greater Boston,2019-05-13,2019,2017 to 2021
+C0478,Mystic Dynamics,Fintech,2018,Greater Boston,2020-12-25,2020,2017 to 2021
+C0479,North End Networks,Cybersecurity,2019,Greater Boston,2021-05-10,2021,2017 to 2021
+C0480,Lantern Learning,Enterprise SaaS,2020,Greater Boston,2021-04-30,2021,2017 to 2021
+C0481,Orchard Vision,Health IT,2011,Greater Boston,2013-10-29,2013,2013 to 2016
+C0482,Charles Ops,Fintech,2011,Greater Boston,2013-08-19,2013,2013 to 2016
+C0483,Bridge Software,Consumer,2018,Greater Boston,2020-09-15,2020,2017 to 2021
+C0484,Charles Bio IT,Health IT,2020,Greater Boston,2021-06-03,2021,2017 to 2021
+C0485,Summit Mobility,Health IT,2021,Greater Boston,2021-10-06,2021,2017 to 2021
+C0486,Signal Commerce,Consumer,2013,Greater Boston,2015-05-26,2015,2013 to 2016
+C0487,Back Bay Software,Enterprise SaaS,2018,Greater Boston,2019-09-20,2019,2017 to 2021
+C0488,Meridian Insights,AI and Data,2015,Greater Boston,2016-08-09,2016,2013 to 2016
+C0489,Atlas Vision,Health IT,2013,Greater Boston,2014-08-17,2014,2013 to 2016
+C0490,Copley Networks,Fintech,2016,Greater Boston,2017-06-03,2017,2017 to 2021
+C0491,Quincy Pay,Fintech,2019,Greater Boston,2021-10-06,2021,2017 to 2021
+C0492,Commonwealth Insights,Enterprise SaaS,2012,Greater Boston,2013-01-22,2013,2013 to 2016
+C0493,Beacon Ledger,Fintech,2012,Greater Boston,2015-10-28,2015,2013 to 2016
+C0494,Arbor Supply,Enterprise SaaS,2010,Greater Boston,2011-10-14,2011,2009 to 2012
+C0495,Quincy Grid,Enterprise SaaS,2017,Greater Boston,2017-08-05,2017,2017 to 2021
+C0496,Orchard Robotics,Enterprise SaaS,2015,Greater Boston,2015-11-01,2015,2013 to 2016
+C0497,Beacon Labs,Cybersecurity,2015,Greater Boston,2017-06-09,2017,2017 to 2021
+C0498,North End Security,AI and Data,2019,Greater Boston,2021-10-30,2021,2017 to 2021
+C0499,Longwood AI,Health IT,2021,Greater Boston,2021-12-11,2021,2017 to 2021
+C0500,Juniper Works,Fintech,2020,Greater Boston,2020-07-23,2020,2017 to 2021
+C0501,North End Commerce,Health IT,2014,Greater Boston,2015-06-28,2015,2013 to 2016
+C0502,Mystic Health,AI and Data,2008,Greater Boston,2010-04-09,2010,2009 to 2012
+C0503,Fenway Robotics,Fintech,2008,Greater Boston,2009-01-19,2009,2009 to 2012
+C0504,Harbor Pay,Enterprise SaaS,2017,Greater Boston,2019-10-20,2019,2017 to 2021
+C0505,Copley Metrics,Consumer,2009,Greater Boston,2010-01-03,2010,2009 to 2012
+C0506,Ledger Health,Health IT,2010,Greater Boston,2012-10-07,2012,2009 to 2012
+C0507,Back Bay Labs,Cybersecurity,2013,Greater Boston,2014-01-11,2014,2013 to 2016
+C0508,Quincy Robotics,Enterprise SaaS,2010,Greater Boston,2013-05-07,2013,2013 to 2016
+C0509,Lantern Mobility,AI and Data,2017,Greater Boston,2019-08-16,2019,2017 to 2021
+C0510,Arbor Health,Enterprise SaaS,2014,Greater Boston,2015-07-23,2015,2013 to 2016
+C0511,Fort Point Markets,AI and Data,2014,Greater Boston,2016-04-22,2016,2013 to 2016
+C0512,Esplanade Systems,Health IT,2010,Greater Boston,2012-03-04,2012,2009 to 2012
+C0513,Atlas Ledger,Enterprise SaaS,2016,Greater Boston,2016-10-02,2016,2013 to 2016
+C0514,Copley Grid,Health IT,2010,Greater Boston,2012-09-03,2012,2009 to 2012
+C0515,Kendall Pay,Fintech,2013,Greater Boston,2015-11-25,2015,2013 to 2016
+C0516,Pilot Finance,Consumer,2017,Greater Boston,2018-11-24,2018,2017 to 2021
+C0517,Mystic Learning,Health IT,2015,Greater Boston,2017-07-01,2017,2017 to 2021
+C0518,Fort Point AI,Enterprise SaaS,2017,Greater Boston,2017-08-19,2017,2017 to 2021
+C0519,Bridge Markets,Fintech,2020,Greater Boston,2020-11-01,2020,2017 to 2021
+C0520,Summit Ops,Enterprise SaaS,2017,Greater Boston,2018-04-11,2018,2017 to 2021
+C0521,Arbor Insights,AI and Data,2021,Greater Boston,2021-01-29,2021,2017 to 2021
+C0522,Longwood Grid,Enterprise SaaS,2014,Greater Boston,2015-08-23,2015,2013 to 2016
+C0523,Longwood Markets,Fintech,2008,Greater Boston,2009-03-22,2009,2009 to 2012
+C0524,Fenway Logic,Enterprise SaaS,2015,Greater Boston,2017-05-02,2017,2017 to 2021
+C0525,Copley Pay,Health IT,2010,Greater Boston,2013-01-28,2013,2013 to 2016
+C0526,Compass Mobility,AI and Data,2018,Greater Boston,2018-11-12,2018,2017 to 2021
+C0527,Vector Care,Enterprise SaaS,2013,Greater Boston,2014-06-24,2014,2013 to 2016
+C0528,Granite Supply,Consumer,2016,Greater Boston,2017-06-14,2017,2017 to 2021
+C0529,Ledger Markets,Consumer,2009,Greater Boston,2010-04-29,2010,2009 to 2012
+C0530,Vector Logic,AI and Data,2016,Greater Boston,2017-01-20,2017,2017 to 2021
+C0531,Ledger Genomics IT,Fintech,2017,Greater Boston,2019-11-21,2019,2017 to 2021
+C0532,North End Ops,Health IT,2011,Greater Boston,2013-08-02,2013,2013 to 2016
+C0533,Back Bay Pay,Health IT,2014,Greater Boston,2016-09-04,2016,2013 to 2016
+C0534,Fort Point Labs,Enterprise SaaS,2018,Greater Boston,2020-06-12,2020,2017 to 2021
+C0535,Vector Health,Enterprise SaaS,2018,Greater Boston,2020-12-01,2020,2017 to 2021
+C0536,Lantern Systems,Health IT,2015,Greater Boston,2016-07-22,2016,2013 to 2016
+C0537,Meridian Genomics IT,Fintech,2008,Greater Boston,2009-01-15,2009,2009 to 2012
+C0538,Longwood Finance,Enterprise SaaS,2007,Greater Boston,2009-03-18,2009,2009 to 2012
+C0539,Esplanade Signals,AI and Data,2019,Greater Boston,2020-08-24,2020,2017 to 2021
+C0540,Cobalt Works,Fintech,2011,Greater Boston,2013-01-09,2013,2013 to 2016
+C0541,Atlas Networks,Fintech,2015,Greater Boston,2018-09-08,2018,2017 to 2021
+C0542,Neponset Learning,Health IT,2016,Greater Boston,2019-07-06,2019,2017 to 2021
+C0543,Orchard Ledger,Consumer,2020,Greater Boston,2021-11-11,2021,2017 to 2021
+C0544,Atlas Supply,Consumer,2013,Greater Boston,2015-10-31,2015,2013 to 2016
+C0545,Back Bay Logic,Enterprise SaaS,2015,Greater Boston,2016-11-20,2016,2013 to 2016
+C0546,Tremont Supply,Health IT,2017,Greater Boston,2019-12-10,2019,2017 to 2021
+C0547,Tremont Metrics,Health IT,2015,Greater Boston,2016-02-02,2016,2013 to 2016
+C0548,Cobalt Insights,AI and Data,2007,Greater Boston,2010-09-05,2010,2009 to 2012
+C0549,Wharf Security,Enterprise SaaS,2019,Greater Boston,2021-07-05,2021,2017 to 2021
+C0550,Beacon Works,AI and Data,2018,Greater Boston,2019-10-10,2019,2017 to 2021
+C0551,Cobalt Grid,AI and Data,2007,Greater Boston,2010-04-20,2010,2009 to 2012
+C0552,Cobalt AI,Fintech,2012,Greater Boston,2014-09-20,2014,2013 to 2016
+C0553,Longwood Health,Health IT,2015,Greater Boston,2016-09-08,2016,2013 to 2016
+C0554,Neponset Metrics,Cybersecurity,2015,Greater Boston,2015-01-09,2015,2013 to 2016
+C0555,Juniper Labs,Enterprise SaaS,2019,Greater Boston,2020-11-28,2020,2017 to 2021
+C0556,Orchard Networks,Fintech,2019,Greater Boston,2020-03-22,2020,2017 to 2021
+C0557,Signal Bio IT,Health IT,2016,Greater Boston,2018-01-21,2018,2017 to 2021
+C0558,Pilot Identity,Consumer,2016,Greater Boston,2019-05-21,2019,2017 to 2021
+C0559,Kendall Platforms,Fintech,2019,Greater Boston,2020-09-28,2020,2017 to 2021
+C0560,Back Bay Dynamics,Cybersecurity,2010,Greater Boston,2011-05-23,2011,2009 to 2012
+C0561,Anchor Cloud,Fintech,2008,Greater Boston,2009-05-12,2009,2009 to 2012
+C0562,Seaport Software,Enterprise SaaS,2014,Greater Boston,2015-10-28,2015,2013 to 2016
+C0563,Beacon Mobility,Health IT,2017,Greater Boston,2018-12-25,2018,2017 to 2021
+C0564,Seaport Labs,Health IT,2013,Greater Boston,2015-09-29,2015,2013 to 2016
+C0565,Esplanade Finance,Consumer,2009,Greater Boston,2009-07-20,2009,2009 to 2012
+C0566,Juniper Capital Tech,Enterprise SaaS,2019,Greater Boston,2019-04-25,2019,2017 to 2021
+C0567,Esplanade Ops,Enterprise SaaS,2017,Greater Boston,2018-10-18,2018,2017 to 2021
+C0568,Keystone Finance,Health IT,2010,Greater Boston,2011-11-01,2011,2009 to 2012
+C0569,Atlas Security,Consumer,2016,Greater Boston,2018-03-03,2018,2017 to 2021
+C0570,Esplanade Health,Cybersecurity,2018,Greater Boston,2021-02-08,2021,2017 to 2021
+C0571,Granite Data,Cybersecurity,2008,Greater Boston,2010-06-18,2010,2009 to 2012
+C0572,Esplanade Networks,Consumer,2015,Greater Boston,2015-01-02,2015,2013 to 2016
+C0573,Pilot Networks,Cybersecurity,2015,Greater Boston,2018-02-17,2018,2017 to 2021
+C0574,Cobalt Analytics,Cybersecurity,2012,Greater Boston,2014-12-03,2014,2013 to 2016
+C0575,Anchor Robotics,Enterprise SaaS,2018,Greater Boston,2020-03-25,2020,2017 to 2021
+C0576,Vector Software,AI and Data,2018,Greater Boston,2020-11-13,2020,2017 to 2021
+C0577,Copley Systems,Cybersecurity,2015,Greater Boston,2017-01-07,2017,2017 to 2021
+C0578,Charles Signals,Fintech,2021,Greater Boston,2021-05-20,2021,2017 to 2021
+C0579,Charles Robotics,AI and Data,2009,Greater Boston,2009-07-31,2009,2009 to 2012
+C0580,Back Bay Cloud,Consumer,2008,Greater Boston,2009-11-17,2009,2009 to 2012
+C0581,Bridge Pay,Enterprise SaaS,2008,Greater Boston,2009-11-29,2009,2009 to 2012
+C0582,Juniper Markets,Enterprise SaaS,2015,Greater Boston,2016-05-31,2016,2013 to 2016
+C0583,Orchard Mobility,Health IT,2016,Greater Boston,2018-12-06,2018,2017 to 2021
+C0584,Granite Cloud,Fintech,2016,Greater Boston,2016-10-04,2016,2013 to 2016
+C0585,Tremont Labs,Enterprise SaaS,2015,Greater Boston,2017-04-04,2017,2017 to 2021
+C0586,Lantern Labs,Health IT,2014,Greater Boston,2016-02-04,2016,2013 to 2016
+C0587,Signal Labs,Fintech,2010,Greater Boston,2012-03-31,2012,2009 to 2012
+C0588,Summit Studio,Enterprise SaaS,2009,Greater Boston,2009-10-05,2009,2009 to 2012
+C0589,Wharf Insights,Cybersecurity,2008,Greater Boston,2009-07-27,2009,2009 to 2012
+C0590,Commonwealth Capital Tech,Consumer,2018,Greater Boston,2021-06-13,2021,2017 to 2021
+C0591,Charles Platforms,Enterprise SaaS,2010,Greater Boston,2010-10-28,2010,2009 to 2012
+C0592,Beacon Supply,AI and Data,2010,Greater Boston,2011-10-22,2011,2009 to 2012
+C0593,Harbor AI,Consumer,2010,Greater Boston,2012-08-31,2012,2009 to 2012
+C0594,Compass Security,Health IT,2009,Greater Boston,2011-03-23,2011,2009 to 2012
+C0595,Summit Data,Enterprise SaaS,2017,Greater Boston,2019-07-22,2019,2017 to 2021
+C0596,Atlas Insights,AI and Data,2007,Greater Boston,2009-05-02,2009,2009 to 2012
+C0597,Ledger Security,Health IT,2011,Greater Boston,2012-02-16,2012,2009 to 2012
+C0598,Ledger Insights,Consumer,2013,Greater Boston,2013-10-24,2013,2013 to 2016
+C0599,Arbor Capital Tech,Enterprise SaaS,2018,Greater Boston,2018-03-16,2018,2017 to 2021
+C0600,Anchor Bio IT,Consumer,2018,Greater Boston,2020-01-29,2020,2017 to 2021
+C0601,Cobalt Logic,Enterprise SaaS,2015,Greater Boston,2017-05-26,2017,2017 to 2021
+C0602,Meridian Health Tech,Health IT,2013,Greater Boston,2014-10-06,2014,2013 to 2016
+C0603,Longwood Analytics,Cybersecurity,2014,Greater Boston,2017-11-28,2017,2017 to 2021
+C0604,Back Bay Analytics,Cybersecurity,2011,Greater Boston,2013-08-05,2013,2013 to 2016
+C0605,Seaport Identity,AI and Data,2008,Greater Boston,2010-07-16,2010,2009 to 2012
+C0606,Mystic Care,Health IT,2009,Greater Boston,2012-08-27,2012,2009 to 2012
+C0607,Granite Finance,AI and Data,2015,Greater Boston,2016-02-03,2016,2013 to 2016
+C0608,Anchor Security,Fintech,2016,Greater Boston,2017-07-21,2017,2017 to 2021
+C0609,Esplanade Analytics,Consumer,2017,Greater Boston,2020-09-02,2020,2017 to 2021
+C0610,Keystone Works,Consumer,2021,Greater Boston,2021-04-11,2021,2017 to 2021
+C0611,Signal Signals,AI and Data,2011,Greater Boston,2012-03-15,2012,2009 to 2012
+C0612,Kendall Metrics,Health IT,2014,Greater Boston,2017-12-08,2017,2017 to 2021
+C0613,Neponset Ledger,Health IT,2012,Greater Boston,2013-12-05,2013,2013 to 2016
+C0614,Quincy Analytics,Enterprise SaaS,2008,Greater Boston,2010-03-23,2010,2009 to 2012
+C0615,Neponset Platforms,Enterprise SaaS,2015,Greater Boston,2017-04-28,2017,2017 to 2021
+C0616,Granite Security,Fintech,2015,Greater Boston,2017-08-15,2017,2017 to 2021
+C0617,Fort Point Health Tech,Health IT,2014,Greater Boston,2015-08-04,2015,2013 to 2016
+C0618,Keystone Bio IT,Enterprise SaaS,2013,Greater Boston,2013-01-15,2013,2013 to 2016
+C0619,Pilot Cloud,Enterprise SaaS,2013,Greater Boston,2014-04-22,2014,2013 to 2016
+C0620,Quincy Bio IT,Health IT,2014,Greater Boston,2016-08-24,2016,2013 to 2016
+C0621,Summit Identity,Fintech,2008,Greater Boston,2011-03-11,2011,2009 to 2012
+C0622,Charles Health,Fintech,2010,Greater Boston,2012-03-28,2012,2009 to 2012
+C0623,Tremont Learning,Enterprise SaaS,2018,Greater Boston,2019-05-18,2019,2017 to 2021
+C0624,Pilot Health,Fintech,2018,Greater Boston,2020-04-15,2020,2017 to 2021
+C0625,Pilot Pay,Consumer,2017,Greater Boston,2018-11-13,2018,2017 to 2021
+C0626,Juniper Vision,Enterprise SaaS,2016,Greater Boston,2017-05-16,2017,2017 to 2021
+C0627,Commonwealth Health,Enterprise SaaS,2016,Greater Boston,2018-02-15,2018,2017 to 2021
+C0628,Kendall Systems,Health IT,2009,Greater Boston,2010-02-08,2010,2009 to 2012
+C0629,Anchor Markets,AI and Data,2017,Greater Boston,2018-07-18,2018,2017 to 2021
+C0630,Longwood Studio,Consumer,2011,Greater Boston,2011-01-28,2011,2009 to 2012
+C0631,Tremont Care,Cybersecurity,2019,Greater Boston,2021-07-17,2021,2017 to 2021
+C0632,Kendall Analytics,AI and Data,2012,Greater Boston,2012-05-05,2012,2009 to 2012
+C0633,Fenway Platforms,AI and Data,2016,Greater Boston,2017-08-19,2017,2017 to 2021
+C0634,Signal Genomics IT,Cybersecurity,2011,Greater Boston,2012-11-13,2012,2009 to 2012
+C0635,Copley Identity,Fintech,2014,Greater Boston,2014-06-07,2014,2013 to 2016
+C0636,Charles Identity,Consumer,2015,Greater Boston,2016-12-15,2016,2013 to 2016
+C0637,Beacon Health,Cybersecurity,2018,Greater Boston,2021-12-16,2021,2017 to 2021
+C0638,Wharf Finance,Fintech,2017,Greater Boston,2018-09-18,2018,2017 to 2021
+C0639,Tremont Works,Cybersecurity,2018,Greater Boston,2019-07-07,2019,2017 to 2021
+C0640,Mystic Identity,AI and Data,2009,Greater Boston,2012-03-20,2012,2009 to 2012
+C0641,Esplanade Genomics IT,Consumer,2012,Greater Boston,2013-08-25,2013,2013 to 2016
+C0642,Vector Systems,AI and Data,2017,Greater Boston,2018-09-18,2018,2017 to 2021
+C0643,Arbor Learning,Enterprise SaaS,2017,Greater Boston,2017-08-22,2017,2017 to 2021
+C0644,Atlas Works,AI and Data,2013,Greater Boston,2016-02-12,2016,2013 to 2016
+C0645,Tremont Insights,Enterprise SaaS,2016,Greater Boston,2018-05-07,2018,2017 to 2021
+C0646,Keystone Vision,AI and Data,2012,Greater Boston,2012-08-25,2012,2009 to 2012
+C0647,Kendall Logic,Enterprise SaaS,2014,Greater Boston,2015-11-08,2015,2013 to 2016
+C0648,Fort Point Mobility,Health IT,2015,Greater Boston,2016-05-10,2016,2013 to 2016
+C0649,Kendall Software,Fintech,2013,Greater Boston,2014-04-19,2014,2013 to 2016
+C0650,Beacon Signals,Fintech,2010,Greater Boston,2010-03-19,2010,2009 to 2012
+C0651,Harbor Signals,Enterprise SaaS,2020,Greater Boston,2021-11-29,2021,2017 to 2021
+C0652,Bridge Works,AI and Data,2011,Greater Boston,2013-04-22,2013,2013 to 2016
+C0653,Ledger Learning,Health IT,2017,Greater Boston,2020-06-19,2020,2017 to 2021
+C0654,Fenway Systems,Enterprise SaaS,2011,Greater Boston,2013-01-16,2013,2013 to 2016
+C0655,Bridge Analytics,Enterprise SaaS,2018,Greater Boston,2021-06-12,2021,2017 to 2021
+C0656,Charles Software,Fintech,2020,Greater Boston,2021-01-20,2021,2017 to 2021
+C0657,Pilot Genomics IT,Health IT,2008,Greater Boston,2009-08-09,2009,2009 to 2012
+C0658,Fenway Supply,Fintech,2012,Greater Boston,2012-07-21,2012,2009 to 2012
+C0659,Seaport Signals,Fintech,2021,Greater Boston,2021-09-26,2021,2017 to 2021
+C0660,Harbor Systems,AI and Data,2010,Greater Boston,2011-01-30,2011,2009 to 2012
+C0661,Beacon Studio,Consumer,2011,Greater Boston,2012-09-04,2012,2009 to 2012
+C0662,Juniper Networks,Enterprise SaaS,2010,Greater Boston,2012-10-17,2012,2009 to 2012
+C0663,Fort Point Metrics,AI and Data,2016,Greater Boston,2016-01-26,2016,2013 to 2016
+C0664,Fenway Data,Enterprise SaaS,2016,Greater Boston,2018-10-17,2018,2017 to 2021
+C0665,Harbor Health Tech,Health IT,2012,Greater Boston,2014-01-25,2014,2013 to 2016
+C0666,Commonwealth Markets,Enterprise SaaS,2019,Greater Boston,2021-10-12,2021,2017 to 2021
+C0667,Wharf Bio IT,Cybersecurity,2013,Greater Boston,2014-04-15,2014,2013 to 2016
+C0668,Tremont Logic,Health IT,2014,Greater Boston,2016-07-31,2016,2013 to 2016
+C0669,Longwood Security,Health IT,2010,Greater Boston,2013-01-19,2013,2013 to 2016
+C0670,Kendall Grid,AI and Data,2018,Greater Boston,2019-03-26,2019,2017 to 2021
+C0671,Beacon Capital Tech,Cybersecurity,2010,Greater Boston,2010-01-12,2010,2009 to 2012
+C0672,Fort Point Commerce,Fintech,2016,Greater Boston,2019-04-01,2019,2017 to 2021
+C0673,Beacon Identity,Cybersecurity,2013,Greater Boston,2015-04-30,2015,2013 to 2016
+C0674,Atlas Data,Enterprise SaaS,2011,Greater Boston,2012-06-10,2012,2009 to 2012
+C0675,Copley Health Tech,Health IT,2019,Greater Boston,2021-09-01,2021,2017 to 2021
+C0676,Compass Finance,Health IT,2015,Greater Boston,2017-11-17,2017,2017 to 2021
+C0677,Neponset Works,Enterprise SaaS,2011,Greater Boston,2011-08-22,2011,2009 to 2012
+C0678,Granite Software,Cybersecurity,2020,Greater Boston,2021-06-20,2021,2017 to 2021
+C0679,Anchor Software,Fintech,2016,Greater Boston,2018-10-14,2018,2017 to 2021
+C0680,Esplanade Metrics,Consumer,2007,Greater Boston,2009-03-17,2009,2009 to 2012
+C0681,Beacon Markets,Consumer,2018,Greater Boston,2019-05-31,2019,2017 to 2021
+C0682,Fenway Vision,Health IT,2018,Greater Boston,2020-08-31,2020,2017 to 2021
+C0683,Quincy Studio,AI and Data,2018,Greater Boston,2021-06-20,2021,2017 to 2021
+C0684,Juniper Mobility,Health IT,2015,Greater Boston,2015-03-28,2015,2013 to 2016
+C0685,Anchor Data,Health IT,2018,Greater Boston,2019-03-13,2019,2017 to 2021
+C0686,Cobalt Bio IT,Health IT,2018,Greater Boston,2019-10-26,2019,2017 to 2021
+C0687,Summit Labs,Enterprise SaaS,2014,Greater Boston,2014-01-07,2014,2013 to 2016
+C0688,Cobalt Supply,AI and Data,2012,Greater Boston,2013-10-14,2013,2013 to 2016
+C0689,Pilot Bio IT,Cybersecurity,2010,Greater Boston,2012-06-22,2012,2009 to 2012
+C0690,Cobalt Mobility,Health IT,2018,Greater Boston,2019-11-24,2019,2017 to 2021
+C0691,Bridge Ledger,Health IT,2017,Greater Boston,2018-09-07,2018,2017 to 2021
+C0692,Summit Ledger,Health IT,2019,Greater Boston,2020-07-09,2020,2017 to 2021
+C0693,Summit Finance,Consumer,2016,Greater Boston,2016-06-24,2016,2013 to 2016
+C0694,Compass Markets,AI and Data,2011,Greater Boston,2011-03-05,2011,2009 to 2012
+C0695,Wharf Capital Tech,Cybersecurity,2011,Greater Boston,2013-07-19,2013,2013 to 2016
+C0696,Atlas Metrics,Enterprise SaaS,2010,Greater Boston,2012-10-22,2012,2009 to 2012
+C0697,Cobalt Ops,Health IT,2014,Greater Boston,2016-01-06,2016,2013 to 2016
+C0698,Fort Point Bio IT,Enterprise SaaS,2011,Greater Boston,2013-12-19,2013,2013 to 2016
+C0699,Anchor Learning,Enterprise SaaS,2015,Greater Boston,2017-01-27,2017,2017 to 2021
+C0700,Vector Security,Consumer,2015,Greater Boston,2018-07-18,2018,2017 to 2021
+C0701,Tremont Cloud,Fintech,2010,Greater Boston,2011-06-28,2011,2009 to 2012
+C0702,Cobalt Identity,Fintech,2009,Greater Boston,2011-01-18,2011,2009 to 2012
+C0703,Granite Labs,Cybersecurity,2011,Greater Boston,2013-06-02,2013,2013 to 2016
+C0704,Beacon Ops,Fintech,2013,Greater Boston,2014-10-28,2014,2013 to 2016
+C0705,Neponset Networks,Enterprise SaaS,2013,Greater Boston,2013-08-15,2013,2013 to 2016
+C0706,Ledger Dynamics,Consumer,2013,Greater Boston,2013-10-19,2013,2013 to 2016
+C0707,Compass Pay,Cybersecurity,2019,Greater Boston,2020-01-30,2020,2017 to 2021
+C0708,Fenway Analytics,Fintech,2015,Greater Boston,2017-08-01,2017,2017 to 2021
+C0709,Neponset Identity,Health IT,2017,Greater Boston,2019-05-23,2019,2017 to 2021
+C0710,Signal Security,Enterprise SaaS,2014,Greater Boston,2015-03-10,2015,2013 to 2016
+C0711,Lantern Data,Health IT,2008,Greater Boston,2011-05-22,2011,2009 to 2012
+C0712,Copley Vision,Consumer,2018,Greater Boston,2018-04-22,2018,2017 to 2021
+C0713,Harbor Genomics IT,Consumer,2019,Greater Boston,2020-07-25,2020,2017 to 2021
+C0714,Anchor Ledger,Health IT,2014,Greater Boston,2015-08-20,2015,2013 to 2016
+C0715,Mystic Finance,Fintech,2009,Greater Boston,2009-05-11,2009,2009 to 2012
+C0716,Anchor Genomics IT,Cybersecurity,2008,Greater Boston,2009-01-23,2009,2009 to 2012
+C0717,Charles Analytics,AI and Data,2012,Greater Boston,2012-11-05,2012,2009 to 2012
+C0718,Granite Genomics IT,Consumer,2007,Greater Boston,2010-11-04,2010,2009 to 2012
+C0719,Esplanade Labs,AI and Data,2013,Greater Boston,2016-11-02,2016,2013 to 2016
+C0720,Summit Health Tech,Cybersecurity,2014,Greater Boston,2016-10-30,2016,2013 to 2016
+C0721,Granite Learning,Enterprise SaaS,2021,Greater Boston,2021-12-12,2021,2017 to 2021
+C0722,Commonwealth Ledger,AI and Data,2011,Greater Boston,2013-09-11,2013,2013 to 2016
+C0723,Pilot Commerce,Enterprise SaaS,2012,Greater Boston,2015-03-07,2015,2013 to 2016
+C0724,Vector Capital Tech,Fintech,2017,Greater Boston,2018-06-24,2018,2017 to 2021
+C0725,Copley Markets,Fintech,2017,Greater Boston,2018-09-29,2018,2017 to 2021
+C0726,Fort Point Studio,Fintech,2018,Greater Boston,2018-07-19,2018,2017 to 2021
+C0727,Wharf Care,Enterprise SaaS,2020,Greater Boston,2020-04-26,2020,2017 to 2021
+C0728,Atlas Commerce,Health IT,2011,Greater Boston,2011-05-01,2011,2009 to 2012
+C0729,Anchor Studio,Health IT,2019,Greater Boston,2020-01-01,2020,2017 to 2021
+C0730,Cobalt Labs,Fintech,2017,Greater Boston,2017-08-16,2017,2017 to 2021
+C0731,Cobalt Platforms,Enterprise SaaS,2020,Greater Boston,2021-04-14,2021,2017 to 2021
+C0732,Commonwealth Mobility,Health IT,2015,Greater Boston,2018-09-13,2018,2017 to 2021
+C0733,Juniper Finance,Fintech,2013,Greater Boston,2015-04-06,2015,2013 to 2016
+C0734,Longwood Insights,Health IT,2019,Greater Boston,2019-07-01,2019,2017 to 2021
+C0735,Arbor Dynamics,Enterprise SaaS,2012,Greater Boston,2014-11-26,2014,2013 to 2016
+C0736,Commonwealth Care,Enterprise SaaS,2016,Greater Boston,2018-01-21,2018,2017 to 2021
+C0737,Juniper Ops,Fintech,2009,Greater Boston,2011-11-11,2011,2009 to 2012
+C0738,Anchor Supply,AI and Data,2013,Greater Boston,2015-10-31,2015,2013 to 2016
+C0739,Granite Studio,Enterprise SaaS,2008,Greater Boston,2011-10-02,2011,2009 to 2012
+C0740,Tremont Pay,Fintech,2015,Greater Boston,2017-03-03,2017,2017 to 2021
+C0741,Ledger Vision,Health IT,2019,Greater Boston,2021-11-15,2021,2017 to 2021
+C0742,Neponset AI,AI and Data,2018,Greater Boston,2019-11-06,2019,2017 to 2021
+C0743,Compass Analytics,Health IT,2020,Greater Boston,2021-03-07,2021,2017 to 2021
+C0744,Commonwealth Identity,Enterprise SaaS,2010,Greater Boston,2010-03-01,2010,2009 to 2012
+C0745,Granite Robotics,Consumer,2012,Greater Boston,2014-04-24,2014,2013 to 2016
+C0746,North End Software,Fintech,2017,Greater Boston,2018-01-06,2018,2017 to 2021
+C0747,Atlas Care,Enterprise SaaS,2014,Greater Boston,2016-11-11,2016,2013 to 2016
+C0748,Lantern Health,Fintech,2013,Greater Boston,2013-01-07,2013,2013 to 2016
+C0749,Harbor Grid,Enterprise SaaS,2018,Greater Boston,2021-05-22,2021,2017 to 2021
+C0750,Back Bay Markets,AI and Data,2015,Greater Boston,2017-11-03,2017,2017 to 2021
+C0751,Commonwealth Works,Enterprise SaaS,2011,Greater Boston,2012-07-25,2012,2009 to 2012
+C0752,Quincy Ops,AI and Data,2006,Greater Boston,2009-06-05,2009,2009 to 2012
+C0753,Arbor Platforms,Enterprise SaaS,2016,Greater Boston,2017-12-25,2017,2017 to 2021
+C0754,Atlas Signals,AI and Data,2007,Greater Boston,2009-01-09,2009,2009 to 2012
+C0755,Anchor Signals,Enterprise SaaS,2018,Greater Boston,2020-01-28,2020,2017 to 2021
+C0756,Lantern Signals,AI and Data,2013,Greater Boston,2013-04-29,2013,2013 to 2016
+C0757,Ledger Metrics,Consumer,2016,Greater Boston,2017-05-24,2017,2017 to 2021
+C0758,Anchor Metrics,Cybersecurity,2015,Greater Boston,2015-10-12,2015,2013 to 2016
+C0759,Cobalt Learning,Enterprise SaaS,2016,Greater Boston,2017-09-08,2017,2017 to 2021
+C0760,Esplanade Cloud,Enterprise SaaS,2008,Greater Boston,2009-01-15,2009,2009 to 2012
+C0761,Keystone Cloud,Consumer,2014,Greater Boston,2016-06-05,2016,2013 to 2016
+C0762,Orchard Genomics IT,Enterprise SaaS,2010,Greater Boston,2010-04-01,2010,2009 to 2012
+C0763,Copley Labs,Consumer,2015,Greater Boston,2015-10-27,2015,2013 to 2016
+C0764,North End Insights,Fintech,2009,Greater Boston,2010-07-17,2010,2009 to 2012
+C0765,Signal Data,Health IT,2016,Greater Boston,2018-01-24,2018,2017 to 2021
+C0766,Tremont Data,Health IT,2018,Greater Boston,2019-02-09,2019,2017 to 2021
+C0767,Seaport Bio IT,Fintech,2016,Greater Boston,2017-10-25,2017,2017 to 2021
+C0768,Commonwealth Signals,AI and Data,2014,Greater Boston,2015-10-15,2015,2013 to 2016
+C0769,Tremont Grid,Cybersecurity,2013,Greater Boston,2016-08-24,2016,2013 to 2016
+C0770,Arbor AI,Enterprise SaaS,2012,Greater Boston,2014-10-09,2014,2013 to 2016
+C0771,Kendall Identity,Enterprise SaaS,2016,Greater Boston,2018-08-23,2018,2017 to 2021
+C0772,Anchor Insights,Enterprise SaaS,2019,Greater Boston,2020-08-24,2020,2017 to 2021
+C0773,Arbor Logic,Fintech,2012,Greater Boston,2014-04-05,2014,2013 to 2016
+C0774,Mystic Insights,Consumer,2014,Greater Boston,2017-04-21,2017,2017 to 2021
+C0775,Beacon Bio IT,Enterprise SaaS,2019,Greater Boston,2021-05-02,2021,2017 to 2021
+C0776,Summit Learning,Health IT,2018,Greater Boston,2019-05-01,2019,2017 to 2021
+C0777,Keystone Signals,Health IT,2015,Greater Boston,2018-09-19,2018,2017 to 2021
+C0778,Tremont Dynamics,Enterprise SaaS,2017,Greater Boston,2017-09-10,2017,2017 to 2021
+C0779,Compass Grid,AI and Data,2017,Greater Boston,2018-08-22,2018,2017 to 2021
+C0780,Commonwealth Finance,Health IT,2009,Greater Boston,2012-04-26,2012,2009 to 2012
+C0781,Fort Point Robotics,Consumer,2015,Greater Boston,2018-01-27,2018,2017 to 2021
+C0782,Granite Signals,Enterprise SaaS,2018,Greater Boston,2019-12-05,2019,2017 to 2021
+C0783,Arbor Care,Consumer,2019,Greater Boston,2020-12-08,2020,2017 to 2021
+C0784,Signal Learning,Consumer,2017,Greater Boston,2019-08-21,2019,2017 to 2021
+C0785,Mystic Ops,Cybersecurity,2012,Greater Boston,2014-11-05,2014,2013 to 2016
+C0786,Atlas Cloud,Health IT,2009,Greater Boston,2010-10-05,2010,2009 to 2012
+C0787,Neponset Studio,Enterprise SaaS,2019,Greater Boston,2019-11-24,2019,2017 to 2021
+C0788,Harbor Cloud,Health IT,2018,Greater Boston,2020-09-28,2020,2017 to 2021
+C0789,Orchard Insights,Health IT,2018,Greater Boston,2019-01-14,2019,2017 to 2021
+C0790,North End Systems,Health IT,2011,Greater Boston,2012-10-01,2012,2009 to 2012
+C0791,Anchor Systems,Enterprise SaaS,2017,Greater Boston,2019-10-13,2019,2017 to 2021
+C0792,Harbor Finance,AI and Data,2011,Greater Boston,2013-07-09,2013,2013 to 2016
+C0793,Charles Learning,Cybersecurity,2009,Greater Boston,2010-11-22,2010,2009 to 2012
+C0794,Esplanade Dynamics,Fintech,2009,Greater Boston,2009-06-07,2009,2009 to 2012
+C0795,Wharf Platforms,Enterprise SaaS,2020,Greater Boston,2020-11-18,2020,2017 to 2021
+C0796,Beacon Dynamics,Fintech,2015,Greater Boston,2016-04-10,2016,2013 to 2016
+C0797,Juniper Bio IT,Enterprise SaaS,2012,Greater Boston,2014-06-14,2014,2013 to 2016
+C0798,Ledger Labs,Cybersecurity,2021,Greater Boston,2021-12-31,2021,2017 to 2021
+C0799,Summit Robotics,AI and Data,2018,Greater Boston,2020-12-13,2020,2017 to 2021
+C0800,Charles Networks,Fintech,2015,Greater Boston,2017-09-25,2017,2017 to 2021
+C0801,Lantern AI,Enterprise SaaS,2010,Greater Boston,2013-01-11,2013,2013 to 2016
+C0802,Lantern Bio IT,Enterprise SaaS,2019,Greater Boston,2021-10-13,2021,2017 to 2021
+C0803,Esplanade Commerce,Cybersecurity,2014,Greater Boston,2016-07-27,2016,2013 to 2016
+C0804,Wharf AI,Health IT,2014,Greater Boston,2015-06-07,2015,2013 to 2016
+C0805,Keystone Robotics,AI and Data,2011,Greater Boston,2014-03-16,2014,2013 to 2016
+C0806,Mystic Software,Cybersecurity,2013,Greater Boston,2016-02-09,2016,2013 to 2016
+C0807,Pilot Works,Fintech,2009,Greater Boston,2011-05-30,2011,2009 to 2012
+C0808,Fenway Capital Tech,Fintech,2015,Greater Boston,2018-07-31,2018,2017 to 2021
+C0809,Mystic Studio,Consumer,2018,Greater Boston,2021-12-15,2021,2017 to 2021
+C0810,Commonwealth Studio,Health IT,2017,Greater Boston,2018-11-14,2018,2017 to 2021
+C0811,Ledger Cloud,AI and Data,2009,Greater Boston,2011-12-15,2011,2009 to 2012
+C0812,Keystone Mobility,Enterprise SaaS,2015,Greater Boston,2015-03-31,2015,2013 to 2016
+C0813,Meridian AI,Fintech,2008,Greater Boston,2010-02-04,2010,2009 to 2012
+C0814,Summit Pay,Enterprise SaaS,2012,Greater Boston,2013-05-28,2013,2013 to 2016
+C0815,Bridge Commerce,Health IT,2011,Greater Boston,2012-06-09,2012,2009 to 2012
+C0816,Juniper AI,Health IT,2013,Greater Boston,2015-08-16,2015,2013 to 2016
+C0817,Arbor Ledger,Cybersecurity,2017,Greater Boston,2018-12-19,2018,2017 to 2021
+C0818,Kendall Robotics,Consumer,2019,Greater Boston,2020-05-06,2020,2017 to 2021
+C0819,Kendall Insights,AI and Data,2009,Greater Boston,2011-12-13,2011,2009 to 2012
+C0820,North End Metrics,Consumer,2012,Greater Boston,2013-10-21,2013,2013 to 2016
+C0821,Bridge AI,Enterprise SaaS,2016,Greater Boston,2018-08-09,2018,2017 to 2021
+C0822,Copley Capital Tech,Cybersecurity,2007,Greater Boston,2009-06-27,2009,2009 to 2012
+C0823,Bridge Systems,Cybersecurity,2014,Greater Boston,2014-08-27,2014,2013 to 2016
+C0824,Copley Signals,Health IT,2011,Greater Boston,2014-02-13,2014,2013 to 2016
+C0825,Tremont Capital Tech,AI and Data,2010,Greater Boston,2011-11-22,2011,2009 to 2012
+C0826,Quincy Finance,Health IT,2016,Greater Boston,2017-05-01,2017,2017 to 2021
+C0827,Arbor Bio IT,Enterprise SaaS,2018,Greater Boston,2019-01-03,2019,2017 to 2021
+C0828,Copley Studio,Consumer,2012,Greater Boston,2014-09-24,2014,2013 to 2016
+C0829,Compass Studio,Health IT,2015,Greater Boston,2016-01-30,2016,2013 to 2016
+C0830,Meridian Health,Enterprise SaaS,2015,Greater Boston,2017-05-02,2017,2017 to 2021
+C0831,Seaport Vision,Health IT,2011,Greater Boston,2012-04-07,2012,2009 to 2012
+C0832,Wharf Systems,Fintech,2010,Greater Boston,2011-07-09,2011,2009 to 2012
+C0833,Signal Mobility,AI and Data,2009,Greater Boston,2012-07-26,2012,2009 to 2012
+C0834,Commonwealth Logic,AI and Data,2018,Greater Boston,2021-04-21,2021,2017 to 2021
+C0835,Neponset Capital Tech,Cybersecurity,2019,Greater Boston,2021-04-20,2021,2017 to 2021
+C0836,Pilot Studio,Enterprise SaaS,2008,Greater Boston,2010-03-17,2010,2009 to 2012
+C0837,Cobalt Vision,Health IT,2016,Greater Boston,2018-01-07,2018,2017 to 2021
+C0838,Vector Commerce,Fintech,2010,Greater Boston,2013-01-11,2013,2013 to 2016
+C0839,Meridian Learning,Enterprise SaaS,2019,Greater Boston,2021-08-23,2021,2017 to 2021
+C0840,Tremont Ledger,AI and Data,2011,Greater Boston,2014-12-21,2014,2013 to 2016
+C0841,Orchard Health Tech,Enterprise SaaS,2008,Greater Boston,2010-09-06,2010,2009 to 2012
+C0842,Fenway Networks,Health IT,2013,Greater Boston,2013-10-09,2013,2013 to 2016
+C0843,Pilot Platforms,Enterprise SaaS,2014,Greater Boston,2015-01-09,2015,2013 to 2016
+C0844,Meridian Labs,Enterprise SaaS,2007,Greater Boston,2010-10-09,2010,2009 to 2012
+C0845,Esplanade Care,Consumer,2012,Greater Boston,2012-12-30,2012,2009 to 2012
+C0846,Charles Ledger,AI and Data,2019,Greater Boston,2020-08-02,2020,2017 to 2021
+C0847,Back Bay Works,Fintech,2010,Greater Boston,2012-06-30,2012,2009 to 2012
+C0848,Neponset Commerce,Fintech,2019,Greater Boston,2021-04-29,2021,2017 to 2021
+C0849,Arbor Commerce,Health IT,2007,Greater Boston,2010-12-07,2010,2009 to 2012
+C0850,Signal Health Tech,Enterprise SaaS,2019,Greater Boston,2021-02-03,2021,2017 to 2021
+C0851,Arbor Software,Cybersecurity,2015,Greater Boston,2017-10-29,2017,2017 to 2021
+C0852,Meridian Mobility,Enterprise SaaS,2014,Greater Boston,2016-04-30,2016,2013 to 2016
+C0853,Beacon Software,Enterprise SaaS,2016,Greater Boston,2018-05-06,2018,2017 to 2021
+C0854,Fenway Security,Enterprise SaaS,2012,Greater Boston,2013-12-07,2013,2013 to 2016
+C0855,Meridian Ops,Enterprise SaaS,2009,Greater Boston,2012-11-03,2012,2009 to 2012
+C0856,Meridian Grid,Cybersecurity,2018,Greater Boston,2020-11-29,2020,2017 to 2021
+C0857,Back Bay Insights,Consumer,2012,Greater Boston,2014-01-25,2014,2013 to 2016
+C0858,Fenway Insights,Cybersecurity,2012,Greater Boston,2014-09-19,2014,2013 to 2016
+C0859,Orchard Metrics,Enterprise SaaS,2006,Greater Boston,2009-06-01,2009,2009 to 2012
+C0860,Fort Point Cloud,Consumer,2013,Greater Boston,2015-06-14,2015,2013 to 2016
+C0861,Harbor Mobility,Enterprise SaaS,2017,Greater Boston,2019-05-29,2019,2017 to 2021
+C0862,Compass AI,Fintech,2013,Greater Boston,2013-10-07,2013,2013 to 2016
+C0863,Cobalt Systems,Fintech,2019,Greater Boston,2020-03-29,2020,2017 to 2021
+C0864,Orchard Supply,Enterprise SaaS,2008,Greater Boston,2011-07-24,2011,2009 to 2012
+C0865,Lantern Genomics IT,Cybersecurity,2011,Greater Boston,2013-09-29,2013,2013 to 2016
+C0866,Arbor Labs,Cybersecurity,2014,Greater Boston,2016-06-03,2016,2013 to 2016
+C0867,Harbor Software,Enterprise SaaS,2014,Greater Boston,2017-05-08,2017,2017 to 2021
+C0868,Orchard Pay,Health IT,2014,Greater Boston,2015-07-08,2015,2013 to 2016
+C0869,North End Vision,Health IT,2015,Greater Boston,2016-08-06,2016,2013 to 2016
+C0870,Compass Dynamics,Consumer,2012,Greater Boston,2014-01-11,2014,2013 to 2016
+C0871,Esplanade Markets,Enterprise SaaS,2017,Greater Boston,2018-05-19,2018,2017 to 2021
+C0872,Anchor Care,Health IT,2011,Greater Boston,2013-08-26,2013,2013 to 2016
+C0873,Copley Insights,Health IT,2015,Greater Boston,2016-10-14,2016,2013 to 2016
+C0874,Atlas Logic,Cybersecurity,2008,Greater Boston,2010-06-01,2010,2009 to 2012
+C0875,Arbor Genomics IT,Enterprise SaaS,2016,Greater Boston,2017-03-19,2017,2017 to 2021
+C0876,Wharf Pay,Consumer,2008,Greater Boston,2009-07-10,2009,2009 to 2012
+C0877,Seaport Cloud,Health IT,2013,Greater Boston,2016-08-14,2016,2013 to 2016
+C0878,Orchard Care,Enterprise SaaS,2013,Greater Boston,2015-10-10,2015,2013 to 2016
+C0879,North End Bio IT,Fintech,2018,Greater Boston,2020-05-24,2020,2017 to 2021
+C0880,Seaport Logic,Enterprise SaaS,2020,Greater Boston,2021-10-30,2021,2017 to 2021
+C0881,Keystone Metrics,Fintech,2019,Greater Boston,2020-03-12,2020,2017 to 2021
+C0882,Mystic Analytics,Enterprise SaaS,2011,Greater Boston,2012-02-12,2012,2009 to 2012
+C0883,Juniper Studio,Health IT,2015,Greater Boston,2016-07-02,2016,2013 to 2016
+C0884,Signal Works,Fintech,2009,Greater Boston,2010-03-07,2010,2009 to 2012
+C0885,Vector Labs,Fintech,2021,Greater Boston,2021-02-20,2021,2017 to 2021
+C0886,Vector Ops,Enterprise SaaS,2013,Greater Boston,2014-01-26,2014,2013 to 2016
+C0887,Kendall Vision,Fintech,2013,Greater Boston,2014-11-09,2014,2013 to 2016
+C0888,Keystone Analytics,Consumer,2021,Greater Boston,2021-07-24,2021,2017 to 2021
+C0889,Quincy Markets,AI and Data,2021,Greater Boston,2021-06-26,2021,2017 to 2021
+C0890,Anchor Capital Tech,Consumer,2018,Greater Boston,2020-11-07,2020,2017 to 2021
+C0891,Ledger Finance,Health IT,2018,Greater Boston,2020-06-04,2020,2017 to 2021
+C0892,Quincy Ledger,Health IT,2010,Greater Boston,2012-09-25,2012,2009 to 2012
+C0893,Charles Systems,Fintech,2019,Greater Boston,2021-11-15,2021,2017 to 2021
+C0894,Summit Genomics IT,Health IT,2014,Greater Boston,2015-09-01,2015,2013 to 2016
+C0895,Signal Robotics,Health IT,2009,Greater Boston,2011-11-06,2011,2009 to 2012
+C0896,Bridge Metrics,Enterprise SaaS,2017,Greater Boston,2019-07-17,2019,2017 to 2021
+C0897,Juniper Care,Health IT,2013,Greater Boston,2014-06-10,2014,2013 to 2016
+C0898,Beacon Robotics,Health IT,2021,Greater Boston,2021-03-22,2021,2017 to 2021
+C0899,Fenway Software,Consumer,2016,Greater Boston,2017-03-07,2017,2017 to 2021
+C0900,Keystone AI,Health IT,2015,Greater Boston,2015-02-01,2015,2013 to 2016
