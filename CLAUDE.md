@@ -88,11 +88,11 @@ Every project opens with a one line summary that states the insight, not the top
 * **Massachusetts Private Capital in SEC Form D Filings, 2019 to 2026** (Power BI, `projects/ma-form-d/`, public SEC data)
 * **HubSpot: Growing on New Customers, Breaking Even on Stock Pay** (Tableau Public, `projects/hubspot/`, company deep dive on public SEC filings)
 * **DraftKings at Home: Who Is Winning Massachusetts Sports Betting?** (Tableau Public, `projects/ma-sports-betting/`, public Massachusetts Gaming Commission reports)
+* **How Long Until the Money Comes Back? Time to Exit for Boston Venture Companies** (Power BI, `projects/time-to-exit/`, fictional 900 company dataset, survival analysis in DAX)
 
 ## Idea backlog
 
 * Rebuild Follow the Money in Power BI from the star schema with DAX measures.
-* Time to exit and capital efficiency (exit value divided by total raised) per company.
 * Co-investor credit instead of full credit to the lead investor.
 * Excel check figures tab shown on the Process page.
 * Company deep dive, Toast: is the path to profitability real once stock based compensation and dilution are counted? (10-K and 10-Q filings.)

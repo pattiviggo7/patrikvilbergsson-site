@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Long Until the Money Comes Back? | Patrik Vilbergsson</title>
+<meta name="description" content="Power BI project with survival analysis in DAX: time to exit and capital efficiency for 900 fictional Boston venture backed companies, counting the companies that have not exited yet.">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="tools.html">Tools</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">Light</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow">Project 7 · Venture study · Power BI on fictional data</p>
+      <h1>How Long Until the Money Comes Back? Time to Exit for Boston Venture Companies</h1>
+      <p class="lede">A list of past exits says 63% of companies sell within seven years of their first round. Counting every company, including the ones that never sold, only 19% exit by year seven, and 27% are still private after ten.</p>
+      <div class="meta"><span class="chip">900 companies</span><span class="chip">1,821 rounds</span><span class="chip">255 exits</span><span class="chip">Power BI</span><span class="chip">Fictional data</span></div>
+      <p><a class="jump" href="#dashboard">Jump to the live dashboard</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Business question</div>
+        <div class="body"><p>An LP deciding how much to commit to a new venture fund, or a fund planning when it can return capital, needs to know how long it takes for a company to exit after the first institutional round, and whether companies that raise more sell for more per dollar raised. The usual shortcut is to look at a list of past exits and average the time to exit. That list only contains the winners, and only the winners that have already sold, so it answers a different question. This project measures time to exit the way a lifespan is measured in medicine: every company counts, and companies that are still private count for as long as they have been observed.</p></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="label">Data</div>
+        <div class="body"><ul>
+          <li><strong>Fictional data.</strong> 900 Boston venture backed companies with a first institutional round between 2009 and 2021, 1,821 funding rounds and 28 lead investors, followed to a snapshot date of 30 September 2026. Generated in Python with a fixed seed, shaped like a venture database export. No PitchBook or other licensed data.</li>
+          <li><strong>Outcomes.</strong> 255 exits (247 acquisitions, 8 IPOs), 351 shutdowns and 294 companies still private. 173 of the 255 exits disclose an exit value.</li>
+          <li><strong>How the data was generated.</strong> Each quarter a company can raise its next round, exit or shut down. Exits become more likely with age and later stages, shutdowns become more likely after 30 months without a new round, exits are more likely in 2020 and 2021 and less likely in 2022 to 2024, and smaller exits are disclosed less often. The patterns below come partly from these rules, so the point of the project is the method, which would work the same on a real export.</li>
+          <li>Seven tables in a star schema (below): two fact tables, one row per company and one row per funding round, sharing a company dimension, plus a disconnected quarter table for the survival measures.</li>
+        </ul></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body"><ol>
+          <li><strong>Duration.</strong> For every company, the number of quarters from the first institutional round to the exit or shutdown. Companies still private on 30 September 2026 are <em>censored</em>: they count as still at risk for every full quarter they were observed, and are then dropped, never treated as failures or as exits.</li>
+          <li><strong>Survival in DAX.</strong> The share of companies still private is a Kaplan Meier estimate: for each quarter, one minus (exits and shutdowns in that quarter divided by companies still at risk), multiplied across quarters with <code>PRODUCTX</code> over a disconnected quarter table.</li>
+          <li><strong>Shutdown as a competing risk.</strong> A company that shuts down can never exit, so the exit probability is an Aalen Johansen cumulative incidence: the sum, over quarters, of the share still private before that quarter times that quarter's exit rate. Treating shutdowns as censored instead (the common shortcut of one minus Kaplan Meier) would put the 10 year exit probability at 45% instead of 31%.</li>
+          <li><strong>Capital efficiency.</strong> Exit value divided by total capital raised, by how much the company raised. Because half of the smallest exits disclose no price, the main measure is a lower bound: disclosed exits of at least 3x divided by <em>all</em> exits, which holds whatever the undisclosed exits sold for.</li>
+          <li><strong>DAX.</strong> 21 measures, from simple counts to the survival measures, each with a one line comment in <code>measures.dax</code>.</li>
+          <li><strong>Reconciliation.</strong> <code>checks.py</code> rebuilds every figure from the raw CSV files with its own survival code and compares 25 figures with the model tables and with the expected output of the DAX: all tie. The Check figures tab in the Excel model recalculates the counts and medians with array formulas, and they tie as well.</li>
+        </ol></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="label">Data model</div>
+        <div class="body"><div class="diagram"><img src="projects/time-to-exit/star-schema.svg" alt="Star schema: fact_outcome and fact_round both related one to many to dim_company; fact_outcome to dim_band; fact_round to dim_investor and dim_stage; dim_quarter has no relationship" width="660" height="420" loading="lazy" style="display:block;min-width:600px;width:100%;height:auto"></div></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="label">Key findings</div>
+        <div class="body"><ol class="findings">
+          <li><strong>Exit lists overstate early exits more than threefold.</strong> Of the 255 companies that exited, 63% did so within seven years of the first round (median 6.2 years). Counting all 900 companies, only 19% had exited by year seven and 31% by year ten. A fund that plans its distributions from past exits alone will expect its money back years too early.</li>
+          <li><strong>After ten years, more companies have shut down than exited.</strong> Ten years after the first round, 31% of companies had exited, 42% had shut down and 27% were still private. That last group is the long tail an LP is still waiting on. The estimate holds without any modelling: of the 474 companies with ten full years of history, 34% exited within ten years.</li>
+          <li><strong>Companies that raise less sell for more per dollar, but the gap is smaller than the medians suggest.</strong> Among disclosed exits, companies that raised under $25M sold for a median 4.5x their capital raised, against 1.8x for companies that raised $50M or more. But 49% of the smaller exits disclose no price. Counting only what is confirmed, at least 35% of exits by companies that raised under $25M reached 3x, against 25% for $50M or more. The direction holds; the size of the gap should not be quoted from disclosed medians.</li>
+          <li><strong>The youngest cohort is exiting more slowly.</strong> Five years after the first round, 12% of the companies first funded in 2009 to 2012 had exited, 10% of the 2013 to 2016 cohort and 6% of the 2017 to 2021 cohort, whose early years overlapped the 2022 to 2024 slowdown. Stopping the data at the end of 2021, before the slowdown, the seven year exit probability is 25% instead of 19%. This slowdown is built into the fictional data, so the finding shows that the method picks up a change in the exit market, not a fact about Boston.</li>
+        </ol></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="label">Robustness</div>
+        <div class="body"><ul>
+          <li><strong>Censoring.</strong> Of the 709 companies with seven full years of history, 20% exited within seven years, against the survival estimate of 19% on all 900. The survival estimate is not inflating or deflating the answer.</li>
+          <li><strong>Time steps.</strong> Monthly instead of quarterly steps change the seven year exit probability from 19.4% to 19.3%.</li>
+          <li><strong>Disclosure.</strong> If the undisclosed exits sold at 1x or 0.5x their capital raised, the median multiple for companies that raised under $25M falls to 1.1x, below the 1.7x for $50M or more. That is why the third finding leads with the lower bound, not the median.</li>
+          <li><strong>Sample size.</strong> Every raised band has at least 24 disclosed exits and every cohort at least 217 companies. After twelve years fewer than 63 companies are still at risk, so the dashboard stops the curves at twelve years.</li>
+        </ul></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="label">Reconciled totals</div>
+        <div class="body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Check</th><th class="num">Model</th><th class="num">Python</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Companies</td><td class="num">900</td><td class="num">900</td><td class="ok">Ties</td></tr>
+                <tr><td>Capital raised ($M)</td><td class="num">32,144.9</td><td class="num">32,144.9</td><td class="ok">Ties</td></tr>
+                <tr><td>Exits / shutdowns / still private</td><td class="num">255 / 351 / 294</td><td class="num">255 / 351 / 294</td><td class="ok">Ties</td></tr>
+                <tr><td>Exited within 7 years, all companies</td><td class="num">19%</td><td class="num">19%</td><td class="ok">Ties</td></tr>
+                <tr><td>Exited within 10 years, all companies</td><td class="num">31%</td><td class="num">31%</td><td class="ok">Ties</td></tr>
+                <tr><td>Still private after 10 years</td><td class="num">27%</td><td class="num">27%</td><td class="ok">Ties</td></tr>
+                <tr><td>Median years to exit, exited only</td><td class="num">6.2</td><td class="num">6.2</td><td class="ok">Ties</td></tr>
+                <tr><td>Survival curve, all 72 quarters</td><td class="num">72</td><td class="num">72</td><td class="ok">Ties</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="label">Tools</div>
+        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Python (pandas, NumPy)</span><span class="chip">Excel</span><span class="chip">Survival analysis</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="dashboard">
+    <div class="wrap">
+      <h2 style="margin:0 0 1.25rem">Live dashboard</h2>
+      <!-- EMBED PLACEHOLDER: replace this div with the Power BI Publish to web iframe:
+           <div class="embed pbi"><iframe title="How Long Until the Money Comes Back? dashboard" src="https://app.powerbi.com/view?r=..." loading="lazy" allowfullscreen></iframe></div> -->
+      <div class="embed embed-placeholder">
+        <p><strong>Dashboard coming soon.</strong><br>The Power BI report is being built from the model on this page and will appear here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">So what</div>
+        <div class="body"><p>For an LP, the useful number is not how quickly the winners sold but what share of the whole portfolio has turned into cash by a given year. Here that is about one in five companies after seven years and under one in three after ten, with a quarter still private. A fund that sizes its commitments or promises distributions from a list of past exits will be early by years. The same survival measures work on any real export with a first round date, an outcome and an outcome date.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What I would do next</div>
+        <div class="body"><ul>
+          <li>Calibrate the fictional rates to real aggregates: typical time to exit and the share of companies that exit, shut down or stay private by year, used only to set the generator's parameters.</li>
+          <li>Weight by capital instead of counting companies, since an LP cares about dollars returned, not company counts.</li>
+          <li>Add a Cox regression in Python to test whether stage, sector and capital raised still matter once the others are held constant, and compare it with the slicers in the dashboard.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Methods reference</div>
+        <div class="body"><ul class="refs">
+          <li>Aalen, O. O., &amp; Johansen, S. (1978). An empirical transition matrix for non-homogeneous Markov chains based on censored observations. <em>Scandinavian Journal of Statistics, 5</em>(3), 141–150.</li>
+          <li>Kaplan, E. L., &amp; Meier, P. (1958). Nonparametric estimation from incomplete observations. <em>Journal of the American Statistical Association, 53</em>(282), 457–481. https://doi.org/10.1080/01621459.1958.10501452</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>Data on this page: fictional sample data generated in Python. Other projects say where their data comes from.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
