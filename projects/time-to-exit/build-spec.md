@@ -4,6 +4,12 @@ Goal: one report page that lets a fund or LP answer in 10 seconds: **what share 
 
 Expected values below are with no slicers and come from `checks.py` (fictional data, seed 20261115, snapshot 30 September 2026). Check every card against them before publishing.
 
+## As built (15 November 2026)
+
+Built in the Power BI service in Chrome: report "How Long Until the Money Comes Back" on semantic model "Boston Venture Time to Exit Model" in My workspace. The model reads `Boston Venture Time to Exit.xlsx` from OneDrive (Website folder). Measures, the fact_round to dim_company relationship and the column properties were added as TMDL scripts; Power BI autodetected the other relationships (dim_company to fact_outcome is one to one, both directions). Verified with DAX queries: every card, the cohort values and the counts tie to `checks.py`. Published with Publish to web on 15 November 2026.
+
+Differences from the plan below: visual 8 has no extra tooltips (the web editor would not drop fields into the Tooltips well), and three card labels show the measure names.
+
 ## Model
 
 1. Get data: Text/CSV, every file in `data/model/` except `expected_cumulative_incidence.csv` (or load the same tables from `time_to_exit_model.xlsx`, leaving out the Check figures sheet).
