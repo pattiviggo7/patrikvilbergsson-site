@@ -1,0 +1,29 @@
+investor_id,investor_name,investor_type
+I001,Redline Ventures,Venture Capital
+I002,Clipper Capital,Venture Capital
+I003,Tea Party Partners,Venture Capital
+I004,Minuteman Ventures,Venture Capital
+I005,Bunker Hill Capital,Venture Capital
+I006,Emerald Necklace VC,Venture Capital
+I007,Pru Tower Partners,Venture Capital
+I008,Longfellow Ventures,Venture Capital
+I009,Zakim Capital,Venture Capital
+I010,Duck Boat Ventures,Venture Capital
+I011,Swan Boat Partners,Venture Capital
+I012,Old State Ventures,Venture Capital
+I013,Faneuil Capital,Venture Capital
+I014,Custom House VC,Venture Capital
+I015,Brattle Partners,Venture Capital
+I016,Harvard Square Seed,Venture Capital
+I017,Inman Ventures,Venture Capital
+I018,Davis Square Capital,Venture Capital
+I019,Assembly Row VC,Venture Capital
+I020,Cape Ann Partners,Venture Capital
+I021,Nantucket Growth,Corporate VC
+I022,Berkshire Peak Capital,Corporate VC
+I023,Pioneer Valley Ventures,Corporate VC
+I024,Blue Hills Partners,Corporate VC
+I025,Walden Pond Capital,Growth Equity
+I026,Concord Bridge VC,Growth Equity
+I027,Lexington Green Ventures,Growth Equity
+I028,Salem Harbor Capital,Growth Equity

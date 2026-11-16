@@ -28,19 +28,30 @@
   <section class="hero">
     <div class="wrap stack">
       <h1>Dashboards</h1>
-      <p class="lede">Each one starts from a business question and uses a different tool or technique. Three run on public data from SEC filings and the Massachusetts Gaming Commission; three run on fictional venture data shaped like a real deal database. Newest first.</p>
+      <p class="lede">Each one starts from a business question and uses a different tool or technique. Three run on public data from SEC filings and the Massachusetts Gaming Commission; four run on fictional venture data shaped like a real deal database. Newest first.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <div class="filter-bar" role="group" aria-label="Filter projects by category" data-filter-bar hidden>
-        <button type="button" class="btn" data-filter="all" aria-pressed="true">All <span>6</span></button>
-        <button type="button" class="btn" data-filter="venture" aria-pressed="false">Venture and private capital <span>4</span></button>
+        <button type="button" class="btn" data-filter="all" aria-pressed="true">All <span>7</span></button>
+        <button type="button" class="btn" data-filter="venture" aria-pressed="false">Venture and private capital <span>5</span></button>
         <button type="button" class="btn" data-filter="software" aria-pressed="false">Software companies <span>1</span></button>
         <button type="button" class="btn" data-filter="sports" aria-pressed="false">Sports and betting <span>1</span></button>
       </div>
       <ul class="rows">
+        <li class="row" data-category="venture">
+          <a class="thumb" href="time-to-exit.html" tabindex="-1"><img src="img/thumbs/time-to-exit.webp" alt="Time to exit dashboard: share of companies exited by years since the first round, exited companies only against every company" loading="lazy" width="960" height="600"></a>
+          <div>
+            <h3><a href="time-to-exit.html">How Long Until the Money Comes Back?</a></h3>
+            <p><strong>Question.</strong> What share of venture backed companies actually exit within seven years of the first round, and do companies that raise more sell for more per dollar?</p>
+            <p><strong>Method.</strong> Survival analysis written in DAX: Kaplan Meier and competing risk measures built with PRODUCTX over a disconnected quarter table, so companies that are still private count instead of disappearing.</p>
+            <p class="finding">Exit lists say 63% of companies sell within seven years. Counting every company, only 19% do, and 27% are still private after ten.</p>
+            <div class="meta"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Python</span><span class="chip">Excel</span></div>
+          </div>
+          <span class="tool">Power BI, DAX<br>Fictional data</span>
+        </li>
         <li class="row" data-category="sports">
           <a class="thumb" href="ma-sports-betting.html" tabindex="-1"><img src="img/thumbs/ma-sports-betting.webp" alt="DraftKings at Home dashboard: Massachusetts online betting handle and market share by operator" loading="lazy" width="480" height="300"></a>
           <div>

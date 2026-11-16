@@ -1,0 +1,6 @@
+raised_band,band_order
+Under $10M,1
+$10M to $25M,2
+$25M to $50M,3
+$50M to $100M,4
+$100M or more,5

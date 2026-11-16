@@ -1,0 +1,901 @@
+company_id,outcome,outcome_date,exit_value_usd_m,value_disclosed
+C0001,Private,,,
+C0002,Private,,,
+C0003,Private,,,
+C0004,Acquired,2017-02-03,20.0,1
+C0005,Private,,,
+C0006,Private,,,
+C0007,Shut Down,2022-12-08,,
+C0008,Shut Down,2022-04-28,,
+C0009,Shut Down,2025-12-30,,
+C0010,Shut Down,2019-04-29,,
+C0011,Private,,,
+C0012,Shut Down,2018-08-28,,
+C0013,Shut Down,2020-01-04,,
+C0014,Private,,,
+C0015,Acquired,2020-02-09,,0
+C0016,Shut Down,2018-11-02,,
+C0017,Private,,,
+C0018,Private,,,
+C0019,Shut Down,2023-04-21,,
+C0020,Acquired,2025-02-08,187.7,1
+C0021,Acquired,2024-05-27,220.8,1
+C0022,Private,,,
+C0023,Shut Down,2014-04-02,,
+C0024,Shut Down,2024-02-23,,
+C0025,Private,,,
+C0026,Acquired,2019-09-27,60.3,1
+C0027,Acquired,2018-03-18,,0
+C0028,Acquired,2016-05-05,,0
+C0029,Shut Down,2019-12-09,,
+C0030,Private,,,
+C0031,Acquired,2017-09-23,36.0,1
+C0032,Private,,,
+C0033,Acquired,2021-08-24,74.4,1
+C0034,Private,,,
+C0035,Private,,,
+C0036,Shut Down,2018-10-11,,
+C0037,Shut Down,2018-02-02,,
+C0038,Private,,,
+C0039,Shut Down,2022-04-05,,
+C0040,Private,,,
+C0041,Shut Down,2020-05-01,,
+C0042,Acquired,2023-09-22,37.0,1
+C0043,Private,,,
+C0044,Shut Down,2025-05-05,,
+C0045,Private,,,
+C0046,Shut Down,2025-04-20,,
+C0047,Private,,,
+C0048,Acquired,2025-03-28,81.5,1
+C0049,Private,,,
+C0050,Private,,,
+C0051,Private,,,
+C0052,Private,,,
+C0053,Private,,,
+C0054,Shut Down,2013-06-14,,
+C0055,Private,,,
+C0056,Private,,,
+C0057,Private,,,
+C0058,Acquired,2018-03-17,,0
+C0059,Shut Down,2026-06-07,,
+C0060,Shut Down,2025-11-03,,
+C0061,Shut Down,2021-01-25,,
+C0062,Shut Down,2015-09-19,,
+C0063,Private,,,
+C0064,Acquired,2021-05-11,114.4,1
+C0065,Private,,,
+C0066,Shut Down,2016-07-04,,
+C0067,Private,,,
+C0068,Acquired,2018-10-22,,0
+C0069,Private,,,
+C0070,Shut Down,2023-12-24,,
+C0071,Private,,,
+C0072,Private,,,
+C0073,Shut Down,2020-04-07,,
+C0074,Shut Down,2024-09-19,,
+C0075,Acquired,2017-02-15,67.3,1
+C0076,Acquired,2025-06-04,82.8,1
+C0077,Private,,,
+C0078,Private,,,
+C0079,Shut Down,2021-06-12,,
+C0080,Acquired,2020-05-14,,0
+C0081,Shut Down,2022-12-10,,
+C0082,Shut Down,2009-09-16,,
+C0083,Shut Down,2018-04-21,,
+C0084,Acquired,2024-12-28,,0
+C0085,Shut Down,2020-03-08,,
+C0086,Private,,,
+C0087,Private,,,
+C0088,Acquired,2024-05-15,,0
+C0089,Shut Down,2020-09-22,,
+C0090,Private,,,
+C0091,Private,,,
+C0092,Shut Down,2024-11-11,,
+C0093,Shut Down,2025-09-18,,
+C0094,Acquired,2019-07-26,24.8,1
+C0095,Acquired,2018-11-22,38.0,1
+C0096,Acquired,2018-11-22,258.7,1
+C0097,Shut Down,2020-05-14,,
+C0098,Shut Down,2025-10-15,,
+C0099,Shut Down,2023-11-27,,
+C0100,Acquired,2025-11-14,241.8,1
+C0101,Private,,,
+C0102,Private,,,
+C0103,Shut Down,2018-10-26,,
+C0104,Private,,,
+C0105,Shut Down,2022-09-20,,
+C0106,Private,,,
+C0107,Shut Down,2020-10-05,,
+C0108,Shut Down,2020-03-30,,
+C0109,Private,,,
+C0110,Acquired,2023-08-04,78.1,1
+C0111,Acquired,2024-11-13,180.2,1
+C0112,Shut Down,2016-06-12,,
+C0113,Private,,,
+C0114,Acquired,2025-04-04,154.4,1
+C0115,Acquired,2014-09-18,,0
+C0116,Acquired,2015-11-09,,0
+C0117,Shut Down,2022-08-23,,
+C0118,Private,,,
+C0119,Acquired,2024-10-28,,0
+C0120,Private,,,
+C0121,Shut Down,2022-05-20,,
+C0122,Shut Down,2020-02-24,,
+C0123,Shut Down,2017-03-09,,
+C0124,Shut Down,2024-03-04,,
+C0125,Shut Down,2018-08-08,,
+C0126,Private,,,
+C0127,Shut Down,2013-10-13,,
+C0128,Shut Down,2020-04-26,,
+C0129,Acquired,2018-04-30,129.3,1
+C0130,Acquired,2018-05-05,,0
+C0131,Private,,,
+C0132,Shut Down,2017-01-07,,
+C0133,Acquired,2020-10-08,,0
+C0134,Shut Down,2021-12-03,,
+C0135,Shut Down,2021-10-17,,
+C0136,Shut Down,2025-09-10,,
+C0137,Private,,,
+C0138,Private,,,
+C0139,Shut Down,2021-08-31,,
+C0140,Shut Down,2016-08-13,,
+C0141,Shut Down,2026-04-15,,
+C0142,Private,,,
+C0143,Shut Down,2020-12-21,,
+C0144,Shut Down,2023-12-26,,
+C0145,Shut Down,2026-02-24,,
+C0146,Acquired,2024-03-12,23.5,1
+C0147,Shut Down,2024-12-25,,
+C0148,Private,,,
+C0149,Acquired,2018-07-23,24.2,1
+C0150,Private,,,
+C0151,Shut Down,2018-04-10,,
+C0152,Acquired,2016-12-18,35.5,1
+C0153,Acquired,2020-12-01,142.8,1
+C0154,Acquired,2021-06-25,48.3,1
+C0155,Private,,,
+C0156,Shut Down,2024-02-08,,
+C0157,Shut Down,2023-08-03,,
+C0158,Private,,,
+C0159,Private,,,
+C0160,Acquired,2022-12-22,256.1,1
+C0161,Shut Down,2023-10-20,,
+C0162,Shut Down,2025-10-07,,
+C0163,Private,,,
+C0164,Private,,,
+C0165,Shut Down,2024-03-31,,
+C0166,Acquired,2015-06-13,39.2,1
+C0167,Shut Down,2022-08-15,,
+C0168,IPO,2019-06-09,38.6,1
+C0169,Acquired,2020-05-17,10.8,1
+C0170,Private,,,
+C0171,Shut Down,2020-09-09,,
+C0172,Shut Down,2022-09-16,,
+C0173,Private,,,
+C0174,Private,,,
+C0175,Shut Down,2023-02-13,,
+C0176,Private,,,
+C0177,Shut Down,2026-04-20,,
+C0178,Private,,,
+C0179,Acquired,2016-10-02,224.1,1
+C0180,Shut Down,2018-06-21,,
+C0181,Shut Down,2018-12-10,,
+C0182,Shut Down,2023-03-15,,
+C0183,Private,,,
+C0184,Shut Down,2025-06-10,,
+C0185,Acquired,2024-12-20,,0
+C0186,Shut Down,2016-05-19,,
+C0187,Shut Down,2020-05-23,,
+C0188,Acquired,2015-03-18,,0
+C0189,Acquired,2020-07-04,,0
+C0190,Shut Down,2022-05-17,,
+C0191,IPO,2024-12-26,608.1,1
+C0192,Shut Down,2025-08-05,,
+C0193,Acquired,2021-04-28,,0
+C0194,Shut Down,2017-11-26,,
+C0195,Private,,,
+C0196,Acquired,2026-05-09,126.2,1
+C0197,Private,,,
+C0198,Private,,,
+C0199,Private,,,
+C0200,Acquired,2017-07-19,,0
+C0201,Acquired,2023-09-12,,0
+C0202,Private,,,
+C0203,Private,,,
+C0204,Shut Down,2015-09-30,,
+C0205,Acquired,2026-05-15,78.2,1
+C0206,Private,,,
+C0207,Shut Down,2014-08-27,,
+C0208,Acquired,2026-03-06,,0
+C0209,Acquired,2024-01-13,284.3,1
+C0210,Shut Down,2017-06-22,,
+C0211,Private,,,
+C0212,IPO,2015-07-14,20.9,1
+C0213,Acquired,2013-11-16,46.3,1
+C0214,Shut Down,2019-10-09,,
+C0215,Private,,,
+C0216,Private,,,
+C0217,Shut Down,2025-07-11,,
+C0218,Private,,,
+C0219,Private,,,
+C0220,Shut Down,2026-01-02,,
+C0221,Private,,,
+C0222,Shut Down,2025-02-08,,
+C0223,Private,,,
+C0224,Private,,,
+C0225,Private,,,
+C0226,Shut Down,2022-07-28,,
+C0227,Shut Down,2023-06-03,,
+C0228,Shut Down,2022-11-03,,
+C0229,Private,,,
+C0230,Shut Down,2019-02-19,,
+C0231,Shut Down,2026-01-11,,
+C0232,Private,,,
+C0233,Private,,,
+C0234,Acquired,2009-08-03,,0
+C0235,Shut Down,2024-03-12,,
+C0236,Shut Down,2026-06-10,,
+C0237,Shut Down,2017-07-09,,
+C0238,Private,,,
+C0239,Private,,,
+C0240,Acquired,2020-03-11,15.1,1
+C0241,Shut Down,2019-07-09,,
+C0242,Private,,,
+C0243,Acquired,2025-04-09,,0
+C0244,Private,,,
+C0245,Shut Down,2020-03-11,,
+C0246,Acquired,2020-03-17,41.3,1
+C0247,Private,,,
+C0248,Private,,,
+C0249,Shut Down,2021-07-11,,
+C0250,Acquired,2021-09-12,55.9,1
+C0251,Private,,,
+C0252,Acquired,2017-03-25,20.8,1
+C0253,Private,,,
+C0254,Shut Down,2023-04-21,,
+C0255,Private,,,
+C0256,Private,,,
+C0257,Shut Down,2021-11-12,,
+C0258,Private,,,
+C0259,Private,,,
+C0260,Acquired,2020-01-10,120.2,1
+C0261,Shut Down,2024-01-13,,
+C0262,Shut Down,2022-05-02,,
+C0263,Shut Down,2012-01-08,,
+C0264,Private,,,
+C0265,Shut Down,2020-12-28,,
+C0266,Shut Down,2019-04-27,,
+C0267,Acquired,2026-04-15,,0
+C0268,Acquired,2020-08-30,,0
+C0269,Acquired,2021-04-19,191.7,1
+C0270,Private,,,
+C0271,Private,,,
+C0272,Acquired,2022-06-14,441.6,1
+C0273,Private,,,
+C0274,Shut Down,2024-04-02,,
+C0275,Private,,,
+C0276,Shut Down,2025-02-25,,
+C0277,Shut Down,2026-05-06,,
+C0278,Shut Down,2026-02-21,,
+C0279,Acquired,2018-04-08,192.4,1
+C0280,Acquired,2025-07-06,16.9,1
+C0281,Shut Down,2014-03-18,,
+C0282,Acquired,2025-08-23,,0
+C0283,Shut Down,2024-10-18,,
+C0284,Shut Down,2021-03-19,,
+C0285,Shut Down,2023-10-18,,
+C0286,Private,,,
+C0287,Private,,,
+C0288,Acquired,2025-02-26,38.6,1
+C0289,Shut Down,2025-07-10,,
+C0290,Private,,,
+C0291,Acquired,2023-06-27,106.2,1
+C0292,Shut Down,2016-10-03,,
+C0293,Shut Down,2013-06-30,,
+C0294,Shut Down,2019-10-09,,
+C0295,Acquired,2015-03-18,138.8,1
+C0296,Shut Down,2026-06-27,,
+C0297,Acquired,2016-06-27,83.0,1
+C0298,Private,,,
+C0299,Acquired,2016-04-01,,0
+C0300,Acquired,2020-03-10,,0
+C0301,Private,,,
+C0302,Private,,,
+C0303,Shut Down,2024-03-14,,
+C0304,Shut Down,2018-10-20,,
+C0305,Shut Down,2022-10-25,,
+C0306,Private,,,
+C0307,Shut Down,2018-02-02,,
+C0308,Shut Down,2019-02-20,,
+C0309,Acquired,2018-03-25,758.3,1
+C0310,Acquired,2018-06-02,37.3,1
+C0311,Shut Down,2023-06-21,,
+C0312,Private,,,
+C0313,Acquired,2017-01-02,,0
+C0314,Shut Down,2019-07-12,,
+C0315,Private,,,
+C0316,Acquired,2021-09-03,,0
+C0317,Acquired,2023-09-23,719.9,1
+C0318,Acquired,2021-01-03,144.8,1
+C0319,Acquired,2017-08-06,29.2,1
+C0320,Shut Down,2016-08-18,,
+C0321,Shut Down,2021-04-08,,
+C0322,Private,,,
+C0323,Shut Down,2020-03-02,,
+C0324,Shut Down,2022-12-01,,
+C0325,Shut Down,2015-12-26,,
+C0326,Private,,,
+C0327,Private,,,
+C0328,Private,,,
+C0329,Shut Down,2025-12-19,,
+C0330,Private,,,
+C0331,Acquired,2020-01-09,,0
+C0332,Shut Down,2014-08-22,,
+C0333,Acquired,2023-04-27,76.1,1
+C0334,Shut Down,2025-02-26,,
+C0335,Private,,,
+C0336,Shut Down,2019-02-20,,
+C0337,Shut Down,2023-08-15,,
+C0338,Acquired,2014-09-07,51.3,1
+C0339,Acquired,2023-04-08,,0
+C0340,Acquired,2026-05-27,,0
+C0341,Private,,,
+C0342,Shut Down,2014-07-24,,
+C0343,Acquired,2015-09-20,454.7,1
+C0344,Shut Down,2020-06-26,,
+C0345,Private,,,
+C0346,Shut Down,2024-05-21,,
+C0347,Private,,,
+C0348,Acquired,2021-07-18,45.0,1
+C0349,Acquired,2024-09-26,22.9,1
+C0350,Shut Down,2023-08-02,,
+C0351,Private,,,
+C0352,Shut Down,2016-04-08,,
+C0353,Acquired,2026-01-09,9.3,1
+C0354,Shut Down,2011-04-07,,
+C0355,Private,,,
+C0356,Private,,,
+C0357,Acquired,2022-10-12,283.2,1
+C0358,Private,,,
+C0359,Shut Down,2019-10-04,,
+C0360,Private,,,
+C0361,Shut Down,2022-01-15,,
+C0362,Acquired,2021-08-21,100.1,1
+C0363,Private,,,
+C0364,Shut Down,2015-11-24,,
+C0365,Shut Down,2026-08-21,,
+C0366,Private,,,
+C0367,Acquired,2019-09-05,26.5,1
+C0368,Private,,,
+C0369,Shut Down,2018-01-13,,
+C0370,Acquired,2014-12-24,77.5,1
+C0371,Acquired,2017-04-23,42.0,1
+C0372,Private,,,
+C0373,Private,,,
+C0374,Private,,,
+C0375,Acquired,2021-05-07,48.4,1
+C0376,Acquired,2018-04-13,,0
+C0377,Private,,,
+C0378,Private,,,
+C0379,Acquired,2016-09-24,218.8,1
+C0380,Acquired,2019-06-09,,0
+C0381,Shut Down,2018-11-06,,
+C0382,Shut Down,2021-07-30,,
+C0383,Private,,,
+C0384,Private,,,
+C0385,Acquired,2022-06-01,,0
+C0386,Acquired,2017-12-19,50.9,1
+C0387,Acquired,2014-10-03,,0
+C0388,Acquired,2023-02-06,41.7,1
+C0389,Private,,,
+C0390,Acquired,2017-03-12,,0
+C0391,Acquired,2018-11-19,39.5,1
+C0392,IPO,2024-01-19,136.6,1
+C0393,Shut Down,2025-10-08,,
+C0394,Private,,,
+C0395,Acquired,2025-07-26,509.4,1
+C0396,Private,,,
+C0397,Shut Down,2021-02-16,,
+C0398,Private,,,
+C0399,Shut Down,2023-05-31,,
+C0400,Private,,,
+C0401,Acquired,2019-12-12,56.9,1
+C0402,Private,,,
+C0403,Private,,,
+C0404,Shut Down,2016-11-17,,
+C0405,Private,,,
+C0406,Private,,,
+C0407,Shut Down,2013-08-15,,
+C0408,Acquired,2015-02-23,,0
+C0409,Acquired,2018-02-18,50.7,1
+C0410,Shut Down,2019-05-03,,
+C0411,Acquired,2024-05-03,27.9,1
+C0412,Private,,,
+C0413,Acquired,2019-11-02,,0
+C0414,Shut Down,2016-12-18,,
+C0415,Acquired,2025-02-03,330.9,1
+C0416,Shut Down,2013-02-14,,
+C0417,Acquired,2025-06-30,42.8,1
+C0418,Shut Down,2019-08-01,,
+C0419,Shut Down,2016-02-07,,
+C0420,Private,,,
+C0421,Shut Down,2018-08-22,,
+C0422,Private,,,
+C0423,Acquired,2026-02-12,1018.7,1
+C0424,Private,,,
+C0425,Shut Down,2021-08-08,,
+C0426,Shut Down,2024-08-05,,
+C0427,Shut Down,2017-06-25,,
+C0428,Shut Down,2023-11-13,,
+C0429,Acquired,2018-12-27,15.6,1
+C0430,Acquired,2020-04-26,208.0,1
+C0431,Shut Down,2025-03-15,,
+C0432,Shut Down,2020-12-12,,
+C0433,Private,,,
+C0434,Shut Down,2025-08-24,,
+C0435,Private,,,
+C0436,Shut Down,2016-02-04,,
+C0437,Private,,,
+C0438,Private,,,
+C0439,Shut Down,2015-09-30,,
+C0440,Private,,,
+C0441,Acquired,2020-11-04,394.6,1
+C0442,Acquired,2016-04-08,28.2,1
+C0443,Shut Down,2013-09-25,,
+C0444,Shut Down,2016-06-19,,
+C0445,Private,,,
+C0446,Private,,,
+C0447,Shut Down,2020-06-08,,
+C0448,Acquired,2025-06-26,45.9,1
+C0449,Acquired,2024-09-22,232.3,1
+C0450,Shut Down,2018-03-16,,
+C0451,Shut Down,2012-07-29,,
+C0452,Shut Down,2021-11-13,,
+C0453,Shut Down,2015-08-03,,
+C0454,Acquired,2024-11-10,,0
+C0455,Shut Down,2019-01-01,,
+C0456,Private,,,
+C0457,Shut Down,2017-01-12,,
+C0458,Acquired,2025-05-04,,0
+C0459,Acquired,2021-07-27,51.8,1
+C0460,Acquired,2019-02-26,,0
+C0461,Shut Down,2018-05-16,,
+C0462,Acquired,2025-12-21,58.1,1
+C0463,Shut Down,2021-08-04,,
+C0464,Private,,,
+C0465,Private,,,
+C0466,Acquired,2026-03-13,1097.4,1
+C0467,Private,,,
+C0468,Shut Down,2022-08-31,,
+C0469,Acquired,2026-07-07,,0
+C0470,Shut Down,2023-12-25,,
+C0471,Shut Down,2020-08-05,,
+C0472,Private,,,
+C0473,Private,,,
+C0474,Shut Down,2021-01-04,,
+C0475,Acquired,2018-08-05,134.0,1
+C0476,Acquired,2021-07-13,69.5,1
+C0477,Acquired,2023-07-20,,0
+C0478,Shut Down,2024-04-23,,
+C0479,Private,,,
+C0480,Shut Down,2023-07-20,,
+C0481,Private,,,
+C0482,Acquired,2019-03-22,126.0,1
+C0483,Private,,,
+C0484,Private,,,
+C0485,Shut Down,2025-02-14,,
+C0486,Private,,,
+C0487,Shut Down,2024-12-04,,
+C0488,Acquired,2021-02-07,106.2,1
+C0489,Acquired,2021-10-31,44.8,1
+C0490,Private,,,
+C0491,Shut Down,2025-03-07,,
+C0492,Shut Down,2024-04-17,,
+C0493,Acquired,2023-08-22,,0
+C0494,Shut Down,2020-03-04,,
+C0495,Acquired,2025-07-06,425.0,1
+C0496,Shut Down,2024-09-24,,
+C0497,Shut Down,2020-09-05,,
+C0498,Private,,,
+C0499,Private,,,
+C0500,Private,,,
+C0501,Private,,,
+C0502,Shut Down,2011-12-31,,
+C0503,Acquired,2017-11-23,442.8,1
+C0504,Shut Down,2025-02-11,,
+C0505,Acquired,2023-05-18,,0
+C0506,Shut Down,2019-12-15,,
+C0507,Private,,,
+C0508,Private,,,
+C0509,Shut Down,2024-10-21,,
+C0510,Shut Down,2022-04-01,,
+C0511,Private,,,
+C0512,Shut Down,2025-05-20,,
+C0513,Shut Down,2023-09-15,,
+C0514,Private,,,
+C0515,Acquired,2026-01-16,242.5,1
+C0516,Private,,,
+C0517,Shut Down,2024-08-29,,
+C0518,Acquired,2021-01-03,128.3,1
+C0519,Acquired,2024-04-02,,0
+C0520,Private,,,
+C0521,Private,,,
+C0522,Shut Down,2018-09-05,,
+C0523,Acquired,2014-03-11,,0
+C0524,Acquired,2022-11-23,63.5,1
+C0525,Acquired,2020-06-16,492.6,1
+C0526,Acquired,2024-06-12,,0
+C0527,Acquired,2021-05-20,,0
+C0528,Shut Down,2024-03-02,,
+C0529,Shut Down,2013-12-01,,
+C0530,Shut Down,2022-01-16,,
+C0531,Shut Down,2024-08-10,,
+C0532,Shut Down,2023-11-14,,
+C0533,Private,,,
+C0534,Private,,,
+C0535,Private,,,
+C0536,Acquired,2021-08-12,35.2,1
+C0537,Acquired,2023-05-31,113.2,1
+C0538,Private,,,
+C0539,Private,,,
+C0540,Acquired,2021-08-02,41.6,1
+C0541,Acquired,2026-06-21,232.0,1
+C0542,Private,,,
+C0543,Private,,,
+C0544,Private,,,
+C0545,Private,,,
+C0546,Private,,,
+C0547,Private,,,
+C0548,Private,,,
+C0549,Private,,,
+C0550,Private,,,
+C0551,Shut Down,2014-04-06,,
+C0552,Acquired,2019-05-03,25.0,1
+C0553,Private,,,
+C0554,Shut Down,2017-03-20,,
+C0555,Private,,,
+C0556,Shut Down,2025-08-01,,
+C0557,Shut Down,2022-10-30,,
+C0558,Private,,,
+C0559,Private,,,
+C0560,Acquired,2025-05-18,97.2,1
+C0561,Acquired,2019-10-22,,0
+C0562,Private,,,
+C0563,Shut Down,2024-04-15,,
+C0564,Private,,,
+C0565,Shut Down,2014-02-27,,
+C0566,Shut Down,2026-07-22,,
+C0567,Acquired,2025-04-18,,0
+C0568,Shut Down,2018-08-31,,
+C0569,Private,,,
+C0570,Acquired,2024-04-22,24.2,1
+C0571,Shut Down,2024-05-15,,
+C0572,Acquired,2024-12-09,129.9,1
+C0573,Shut Down,2026-02-11,,
+C0574,Acquired,2020-10-18,72.9,1
+C0575,Acquired,2026-01-21,648.3,1
+C0576,Shut Down,2024-07-24,,
+C0577,Private,,,
+C0578,Shut Down,2024-12-06,,
+C0579,Acquired,2013-06-12,,0
+C0580,Shut Down,2013-03-31,,
+C0581,Shut Down,2014-07-30,,
+C0582,Shut Down,2019-09-23,,
+C0583,Shut Down,2024-12-21,,
+C0584,Shut Down,2019-04-23,,
+C0585,Shut Down,2020-02-02,,
+C0586,Shut Down,2018-04-06,,
+C0587,Shut Down,2020-07-13,,
+C0588,Shut Down,2014-12-11,,
+C0589,Shut Down,2014-10-14,,
+C0590,Acquired,2025-02-24,58.1,1
+C0591,Acquired,2020-10-03,18.9,1
+C0592,Acquired,2017-02-05,235.7,1
+C0593,Private,,,
+C0594,Shut Down,2015-02-16,,
+C0595,Private,,,
+C0596,Shut Down,2015-07-16,,
+C0597,Acquired,2015-12-18,208.6,1
+C0598,Private,,,
+C0599,IPO,2022-04-26,120.1,1
+C0600,Acquired,2022-01-18,54.3,1
+C0601,Private,,,
+C0602,Acquired,2023-08-08,96.7,1
+C0603,Acquired,2022-07-15,16.7,1
+C0604,Acquired,2018-08-23,,0
+C0605,Acquired,2019-09-21,246.5,1
+C0606,Shut Down,2023-07-22,,
+C0607,Acquired,2020-04-05,12.8,1
+C0608,Shut Down,2018-04-03,,
+C0609,Acquired,2023-12-18,21.6,1
+C0610,Shut Down,2023-03-13,,
+C0611,Shut Down,2020-03-14,,
+C0612,Shut Down,2026-04-25,,
+C0613,Shut Down,2018-05-09,,
+C0614,Acquired,2026-08-09,,0
+C0615,Shut Down,2023-09-18,,
+C0616,Shut Down,2021-09-18,,
+C0617,Private,,,
+C0618,Acquired,2021-07-30,113.8,1
+C0619,Shut Down,2021-03-26,,
+C0620,Acquired,2020-03-18,23.7,1
+C0621,Acquired,2018-07-05,144.4,1
+C0622,Shut Down,2019-08-12,,
+C0623,Shut Down,2024-05-18,,
+C0624,Private,,,
+C0625,Acquired,2025-01-16,33.4,1
+C0626,Acquired,2023-07-21,,0
+C0627,Private,,,
+C0628,Acquired,2016-12-25,,0
+C0629,Private,,,
+C0630,Shut Down,2014-03-18,,
+C0631,Acquired,2024-07-15,54.4,1
+C0632,Acquired,2018-08-14,,0
+C0633,Acquired,2025-10-02,269.4,1
+C0634,Shut Down,2016-08-06,,
+C0635,Shut Down,2020-06-13,,
+C0636,Acquired,2023-11-13,,0
+C0637,Acquired,2026-09-01,67.9,1
+C0638,Private,,,
+C0639,Private,,,
+C0640,Acquired,2019-04-22,,0
+C0641,Shut Down,2019-02-12,,
+C0642,Private,,,
+C0643,Shut Down,2022-01-31,,
+C0644,Shut Down,2025-06-30,,
+C0645,IPO,2026-06-11,606.0,1
+C0646,Shut Down,2024-12-21,,
+C0647,Shut Down,2020-01-15,,
+C0648,Shut Down,2025-01-09,,
+C0649,Private,,,
+C0650,Private,,,
+C0651,Private,,,
+C0652,Acquired,2020-12-01,413.0,1
+C0653,Private,,,
+C0654,Shut Down,2017-03-18,,
+C0655,Private,,,
+C0656,Private,,,
+C0657,Shut Down,2026-03-14,,
+C0658,Shut Down,2014-10-02,,
+C0659,Private,,,
+C0660,Shut Down,2017-01-27,,
+C0661,Acquired,2015-09-07,251.8,1
+C0662,Shut Down,2013-08-03,,
+C0663,Acquired,2019-09-14,,0
+C0664,Shut Down,2024-02-09,,
+C0665,Shut Down,2019-05-25,,
+C0666,Private,,,
+C0667,Shut Down,2020-09-29,,
+C0668,Shut Down,2019-10-21,,
+C0669,Shut Down,2017-08-16,,
+C0670,Shut Down,2023-07-19,,
+C0671,Shut Down,2013-07-24,,
+C0672,Shut Down,2022-05-29,,
+C0673,Private,,,
+C0674,Acquired,2016-04-09,96.1,1
+C0675,Shut Down,2023-05-15,,
+C0676,Private,,,
+C0677,Shut Down,2013-10-05,,
+C0678,Private,,,
+C0679,Private,,,
+C0680,Acquired,2021-01-04,113.4,1
+C0681,Shut Down,2023-06-15,,
+C0682,Private,,,
+C0683,Shut Down,2025-10-31,,
+C0684,Acquired,2020-09-12,,0
+C0685,Shut Down,2026-02-25,,
+C0686,Private,,,
+C0687,IPO,2021-01-06,674.5,1
+C0688,Shut Down,2025-10-27,,
+C0689,Private,,,
+C0690,Acquired,2024-07-19,39.9,1
+C0691,Private,,,
+C0692,Private,,,
+C0693,Shut Down,2017-02-19,,
+C0694,Shut Down,2016-09-18,,
+C0695,Acquired,2020-06-15,,0
+C0696,Acquired,2021-08-01,33.3,1
+C0697,Shut Down,2018-05-06,,
+C0698,Acquired,2026-05-31,62.7,1
+C0699,Shut Down,2026-03-27,,
+C0700,Private,,,
+C0701,Shut Down,2015-12-23,,
+C0702,Acquired,2013-10-02,85.3,1
+C0703,Acquired,2023-10-02,,0
+C0704,Shut Down,2020-08-20,,
+C0705,Acquired,2018-12-10,49.3,1
+C0706,Shut Down,2014-11-05,,
+C0707,Shut Down,2024-03-31,,
+C0708,Acquired,2025-10-25,,0
+C0709,Private,,,
+C0710,Private,,,
+C0711,Acquired,2015-03-19,222.7,1
+C0712,Shut Down,2026-03-20,,
+C0713,Private,,,
+C0714,Acquired,2021-10-04,168.0,1
+C0715,Acquired,2017-11-10,309.3,1
+C0716,Shut Down,2014-03-28,,
+C0717,Shut Down,2017-06-29,,
+C0718,Acquired,2016-10-07,151.8,1
+C0719,Private,,,
+C0720,Shut Down,2024-05-06,,
+C0721,Private,,,
+C0722,Private,,,
+C0723,Acquired,2019-07-24,34.5,1
+C0724,Shut Down,2022-03-24,,
+C0725,Shut Down,2019-09-03,,
+C0726,Acquired,2024-07-15,71.8,1
+C0727,Private,,,
+C0728,Acquired,2016-01-20,51.5,1
+C0729,Private,,,
+C0730,Shut Down,2022-10-14,,
+C0731,Private,,,
+C0732,Acquired,2021-06-12,,0
+C0733,Acquired,2023-02-16,89.2,1
+C0734,Private,,,
+C0735,Shut Down,2022-08-25,,
+C0736,Private,,,
+C0737,Shut Down,2023-04-09,,
+C0738,Shut Down,2024-10-03,,
+C0739,Acquired,2018-05-27,,0
+C0740,Shut Down,2023-06-27,,
+C0741,Shut Down,2024-01-24,,
+C0742,Private,,,
+C0743,Private,,,
+C0744,Acquired,2014-08-25,143.7,1
+C0745,Shut Down,2021-06-17,,
+C0746,Shut Down,2020-08-18,,
+C0747,Shut Down,2023-08-23,,
+C0748,Acquired,2016-10-24,,0
+C0749,Private,,,
+C0750,Shut Down,2025-09-26,,
+C0751,Acquired,2017-12-06,194.7,1
+C0752,Private,,,
+C0753,Shut Down,2020-05-31,,
+C0754,Shut Down,2011-08-04,,
+C0755,Private,,,
+C0756,Shut Down,2014-09-03,,
+C0757,Shut Down,2023-06-20,,
+C0758,Private,,,
+C0759,Shut Down,2022-03-18,,
+C0760,Private,,,
+C0761,Shut Down,2023-09-13,,
+C0762,Acquired,2025-04-11,444.8,1
+C0763,Private,,,
+C0764,Shut Down,2014-12-27,,
+C0765,Acquired,2024-02-06,46.5,1
+C0766,Private,,,
+C0767,Private,,,
+C0768,Shut Down,2021-08-31,,
+C0769,Shut Down,2020-10-01,,
+C0770,Acquired,2019-01-17,,0
+C0771,Shut Down,2024-10-22,,
+C0772,Shut Down,2024-05-20,,
+C0773,Shut Down,2016-09-12,,
+C0774,Shut Down,2019-08-08,,
+C0775,Private,,,
+C0776,Private,,,
+C0777,Private,,,
+C0778,Acquired,2018-11-19,110.6,1
+C0779,Acquired,2021-09-08,212.0,1
+C0780,Shut Down,2014-09-04,,
+C0781,Private,,,
+C0782,Private,,,
+C0783,Acquired,2026-01-30,,0
+C0784,Acquired,2025-01-09,106.4,1
+C0785,Private,,,
+C0786,Shut Down,2018-03-13,,
+C0787,Acquired,2021-01-05,8.8,1
+C0788,Shut Down,2024-07-15,,
+C0789,Shut Down,2022-01-22,,
+C0790,Acquired,2019-10-29,318.7,1
+C0791,Private,,,
+C0792,Acquired,2021-02-26,68.9,1
+C0793,Shut Down,2013-08-20,,
+C0794,Acquired,2014-02-17,67.7,1
+C0795,Shut Down,2023-02-01,,
+C0796,Acquired,2024-11-13,336.5,1
+C0797,Shut Down,2018-07-01,,
+C0798,Shut Down,2024-01-20,,
+C0799,Private,,,
+C0800,Acquired,2026-01-22,86.4,1
+C0801,Private,,,
+C0802,Private,,,
+C0803,Acquired,2020-12-05,,0
+C0804,Shut Down,2025-04-02,,
+C0805,Private,,,
+C0806,Private,,,
+C0807,Acquired,2016-12-18,,0
+C0808,Private,,,
+C0809,Shut Down,2026-06-20,,
+C0810,Private,,,
+C0811,Shut Down,2020-04-21,,
+C0812,Private,,,
+C0813,Shut Down,2016-07-12,,
+C0814,Acquired,2020-04-22,,0
+C0815,Acquired,2020-02-20,173.2,1
+C0816,Private,,,
+C0817,Shut Down,2021-01-11,,
+C0818,Private,,,
+C0819,Shut Down,2014-04-21,,
+C0820,Shut Down,2017-03-25,,
+C0821,Acquired,2021-07-19,,0
+C0822,Shut Down,2012-11-13,,
+C0823,Acquired,2021-01-29,300.5,1
+C0824,Acquired,2021-10-25,24.6,1
+C0825,Acquired,2019-12-15,,0
+C0826,Private,,,
+C0827,Private,,,
+C0828,Private,,,
+C0829,Acquired,2019-04-17,,0
+C0830,Acquired,2022-03-06,,0
+C0831,Acquired,2017-09-30,,0
+C0832,Acquired,2018-06-22,90.1,1
+C0833,Acquired,2017-06-23,38.7,1
+C0834,Shut Down,2024-04-17,,
+C0835,Private,,,
+C0836,Shut Down,2019-01-11,,
+C0837,Shut Down,2023-01-07,,
+C0838,Acquired,2019-06-11,74.3,1
+C0839,Private,,,
+C0840,Private,,,
+C0841,Shut Down,2012-05-19,,
+C0842,Acquired,2015-09-23,296.8,1
+C0843,Shut Down,2021-06-06,,
+C0844,Shut Down,2014-09-25,,
+C0845,Shut Down,2019-06-27,,
+C0846,Shut Down,2024-01-26,,
+C0847,Acquired,2019-01-07,,0
+C0848,Private,,,
+C0849,Shut Down,2013-12-06,,
+C0850,Shut Down,2025-05-18,,
+C0851,Private,,,
+C0852,Shut Down,2019-07-23,,
+C0853,Private,,,
+C0854,Acquired,2025-11-22,117.7,1
+C0855,IPO,2021-06-29,,0
+C0856,Private,,,
+C0857,Shut Down,2016-01-10,,
+C0858,Acquired,2024-07-19,320.1,1
+C0859,Acquired,2019-01-08,69.8,1
+C0860,Acquired,2021-07-01,,0
+C0861,Private,,,
+C0862,Acquired,2021-08-25,426.9,1
+C0863,Private,,,
+C0864,Shut Down,2015-09-15,,
+C0865,Shut Down,2013-10-03,,
+C0866,Private,,,
+C0867,Shut Down,2020-02-23,,
+C0868,Shut Down,2020-01-04,,
+C0869,Shut Down,2021-01-03,,
+C0870,Acquired,2020-01-16,78.6,1
+C0871,Private,,,
+C0872,Private,,,
+C0873,Private,,,
+C0874,Acquired,2016-03-07,105.7,1
+C0875,Shut Down,2025-01-18,,
+C0876,Acquired,2013-11-23,83.8,1
+C0877,Private,,,
+C0878,Shut Down,2021-04-07,,
+C0879,Private,,,
+C0880,Private,,,
+C0881,Shut Down,2024-03-05,,
+C0882,Private,,,
+C0883,Shut Down,2021-03-11,,
+C0884,Shut Down,2016-09-16,,
+C0885,Shut Down,2023-09-17,,
+C0886,Private,,,
+C0887,Private,,,
+C0888,Private,,,
+C0889,Shut Down,2025-08-13,,
+C0890,Private,,,
+C0891,Private,,,
+C0892,Shut Down,2015-11-29,,
+C0893,Private,,,
+C0894,Acquired,2021-08-06,333.8,1
+C0895,Shut Down,2021-02-09,,
+C0896,Shut Down,2025-10-10,,
+C0897,Acquired,2021-04-15,,0
+C0898,Private,,,
+C0899,Shut Down,2023-04-22,,
+C0900,Acquired,2018-04-18,235.7,1

@@ -1,0 +1,136 @@
+// DAX measures for "How Long Until the Money Comes Back? Time to Exit for Boston Venture Companies" (Power BI)
+// Model (all one to many, single direction):
+//   dim_company[company_id] -> fact_outcome[company_id] and fact_round[company_id]
+//   dim_investor[investor_id] -> fact_round[investor_id]
+//   dim_stage[stage] -> fact_round[stage]
+//   dim_band[raised_band] -> fact_outcome[raised_band]
+//   dim_quarter has NO relationship: the survival measures iterate over it.
+// fact_outcome[duration_q] = quarter after the first round in which the company exited or shut down,
+// or, if still private, the number of full quarters observed to 30 September 2026.
+// Put every measure on fact_outcome. Expected values (no slicers) are in build-spec.md and checks.py.
+
+// ---------- Counts ----------
+
+// Companies in the current filter (one row per company)
+Companies = COUNTROWS ( fact_outcome )
+
+// Capital raised in all funding rounds, $M
+Capital Raised ($M) = SUM ( fact_round[amount_usd_m] )
+
+// Companies acquired or taken public
+Exits = SUM ( fact_outcome[is_exit] )
+
+// Companies that shut down
+Shutdowns = CALCULATE ( COUNTROWS ( fact_outcome ), fact_outcome[outcome_group] = "Shut down" )
+
+// Companies with no exit or shutdown by 30 September 2026 (censored in the survival measures)
+Still Private = CALCULATE ( COUNTROWS ( fact_outcome ), fact_outcome[outcome_group] = "Still private" )
+
+// ---------- The exited only view (what a list of past exits shows) ----------
+
+// Median years from first institutional round to exit, counting only companies that exited
+Median Years to Exit (Exited Only) =
+CALCULATE ( MEDIAN ( fact_outcome[years_observed] ), fact_outcome[is_exit] = 1 )
+
+// Share of all exits that had happened by the quarter on the axis (reaches 100% by construction)
+Exits Completed by Quarter (Exited Only) =
+VAR q = MAX ( dim_quarter[quarter] )
+RETURN
+    DIVIDE ( CALCULATE ( [Exits], fact_outcome[duration_q] <= q ), [Exits] )
+
+// ---------- Survival measures: every company counted, still private companies censored ----------
+
+// Companies still at risk at the start of the quarter on the axis
+At Risk =
+VAR q = MAX ( dim_quarter[quarter] )
+RETURN
+    CALCULATE ( COUNTROWS ( fact_outcome ), fact_outcome[duration_q] >= q )
+
+// Share of companies with no exit and no shutdown yet (Kaplan Meier, any outcome counts as the event)
+Still Private Share =
+VAR q = MAX ( dim_quarter[quarter] )
+RETURN
+    PRODUCTX (
+        FILTER ( ALL ( dim_quarter[quarter] ), dim_quarter[quarter] <= q ),
+        VAR k = dim_quarter[quarter]
+        VAR n = CALCULATE ( COUNTROWS ( fact_outcome ), fact_outcome[duration_q] >= k )
+        VAR d = CALCULATE ( SUM ( fact_outcome[is_event] ), fact_outcome[duration_q] = k )
+        RETURN IF ( n > 0, 1 - DIVIDE ( d, n ), 1 )
+    )
+
+// Cumulative share of companies that exited by the quarter on the axis, with shutdown as a competing
+// risk (Aalen Johansen): sum over quarters k of (still private share before k) x (exits in k / at risk in k)
+Exit Probability =
+VAR q = MAX ( dim_quarter[quarter] )
+RETURN
+    SUMX (
+        FILTER ( ALL ( dim_quarter[quarter] ), dim_quarter[quarter] <= q ),
+        VAR k = dim_quarter[quarter]
+        VAR n = CALCULATE ( COUNTROWS ( fact_outcome ), fact_outcome[duration_q] >= k )
+        VAR e = CALCULATE ( SUM ( fact_outcome[is_exit] ), fact_outcome[duration_q] = k )
+        VAR s_before =
+            PRODUCTX (
+                FILTER ( ALL ( dim_quarter[quarter] ), dim_quarter[quarter] < k ),
+                VAR j = dim_quarter[quarter]
+                VAR nj = CALCULATE ( COUNTROWS ( fact_outcome ), fact_outcome[duration_q] >= j )
+                VAR dj = CALCULATE ( SUM ( fact_outcome[is_event] ), fact_outcome[duration_q] = j )
+                RETURN IF ( nj > 0, 1 - DIVIDE ( dj, nj ), 1 )
+            )
+        RETURN IF ( n > 0, COALESCE ( s_before, 1 ) * DIVIDE ( e, n ), 0 )
+    )
+
+// The same for shutdowns; Exit Probability + Shutdown Probability + Still Private Share = 100%
+Shutdown Probability =
+VAR q = MAX ( dim_quarter[quarter] )
+RETURN
+    SUMX (
+        FILTER ( ALL ( dim_quarter[quarter] ), dim_quarter[quarter] <= q ),
+        VAR k = dim_quarter[quarter]
+        VAR n = CALCULATE ( COUNTROWS ( fact_outcome ), fact_outcome[duration_q] >= k )
+        VAR f = CALCULATE ( SUM ( fact_outcome[is_event] ) - SUM ( fact_outcome[is_exit] ), fact_outcome[duration_q] = k )
+        VAR s_before =
+            PRODUCTX (
+                FILTER ( ALL ( dim_quarter[quarter] ), dim_quarter[quarter] < k ),
+                VAR j = dim_quarter[quarter]
+                VAR nj = CALCULATE ( COUNTROWS ( fact_outcome ), fact_outcome[duration_q] >= j )
+                VAR dj = CALCULATE ( SUM ( fact_outcome[is_event] ), fact_outcome[duration_q] = j )
+                RETURN IF ( nj > 0, 1 - DIVIDE ( dj, nj ), 1 )
+            )
+        RETURN IF ( n > 0, COALESCE ( s_before, 1 ) * DIVIDE ( f, n ), 0 )
+    )
+
+// Fixed horizons for the KPI cards
+Exit Probability 5 Years = CALCULATE ( [Exit Probability], dim_quarter[quarter] = 20 )
+
+// Share of all companies that exited within 7 years of the first round
+Exit Probability 7 Years = CALCULATE ( [Exit Probability], dim_quarter[quarter] = 28 )
+
+// Share of all companies that exited within 10 years
+Exit Probability 10 Years = CALCULATE ( [Exit Probability], dim_quarter[quarter] = 40 )
+
+// Share still private 10 years after the first round
+Still Private 10 Years = CALCULATE ( [Still Private Share], dim_quarter[quarter] = 40 )
+
+// Share shut down within 10 years
+Shutdown Probability 10 Years = CALCULATE ( [Shutdown Probability], dim_quarter[quarter] = 40 )
+
+// Share of exits that happened within 7 years, exited companies only (the misleading comparison)
+Exits Within 7 Years (Exited Only) =
+DIVIDE ( CALCULATE ( [Exits], fact_outcome[duration_q] <= 28 ), [Exits] )
+
+// ---------- Capital efficiency ----------
+
+// Exits with a disclosed exit value
+Disclosed Exits = SUM ( fact_outcome[value_disclosed] )
+
+// Share of exits with no disclosed value (smaller exits are disclosed less often)
+Undisclosed Share = 1 - DIVIDE ( [Disclosed Exits], [Exits] )
+
+// Median of exit value / total capital raised, disclosed exits only (biased upward for small raisers)
+Median Capital Multiple (Disclosed) =
+CALCULATE ( MEDIAN ( fact_outcome[capital_multiple] ), fact_outcome[value_disclosed] = 1 )
+
+// Exits with a disclosed value of at least 3x capital raised, divided by ALL exits: a lower bound
+// that holds whatever the undisclosed exits sold for
+Confirmed 3x Exits Share =
+DIVIDE ( CALCULATE ( [Exits], fact_outcome[capital_multiple] >= 3 ), [Exits] )
