@@ -1,0 +1,30 @@
+account_id,account_type,ticker,security_name,sec_type,major_asset_class,minor_asset_class,price_date,price,quantity,aum
+160,main,ROK,Rockwell Automation Inc.,common_share,equity,large_cap,2022-09-09,255.380005,987.0,252060.06
+160,main,CDNS,Cadence Design Systems Inc.,common_share,equity,large_cap,2022-09-09,174.679993,939.0,164024.51
+160,main,BIDU,Baidu,common_share,equity,small_cap,2022-09-09,138.429993,418.0,57863.74
+160,main,GOOGL,Alphabet Inc. Class A,common_share,equity,large_cap,2022-09-09,110.650002,411.0,45477.15
+160,main,DBC,Invesco DB Commodity Index Tracking Fund,etf,commodities,precious_metals,2022-09-09,25.389999,982.0,24932.98
+160,main,UNG,United States Natural Gas Fund LP,etf,commodities,oil,2022-09-09,27.889999,829.0,23120.81
+160,main,IAUM,iShares Gold Trust Micro ETF of Benef Interest,etf,commodities,precious_metals,2022-09-09,17.139999,977.0,16745.78
+160,main,CEG,Constellation Energy Corporation,common_share,equity,large_cap,2022-09-09,87.510002,146.0,12776.46
+160,main,RLY,SPDR SSgA Multi-Asset Real Return ETF,etf,alternatives,,2022-09-09,28.709999,440.0,12632.4
+160,main,ARB,AltShares Merger Arbitrage ETF,etf,alternatives,,2022-09-09,26.999001,369.0,9962.63
+160,main,FLSP,Franklin Systematic Style Premia ETF,etf,alternatives,,2022-09-09,21.375,436.0,9319.5
+160,main,DBA,Invesco DB Agriculture Fund,etf,commodities,aggriculture,2022-09-09,20.67,112.0,2315.04
+16001,sub,TSCO,Tractor Supply Company,common_share,equity,large_cap,2022-09-09,200.919998,847.0,170179.24
+16001,sub,BIDU,Baidu,common_share,equity,small_cap,2022-09-09,138.429993,758.0,104929.93
+16001,sub,OTIS,Otis Worldwide Corporation,common_share,equity,large_cap,2022-09-09,73.400002,828.0,60775.2
+16001,sub,DIS,Walt Disney Company,common_share,equity,large_cap,2022-09-09,115.18,446.0,51370.28
+16001,sub,BIL,SPDR Bloomberg 1-3 Month T-Bill ETF,etf,fixed income,,2022-09-09,91.470001,525.0,48021.75
+16001,sub,BNDX,Vanguard Total International Bond ETF,etf,fixed income,,2022-09-09,48.709999,831.0,40478.01
+16001,sub,LBAY,Leatherback Long/Short Alternative Yield ETF,etf,alternatives,,2022-09-09,27.583,824.0,22728.39
+16001,sub,DJP,iPath Bloomberg Commodity Index Total Return ETN,etf,commodities,precious_metals,2022-09-09,35.23,422.0,14867.06
+16001,sub,GIGB,Goldman Sachs Acss Invmt Grd Corp Bd ETF,etf,fixed income,corporate,2022-09-09,45.294998,310.0,14041.45
+16001,sub,CTA,Simplify Managed Futures Strategy ETF,etf,alternatives,,2022-09-09,28.91,445.0,12864.95
+16001,sub,RINF,ProShares Inflation Expectations ETF,etf,alternatives,,2022-09-09,33.330002,343.0,11432.19
+16001,sub,GLDM,SPDR Gold MiniShares Trust,etf,commodities,precious_metals,2022-09-09,34.07,331.0,11277.17
+16001,sub,BCI,abrdn Bloomberg All Commodity Strategy K-1 Free ETF,etf,commodities,precious_metals,2022-09-09,27.42,339.0,9295.38
+16001,sub,SGOL,abrdn Physical Gold Shares ETF,etf,commodities,precious_metals,2022-09-09,16.450001,415.0,6826.75
+16001,sub,MSVX,LHA Market State Alpha Seeker ETF,etf,alternatives,,2022-09-09,24.25,263.0,6377.75
+16001,sub,ARB,AltShares Merger Arbitrage ETF,etf,alternatives,,2022-09-09,26.999001,177.0,4778.82
+16001,sub,MARB,First Trust Merger Arbitrage ETF,etf,alternatives,,2022-09-09,20.190001,213.0,4300.47

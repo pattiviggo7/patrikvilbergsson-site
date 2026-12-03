@@ -28,19 +28,31 @@
   <section class="hero">
     <div class="wrap stack">
       <h1>Dashboards</h1>
-      <p class="lede">Each one starts from a business question and uses a different tool or technique. Three run on public data from SEC filings and the Massachusetts Gaming Commission; four run on fictional venture data shaped like a real deal database. Newest first.</p>
+      <p class="lede">Each one starts from a business question and uses a different tool or technique. Three run on public data from SEC filings and the Massachusetts Gaming Commission, four on fictional venture data shaped like a real deal database, and one on a course database of client holdings with real market prices. Newest first.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <div class="filter-bar" role="group" aria-label="Filter projects by category" data-filter-bar hidden>
-        <button type="button" class="btn" data-filter="all" aria-pressed="true">All <span>7</span></button>
+        <button type="button" class="btn" data-filter="all" aria-pressed="true">All <span>8</span></button>
         <button type="button" class="btn" data-filter="venture" aria-pressed="false">Venture and private capital <span>5</span></button>
         <button type="button" class="btn" data-filter="software" aria-pressed="false">Software companies <span>1</span></button>
         <button type="button" class="btn" data-filter="sports" aria-pressed="false">Sports and betting <span>1</span></button>
+        <button type="button" class="btn" data-filter="wealth" aria-pressed="false">Wealth management <span>1</span></button>
       </div>
       <ul class="rows">
+        <li class="row" data-category="wealth">
+          <a class="thumb" href="client-portfolio.html" tabindex="-1"><img src="img/thumbs/client-portfolio.webp" alt="Client portfolio dashboard: asset classes, value by asset class over time, yearly risk and risk against return by holding" loading="lazy" width="1200" height="750"></a>
+          <div>
+            <h3><a href="client-portfolio.html">One Client, Four Stocks: A Portfolio Review</a></h3>
+            <p><strong>Question.</strong> What does a $1.23M client portfolio really hold, has it been paid for its risk, and which single change would help most?</p>
+            <p><strong>Method.</strong> SQL joins, a view and window functions (LAG for returns, mu and sigma), exported to Excel for checks and derived fields, then five Tableau sheets with filter actions and a risk threshold.</p>
+            <p class="finding">Four stocks hold 61.1% of the money but rank 15th to 21st of 27 on return per unit of risk. Adding 10% Consolidated Edison cuts daily volatility from 1.378% to 1.262%.</p>
+            <div class="meta"><span class="chip">MySQL</span><span class="chip">Excel</span><span class="chip">Tableau Public</span><span class="chip">Python</span></div>
+          </div>
+          <span class="tool">SQL, Excel, Tableau<br>Course database</span>
+        </li>
         <li class="row" data-category="venture">
           <a class="thumb" href="time-to-exit.html" tabindex="-1"><img src="img/thumbs/time-to-exit.webp" alt="Time to exit dashboard: share of companies exited by years since the first round, exited companies only against every company" loading="lazy" width="960" height="600"></a>
           <div>
