@@ -28,19 +28,12 @@
   <section class="hero">
     <div class="wrap stack">
       <h1>Dashboards</h1>
-      <p class="lede">Each one starts from a business question and uses a different tool or technique. Three run on public data from SEC filings and the Massachusetts Gaming Commission, four on fictional venture data shaped like a real deal database, and one on a course database of client holdings with real market prices. Newest first.</p>
+      <p class="lede">Two dashboards, each built around a question a finance team would actually ask: a client portfolio review for a wealth manager, and a deep dive into one company's filings. Every headline number is checked against the source in Python. Newest first.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="filter-bar" role="group" aria-label="Filter projects by category" data-filter-bar hidden>
-        <button type="button" class="btn" data-filter="all" aria-pressed="true">All <span>8</span></button>
-        <button type="button" class="btn" data-filter="venture" aria-pressed="false">Venture and private capital <span>5</span></button>
-        <button type="button" class="btn" data-filter="software" aria-pressed="false">Software companies <span>1</span></button>
-        <button type="button" class="btn" data-filter="sports" aria-pressed="false">Sports and betting <span>1</span></button>
-        <button type="button" class="btn" data-filter="wealth" aria-pressed="false">Wealth management <span>1</span></button>
-      </div>
       <ul class="rows">
         <li class="row" data-category="wealth">
           <a class="thumb" href="client-portfolio.html" tabindex="-1"><img src="img/thumbs/client-portfolio.webp" alt="Client portfolio dashboard: asset classes, value by asset class over time, yearly risk and risk against return by holding" loading="lazy" width="1200" height="750"></a>
@@ -53,28 +46,6 @@
           </div>
           <span class="tool">SQL, Excel, Tableau<br>Course database</span>
         </li>
-        <li class="row" data-category="venture">
-          <a class="thumb" href="time-to-exit.html" tabindex="-1"><img src="img/thumbs/time-to-exit.webp" alt="Time to exit dashboard: share of companies exited by years since the first round, exited companies only against every company" loading="lazy" width="960" height="600"></a>
-          <div>
-            <h3><a href="time-to-exit.html">How Long Until the Money Comes Back?</a></h3>
-            <p><strong>Question.</strong> What share of venture backed companies actually exit within seven years of the first round, and do companies that raise more sell for more per dollar?</p>
-            <p><strong>Method.</strong> Survival analysis written in DAX: Kaplan Meier and competing risk measures built with PRODUCTX over a disconnected quarter table, so companies that are still private count instead of disappearing.</p>
-            <p class="finding">Exit lists say 63% of companies sell within seven years. Counting every company, only 19% do, and 27% are still private after ten.</p>
-            <div class="meta"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Python</span><span class="chip">Excel</span></div>
-          </div>
-          <span class="tool">Power BI, DAX<br>Fictional data</span>
-        </li>
-        <li class="row" data-category="sports">
-          <a class="thumb" href="ma-sports-betting.html" tabindex="-1"><img src="img/thumbs/ma-sports-betting.webp" alt="DraftKings at Home dashboard: Massachusetts online betting handle and market share by operator" loading="lazy" width="480" height="300"></a>
-          <div>
-            <h3><a href="ma-sports-betting.html">DraftKings at Home: Who Is Winning Massachusetts Sports Betting?</a></h3>
-            <p><strong>Question.</strong> Is DraftKings holding its home state, who is Fanatics taking share from, and is the market still growing?</p>
-            <p><strong>Method.</strong> Ten Gaming Commission PDF reports parsed into 418 operator months, typos fixed in the open, every operator reconciled to its report's printed total, and January to September comparisons.</p>
-            <p class="finding">Growth fell to 2% in 2026. Fanatics went from 4% to 10% of the market, mostly at FanDuel's expense, while DraftKings held 50%.</p>
-            <div class="meta"><span class="chip">Tableau Public</span><span class="chip">Python</span><span class="chip">PDF extraction</span></div>
-          </div>
-          <span class="tool">Tableau<br>Public state data</span>
-        </li>
         <li class="row" data-category="software">
           <a class="thumb" href="hubspot.html" tabindex="-1"><img src="img/thumbs/hubspot.webp" alt="HubSpot dashboard: customer count against revenue per customer, and free cash flow with and without stock pay" loading="lazy" width="960" height="600"></a>
           <div>
@@ -86,50 +57,6 @@
           </div>
           <span class="tool">Tableau<br>Public SEC data</span>
         </li>
-        <li class="row" data-category="venture">
-          <a class="thumb" href="ma-form-d.html" tabindex="-1"><img src="img/thumbs/ma-form-d.webp" alt="Massachusetts Form D dashboard: private capital raised by sector and quarter" loading="lazy" width="480" height="300"></a>
-          <div>
-            <h3><a href="ma-form-d.html">Massachusetts Private Capital in Form D Filings</a></h3>
-            <p><strong>Question.</strong> How much private capital do Massachusetts life sciences, technology and energy companies really raise, and is the post 2021 slowdown over?</p>
-            <p><strong>Method.</strong> 18,010 SEC filings from 31 quarterly files, amendments linked into 3,294 offerings, acquisitions separated from fundraising, and DAX measures that compare January to September like for like.</p>
-            <p class="finding">Through September 2026, Massachusetts tech companies raised more than life sciences ($2.06B against $1.83B), carried by seven raises of $100M or more.</p>
-            <div class="meta"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Python</span><span class="chip">SEC data</span></div>
-          </div>
-          <span class="tool">Power BI, DAX<br>Public SEC data</span>
-        </li>
-        <li class="row" data-category="venture">
-          <a class="thumb" href="next-round.html" tabindex="-1"><img src="img/thumbs/next-round.webp" alt="Next round dashboard: share of seed companies reaching Series A within two years, by vintage" loading="lazy" width="480" height="300"></a>
-          <div>
-            <h3><a href="next-round.html">Is It Harder to Raise the Next Round?</a></h3>
-            <p><strong>Question.</strong> What share of venture backed companies raise their next round within two years, and has that changed since the 2021 boom?</p>
-            <p><strong>Method.</strong> A star schema in SQLite, window functions to pair each round with the one before it, and stage cohorts that only count companies with 24 months of history.</p>
-            <p class="finding">Seed companies from 2022 onward reached Series A within two years about half as often as earlier cohorts: 22% against 41% to 44%.</p>
-            <div class="meta"><span class="chip">SQL</span><span class="chip">Tableau Public</span><span class="chip">Python</span></div>
-          </div>
-          <span class="tool">SQL, Tableau<br>Fictional data</span>
-        </li>
-        <li class="row" data-category="venture">
-          <a class="thumb" href="first-cheque-to-exit.html" tabindex="-1"><img src="img/thumbs/first-cheque-to-exit.webp" alt="First Cheque to Exit dashboard: exit rate and exit multiple by sector and lead investor" loading="lazy" width="480" height="300"></a>
-          <div>
-            <h3><a href="first-cheque-to-exit.html">From First Cheque to Exit</a></h3>
-            <p><strong>Question.</strong> What actually predicts a successful exit: the sector, the founding year, or the lead investor?</p>
-            <p><strong>Method.</strong> Power Query, a star schema with two one to many relationships, and DAX measures for exit rate, exit multiple and investor hit rate.</p>
-            <p class="finding">About one in five companies exits, at a median 4.5x the capital raised. Sector and lead investor both make a large difference.</p>
-            <div class="meta"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span></div>
-          </div>
-          <span class="tool">Power BI, DAX<br>Fictional data</span>
-        </li>
-        <li class="row" data-category="venture">
-          <a class="thumb" href="follow-the-money.html" tabindex="-1"><img src="img/thumbs/follow-the-money.webp" alt="Follow the Money dashboard: Boston deal value by year split into funding and exits" loading="lazy" width="480" height="300"></a>
-          <div>
-            <h3><a href="follow-the-money.html">Follow the Money</a></h3>
-            <p><strong>Question.</strong> When did capital peak, which sectors attract it, and which investors write the cheques that matter?</p>
-            <p><strong>Method.</strong> Star schema flattened for Tableau, with a field that splits funding rounds from M&amp;A exits, a stage order and valuation step ups.</p>
-            <p class="finding">Separating funding from exits changes the story. New funding peaked in 2024, not 2021, and VCs led 70% of deals but only 29% of the dollars.</p>
-            <div class="meta"><span class="chip">Tableau Public</span><span class="chip">Python</span><span class="chip">Excel</span></div>
-          </div>
-          <span class="tool">Tableau<br>Fictional data</span>
-        </li>
       </ul>
     </div>
   </section>
@@ -138,7 +65,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
-    <span>Project data is fictional sample data shaped like a PitchBook export, unless a page says it uses public data.</span>
+    <span>Each project page says where its data comes from and whether it is public or a teaching dataset.</span>
   </div>
 </footer>
 <script src="main.js"></script>
