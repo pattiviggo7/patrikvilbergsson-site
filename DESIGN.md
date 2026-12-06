@@ -64,11 +64,13 @@ Body is 1.0625rem (17px). Headlines are at least three times body on a laptop.
 
 One load reveal on the home intro (`.reveal`, 0.5s rise). Hover changes colour or underline thickness only. Everything respects `prefers-reduced-motion`.
 
+Interaction layer (added Dec 2026 at Patrik's request): the header is sticky and, once the page scrolls, tightens and gets a frosted background. A soft gold spotlight follows the mouse along thumbnail borders. Home feature images tilt at most 3 degrees towards the mouse. Sections below the first screen fade in once. Work rows take a faint panel tint on hover. A small "Top" button appears after one screen. Smooth scrolling for in-page links. Mouse effects need a fine pointer; tilt, reveal and smooth scrolling switch off with reduced motion. Not used, on purpose: magnetic buttons, a custom cursor, dropdown menus.
+
 Data charts (`.chart`, inline SVG drawn by a project's own Python script from its published data) may animate once when they scroll into view: dots rise from the zero line, the key line draws in, labels fade in last. The motion explains the finding (where the dots land, how far the line falls); it never loops and never decorates. Without JavaScript the finished chart shows.
 
 ## Never do
 
-* Gradients over large areas, glass or blur panels, glows, drop shadows.
+* Gradients over large areas, glass or blur panels (the sticky header is the one exception), glows (the thumbnail spotlight is the one exception), drop shadows.
 * Purple, or any second accent colour.
 * Small uppercase labels above headings, or letter spaced capitals.
 * Rows of pill buttons or tags.

@@ -484,3 +484,61 @@ td.neg { color: var(--bad); }
 /* On phones the charts keep a readable text size and scroll sideways, like the dashboard embeds. */
 .chart-scroll { overflow-x: auto; }
 @media (max-width: 600px) { .chart { min-width: 600px; } }
+
+/* ---------- Interaction layer (Dec 2026) ----------
+   Sticky header that tightens and frosts once the page scrolls, a gold spotlight that
+   follows the mouse along thumbnail borders, a slight tilt on the home feature images,
+   sections that fade in once, smooth scrolling and a back to top button.
+   Mouse effects only run on devices with a fine pointer; motion is off with reduced motion. */
+html { scroll-padding-top: 76px; }
+@media (max-width: 640px) { html { scroll-padding-top: 112px; } }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.site-head { position: sticky; top: 0; z-index: 50; background: var(--paper); transition: background-color 0.25s, border-color 0.25s; }
+.site-head .wrap { transition: min-height 0.25s, padding 0.25s; }
+.site-head.scrolled { background: color-mix(in srgb, var(--paper) 78%, transparent); -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px); }
+.site-head.scrolled .wrap { min-height: 48px; padding-block: 6px; }
+.site-head.scrolled .brand { font-size: 0.95rem; }
+@supports not (backdrop-filter: blur(1px)) { .site-head.scrolled { background: var(--paper); } }
+
+/* Spotlight: a soft gold light on the border nearest the mouse. --mx and --my are set by main.js. */
+.thumb { position: relative; overflow: visible; transition: border-color 0.2s; }
+.thumb img { border-radius: 3px; }
+.thumb::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 5px; padding: 2px; pointer-events: none;
+  background: radial-gradient(200px circle at calc(var(--mx, -500px) + 2px) calc(var(--my, -500px) + 2px), var(--gold), transparent 75%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity 0.3s;
+}
+.spot-on .thumb::after { opacity: 1; }
+
+/* Tilt: home feature images only, at most 3 degrees. */
+.feature .thumb { transition: transform 0.25s ease-out, border-color 0.2s; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+
+/* Hover feedback on work rows: the whole row answers the mouse, not just its title. */
+.row { transition: background-color 0.2s; }
+@media (hover: hover) {
+  .row:hover { background: color-mix(in srgb, var(--panel) 45%, transparent); }
+  .row:hover h3 a { text-decoration: underline; text-decoration-color: var(--gold); }
+}
+
+/* Scroll reveal: each section fades and rises once as it comes into view. */
+.js .sr { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+.js .sr.in { opacity: 1; transform: none; }
+
+/* Back to top */
+.to-top {
+  position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 40;
+  font: 500 0.78rem var(--font-data); color: var(--ink-soft); background: var(--paper);
+  border: 1px solid var(--rule); border-radius: 4px; padding: 8px 10px; cursor: pointer;
+  opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity 0.25s, transform 0.25s, color 0.2s, border-color 0.2s;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { color: var(--gold); border-color: var(--gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .sr { opacity: 1; transform: none; transition: none; }
+  .feature .thumb, .site-head, .site-head .wrap, .to-top { transition: none; }
+  .feature .thumb { transform: none; }
+}
