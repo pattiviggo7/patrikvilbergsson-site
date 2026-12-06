@@ -76,3 +76,16 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
     }).catch(function () {});
   });
 })();
+
+// Charts: start each chart's one-time draw-in when it scrolls into view.
+(function () {
+  var charts = document.querySelectorAll('.chart');
+  if (!charts.length) return;
+  if (!('IntersectionObserver' in window)) { charts.forEach(function (c) { c.classList.add('on'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.35 });
+  charts.forEach(function (c) { io.observe(c); });
+})();

@@ -6,7 +6,7 @@
 <title>One Client, Four Stocks: A Portfolio Review | Patrik Vilbergsson</title>
 <meta name="description" content="A client portfolio review built from SQL queries, Excel and Tableau: concentration, returns, risk and one suggested addition, every number checked in Python.">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -69,6 +69,111 @@
           <li><strong>The biggest positions earned the least for their risk.</strong> Ranked on mu divided by sigma over the last year, Cadence is 15th of 27, Tractor Supply 16th, Baidu 17th and Rockwell 21st. The three best ranked holdings after the Treasury bill fund (CEG, CTA and LBAY) make up only 3.95% of the money.</li>
           <li><strong>Adding a low correlation stock lowers risk by more than its own volatility suggests.</strong> Consolidated Edison has a daily sigma of 1.221% against 1.378% for the portfolio. A simple weighted average would put a 90/10 mix at 1.362%, but the blended daily returns give 1.262%, because ED's daily returns have a correlation of only 0.13 with the portfolio. That is diversification at work (Markowitz, 1952).</li>
         </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">The findings in two charts</div>
+        <div class="body">
+          <figure class="chart-fig">
+            <figcaption><strong>The four biggest positions earned the least for their risk.</strong> Each dot is one holding. Gold dots are the four largest; hollow dots have under a year of prices.</figcaption>
+            <div class="chart-scroll">
+            <!-- chart:weight-vs-ratio -->
+<svg class="chart" viewBox="0 0 720 400" role="img" aria-labelledby="ch1-t ch1-d">
+<title id="ch1-t">The four biggest positions earned the least for their risk</title>
+<desc id="ch1-d">Scatter of the 27 holdings. Horizontal: share of the portfolio. Vertical: average daily return divided by daily standard deviation over the last 12 months. Rockwell, Tractor Supply, Cadence and Baidu hold 13% to 21% each and rank 15th to 21st of 27. The best ranked holdings each hold under 4%.</desc>
+<line class="grid" x1="58.0" x2="58.0" y1="20" y2="348"/>
+<text class="tick" x="58.0" y="368" text-anchor="middle">0%</text>
+<line class="grid" x1="203.9" x2="203.9" y1="20" y2="348"/>
+<text class="tick" x="203.9" y="368" text-anchor="middle">5%</text>
+<line class="grid" x1="349.8" x2="349.8" y1="20" y2="348"/>
+<text class="tick" x="349.8" y="368" text-anchor="middle">10%</text>
+<line class="grid" x1="495.7" x2="495.7" y1="20" y2="348"/>
+<text class="tick" x="495.7" y="368" text-anchor="middle">15%</text>
+<line class="grid" x1="641.6" x2="641.6" y1="20" y2="348"/>
+<text class="tick" x="641.6" y="368" text-anchor="middle">20%</text>
+<line class="grid" x1="58" x2="700" y1="298.3" y2="298.3"/>
+<text class="tick" x="50" y="302.3" text-anchor="end">-0.1</text>
+<line class="grid" x1="58" x2="700" y1="99.5" y2="99.5"/>
+<text class="tick" x="50" y="103.5" text-anchor="end">0.1</text>
+<line class="axis" x1="58" x2="700" y1="198.9" y2="198.9"/>
+<text class="tick" x="50" y="202.9" text-anchor="end">0</text>
+<text class="axis-label" x="700" y="392" text-anchor="end">Share of the portfolio, 9 Sep 2022</text>
+<text class="axis-label" x="58" y="14" >Return per unit of risk (mu ÷ sigma, daily, last 12 months)</text>
+<circle class="dot" style="--i:0;--dy:47.9px" cx="63.5" cy="151.1" r="4.5"><title>DBA: 0.2% of the money, rank 10 of 27</title></circle>
+<circle class="dot" style="--i:1;--dy:42.9px" cx="68.2" cy="156.0" r="4.5"><title>MARB: 0.4% of the money, rank 13 of 27</title></circle>
+<circle class="dot" style="--i:2;--dy:-54.4px" cx="73.2" cy="253.3" r="4.5"><title>MSVX: 0.5% of the money, rank 24 of 27</title></circle>
+<circle class="dot" style="--i:3;--dy:-15.1px" cx="74.3" cy="214.0" r="4.5"><title>SGOL: 0.6% of the money, rank 20 of 27</title></circle>
+<circle class="dot" style="--i:4;--dy:60.5px" cx="80.1" cy="138.4" r="4.5"><title>BCI: 0.8% of the money, rank 8 of 27</title></circle>
+<circle class="dot" style="--i:5;--dy:24.0px" cx="80.2" cy="174.9" r="4.5"><title>FLSP: 0.8% of the money, rank 14 of 27</title></circle>
+<circle class="dot" style="--i:6;--dy:-15.1px" cx="84.8" cy="214.0" r="4.5"><title>GLDM: 0.9% of the money, rank 19 of 27</title></circle>
+<circle class="dot" style="--i:7;--dy:46.4px" cx="85.2" cy="152.5" r="4.5"><title>RINF: 0.9% of the money, rank 12 of 27</title></circle>
+<circle class="dot" style="--i:8;--dy:52.0px" cx="88.1" cy="146.9" r="4.5"><title>RLY: 1.0% of the money, rank 9 of 27</title></circle>
+<circle class="dot short" style="--i:9;--dy:156.6px" cx="88.4" cy="42.3" r="4.5"><title>CEG: 1.0% of the money, rank 1 of 27</title></circle>
+<circle class="dot short" style="--i:10;--dy:117.4px" cx="88.6" cy="81.5" r="4.5"><title>CTA: 1.0% of the money, rank 3 of 27</title></circle>
+<circle class="dot" style="--i:11;--dy:-121.5px" cx="91.4" cy="320.4" r="4.5"><title>GIGB: 1.1% of the money, rank 26 of 27</title></circle>
+<circle class="dot" style="--i:12;--dy:47.5px" cx="93.1" cy="151.4" r="4.5"><title>ARB: 1.2% of the money, rank 11 of 27</title></circle>
+<circle class="dot" style="--i:13;--dy:63.7px" cx="93.4" cy="135.2" r="4.5"><title>DJP: 1.2% of the money, rank 6 of 27</title></circle>
+<circle class="dot" style="--i:14;--dy:-15.1px" cx="97.9" cy="214.0" r="4.5"><title>IAUM: 1.4% of the money, rank 18 of 27</title></circle>
+<circle class="dot" style="--i:15;--dy:94.3px" cx="112.1" cy="104.6" r="4.5"><title>LBAY: 1.9% of the money, rank 4 of 27</title></circle>
+<circle class="dot" style="--i:16;--dy:63.6px" cx="113.0" cy="135.3" r="4.5"><title>UNG: 1.9% of the money, rank 7 of 27</title></circle>
+<circle class="dot" style="--i:17;--dy:74.2px" cx="117.4" cy="124.7" r="4.5"><title>DBC: 2.0% of the money, rank 5 of 27</title></circle>
+<circle class="dot" style="--i:18;--dy:-134.9px" cx="154.4" cy="333.8" r="4.5"><title>BNDX: 3.3% of the money, rank 27 of 27</title></circle>
+<circle class="dot" style="--i:19;--dy:-33.9px" cx="166.3" cy="232.8" r="4.5"><title>GOOGL: 3.7% of the money, rank 22 of 27</title></circle>
+<circle class="dot" style="--i:20;--dy:128.5px" cx="172.3" cy="70.4" r="4.5"><title>BIL: 3.9% of the money, rank 2 of 27</title></circle>
+<circle class="dot" style="--i:21;--dy:-84.0px" cx="180.3" cy="282.9" r="4.5"><title>DIS: 4.2% of the money, rank 25 of 27</title></circle>
+<circle class="dot" style="--i:22;--dy:-39.1px" cx="202.7" cy="238.0" r="4.5"><title>OTIS: 5.0% of the money, rank 23 of 27</title></circle>
+<circle class="dot big" style="--i:23;--dy:3.9px" cx="445.6" cy="195.1" r="7"><title>BIDU: 13.3% of the money, rank 17 of 27</title></circle>
+<circle class="dot big" style="--i:24;--dy:19.7px" cx="448.5" cy="179.2" r="7"><title>CDNS: 13.4% of the money, rank 15 of 27</title></circle>
+<circle class="dot big" style="--i:25;--dy:10.0px" cx="463.1" cy="188.9" r="7"><title>TSCO: 13.9% of the money, rank 16 of 27</title></circle>
+<circle class="dot big" style="--i:26;--dy:-24.9px" cx="658.1" cy="223.8" r="7"><title>ROK: 20.6% of the money, rank 21 of 27</title></circle>
+<text class="lbl big" style="--i:27" x="658.1" y="245.8" text-anchor="middle">ROK #21</text>
+<text class="lbl big" style="--i:27" x="475.1" y="192.9" text-anchor="start">TSCO #16</text>
+<text class="lbl big" style="--i:27" x="433.6" y="177.2" text-anchor="end">CDNS #15</text>
+<text class="lbl big" style="--i:27" x="433.6" y="207.1" text-anchor="end">BIDU #17</text>
+<text class="lbl" style="--i:27" x="124.1" y="44.8">CEG, CTA, LBAY: best ratios after the</text>
+<text class="lbl" style="--i:27" x="124.1" y="60.8">Treasury bill fund, 3.95% of the money</text>
+</svg>
+<!-- /chart:weight-vs-ratio -->
+            </div>
+          </figure>
+          <figure class="chart-fig">
+            <figcaption><strong>Each step into Consolidated Edison lowers risk more than a simple average predicts.</strong> The gap between the two lines is the diversification effect of a 0.13 correlation.</figcaption>
+            <div class="chart-scroll">
+            <!-- chart:ed-blend -->
+<svg class="chart" viewBox="0 0 720 300" role="img" aria-labelledby="ch2-t ch2-d">
+<title id="ch2-t">Each step into Consolidated Edison lowers risk more than a simple average predicts</title>
+<desc id="ch2-d">Line chart of the portfolio's daily standard deviation as the share in Consolidated Edison rises from 0% to 20%. The actual blend falls from 1.378% to 1.160%; a weighted average of the two volatilities would only fall to 1.347%.</desc>
+<line class="grid" x1="58.0" x2="58.0" y1="20" y2="254"/>
+<text class="tick" x="58.0" y="274" text-anchor="middle">0%</text>
+<line class="grid" x1="186.0" x2="186.0" y1="20" y2="254"/>
+<text class="tick" x="186.0" y="274" text-anchor="middle">5%</text>
+<line class="grid" x1="314.0" x2="314.0" y1="20" y2="254"/>
+<text class="tick" x="314.0" y="274" text-anchor="middle">10%</text>
+<line class="grid" x1="442.0" x2="442.0" y1="20" y2="254"/>
+<text class="tick" x="442.0" y="274" text-anchor="middle">15%</text>
+<line class="grid" x1="570.0" x2="570.0" y1="20" y2="254"/>
+<text class="tick" x="570.0" y="274" text-anchor="middle">20%</text>
+<line class="grid" x1="58" x2="570" y1="245.0" y2="245.0"/>
+<text class="tick" x="50" y="249.0" text-anchor="end">1.15%</text>
+<line class="grid" x1="58" x2="570" y1="155.0" y2="155.0"/>
+<text class="tick" x="50" y="159.0" text-anchor="end">1.25%</text>
+<line class="grid" x1="58" x2="570" y1="65.0" y2="65.0"/>
+<text class="tick" x="50" y="69.0" text-anchor="end">1.35%</text>
+<text class="axis-label" x="570" y="294" text-anchor="end">Share moved into Consolidated Edison (ED)</text>
+<text class="axis-label" x="58" y="14">Daily standard deviation of the portfolio</text>
+<path class="line naive" pathLength="1" d="M58.0,39.9 L83.6,41.3 L109.2,42.7 L134.8,44.2 L160.4,45.6 L186.0,47.0 L211.6,48.4 L237.2,49.8 L262.8,51.2 L288.4,52.6 L314.0,54.0 L339.6,55.4 L365.2,56.8 L390.8,58.2 L416.4,59.7 L442.0,61.1 L467.6,62.5 L493.2,63.9 L518.8,65.3 L544.4,66.7 L570.0,68.1"/>
+<path class="line actual" pathLength="1" d="M58.0,39.9 L83.6,50.8 L109.2,61.6 L134.8,72.3 L160.4,82.9 L186.0,93.4 L211.6,103.8 L237.2,114.1 L262.8,124.2 L288.4,134.2 L314.0,144.2 L339.6,153.9 L365.2,163.6 L390.8,173.1 L416.4,182.5 L442.0,191.8 L467.6,200.9 L493.2,209.9 L518.8,218.7 L544.4,227.4 L570.0,235.9"/>
+<circle class="mark" cx="314.0" cy="144.2" r="5"/>
+<text class="lbl big" x="322.0" y="166.2">1.262% at 10%</text>
+<text class="lbl" x="580.0" y="72.1">Simple average</text>
+<text class="lbl" x="580.0" y="88.1">1.347%</text>
+<text class="lbl big" x="580.0" y="239.9">Actual blend</text>
+<text class="lbl big" x="580.0" y="255.9">1.160%</text>
+</svg>
+<!-- /chart:ed-blend -->
+            </div>
+          </figure>
+          <p class="chart-note">Drawn from the same data files as <code>checks.py</code> by <code>projects/client-portfolio/charts.py</code>.</p>
+        </div>
       </div>
       <div class="grid-2">
         <div class="label">Robustness</div>

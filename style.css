@@ -116,6 +116,7 @@ section.band + section, section + section.band { border-top-color: transparent; 
 .intro { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 56px; padding-block: 56px 48px; align-items: end; }
 .intro h1 { font-size: clamp(2.75rem, 7vw, 4.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
 .intro-line { font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.45; color: var(--ink-soft); margin-top: 20px; max-width: 46ch; }
+.intro-more { color: var(--ink-soft); margin-top: 16px; max-width: 60ch; }
 .ataglance { border-top: 2px solid var(--gold); margin: 0; }
 .ataglance div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 0.95rem; }
 .ataglance dt { color: var(--ink-soft); }
@@ -448,3 +449,38 @@ td.neg { color: var(--bad); }
 }
 .dcf-years td { min-width: 64px; }
 #dcf-bridge td:first-child, .dcf-fc td:first-child { white-space: normal; min-width: 150px; }
+
+/* Data charts drawn as inline SVG from a project's own data (e.g. projects/client-portfolio/charts.py).
+   Motion: dots rise from the zero line and lines draw in once, when the chart scrolls into view.
+   Without JavaScript, or with reduced motion, the finished chart shows straight away. */
+.chart-fig { margin: 0 0 32px; }
+.chart-fig figcaption { color: var(--ink-soft); margin-bottom: 12px; max-width: 68ch; }
+.chart-fig figcaption strong { color: var(--ink); }
+.chart { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-data); }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .axis { stroke: var(--ink-soft); stroke-width: 1; }
+.chart .tick, .chart .axis-label { fill: var(--ink-soft); font-size: 12px; }
+.chart .lbl { fill: var(--ink-soft); font-size: 12px; }
+.chart .lbl.big { fill: var(--gold); font-weight: 500; }
+.chart .dot { fill: var(--blue); }
+.chart .dot.big { fill: var(--gold); }
+.chart .dot.short { fill: var(--paper); stroke: var(--blue); stroke-width: 1.5; }
+.chart .line { fill: none; stroke-width: 2.5; }
+.chart .line.actual { stroke: var(--gold); }
+.chart .line.naive { stroke: var(--ink-soft); stroke-dasharray: 0.012 0.008; stroke-width: 1.5; }
+.chart .mark { fill: var(--gold); }
+.chart-note { font-size: 0.9rem; color: var(--ink-soft); }
+
+.js .chart .dot { transform: translateY(var(--dy)); opacity: 0; transition: transform 0.7s cubic-bezier(.2,.7,.2,1), opacity 0.3s; transition-delay: calc(var(--i) * 45ms); }
+.js .chart .lbl, .js .chart .mark { opacity: 0; transition: opacity 0.5s; transition-delay: calc(var(--i, 22) * 45ms + 0.4s); }
+.js .chart .line.actual { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s ease-out 0.2s; }
+.js .chart .line.naive { opacity: 0; transition: opacity 0.6s; }
+.js .chart.on .dot { transform: none; opacity: 1; }
+.js .chart.on .lbl, .js .chart.on .mark, .js .chart.on .line.naive { opacity: 1; }
+.js .chart.on .line.actual { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js .chart .dot, .js .chart .lbl, .js .chart .mark, .js .chart .line { transition: none; }
+}
+/* On phones the charts keep a readable text size and scroll sideways, like the dashboard embeds. */
+.chart-scroll { overflow-x: auto; }
+@media (max-width: 600px) { .chart { min-width: 600px; } }
