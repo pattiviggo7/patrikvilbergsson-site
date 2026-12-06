@@ -89,3 +89,70 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   }, { threshold: 0.35 });
   charts.forEach(function (c) { io.observe(c); });
 })();
+
+// Interaction layer: sticky header state, back to top, scroll reveal, spotlight and tilt.
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  // Header tightens and frosts after the first few pixels of scroll; back to top shows after one screen.
+  var head = document.querySelector('.site-head');
+  var top = document.createElement('button');
+  top.type = 'button'; top.className = 'to-top'; top.textContent = 'Top ↑';
+  top.setAttribute('aria-label', 'Back to top');
+  top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
+  document.body.appendChild(top);
+  var ticking = false;
+  function onScroll() {
+    var y = window.scrollY || 0;
+    if (head) head.classList.toggle('scrolled', y > 8);
+    top.classList.toggle('show', y > window.innerHeight);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  // Scroll reveal: sections below the first screen fade in once.
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('main > section').forEach(function (s) {
+      if (s.getBoundingClientRect().top > window.innerHeight) { s.classList.add('sr'); io.observe(s); }
+    });
+  }
+
+  if (!finePointer) return;
+
+  // Spotlight: one listener moves the light on every thumbnail near the mouse.
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb'));
+  if (thumbs.length) {
+    document.body.classList.add('spot-on');
+    var mx = 0, my = 0, queued = false;
+    function paint() {
+      thumbs.forEach(function (t) {
+        var r = t.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+        t.style.setProperty('--mx', (mx - r.left) + 'px');
+        t.style.setProperty('--my', (my - r.top) + 'px');
+      });
+      queued = false;
+    }
+    document.addEventListener('pointermove', function (e) {
+      mx = e.clientX; my = e.clientY;
+      if (!queued) { queued = true; requestAnimationFrame(paint); }
+    }, { passive: true });
+  }
+
+  // Tilt: home feature images lean up to 3 degrees towards the mouse and settle back.
+  if (reduce) return;
+  document.querySelectorAll('.feature .thumb').forEach(function (t) {
+    t.addEventListener('pointermove', function (e) {
+      var r = t.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      t.style.setProperty('--ry', (px * 6).toFixed(2) + 'deg');
+      t.style.setProperty('--rx', (-py * 6).toFixed(2) + 'deg');
+    });
+    t.addEventListener('pointerleave', function () { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+  });
+})();
