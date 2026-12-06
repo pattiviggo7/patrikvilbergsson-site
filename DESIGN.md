@@ -64,6 +64,8 @@ Body is 1.0625rem (17px). Headlines are at least three times body on a laptop.
 
 One load reveal on the home intro (`.reveal`, 0.5s rise). Hover changes colour or underline thickness only. Everything respects `prefers-reduced-motion`.
 
+Data charts (`.chart`, inline SVG drawn by a project's own Python script from its published data) may animate once when they scroll into view: dots rise from the zero line, the key line draws in, labels fade in last. The motion explains the finding (where the dots land, how far the line falls); it never loops and never decorates. Without JavaScript the finished chart shows.
+
 ## Never do
 
 * Gradients over large areas, glass or blur panels, glows, drop shadows.
