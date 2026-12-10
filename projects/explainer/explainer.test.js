@@ -217,7 +217,7 @@ test('dashes are rewritten to the site style', () => {
 
 test('company names are shortened for prose', () => {
   assert.equal(shortName('Apple Inc.'), 'Apple');
-  assert.equal(shortName('MCDONALDS CORP'), 'McDonalds');
+  assert.equal(shortName('MCDONALDS CORP'), "McDonald's");
   assert.equal(shortName('JPMORGAN CHASE & CO'), 'JPMorgan Chase');
   assert.equal(shortName('Walmart Inc.'), 'Walmart');
 });
@@ -246,4 +246,11 @@ test('rate limit: six explanations per visitor per ten minutes, then the rule-ba
   assert.equal(limits.allow('c').reason, 'daily_cap');
   delete process.env.EXPLAINER_DAILY_CAP;
   limits._reset();
+});
+
+test('company names in capitals are shown in title case', () => {
+  const { displayName } = require('../../api/_lib/narrative');
+  assert.equal(displayName('EVERSOURCE ENERGY'), 'Eversource Energy');
+  assert.equal(displayName('JPMORGAN CHASE & CO'), 'JPMorgan Chase & Co.');
+  assert.equal(displayName('Apple Inc.'), 'Apple Inc.');
 });

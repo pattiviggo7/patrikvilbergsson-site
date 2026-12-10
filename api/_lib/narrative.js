@@ -42,7 +42,7 @@ const SCHEMA = {
 
 function payloadFor(report) {
   return {
-    company: report.company.name,
+    company: displayName(report.company.name),
     ticker: report.company.tickers[0] || null,
     industry: report.company.sicDescription,
     sector_treatment: report.company.sector,
@@ -242,11 +242,19 @@ function rulesNarrative(report) {
 }
 
 // "APPLE INC." -> "Apple"; "Walmart Inc." -> "Walmart".
+// SEC names are often in capitals (EVERSOURCE ENERGY); show them in title case.
+function displayName(n) {
+  let s = String(n || '');
+  if (s !== s.toUpperCase()) return s;
+  s = s.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()).replace(/\bMc([a-z])/g, (m, c) => 'Mc' + c.toUpperCase());
+  return s.replace(/\bJpmorgan\b/g, 'JPMorgan').replace(/\bMcDonalds\b/g, "McDonald's").replace(/\b(Inc|Co|Corp|Ltd)\b(?!\.)/g, '$1.').replace(/\bPlc\b/g, 'plc');
+}
+
 function shortName(n) {
   let s = String(n || 'The company').replace(/,?\s+(inc\.?|corp\.?|corporation|co\.?|company|plc|ltd\.?|& co\.?)$/i, '').replace(/,?\s+(inc\.?|corp\.?|co\.?)$/i, '');
   if (s === s.toUpperCase()) s = s.toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase()).replace(/\bMc([a-z])/g, (m, c) => 'Mc' + c.toUpperCase());
-  s = s.replace(/\bJpmorgan\b/g, 'JPMorgan');
+  s = s.replace(/\bJpmorgan\b/g, 'JPMorgan').replace(/\bMcDonalds\b/g, "McDonald's");
   return s.replace(/^The /, '');
 }
 
-module.exports = { claudeNarrative, rulesNarrative, validate, tokensOf, allowedKeys, cleanText, payloadFor, SYSTEM, SCHEMA, MODEL, shortName };
+module.exports = { claudeNarrative, rulesNarrative, validate, tokensOf, allowedKeys, cleanText, payloadFor, SYSTEM, SCHEMA, MODEL, shortName, displayName };

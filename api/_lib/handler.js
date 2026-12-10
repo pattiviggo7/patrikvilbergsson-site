@@ -1,6 +1,7 @@
 // Shared request handling for /api/financials and /api/explain.
 'use strict';
 const { buildReport, ExplainerError } = require('./metrics');
+const { displayName } = require('./narrative');
 const { normaliseTicker, resolveTicker, loadCompany } = require('./edgar');
 
 const MESSAGES = {
@@ -14,6 +15,7 @@ async function reportFor(rawTicker) {
   const data = await loadCompany(hit.cik);
   const report = buildReport(data.companyfacts, data.submissions);
   report.company.ticker = ticker;
+  report.company.displayName = displayName(report.company.name);
   return report;
 }
 
