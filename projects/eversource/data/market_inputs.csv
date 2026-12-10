@@ -1,0 +1,21 @@
+key,value,unit,note,source
+price_now,72.52,USD,Opening price 3 Dec 2026,Baseball News Source (syndicated market report) 3 Dec 2026
+price_sep29,63.90,USD,Close 29 Sep 2026,Google Finance (stored page)
+dividend_annual,3.15,USD,Quarterly dividend raised to 0.7875,Eversource dividend declaration Dec 2026
+shares_dil_q3,377.658965,million,Q3 2026 diluted weighted average shares,Q3 2026 earnings release
+guid_mid,4.66,USD,2026 non-GAAP guidance midpoint (4.62 to 4.70),Q3 2026 earnings release
+consensus_2027,4.95,USD,Analyst consensus 2027 EPS,Baseball News Source (syndicated market report) 3 Dec 2026
+rf,4.93,%,10 year Treasury close 30 Nov 2026,Stock Market Watch December 2026 bond report
+beta_raw,0.63,x,Raw beta,Baseball News Source (syndicated market report) 3 Dec 2026
+erp,5.0,%,Recommended US equity risk premium,Kroll
+tax_rate,27.0,%,Federal 21% plus Connecticut 7.5% net of federal benefit,Statutory rates
+ferc_100bp,70,USD million,After tax 2026 earnings effect of the 100 bp FERC ROE cut,Q1 2026 earnings call
+ferc_refund,880,USD million,Incremental FERC refund exposure (pre tax),Q2 2026 earnings call
+clp_deficiency,451,USD million,CL&P base revenue deficiency requested,Q2 2026 earnings report
+clp_2018_requested,336,USD million,2018 CL&P request,Inside Investigator
+clp_2018_cut,182,USD million,Amount PURA removed in 2018,Inside Investigator
+equity_low,800,USD million,Planned common equity 2026 to 2030,FY2025 earnings release
+equity_high,1100,USD million,Planned common equity 2026 to 2030,FY2025 earnings release
+drip_half,0.9,million shares,DRIP and employee shares issued in 1H 2026,Q2 2026 earnings report
+ffo_sp,14.3,%,S&P FFO to debt (downgrade threshold 12%),Q2 2026 earnings report
+ffo_moodys,15.7,%,Moody's FFO to debt (downgrade threshold 13%),Q2 2026 earnings report

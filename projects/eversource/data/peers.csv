@@ -1,0 +1,7 @@
+ticker,company,price_2026_10_23,eps_2026_low,eps_2026_high,growth_low,growth_high,growth_note,guidance_source
+ES,Eversource Energy,67.46,4.57,4.72,5,7,"5 to 7%, upper half by 2028",Q2 2026 earnings report (range in force on 23 Oct 2026)
+ED,Consolidated Edison,115.74,6.05,6.15,6,7,"6 to 7% five year CAGR",Q3 2026 and FY2025 earnings releases
+PEG,Public Service Enterprise Group,72.02,4.28,4.40,6,8,"6 to 8% through 2030",Q3 2026 earnings release
+EXC,Exelon,44.43,2.85,2.91,5,7,"5 to 7%, near top end",Q3 2026 earnings release
+PPL,PPL Corporation,34.98,1.92,1.96,7,9,"7 to 9%, raised from 6 to 8%",Q3 2026 earnings release
+FE,FirstEnergy,46.15,2.62,2.82,6,8,"6 to 8%, near top end",Q3 2026 earnings release

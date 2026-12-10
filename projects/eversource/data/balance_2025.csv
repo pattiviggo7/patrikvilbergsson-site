@@ -1,0 +1,16 @@
+key,line,group,dec2024,dec2025
+cur_assets,Total current assets,A,5076073,5077186
+ppe,"Property, plant and equipment, net",A,40986578,45930959
+def_assets,Total deferred debits and other assets,A,13531878,12778566
+total_assets,Total assets,T,59594529,63786711
+notes,Notes payable,D,2042793,1525445
+ltd_cur,Long-term debt current portion,D,1003150,1392948
+rrb_cur,Rate reduction bonds current portion,D,43210,43210
+cur_liab,Total current liabilities,L,6720957,7808512
+def_liab,Total deferred credits and other liabilities,L,11652918,12472065
+ltd,Long-term debt,D,25701627,26872433
+rrb,Rate reduction bonds,D,324072,280862
+nci,Noncontrolling interest preferred stock of subsidiaries,L,155568,155568
+equity,Common shareholders' equity,E,15039387,16197271
+total_lc,Total liabilities and capitalization,T,59594529,63786711
+shares_out,Common shares outstanding (year end),S,366608052,375416880
