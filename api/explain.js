@@ -8,6 +8,14 @@ const { reportFor, sendError, canonical } = require('./_lib/handler');
 const { claudeNarrative, rulesNarrative, validate } = require('./_lib/narrative');
 const limits = require('./_lib/limits');
 
+// The stored value can pick up extra pasted text (a label, an arrow, a line break). HTTP
+// headers only take plain ASCII, so keep just the key itself.
+function apiKey(raw) {
+  if (!raw) return '';
+  const m = String(raw).match(/sk-ant-[A-Za-z0-9_-]+/);
+  return m ? m[0] : String(raw).trim();
+}
+
 module.exports = async function handler(req, res) {
   const raw = canonical(req, res, '/api/explain');
   if (raw === null) return;
@@ -17,7 +25,7 @@ module.exports = async function handler(req, res) {
   const rules = rulesNarrative(report);
   let narrative = { source: 'rules', ...rules };
   let cache = 'public, s-maxage=86400, stale-while-revalidate=604800';
-  const key = process.env.ANTHROPIC_API_KEY;
+  const key = apiKey(process.env.ANTHROPIC_API_KEY);
   if (!key || process.env.EXPLAINER_AI === 'off') {
     narrative.reason = 'ai_off';
   } else {
