@@ -6,7 +6,7 @@
 
 | Round | Clean | What it found | Fix |
 |---|---|---|---|
-| 1 | 78 of 120 | Eight big banks and asset managers (JPMorgan, Bank of America, Wells Fargo, Citigroup, Goldman Sachs, Morgan Stanley, BlackRock) returned "no 10-K": they file thousands of prospectus supplements a year, so the 10-K sat beyond the 400 filings the function kept. | Keep every annual report form from the full list (test added). |
+| 1 | 78 of 120 | Seven big banks and asset managers (JPMorgan, Bank of America, Wells Fargo, Citigroup, Goldman Sachs, Morgan Stanley, BlackRock) returned "no 10-K": they file thousands of prospectus supplements a year, so the 10-K sat beyond the 400 filings the function kept. | Keep every annual report form from the full list (test added). |
 | 1 | | 16 companies (Lilly, Pfizer, Merck, Chevron, IBM, Deere, GE, insurers, REITs) have no operating income line. | Pre-tax margin shown instead, under its own name, with the reason (test added). |
 | 1 | | Verizon, Lilly and Dominion tag capex with less common tags. | Three more capex tags (test added). |
 | 2 | 104 of 120 | Equinix debt missing: it tags senior notes and loans by current and non-current part. | New debt instrument tags (test added). |
