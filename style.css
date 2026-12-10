@@ -542,3 +542,8 @@ html { scroll-padding-top: 76px; }
   .feature .thumb, .site-head, .site-head .wrap, .to-top { transition: none; }
   .feature .thumb { transform: none; }
 }
+
+/* Eversource thesis memo: text tables wrap, and the explorer's range bar keeps a readable size */
+table.text-cells td { white-space: normal; min-width: 7rem; vertical-align: top; }
+table.text-cells td:first-child { min-width: 12rem; }
+#es-bar svg { max-width: 760px; }

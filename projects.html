@@ -28,13 +28,24 @@
   <section class="hero">
     <div class="wrap stack">
       <h1>Dashboards</h1>
-      <p class="lede">Two dashboards, each built around a question a finance team would actually ask: a client portfolio review for a wealth manager, and a deep dive into one company's filings. Every headline number is checked against the source in Python. Newest first.</p>
+      <p class="lede">Three projects, each built around a question a finance team would actually ask: an equity research memo on a listed utility, a client portfolio review for a wealth manager, and a deep dive into one company's filings. Every headline number is checked against the source in Python. Newest first.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <ul class="rows">
+        <li class="row" data-category="energy">
+          <a class="thumb" href="eversource.html" tabindex="-1"><img src="img/thumbs/eversource.webp" alt="Scatter of six utilities: P/E on 2027 EPS against growth target, with Eversource lowest at 13.7x and on the peer median line" loading="lazy" width="1200" height="750"></a>
+          <div>
+            <h3><a href="eversource.html">Eversource: Is the Discount to Peers a Bargain or a Growth Gap?</a></h3>
+            <p><strong>Question.</strong> Is Eversource's discount to other utilities a bargain, or a fair price for slower growth and Connecticut regulatory risk?</p>
+            <p><strong>Method.</strong> A formula driven Excel model from the 10-K and 2026 earnings materials: a rate base to EPS bridge, peer P/E per point of growth, a dividend discount model and bear, base and bull cases, with an interactive fair value explorer.</p>
+            <p class="finding">The 14% P/E discount is fully explained by lower growth; at $72.52 the price implies 6.5% EPS growth, the ceiling of the rate base math. Fair value range $52 to $84, base $66.</p>
+            <div class="meta"><span class="chip">Excel</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SEC data</span></div>
+          </div>
+          <span class="tool">Excel, research memo<br>Public SEC data</span>
+        </li>
         <li class="row" data-category="wealth">
           <a class="thumb" href="client-portfolio.html" tabindex="-1"><img src="img/thumbs/client-portfolio.webp" alt="Client portfolio dashboard: asset classes, value by asset class over time, yearly risk and risk against return by holding" loading="lazy" width="1200" height="750"></a>
           <div>

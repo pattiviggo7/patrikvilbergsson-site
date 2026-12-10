@@ -1,0 +1,29 @@
+key,line,statement,y2023,y2024,y2025
+rev,Operating revenues,IS,11910705,11900809,13547244
+purch,"Purchased power, purchased natural gas and transmission",IS,5168241,3736078,4209172
+om,Operations and maintenance,IS,1895703,2012926,2073778
+dep,Depreciation,IS,1305840,1433503,1568578
+amort,Amortization,IS,-490117,342864,835909
+ee,Energy efficiency programs,IS,691344,671828,778348
+taxother,Taxes other than income taxes,IS,940359,997901,1092870
+aqloss,Loss on pending sale of Aquarion,IS,0,297000,0
+opex,Total operating expenses,IS,9511370,9492100,10558655
+opinc,Operating income,IS,2399335,2408709,2988589
+int,Interest expense,IS,855441,1111336,1243266
+osw,Losses on offshore wind,IS,2167000,464019,284000
+othinc,"Other income, net",IS,348069,410482,378854
+pretax,Income before income tax expense,IS,-275037,1243836,1840177
+tax,Income tax expense,IS,159684,424664,140286
+ni,Net income,IS,-434721,819172,1699891
+nci,Net income attributable to noncontrolling interests,IS,7519,7519,7519
+nic,Net income attributable to common shareholders,IS,-442240,811653,1692372
+eps_dil,Diluted EPS (GAAP),IS,-1.26,2.27,4.56
+sh_dil,Diluted weighted average shares,IS,349840481,357779408,371259264
+cfo,Net cash flows provided by operating activities,CF,1646161,2159737,4113572
+capex,Investments in property plant and equipment,CF,-4336849,-4480529,-4158669
+cfi,Net cash flows used in investing activities,CF,-4870732,-4535664,-4306163
+cff,Net cash flows provided by financing activities,CF,2869237,2336817,311528
+netcash,Net increase (decrease) in cash and restricted cash,CF,-355334,-39110,118937
+divcash,Cash dividends on common shares,CF,-918995,-1001488,-1093074
+eqiss,"Issuance of common shares, net",CF,0,989447,465389
+dps,Dividends per common share ($),EQ,2.70,2.86,3.01
