@@ -2,7 +2,9 @@
 
 Every figure on the home page must also appear on the page it links to, the home page
 counts must match the Projects and Tools pages, every thumbnail must exist, be WebP under
-100 KB and carry alt text, and no page may use dashes as punctuation.
+100 KB and carry alt text, and no page may use dashes as punctuation. Recruiter view figures
+must appear on the pages they link to, every local link and download must exist, and the
+Eversource live price check must use the memo's fair values.
 """
 import glob, os, re, sys
 from html.parser import HTMLParser
@@ -90,6 +92,37 @@ for p in pages:
     check(f"{p}: no Google Fonts", "fonts.googleapis" not in h)
     check(f"{p}: theme toggle", "data-theme-toggle" in h)
     check(f"{p}: no placeholder text", not re.search(r"screenshot pending|placeholder", t, re.I))
+
+# 7. Recruiter view: every figure in a project item appears on the page it links to
+rv = read("recruiter.html")
+for b in re.findall(r"<li>\s*<span class=\"fig\">.*?</li>", rv, re.S):
+    target = re.search(r'href="([a-z-]+\.html)"', b).group(1)
+    body = text(read(target))
+    for n in set(num_re.findall(text(b))):
+        if n in ("1", "2026") or n.endswith(","): continue
+        check(f"Recruiter figure {n} found on {target}", n in body or n.lstrip("$") in body)
+
+# 8. Every local link and download on every page points to a file that exists
+for p in pages:
+    for href in re.findall(r'href="([^"#:?]+)(?:#[^"]*)?"', read(p)):
+        if href.startswith(("http", "mailto", "/")) or href.endswith(".css"): continue
+        check(f"{p}: link {href} exists", os.path.exists(href))
+
+# 9. Eversource live check uses the same fair values as the memo's table
+ev = read("eversource.html")
+live = re.search(r'data-live-price data-bear="([\d.]+)" data-base="([\d.]+)" data-bull="([\d.]+)" data-min="([\d.]+)" data-max="([\d.]+)"', ev)
+table = re.search(r"Estimated fair value</strong></td><td class=\"num\"><strong>\$([\d.]+)</strong></td><td class=\"num\"><strong>\$([\d.]+)</strong></td><td class=\"num\"><strong>\$([\d.]+)", ev)
+check("Eversource live check fair values match the table", live and table and live.groups()[:3] == table.groups(), f"{live and live.groups()} vs {table and table.groups()}")
+if live:
+    bear, base, bull, lo, hi = map(float, live.groups())
+    pos = lambda v: round((v - lo) / (hi - lo) * 100, 2)
+    for name, v in (("bear", bear), ("base", base), ("price", 72.52)):
+        check(f"Eversource range bar places {name} at {pos(v)}%", f"left:{pos(v)}%" in ev)
+    check("Eversource range bar width", f"width:{round(pos(bull) - pos(bear), 2)}%" in ev)
+    for k, v in (("base", base), ("bear", bear), ("bull", bull)):
+        pct = (v / 72.52 - 1) * 100
+        check(f"Eversource fallback {k} wording", f"{abs(pct):.1f}% {'above' if pct >= 0 else 'below'}" in ev)
+check("Price function exists", os.path.exists("api/es-price.js"))
 
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:

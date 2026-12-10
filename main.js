@@ -1,4 +1,5 @@
-// Small helpers only: current year and copy-to-clipboard for the email address.
+// Small helpers: current year, copy to clipboard, filters, theme, counts, charts, interactions,
+// the Eversource live price check and the Cmd+K command palette.
 document.querySelectorAll('[data-year]').forEach(function (el) {
   el.textContent = new Date().getFullYear();
 });
@@ -154,5 +155,163 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
       t.style.setProperty('--rx', (-py * 6).toFixed(2) + 'deg');
     });
     t.addEventListener('pointerleave', function () { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+  });
+})();
+
+// Eversource live check: fetch the latest ES price from /api/es-price (a small Vercel function
+// with no API key) and restate where it sits against the memo's fair value range. Without
+// JavaScript, or if the price cannot be loaded, the block keeps the memo's 3 Dec 2026 price.
+(function () {
+  var box = document.querySelector('[data-live-price]');
+  if (!box || !window.fetch) return;
+  var cases = { bear: +box.dataset.bear, base: +box.dataset.base, bull: +box.dataset.bull };
+  var lo = +box.dataset.min, hi = +box.dataset.max;
+  function pct(fv, p) { var v = (fv / p - 1) * 100; return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1) + '%'; }
+  function words(fv, p) { var v = (fv / p - 1) * 100; return Math.abs(v).toFixed(1) + '% ' + (v >= 0 ? 'above' : 'below'); }
+  function set(sel, txt) { box.querySelectorAll(sel).forEach(function (el) { el.textContent = txt; }); }
+  fetch('/api/es-price', { headers: { Accept: 'application/json' } })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (q) {
+      var p = +q.price;
+      if (!(p > 10 && p < 500)) return Promise.reject();
+      var when = new Date(q.asOf);
+      var stamp = q.dateOnly
+        ? 'the ' + when.toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }) + ' close'
+        : when.toLocaleString('en-GB', { timeZone: 'America/New_York', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }) + ' New York time';
+      set('[data-lp-price]', '$' + p.toFixed(2));
+      set('[data-lp-when]', stamp);
+      set('[data-lp-source]', q.source);
+      set('[data-lp-base]', words(cases.base, p));
+      set('[data-lp-bear]', words(cases.bear, p));
+      set('[data-lp-bull]', words(cases.bull, p));
+      var dot = box.querySelector('[data-lp-dot]');
+      if (dot) dot.style.left = Math.max(0, Math.min(100, (p - lo) / (hi - lo) * 100)) + '%';
+      box.classList.add('is-live');
+      // Same restatement as a row in the fair value table, if the page has one.
+      var row = document.querySelector('[data-lp-row]');
+      if (row) {
+        row.querySelector('[data-lp-row-label]').textContent = 'Against $' + p.toFixed(2) + ' (latest)';
+        ['bear', 'base', 'bull'].forEach(function (k) { row.querySelector('[data-lp-row-' + k + ']').textContent = pct(cases[k], p); });
+        row.hidden = false;
+      }
+    })
+    .catch(function () { box.classList.add('is-fallback'); });
+})();
+
+// Command palette: Cmd+K (Ctrl+K on Windows) or the Search button in the header opens a
+// search across every page, project and tool. Projects and tools are read from the
+// Projects and Tools pages themselves, so the list never goes stale.
+(function () {
+  if (!window.HTMLDialogElement || !window.fetch || !window.DOMParser) return;
+  var head = document.querySelector('.site-head .wrap');
+  var toggle = document.querySelector('[data-theme-toggle]');
+  if (!head) return;
+  var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+  var open = document.createElement('button');
+  open.type = 'button'; open.className = 'search-open';
+  open.innerHTML = 'Search <kbd>' + (mac ? '⌘K' : 'Ctrl K') + '</kbd>';
+  open.setAttribute('aria-label', 'Search the site (' + (mac ? 'Command' : 'Control') + ' K)');
+  head.insertBefore(open, toggle);
+
+  var items = [
+    { t: 'Recruiter view', d: 'The 60 second version: pitch, three projects, CV', h: 'recruiter.html', g: 'Pages' },
+    { t: 'Home', d: 'Featured work and contact', h: 'index.html', g: 'Pages' },
+    { t: 'Projects', d: 'Every dashboard and research project', h: 'projects.html', g: 'Pages' },
+    { t: 'Tools', d: 'Interactive finance calculators', h: 'tools.html', g: 'Pages' },
+    { t: 'Process', d: 'Data model, DAX measures and check figures', h: 'process.html', g: 'Pages' },
+    { t: 'About', d: 'Background, strengths, career goals', h: 'about.html', g: 'Pages' },
+    { t: 'Download CV (PDF)', d: 'One page resume', h: 'Patrik-Vilbergsson-CV.pdf', g: 'Actions' },
+    { t: 'Contact', d: 'Email and LinkedIn', h: 'about.html#contact', g: 'Actions' },
+    { t: 'Switch light or dark theme', d: 'Theme', run: function () { if (toggle) toggle.click(); }, g: 'Actions' }
+  ];
+  // Sections of the current page that carry an id, so a long page can be jumped through.
+  document.querySelectorAll('main h2').forEach(function (h) {
+    var host = h.id ? h : h.closest('section[id]');
+    if (host && h.textContent.trim()) items.push({ t: h.textContent.trim(), d: '', h: '#' + host.id, g: 'On this page' });
+  });
+  var loaded = false;
+  function load() {
+    if (loaded) return; loaded = true;
+    [['projects.html', '.row[data-category]', 'Projects'], ['tools.html', '.row[data-tool]', 'Tools']].forEach(function (src) {
+      fetch(src[0]).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (html) {
+        new DOMParser().parseFromString(html, 'text/html').querySelectorAll(src[1]).forEach(function (row) {
+          var a = row.querySelector('h3 a'); if (!a) return;
+          var tool = row.querySelector('.tool');
+          if (tool) tool.querySelectorAll('br').forEach(function (br) { br.replaceWith(', '); });
+          items.push({ t: a.textContent.trim(), d: tool ? tool.textContent.replace(/\s+/g, ' ').trim() : '', k: row.textContent, h: a.getAttribute('href'), g: src[2] });
+        });
+        if (dlg.open) render();
+      }).catch(function () {});
+    });
+  }
+
+  var dlg = document.createElement('dialog');
+  dlg.className = 'palette';
+  dlg.setAttribute('aria-label', 'Search the site');
+  dlg.innerHTML = '<form method="dialog" class="palette-form"><label class="sr-only" for="pal-q">Search projects, tools and pages</label>' +
+    '<input id="pal-q" type="search" autocomplete="off" spellcheck="false" placeholder="Search projects, tools and pages" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list">' +
+    '<ul id="pal-list" role="listbox"></ul><p class="palette-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></p></form>';
+  document.body.appendChild(dlg);
+  var q = dlg.querySelector('input'), list = dlg.querySelector('ul'), shown = [], sel = 0;
+
+  function score(it, words) {
+    var title = it.t.toLowerCase(), all = (it.t + ' ' + (it.d || '') + ' ' + (it.k || '')).toLowerCase(), s = 0;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (title.indexOf(w) === 0) s += 6; else if (title.indexOf(' ' + w) > -1) s += 4; else if (title.indexOf(w) > -1) s += 3;
+      else if (all.indexOf(w) > -1) s += 1; else return 0;
+    }
+    return s;
+  }
+  function render() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var order = { Projects: 0, Tools: 1, Pages: 2, Actions: 3, 'On this page': 4 };
+    shown = items.map(function (it, i) { return { it: it, s: words.length ? score(it, words) : 1, i: i }; })
+      .filter(function (x) { return x.s > 0 && (words.length || x.it.g !== 'On this page'); })
+      .sort(function (a, b) { return words.length ? (b.s - a.s || a.i - b.i) : (order[a.it.g] - order[b.it.g] || a.i - b.i); })
+      .slice(0, 9).map(function (x) { return x.it; });
+    sel = Math.min(sel, Math.max(0, shown.length - 1));
+    list.innerHTML = '';
+    if (!shown.length) { list.innerHTML = '<li class="palette-empty">Nothing matches. Try a company, a tool or a skill, like "DCF" or "Tableau".</li>'; q.removeAttribute('aria-activedescendant'); return; }
+    shown.forEach(function (it, i) {
+      var li = document.createElement('li');
+      li.id = 'pal-' + i; li.setAttribute('role', 'option');
+      var t = document.createElement('span'); t.className = 'palette-t'; t.textContent = it.t;
+      var d = document.createElement('span'); d.className = 'palette-d'; d.textContent = it.g + (it.d ? ' · ' + it.d : '');
+      li.appendChild(t); li.appendChild(d);
+      li.addEventListener('mousemove', function () { if (sel !== i) { sel = i; mark(); } });
+      li.addEventListener('click', function () { go(it); });
+      list.appendChild(li);
+    });
+    mark();
+  }
+  function mark() {
+    list.querySelectorAll('[role="option"]').forEach(function (li, i) { li.setAttribute('aria-selected', i === sel ? 'true' : 'false'); });
+    var cur = document.getElementById('pal-' + sel);
+    if (cur) { q.setAttribute('aria-activedescendant', cur.id); cur.scrollIntoView({ block: 'nearest' }); }
+  }
+  function go(it) {
+    dlg.close();
+    if (it.run) { it.run(); return; }
+    if (it.h.charAt(0) === '#') { var el = document.getElementById(it.h.slice(1)); if (el) el.scrollIntoView(); history.replaceState(null, '', it.h); return; }
+    location.href = it.h;
+  }
+  function show() {
+    load(); q.value = ''; sel = 0; render();
+    if (!dlg.open) dlg.showModal();
+    q.focus();
+  }
+  open.addEventListener('click', show);
+  q.addEventListener('input', function () { sel = 0; render(); });
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (shown.length) { sel = (sel + 1) % shown.length; mark(); } }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (shown.length) { sel = (sel - 1 + shown.length) % shown.length; mark(); } }
+    else if (e.key === 'Enter') { e.preventDefault(); if (shown[sel]) go(shown[sel]); }
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });   // a click on the backdrop
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && (e.key === 'k' || e.key === 'K')) {
+      e.preventDefault(); if (dlg.open) dlg.close(); else show();
+    }
   });
 })();
