@@ -8,3 +8,4 @@ pitchbook/
 *PitchBook*
 projects/next-round/venture.db
 hyperd*.log
+node_modules/

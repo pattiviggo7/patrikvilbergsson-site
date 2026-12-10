@@ -1,0 +1,12 @@
+{
+  "name": "patrikvilbergsson-site",
+  "private": true,
+  "description": "Static portfolio site. The only dependency is the Anthropic SDK, used by the serverless function api/explain.js.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test projects/explainer/explainer.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  }
+}
