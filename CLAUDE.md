@@ -25,6 +25,7 @@ You are the builder of Patrik Vilbergsson's portfolio website. Patrik is an MFin
 
 * Static HTML, CSS and a little vanilla JavaScript. No frameworks, no build step.
 * Flat structure: HTML pages, `style.css`, `main.js`, `vercel.json` and the CV PDF at the root. Project data and scripts live in `projects/<slug>/`.
+* One exception to "static only": `api/es-price.js`, a tiny Vercel function that fetches the latest Eversource share price from free public quote endpoints (no API key, no account) and is cached for 15 minutes. Any future function must also need no secret key, cache its answer, and leave the page correct if it fails.
 * Responsive on phone and laptop. Check pages at 375px and 1280px wide before opening a pull request.
 * Tableau Public: embed with Tableau's embed code. Ask Patrik to set dashboard size to Automatic so it works on phones.
 * Power BI: Publish to web iframe inside a responsive wrapper (`aspect-ratio: 16/10`, iframe absolutely positioned).
@@ -37,6 +38,9 @@ You are the builder of Patrik Vilbergsson's portfolio website. Patrik is an MFin
 3. **Tools**: interactive calculators (plain JavaScript, each checked in Python), one card per tool on `tools.html`.
 4. **Process**: the Excel data model (star schema diagram), the DAX measures, and the check figures tab that reconciles to dashboard KPIs.
 5. **About and Contact**: background, strengths, career goals.
+6. **Recruiter view** (`recruiter.html`): the 60 second version on one screen, linked from the home page. Update its three projects when the strongest work changes.
+
+Every page also has a Cmd+K search (built in `main.js` from the Projects and Tools pages), and project pages show download buttons for their Excel model, PDF memo or other files when those hold only fictional or public data.
 
 ## Project page template (every project, in this order)
 
