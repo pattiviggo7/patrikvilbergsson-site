@@ -59,6 +59,69 @@
     });
   }
 
+  // Five year trend: one small bar chart per measure. The latest year is gold; earlier
+  // years are muted. Titles state what changed, computed from the same figures.
+  function pct(v) { return (Math.round(v * 1000) / 10).toFixed(1) + '%'; }
+  function svgEl(tag, attrs, text) {
+    var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function barChart(title, years, key, fmt) {
+    var pts = years.filter(function (y) { return y[key] != null; });
+    var fig = el('figure', 'fx-chart');
+    fig.appendChild(el('figcaption', null, title));
+    var W = 300, H = 150, top = 22, bottom = 22, n = years.length;
+    var vals = pts.map(function (y) { return y[key]; });
+    var max = Math.max.apply(null, vals.concat([0])), min = Math.min.apply(null, vals.concat([0]));
+    if (max === min) max = min + 1;
+    var room = min < 0 ? 16 : 0; // space under negative bars for their labels
+    var y0 = function (v) { return top + (max - v) / (max - min) * (H - top - bottom - room); };
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': title + ': ' + pts.map(function (y) { return y.label + ' ' + fmt(y[key]); }).join(', ') });
+    var slot = W / n, bw = Math.min(40, slot * 0.56);
+    svg.appendChild(svgEl('line', { x1: 0, x2: W, y1: y0(0), y2: y0(0), class: 'fx-zero' }));
+    years.forEach(function (y, i) {
+      var cx = slot * i + slot / 2, last = i === n - 1;
+      svg.appendChild(svgEl('text', { x: cx, y: H - 6, 'text-anchor': 'middle', class: 'fx-tick' }, y.label.replace(/^FY(\d\d)(\d\d)$/, 'FY$2')));
+      if (y[key] == null) { svg.appendChild(svgEl('text', { x: cx, y: y0(0) - 6, 'text-anchor': 'middle', class: 'fx-tick' }, 'n/a')); return; }
+      var v = y[key], yt = y0(Math.max(v, 0)), hgt = Math.max(1, Math.abs(y0(v) - y0(0)));
+      svg.appendChild(svgEl('rect', { x: cx - bw / 2, y: yt, width: bw, height: hgt, rx: 1, class: last ? 'fx-bar now' : 'fx-bar' }));
+      if (last || i === 0 || pts.length <= 3) svg.appendChild(svgEl('text', { x: cx, y: v >= 0 ? yt - 5 : yt + hgt + 13, 'text-anchor': 'middle', class: last ? 'fx-val now' : 'fx-val' }, fmt(v)));
+    });
+    fig.appendChild(svg);
+    return fig;
+  }
+  function renderTrend(r) {
+    var h = r.history, box = $('fx-trend'), charts = $('fx-charts');
+    charts.textContent = '';
+    if (!h || !h.years || h.years.length < 3) { box.hidden = true; return; }
+    var Y = h.years, first = Y[0], last = Y[Y.length - 1];
+    $('fx-trend-h').textContent = 'The last ' + Y.length + ' fiscal years';
+    var t1 = h.cagr != null ? 'Revenue ' + (h.cagr >= 0 ? 'grew ' : 'shrank ') + pct(Math.abs(h.cagr)) + ' a year' : 'Revenue';
+    charts.appendChild(barChart(t1, Y, 'revenue', usd));
+    if (r.company.sector === 'bank') {
+      var nm = Y.filter(function (y) { return y.netMargin != null; });
+      var na = nm.length ? nm[0].netMargin : null, nb = nm.length ? nm[nm.length - 1].netMargin : null;
+      charts.appendChild(barChart(nm.length < 2 ? 'Net margin' : Math.abs(nb - na) < 0.005 ? 'Net margin held near ' + pct(nb) : 'Net margin ' + (nb > na ? 'rose' : 'fell') + ' from ' + pct(na) + ' to ' + pct(nb), Y, 'netMargin', pct));
+    } else {
+      var om = Y.filter(function (y) { return y.operatingMargin != null; });
+      if (om.length >= 2) {
+        var a = om[0].operatingMargin, b = om[om.length - 1].operatingMargin, d = (b - a) * 100;
+        var t2 = Math.abs(d) < 0.5 ? 'Operating margin held near ' + pct(b) : 'Operating margin ' + (d > 0 ? 'rose' : 'fell') + ' from ' + pct(a) + ' to ' + pct(b);
+        charts.appendChild(barChart(t2, Y, 'operatingMargin', pct));
+      }
+      var f = Y.filter(function (y) { return y.fcf != null; });
+      if (f.length >= 2) {
+        var neg = f.filter(function (y) { return y.fcf < 0; }).length;
+        var t3 = neg === 0 ? 'Free cash flow positive in all ' + f.length + ' years' : neg === f.length ? 'Free cash flow negative in all ' + f.length + ' years' : 'Free cash flow negative in ' + neg + ' of ' + f.length + ' years';
+        charts.appendChild(barChart(t3, Y, 'fcf', usd));
+      }
+    }
+    $('fx-trend-note').textContent = 'Fiscal years as each company defines them, ' + first.label + ' to ' + last.label + '. Past years use the latest figures the company reported for them, including restatements.';
+    box.hidden = false;
+  }
+
   function renderSections(r, n) {
     var wrap = $('fx-sections'); wrap.textContent = '';
     var textFor = { profitability: n.profitability, cash: n.cash_flow, returns: n.cash_flow, balance: n.balance_sheet };
@@ -144,6 +207,7 @@
     var wb = $('fx-warn'); wb.textContent = '';
     (r.warnings || []).forEach(function (t) { var p = el('p', 'note fx-warning'); p.appendChild(el('strong', null, 'Check this. ')); p.appendChild(document.createTextNode(t)); wb.appendChild(p); });
     renderKpis(r);
+    renderTrend(r);
     renderSections(r, r.narrative);
     renderNarrative(r, r.narrative);
     var nl = $('fx-notes'); nl.textContent = '';

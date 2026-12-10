@@ -254,3 +254,50 @@ test('company names in capitals are shown in title case', () => {
   assert.equal(displayName('JPMORGAN CHASE & CO'), 'JPMorgan Chase & Co.');
   assert.equal(displayName('Apple Inc.'), 'Apple Inc.');
 });
+
+// ----- five year history -----
+test('history: the latest year matches the main report for all ten companies', () => {
+  for (const [t, r] of Object.entries(reports)) {
+    const m = M(t), last = r.history.years[r.history.years.length - 1];
+    assert.equal(last.end, r.filing.periodEnd, t);
+    if (m.revenue && m.revenue.value !== null) assert.equal(last.revenue, m.revenue.value, `${t} revenue`);
+    if (m.fcf && m.fcf.value !== null) assert.equal(last.fcf, m.fcf.value, `${t} fcf`);
+    if (m.operatingMargin && m.operatingMargin.value !== null) assert.ok(Math.abs(last.operatingMargin - m.operatingMargin.value) < 1e-12, `${t} margin`);
+  }
+});
+
+test('history: Apple revenue by year ties to the 10-K and growth a year is compounded', () => {
+  const h = reports.AAPL.history;
+  assert.deepEqual(h.years.map(y => y.label), ['FY2024', 'FY2025', 'FY2026']);
+  assert.deepEqual(h.years.map(y => y.revenue / 1e6), [391035, 416161, 478834]);
+  const span = (Date.parse('2026-09-26') - Date.parse('2024-09-28')) / 864e5 / 365.25;
+  assert.ok(Math.abs(h.cagr - (Math.pow(478834 / 391035, 1 / span) - 1)) < 1e-12);
+  assert.equal(h.figures[0].value, '+10.7%');
+});
+
+test('history: a restated figure from a later 10-K replaces the original', () => {
+  const { buildHistory } = require('../../api/_lib/metrics');
+  const row = (val, start, end, filed, accn) => ({ val, start, end, filed, accn, form: '10-K' });
+  const cf = { facts: { 'us-gaap': { Revenues: { units: { USD: [
+    row(100, '2023-01-01', '2023-12-31', '2024-02-01', 'a'),
+    row(90, '2023-01-01', '2023-12-31', '2025-02-01', 'b'),   // restated in the next 10-K
+    row(120, '2024-01-01', '2024-12-31', '2025-02-01', 'b'),
+    row(150, '2025-01-01', '2025-12-31', '2026-02-01', 'c'),
+    row(40, '2025-10-01', '2025-12-31', '2026-02-01', 'c')    // a quarter, ignored
+  ] } } } } };
+  const h = buildHistory(cf, '2025-12-31', 'general', ['Revenues']);
+  assert.deepEqual(h.years.map(y => [y.label, y.revenue]), [['FY2023', 90], ['FY2024', 120], ['FY2025', 150]]);
+});
+
+test('history: quarterly filings and gaps do not create fake years', () => {
+  const { buildHistory } = require('../../api/_lib/metrics');
+  const cf = { facts: { 'us-gaap': { Revenues: { units: { USD: [
+    { val: 10, start: '2021-01-01', end: '2021-12-31', filed: '2022-02-01', form: '10-K' },
+    { val: 30, start: '2024-01-01', end: '2024-12-31', filed: '2025-02-01', form: '10-K' },
+    { val: 35, start: '2025-01-01', end: '2025-12-31', filed: '2026-02-01', form: '10-K' },
+    { val: 99, start: '2024-07-01', end: '2025-06-30', filed: '2025-08-01', form: '10-Q' }
+  ] } } } } };
+  const h = buildHistory(cf, '2025-12-31', 'general', ['Revenues']);
+  assert.deepEqual(h.years.map(y => y.label), ['FY2024', 'FY2025']); // stops at the gap
+  assert.equal(h.cagr, undefined); // fewer than three years: no growth rate claimed
+});

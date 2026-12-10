@@ -62,6 +62,11 @@
         <p class="ci-headline" id="fx-headline"></p>
         <p class="fx-source" id="fx-source"></p>
         <dl class="ci-kpis" id="fx-kpis"></dl>
+        <div class="fx-trend" id="fx-trend" hidden>
+          <h3 class="fx-trend-h" id="fx-trend-h">The last years at a glance</h3>
+          <div class="fx-charts" id="fx-charts"></div>
+          <p class="fx-trend-note" id="fx-trend-note"></p>
+        </div>
         <div id="fx-sections"></div>
         <div class="grid-2">
           <div class="label">What to check next</div>
@@ -84,6 +89,7 @@
           <li><strong>The filing.</strong> The ticker is matched to its SEC company number, and the tool finds the latest annual report (Form 10-K) in the company's filing history. It reads the figures the company tagged in that report through the SEC's free XBRL company facts service (U.S. Securities and Exchange Commission, n.d.). Only that one filing is used, so last year's figures are the comparatives as restated in it.</li>
           <li><strong>The arithmetic is code.</strong> Margins, free cash flow, net debt, EBITDA, interest cover and the rest are calculated in plain JavaScript, with the SEC tag behind every input listed under each table. Banks get bank measures (efficiency ratio, loans to deposits, equity to assets) because free cash flow and gross margin do not describe a bank (Koller et al., 2020).</li>
           <li><strong>The words are Claude.</strong> Claude receives only the computed figures, already formatted, and writes the read. Before it reaches the page, every number in the text is matched against those figures. One number that is not there, a rounded one included, or any wording about buying, selling or valuing the shares, and the text is discarded for a read written by rules from the same figures.</li>
+          <li><strong>The trend.</strong> Up to five fiscal years of revenue, operating margin and free cash flow. Each past year uses the figure from the latest annual report that states it, so restated figures replace the originals, and revenue growth a year is compounded over the actual time between the first and last year ends.</li>
           <li><strong>Honest gaps.</strong> A ratio that means nothing (return on equity when equity is negative, leverage for a company with net cash) shows n/m with the reason, and a figure the company did not tag shows n/a. When a balance the company tagged last year is missing this year, the page warns that the total may be understated.</li>
           <li><strong>Reconciliation.</strong> Ten companies across tech, banking, utilities, REITs, restaurants and aerospace are tested against the statements in their filings: <code>projects/explainer/explainer.test.js</code> runs 36 tests, and <code>projects/explainer/checks.py</code> recalculates 209 figures from the raw SEC data in Python, without sharing code with the site, and ties 42 headline inputs to the printed statements.</li>
         </ol></div>

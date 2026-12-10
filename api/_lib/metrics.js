@@ -555,8 +555,121 @@ function buildReport(companyfacts, sub, opts) {
       url: `https://www.sec.gov/Archives/edgar/data/${company.cik}/${accnNoDash}/${filing.primaryDocument}`,
       indexUrl: `https://www.sec.gov/Archives/edgar/data/${company.cik}/${accnNoDash}/`
     },
-    sections, notes, warnings
+    sections, notes, warnings,
+    history: buildHistory(companyfacts, periodEnd, sector, revTags)
   };
+}
+
+
+// ---------------------------------------------------------------------------------
+// Five year history. Unlike the main report, which uses only the latest 10-K, each past
+// year takes the figure from the most recent annual report that states it, so restated
+// figures replace the originals. Only 10-K facts with a full year duration count.
+// ---------------------------------------------------------------------------------
+const ANNUAL_FORMS = new Set(['10-K', '10-KT', '10-K/A', '10-KT/A']);
+
+function annualValue(companyfacts, tags, end) {
+  const g = (companyfacts.facts && companyfacts.facts['us-gaap']) || {};
+  for (const tag of tags) {
+    const usd = g[tag] && g[tag].units && g[tag].units.USD;
+    if (!usd) continue;
+    let best = null;
+    for (const f of usd) {
+      if (!f.start || (f.form && !ANNUAL_FORMS.has(f.form))) continue;
+      const len = daysBetween(f.start, f.end);
+      if (len < 300 || len > 400 || Math.abs(daysBetween(end, f.end)) > 10) continue;
+      if (!best || String(f.filed || '') > String(best.filed || '') || (f.filed === best.filed && String(f.accn) > String(best.accn))) best = f;
+    }
+    if (best) return { tag, val: best.val, end: best.end, accn: best.accn || null };
+  }
+  return null;
+}
+
+function yearEnds(companyfacts, tags, periodEnd, n) {
+  const g = (companyfacts.facts && companyfacts.facts['us-gaap']) || {};
+  const ends = new Set();
+  for (const tag of tags) {
+    const usd = g[tag] && g[tag].units && g[tag].units.USD;
+    if (!usd) continue;
+    for (const f of usd) {
+      if (!f.start || (f.form && !ANNUAL_FORMS.has(f.form))) continue;
+      const len = daysBetween(f.start, f.end);
+      if (len >= 300 && len <= 400) ends.add(f.end);
+    }
+  }
+  const all = [...ends];
+  const out = [periodEnd];
+  while (out.length < n) {
+    const last = out[out.length - 1];
+    let best = null;
+    for (const e of all) {
+      const d = daysBetween(e, last);
+      if (d < 330 || d > 400) continue;
+      if (!best || Math.abs(d - 364) < Math.abs(daysBetween(best, last) - 364)) best = e;
+    }
+    if (!best) break;
+    out.push(best);
+  }
+  return out.reverse();
+}
+
+function buildHistory(companyfacts, periodEnd, sector, revTags) {
+  const ends = yearEnds(companyfacts, revTags.concat(TAGS.netIncome), periodEnd, 5);
+  const years = ends.map(end => {
+    let rev = annualValue(companyfacts, revTags, end);
+    if (!rev && sector === 'bank') {
+      const a = annualValue(companyfacts, TAGS.netInterestIncome, end), b = annualValue(companyfacts, TAGS.noninterestIncome, end);
+      if (a && b) rev = { tag: 'derived', val: a.val + b.val };
+    }
+    const ni = annualValue(companyfacts, TAGS.netIncome, end);
+    const y = { end, label: 'FY' + end.slice(0, 4), revenue: rev ? rev.val : null, netIncome: ni ? ni.val : null, operatingMargin: null, fcf: null };
+    if (sector !== 'bank') {
+      const op = annualValue(companyfacts, TAGS.operatingIncome, end);
+      if (op && rev && rev.val > 0) y.operatingMargin = op.val / rev.val;
+      const cfo = annualValue(companyfacts, TAGS.cfo, end);
+      let capex = null;
+      if (sector === 'reit') {
+        const parts = TAGS.reitCapex.map(t => annualValue(companyfacts, [t], end)).filter(Boolean);
+        if (parts.length) capex = parts.reduce((s, p) => s + p.val, 0);
+      }
+      if (capex === null) { const c = annualValue(companyfacts, TAGS.capex, end); if (c) capex = c.val; }
+      if (cfo && capex !== null) y.fcf = cfo.val - capex;
+    } else if (ni && rev && rev.val > 0) {
+      y.netMargin = ni.val / rev.val;
+    }
+    return y;
+  });
+  // Two fiscal years ending in the same calendar year (a changed year end) would share a
+  // label; mark them with the month instead.
+  const labels = years.map(y => y.label);
+  years.forEach(y => { if (labels.filter(l => l === y.label).length > 1) y.label = fmtDate(y.end).split(' ').slice(1).join(' '); });
+  const withRev = years.filter(y => y.revenue !== null && y.revenue > 0);
+  const h = { years, figures: [] };
+  if (withRev.length >= 3) {
+    const first = withRev[0], last = withRev[withRev.length - 1];
+    const span = daysBetween(first.end, last.end) / 365.25;
+    const nYears = Math.round(span);
+    if (last === years[years.length - 1] && nYears >= 2) {
+      h.cagr = Math.pow(last.revenue / first.revenue, 1 / span) - 1;
+      h.cagrYears = nYears;
+      h.firstLabel = first.label; h.lastLabel = last.label;
+      h.figures.push({ name: `Revenue growth a year, ${first.label} to ${last.label}`, value: fmtSigned(fmtPct(h.cagr)) });
+      h.figures.push({ name: `Revenue in ${first.label}`, value: fmtUsd(first.revenue) });
+    }
+  }
+  const om = years.filter(y => y.operatingMargin !== null);
+  if (om.length >= 3) {
+    h.figures.push({ name: `Operating margin in ${om[0].label}`, value: fmtPct(om[0].operatingMargin) });
+    const lo = om.reduce((a, b) => (b.operatingMargin < a.operatingMargin ? b : a)), hi = om.reduce((a, b) => (b.operatingMargin > a.operatingMargin ? b : a));
+    h.figures.push({ name: `Lowest operating margin of the ${om.length} years (${lo.label})`, value: fmtPct(lo.operatingMargin) });
+    h.figures.push({ name: `Highest operating margin of the ${om.length} years (${hi.label})`, value: fmtPct(hi.operatingMargin) });
+  }
+  const f = years.filter(y => y.fcf !== null);
+  if (f.length >= 3) {
+    const neg = f.filter(y => y.fcf < 0).length;
+    h.fcfYears = f.length; h.fcfNegative = neg;
+  }
+  return h;
 }
 
 // Every display string the narrative is allowed to use, with a short name.
@@ -566,7 +679,8 @@ function allowedFigures(report) {
     if (m.value !== null) out.push({ name: m.label, value: m.display, ...(m.priorDisplay ? { prior_year: m.priorDisplay } : {}), ...(m.changeDisplay ? { change: m.changeDisplay } : {}) });
     else out.push({ name: m.label, value: m.display, ...(m.why ? { why: m.why } : {}) });
   }
+  if (report.history) for (const f of report.history.figures) out.push(f);
   return out;
 }
 
-module.exports = { buildReport, allowedFigures, factsForFiling, chooseFiling, debtAt, makeReader, sectorOf, fmtUsd, fmtUsdShort, fmtPct, fmtX, fmtDate, ExplainerError, ALL_TAGS, TAGS };
+module.exports = { buildReport, allowedFigures, factsForFiling, chooseFiling, debtAt, makeReader, sectorOf, fmtUsd, fmtUsdShort, fmtPct, fmtX, fmtDate, ExplainerError, ALL_TAGS, TAGS, buildHistory };

@@ -650,3 +650,16 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
   .fx-table td:first-child { white-space: normal; padding-left: 10px; }
   .fx-table th:last-child, .fx-table td:last-child { padding-right: 10px; }
 }
+.fx-trend { margin: 8px 0 28px; }
+.fx-trend-h { font-size: 1rem; margin: 0 0 12px; }
+.fx-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 28px; }
+.fx-chart { margin: 0; }
+.fx-chart figcaption { font-size: 0.9rem; color: var(--ink); margin-bottom: 6px; }
+.fx-chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-data); }
+.fx-zero { stroke: var(--rule); stroke-width: 1; }
+.fx-bar { fill: var(--ink-soft); opacity: 0.45; }
+.fx-bar.now { fill: var(--gold); opacity: 1; }
+.fx-tick { fill: var(--ink-soft); font-size: 11px; }
+.fx-val { fill: var(--ink-soft); font-size: 11px; }
+.fx-val.now { fill: var(--gold); font-weight: 500; }
+.fx-trend-note { color: var(--ink-soft); font-size: 0.8rem; margin-top: 10px; }

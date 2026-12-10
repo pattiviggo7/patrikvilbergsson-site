@@ -79,6 +79,10 @@ function allowedKeys(report) {
   for (const s of report.sections) for (const m of s.metrics) {
     addText(m.display); addText(m.priorDisplay); addText(m.changeDisplay);
   }
+  if (report.history) {
+    for (const f of report.history.figures) addText(f.value);
+    for (const y of report.history.years) { keys.add(`${Number(y.end.slice(0, 4))}|bare`); addText(y.label); }
+  }
   // Dates of the period, the prior period and the filing ("31 December 2025").
   for (const iso of [report.filing.periodEnd, report.filing.priorEnd, report.filing.filed]) {
     if (!iso) continue;
@@ -159,6 +163,9 @@ async function claudeNarrative(report, apiKey) {
 // ---------------------------------------------------------------------------------
 // The rule-based read (no model): same figures, fixed sentences.
 // ---------------------------------------------------------------------------------
+// "+10.7%" without the sign, exactly as the history figure is displayed.
+function fmtPctPlain(v) { return (Math.round(v * 1000) / 10).toFixed(1) + '%'; }
+
 function rulesNarrative(report) {
   const M = {};
   for (const s of report.sections) for (const m of s.metrics) M[m.key] = m;
@@ -183,6 +190,13 @@ function rulesNarrative(report) {
     if (has('operatingMargin')) p.push(`After running the business it kept an operating margin of ${d('operatingMargin')}${M.operatingMargin.changeDisplay ? ` (${M.operatingMargin.changeDisplay} on the year before)` : ''}.`);
   }
   if (has('netIncome') && has('netMargin')) p.push(M.netIncome.value >= 0 ? `Net income was ${d('netIncome')}, a net margin of ${d('netMargin')}.` : `It made a net loss of ${d('netIncome').replace('-', '')}.`);
+  const h = report.history;
+  if (h && h.cagr !== undefined) {
+    const yrs = h.cagrYears === 1 ? 'year' : `${['zero', 'one', 'two', 'three', 'four', 'five', 'six'][h.cagrYears] || h.cagrYears} years`;
+    p.push(h.cagr >= 0
+      ? `Over the ${yrs} from ${h.firstLabel} to ${h.lastLabel}, revenue grew ${fmtPctPlain(h.cagr)} a year on average.`
+      : `Over the ${yrs} from ${h.firstLabel} to ${h.lastLabel}, revenue shrank ${fmtPctPlain(-h.cagr)} a year on average.`);
+  }
   if (M.roe && M.roe.status === 'nm') p.push('Return on equity is not meaningful here because shareholders\' equity is negative or close to it.');
   else if (has('roe')) p.push(`Return on equity, profit as a share of the money shareholders have in the business, was ${d('roe')}.`);
 
