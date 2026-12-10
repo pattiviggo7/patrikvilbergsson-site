@@ -34,7 +34,10 @@ const TAGS = {
   daParts: ['Depreciation', 'AmortizationOfIntangibleAssets'],
   sbc: ['ShareBasedCompensation', 'AllocatedShareBasedCompensationExpense'],
   cfo: ['NetCashProvidedByUsedInOperatingActivities', 'NetCashProvidedByUsedInOperatingActivitiesContinuingOperations'],
-  capex: ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets'],
+  // In order of preference. The "Other" tags and the net productive assets tag are what
+  // some companies (Verizon, Lilly, Dominion) use for the cash flow capex line.
+  capex: ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets', 'PaymentsToAcquireOtherPropertyPlantAndEquipment',
+    'PaymentsToAcquireOtherProductiveAssets', 'PaymentsForProceedsFromProductiveAssets'],
   reitCapex: ['PaymentsForCapitalImprovements', 'PaymentsToDevelopRealEstateAssets'],
   dividends: ['PaymentsOfDividends', 'PaymentsOfDividendsCommonStock'],
   buybacks: ['PaymentsForRepurchaseOfCommonStock'],
@@ -147,7 +150,7 @@ function chooseFiling(sub, companyfacts) {
     if (filings.some(f => ['20-F', '40-F', '20-F/A'].includes(f.form))) {
       throw new ExplainerError('foreign_filer', 'This company files a 20-F or 40-F (usually under IFRS) rather than a 10-K, which this tool does not read yet.');
     }
-    throw new ExplainerError('no_10k', 'No annual report (Form 10-K) was found among this company\'s recent SEC filings.');
+    throw new ExplainerError('no_10k', 'No annual report (Form 10-K) has been filed under this company\'s current SEC registration yet. That happens with new listings, and after a company reorganizes under a new holding company.');
   }
   const taxonomies = Object.keys(companyfacts.facts || {});
   if (!taxonomies.includes('us-gaap')) {
@@ -366,6 +369,7 @@ function buildReport(companyfacts, sub, opts) {
   let capex = rd.first(TAGS.capex, 'dur', 'cur');
   let capexP = capex ? rd.pick(capex.tag, 'dur', 'prior') : null;
   let capexSrc = src(capex, 'capital expenditure');
+  if (capex && capex.tag === 'PaymentsForProceedsFromProductiveAssets') notes.push('Capital expenditure is tagged net of proceeds from selling assets, so it can be slightly lower than gross spending.');
   if (!capex && sector === 'reit') {
     const parts = TAGS.reitCapex.map(t => rd.pick(t, 'dur', 'cur') && { tag: t, ...rd.pick(t, 'dur', 'cur') }).filter(Boolean);
     if (parts.length) {
@@ -448,11 +452,20 @@ function buildReport(companyfacts, sub, opts) {
     ] });
     notes.push('For a bank, operating and free cash flow are not meaningful: loans and deposits run through them, so they swing by tens of billions for reasons that say little about profit. Debt ratios built for industrial companies do not apply either; regulatory capital ratios such as CET1 are not in these tags.');
   } else {
+    const opm = metric('operatingMargin', 'Operating margin', 'pct', ratio(val(opi), R), ratio(val(opiP), Rp), 'Operating income / revenue', src(opi, 'operating income'));
+    // Many drug makers, oil companies, insurers and REITs have no operating income line;
+    // the pre-tax margin is shown in its place, under its own name.
+    let ptm = null;
+    if (!opi && pretax && R) {
+      opm.why = 'The company does not report an operating income line (common for drug makers, oil companies, insurers and REITs), so the pre-tax margin is shown instead.';
+      ptm = metric('pretaxMargin', 'Pre-tax margin', 'pct', ratio(pretax.val, R), ratio(pretaxP ? pretaxP.val : null, Rp), 'Income before income taxes / revenue', src(pretax, 'pre-tax income'));
+    }
     const gm = metric('grossMargin', 'Gross margin', 'pct', ratio(val(gp), R), ratio(val(gpP), Rp), gpFormula, gpSrc);
     if (!gp) { gm.status = 'na'; gm.display = 'n/a'; gm.why = 'The filing does not report gross profit or a cost of revenue line (common for franchisors, utilities and REITs).'; }
     sections.push({ key: 'profitability', title: 'Profitability', metrics: [
       S.revenue, S.revenueGrowth, gm,
-      metric('operatingMargin', 'Operating margin', 'pct', ratio(val(opi), R), ratio(val(opiP), Rp), 'Operating income / revenue', src(opi, 'operating income')),
+      opm,
+      ...(ptm ? [ptm] : []),
       metric('netIncome', 'Net income', 'usd', NI, NIp, 'Net income for the fiscal year', src(ni)),
       metric('netMargin', 'Net margin', 'pct', ratio(NI, R), ratio(NIp, Rp), 'Net income / revenue', src(ni)),
       roe
@@ -626,6 +639,8 @@ function buildHistory(companyfacts, periodEnd, sector, revTags) {
     if (sector !== 'bank') {
       const op = annualValue(companyfacts, TAGS.operatingIncome, end);
       if (op && rev && rev.val > 0) y.operatingMargin = op.val / rev.val;
+      const pt = annualValue(companyfacts, TAGS.pretax, end);
+      if (pt && rev && rev.val > 0) y.pretaxMargin = pt.val / rev.val;
       const cfo = annualValue(companyfacts, TAGS.cfo, end);
       let capex = null;
       if (sector === 'reit') {

@@ -187,6 +187,7 @@ function rulesNarrative(report) {
     if (has('provisionShare')) p.push(`Money set aside for loans that may go bad took ${d('provisionShare')} of revenue.`);
   } else {
     if (has('grossMargin')) p.push(`Its gross margin, the share of revenue left after the direct cost of what it sells, was ${d('grossMargin')}.`);
+    if (!has('operatingMargin') && has('pretaxMargin')) p.push(`It does not report an operating income line, so the pre-tax margin, profit before tax as a share of revenue, is the closest measure: ${d('pretaxMargin')}.`);
     if (has('operatingMargin')) p.push(`After running the business it kept an operating margin of ${d('operatingMargin')}${M.operatingMargin.changeDisplay ? ` (${M.operatingMargin.changeDisplay} on the year before)` : ''}.`);
   }
   if (has('netIncome') && has('netMargin')) p.push(M.netIncome.value >= 0 ? `Net income was ${d('netIncome')}, a net margin of ${d('netMargin')}.` : `It made a net loss of ${d('netIncome').replace('-', '')}.`);
@@ -238,7 +239,7 @@ function rulesNarrative(report) {
     let tail = '';
     if (M.netDebt && M.netDebt.netCash && has('netDebt')) tail = `, with net cash of ${d('netDebt')}`;
     else if (has('netDebtToEbitda')) tail = `, with net debt at ${d('netDebtToEbitda')} EBITDA`;
-    headline = `${name} ${growthWord}${has('operatingMargin') ? ` at a ${d('operatingMargin')} operating margin` : ''}${tail}.`;
+    headline = `${name} ${growthWord}${has('operatingMargin') ? ` at a ${d('operatingMargin')} operating margin` : has('pretaxMargin') ? ` at a ${d('pretaxMargin')} pre-tax margin` : ''}${tail}.`;
   }
 
   // What to check next

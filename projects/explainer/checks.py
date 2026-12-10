@@ -194,6 +194,8 @@ for t, c in companies.items():
             ebit = opi
         ebitda = ebit + da if ebit is not None and da is not None else None
         payout = (first(c, DIV, end, True) or 0) + (first(c, BUY, end, True) or 0)
+        if opi is None:
+            ours["pretaxMargin"] = ratio(val(c, "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest", end, True), rev)
         ours.update({"operatingMargin": ratio(opi, rev), "cfo": cfo, "capex": capex, "fcf": fcf, "fcfMargin": ratio(fcf, rev),
                      "liquid": liquid, "currentRatio": ratio(val(c, "AssetsCurrent", end, False), val(c, "LiabilitiesCurrent", end, False)),
                      "interestCoverage": ratio(ebit, interest), "payout": payout or None, "equity": eq})

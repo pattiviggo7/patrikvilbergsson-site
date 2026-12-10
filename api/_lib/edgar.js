@@ -59,9 +59,12 @@ function trimFacts(cf) {
   return { cik: cf.cik, entityName: cf.entityName, facts };
 }
 function trimSubmissions(s) {
+  // Big banks file thousands of prospectus supplements a year, so their 10-K can sit far
+  // down the list: keep every annual report and foreign annual form, plus the latest 400.
   const r = (s.filings && s.filings.recent) || {};
-  const n = Math.min((r.form || []).length, 400);
-  const pick = k => (r[k] || []).slice(0, n);
+  const ANNUAL = new Set(['10-K', '10-KT', '10-K/A', '10-KT/A', '20-F', '40-F', '20-F/A']);
+  const idx = (r.form || []).map((f, i) => i).filter(i => i < 400 || ANNUAL.has(r.form[i]));
+  const pick = k => idx.map(i => (r[k] || [])[i]);
   return { cik: s.cik, name: s.name, sic: s.sic, sicDescription: s.sicDescription, tickers: s.tickers, fiscalYearEnd: s.fiscalYearEnd,
     filings: { recent: { form: pick('form'), accessionNumber: pick('accessionNumber'), filingDate: pick('filingDate'), reportDate: pick('reportDate'), primaryDocument: pick('primaryDocument') } } };
 }

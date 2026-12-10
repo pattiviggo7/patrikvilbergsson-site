@@ -52,6 +52,7 @@
     var m = allMetrics(r);
     (KPIS[r.company.sector === 'bank' ? 'bank' : 'general']).forEach(function (k, i) {
       var x = m[k]; if (!x) return;
+      if (k === 'operatingMargin' && x.status !== 'ok' && m.pretaxMargin) x = m.pretaxMargin;
       var d = el('div', i === 0 ? 'fx-key' : null);
       d.appendChild(el('dt', null, x.label));
       d.appendChild(el('dd', null, shown(x)));
@@ -105,11 +106,13 @@
       var na = nm.length ? nm[0].netMargin : null, nb = nm.length ? nm[nm.length - 1].netMargin : null;
       charts.appendChild(barChart(nm.length < 2 ? 'Net margin' : Math.abs(nb - na) < 0.005 ? 'Net margin held near ' + pct(nb) : 'Net margin ' + (nb > na ? 'rose' : 'fell') + ' from ' + pct(na) + ' to ' + pct(nb), Y, 'netMargin', pct));
     } else {
-      var om = Y.filter(function (y) { return y.operatingMargin != null; });
+      var mk = Y.filter(function (y) { return y.operatingMargin != null; }).length >= 2 ? 'operatingMargin' : 'pretaxMargin';
+      var mName = mk === 'operatingMargin' ? 'Operating margin' : 'Pre-tax margin';
+      var om = Y.filter(function (y) { return y[mk] != null; });
       if (om.length >= 2) {
-        var a = om[0].operatingMargin, b = om[om.length - 1].operatingMargin, d = (b - a) * 100;
-        var t2 = Math.abs(d) < 0.5 ? 'Operating margin held near ' + pct(b) : 'Operating margin ' + (d > 0 ? 'rose' : 'fell') + ' from ' + pct(a) + ' to ' + pct(b);
-        charts.appendChild(barChart(t2, Y, 'operatingMargin', pct));
+        var a = om[0][mk], b = om[om.length - 1][mk], d = (b - a) * 100;
+        var t2 = Math.abs(d) < 0.5 ? mName + ' held near ' + pct(b) : mName + ' ' + (d > 0 ? 'rose' : 'fell') + ' from ' + pct(a) + ' to ' + pct(b);
+        charts.appendChild(barChart(t2, Y, mk, pct));
       }
       var f = Y.filter(function (y) { return y.fcf != null; });
       if (f.length >= 2) {

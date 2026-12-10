@@ -301,3 +301,32 @@ test('history: quarterly filings and gaps do not create fake years', () => {
   assert.deepEqual(h.years.map(y => y.label), ['FY2024', 'FY2025']); // stops at the gap
   assert.equal(h.cagr, undefined); // fewer than three years: no growth rate claimed
 });
+
+test('no operating income line: pre-tax margin shown instead, with the reason (Realty Income)', () => {
+  const m = M('O');
+  assert.equal(m.operatingMargin.status, 'na');
+  assert.match(m.operatingMargin.why, /pre-tax margin/);
+  assert.equal(m.pretaxMargin.value, 1155129000 / 5749377000);
+  const n = rulesNarrative(reports.O);
+  assert.match(n.profitability, /pre-tax margin/);
+  assert.ok(validate(n, reports.O).ok);
+  assert.ok(!M('AAPL').pretaxMargin, 'only when operating income is missing');
+});
+
+test('banks: a 10-K far down a long filing list is still found', () => {
+  const { trimSubmissions } = require('../../api/_lib/edgar');
+  const n = 2000, form = Array(n).fill('424B2');
+  form[1500] = '10-K';
+  const col = v => Array.from({ length: n }, (_, i) => v + i);
+  const sub = { cik: '1', name: 'BANK', filings: { recent: { form, accessionNumber: col('a'), filingDate: Array(n).fill('2026-02-01'), reportDate: Array(n).fill('2025-12-31'), primaryDocument: col('d') } } };
+  const t = trimSubmissions(sub);
+  assert.equal(t.filings.recent.form.length, 401);
+  assert.equal(t.filings.recent.form[400], '10-K');
+  assert.equal(t.filings.recent.accessionNumber[400], 'a1500');
+});
+
+test('capex: alternative tags are used when the standard one is missing', () => {
+  const { TAGS } = require('../../api/_lib/metrics');
+  for (const t of ['PaymentsToAcquireOtherPropertyPlantAndEquipment', 'PaymentsToAcquireOtherProductiveAssets', 'PaymentsForProceedsFromProductiveAssets']) assert.ok(TAGS.capex.includes(t), t);
+  assert.equal(TAGS.capex[0], 'PaymentsToAcquirePropertyPlantAndEquipment');
+});
