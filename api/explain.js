@@ -43,6 +43,10 @@ module.exports = async function handler(req, res) {
         narrative.reason = 'model_error';
         cache = 'public, s-maxage=600';
         console.warn('explain: model call failed', report.company.ticker, e && e.message);
+        // Shape of the stored key only (never its characters), to diagnose setup problems.
+        const raw = String(process.env.ANTHROPIC_API_KEY || '');
+        const odd = [...raw].map((ch, i) => (ch.charCodeAt(0) > 126 || ch.charCodeAt(0) < 33) ? i : -1).filter(i => i >= 0);
+        console.warn('explain: key shape', JSON.stringify({ rawLength: raw.length, usedLength: key.length, prefixOk: key.startsWith('sk-ant-'), oddPositions: odd.slice(0, 10), stack: String(e && e.stack || '').split('\n').slice(0, 4).join(' / ') }));
       }
     }
   }
