@@ -330,3 +330,11 @@ test('capex: alternative tags are used when the standard one is missing', () => 
   for (const t of ['PaymentsToAcquireOtherPropertyPlantAndEquipment', 'PaymentsToAcquireOtherProductiveAssets', 'PaymentsForProceedsFromProductiveAssets']) assert.ok(TAGS.capex.includes(t), t);
   assert.equal(TAGS.capex[0], 'PaymentsToAcquirePropertyPlantAndEquipment');
 });
+
+test('debt: senior notes and loans tagged by current and non-current part (Equinix pattern)', () => {
+  const at = val => [{ val, start: null, end: '2025-12-31' }];
+  const facts = { SeniorLongTermNotes: at(16910e6), SeniorNotesCurrent: at(1299e6), LongTermLoansPayable: at(686e6), LoansPayableCurrent: at(17e6) };
+  const d = debtAt(makeReader(facts, '2025-12-31'), 'cur');
+  assert.equal(d.val, 18912e6);
+  assert.equal(d.family, 'instruments');
+});

@@ -62,7 +62,8 @@ const ALL_TAGS = new Set([].concat(...Object.values(TAGS), [
   'LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities',
   'ShortTermBorrowings', 'CommercialPaper', 'OtherShortTermBorrowings',
   'NotesPayable', 'LoansPayable', 'SecuredDebt', 'LongTermLineOfCredit', 'LineOfCredit',
-  'ConvertibleNotesPayable', 'SeniorNotes', 'UnsecuredDebt'
+  'ConvertibleNotesPayable', 'SeniorNotes', 'UnsecuredDebt',
+  'SeniorLongTermNotes', 'SeniorNotesCurrent', 'LongTermLoansPayable', 'LoansPayableCurrent'
 ]));
 
 const LABELS = {
@@ -75,7 +76,8 @@ const LABELS = {
   LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities: 'Long-term debt and finance leases (incl. current)',
   ShortTermBorrowings: 'Short-term borrowings', CommercialPaper: 'Commercial paper', OtherShortTermBorrowings: 'Other short-term borrowings',
   NotesPayable: 'Notes payable', LoansPayable: 'Loans payable', SecuredDebt: 'Secured debt (mortgages)', LongTermLineOfCredit: 'Credit line (long-term)',
-  LineOfCredit: 'Credit line', ConvertibleNotesPayable: 'Convertible notes', SeniorNotes: 'Senior notes', UnsecuredDebt: 'Unsecured debt'
+  LineOfCredit: 'Credit line', SeniorLongTermNotes: 'Senior notes, non-current', SeniorNotesCurrent: 'Senior notes, current',
+  LongTermLoansPayable: 'Loans payable, non-current', LoansPayableCurrent: 'Loans payable, current', ConvertibleNotesPayable: 'Convertible notes', SeniorNotes: 'Senior notes', UnsecuredDebt: 'Unsecured debt'
 };
 
 // ---------------------------------------------------------------------------------
@@ -233,7 +235,9 @@ function debtAt(rd, which, classifiedInside) {
     family = 'LongTermDebtAndCapitalLeaseObligations';
   } else {
     // No long-term debt total: build it from the instruments (REITs often report this way).
-    for (const t of ['NotesPayable', 'LoansPayable', 'SecuredDebt', 'ConvertibleNotesPayable', 'LongTermLineOfCredit', 'LineOfCredit']) add(t, v(t));
+    // Equinix tags its senior notes and loans by current and non-current part instead.
+    for (const t of ['NotesPayable', 'LoansPayable', 'SecuredDebt', 'ConvertibleNotesPayable', 'LongTermLineOfCredit', 'LineOfCredit',
+      'SeniorLongTermNotes', 'SeniorNotesCurrent', 'LongTermLoansPayable', 'LoansPayableCurrent']) add(t, v(t));
     if (parts.length) { family = 'instruments'; notesConsumed = true; }
     else {
       const alt = v('SeniorNotes') ? 'SeniorNotes' : (v('UnsecuredDebt') ? 'UnsecuredDebt' : null);
@@ -470,7 +474,8 @@ function buildReport(companyfacts, sub, opts) {
       metric('netMargin', 'Net margin', 'pct', ratio(NI, R), ratio(NIp, Rp), 'Net income / revenue', src(ni)),
       roe
     ] });
-    const fcfM = metric('fcf', 'Free cash flow', 'usd', fcf, fcfP, 'Cash from operations - capital expenditure', src(cfo, 'cash from operations').concat(capexSrc));
+    const fcfM = metric('fcf', 'Free cash flow', 'usd', fcf, fcfP, 'Cash from operations - capital expenditure', src(cfo, 'cash from operations').concat(capexSrc),
+      fcf === null && cfo && !capex ? { why: 'Needs capital expenditure, which is not tagged with a standard label.' } : undefined);
     const conv = (() => {
       if (fcf === null || NI === null) return metric('fcfConversion', 'Free cash flow / net income', 'pct', null, null, 'Free cash flow / net income', []);
       const f = 'Free cash flow / net income';
@@ -484,7 +489,8 @@ function buildReport(companyfacts, sub, opts) {
     })();
     sections.push({ key: 'cash', title: 'Cash flow', metrics: [
       metric('cfo', 'Cash from operations', 'usd', val(cfo), val(cfoP), 'Net cash provided by operating activities', src(cfo)),
-      metric('capex', 'Capital expenditure', 'usd', val(capex), val(capexP), 'Cash spent on property and equipment', capexSrc),
+      metric('capex', 'Capital expenditure', 'usd', val(capex), val(capexP), 'Cash spent on property and equipment', capexSrc,
+        capex ? undefined : { why: sector === 'insurance' ? 'Insurers rarely report capital spending as a separate line, so free cash flow cannot be calculated.' : 'No capital spending line is tagged with a standard SEC label (the company uses its own), so free cash flow cannot be calculated.' }),
       fcfM,
       metric('fcfMargin', 'Free cash flow margin', 'pct', ratio(fcf, R), ratio(fcfP, Rp), 'Free cash flow / revenue', []),
       conv,
