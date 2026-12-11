@@ -1,0 +1,45 @@
+period,line,budget,actual,variance,variance_pct,favourable,flag
+Q1 2026,customers_end,298898.0,299458.0,560.0,0.0019,True,False
+Q1 2026,arpc,11741.415,11728.2119,-13.2031,-0.0011,False,False
+Q1 2026,subscription_revenue,862412.8025,862264.0,-148.8025,-0.0002,False,False
+Q1 2026,services_revenue,18956.9825,18731.0,-225.9825,-0.0119,False,False
+Q1 2026,total_revenue,881369.7849,880995.0,-374.7849,-0.0004,False,False
+Q1 2026,gross_profit,738235.3319,735301.0,-2934.3319,-0.004,False,False
+Q1 2026,sales_marketing,367266.7894,386431.0,19164.2106,0.0522,False,True
+Q1 2026,research_development,225209.88,234193.0,8983.12,0.0399,False,False
+Q1 2026,general_admin,82484.68,85640.0,3155.32,0.0383,False,False
+Q1 2026,other_opex,1009.0,1094.0,85.0,0.0842,False,True
+Q1 2026,operating_income,62264.9825,27943.0,-34321.9825,-0.5512,False,True
+Q2 2026,customers_end,309090.0,306446.0,-2644.0,-0.0086,False,False
+Q2 2026,arpc,11800.1221,11804.1802,4.0581,0.0003,True,False
+Q2 2026,subscription_revenue,896791.5775,894025.0,-2766.5775,-0.0031,False,False
+Q2 2026,services_revenue,19712.6738,17715.0,-1997.6738,-0.1013,False,True
+Q2 2026,total_revenue,916504.2513,911740.0,-4764.2513,-0.0052,False,False
+Q2 2026,gross_profit,767663.9609,750861.0,-16802.9609,-0.0219,False,False
+Q2 2026,sales_marketing,381907.3215,397707.0,15799.6785,0.0414,False,False
+Q2 2026,research_development,229714.0776,225823.0,-3891.0776,-0.0169,True,False
+Q2 2026,general_admin,83309.5268,82936.0,-373.5268,-0.0045,True,False
+Q2 2026,other_opex,1009.0,1076.0,67.0,0.0664,False,True
+Q2 2026,operating_income,71724.035,43319.0,-28405.035,-0.396,False,True
+Q3 2026,customers_end,319282.0,311704.0,-7578.0,-0.0237,False,False
+Q3 2026,arpc,11859.1227,12039.0455,179.9229,0.0152,True,False
+Q3 2026,subscription_revenue,931492.58,930242.0,-1250.58,-0.0013,False,False
+Q3 2026,services_revenue,20475.448,17323.0,-3152.448,-0.154,False,True
+Q3 2026,total_revenue,951968.028,947565.0,-4403.028,-0.0046,False,False
+Q3 2026,gross_profit,797368.4203,782885.0,-14483.4203,-0.0182,False,False
+Q3 2026,sales_marketing,396685.0773,401607.0,4921.9227,0.0124,False,False
+Q3 2026,research_development,234308.3592,223281.0,-11027.3592,-0.0471,True,False
+Q3 2026,general_admin,84142.6221,85109.0,966.3779,0.0115,False,False
+Q3 2026,other_opex,1009.0,996.0,-13.0,-0.0129,True,False
+Q3 2026,operating_income,81223.3618,71892.0,-9331.3618,-0.1149,False,True
+YTD (Q1 to Q3),customers_end,319282.0,311704.0,-7578.0,-0.0237,False,False
+YTD (Q1 to Q3),arpc,11801.5354,11859.6372,58.1018,0.0049,True,False
+YTD (Q1 to Q3),subscription_revenue,2690696.96,2686531.0,-4165.96,-0.0015,False,False
+YTD (Q1 to Q3),services_revenue,59145.1043,53769.0,-5376.1043,-0.0909,False,True
+YTD (Q1 to Q3),total_revenue,2749842.0642,2740300.0,-9542.0642,-0.0035,False,False
+YTD (Q1 to Q3),gross_profit,2303267.713,2269047.0,-34220.713,-0.0149,False,False
+YTD (Q1 to Q3),sales_marketing,1145859.1882,1185745.0,39885.8118,0.0348,False,False
+YTD (Q1 to Q3),research_development,689232.3168,683297.0,-5935.3168,-0.0086,True,False
+YTD (Q1 to Q3),general_admin,249936.8289,253685.0,3748.1711,0.015,False,False
+YTD (Q1 to Q3),other_opex,3027.0,3166.0,139.0,0.0459,False,False
+YTD (Q1 to Q3),operating_income,215212.3792,143154.0,-72058.3792,-0.3348,False,True

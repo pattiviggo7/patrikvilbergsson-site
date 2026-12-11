@@ -1,0 +1,7 @@
+driver,label,low,high,swing
+sm_pct,"Sales and marketing, % of revenue",-88955.0131,88955.0131,177910.0263
+rd_g,R&D spend growth a quarter,-46870.6802,45050.8431,91921.5233
+gm,Gross margin,-28405.8025,27658.2814,56064.0839
+adds,Net new customers a quarter,-27482.4152,13353.2686,40835.6838
+arpc_g,Revenue per customer growth a quarter,-19837.1721,20039.2619,39876.4339
+ga_g,G&A spend growth a quarter,-16997.6262,8248.8772,25246.5033

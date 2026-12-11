@@ -622,3 +622,7 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
   .site-head, .site-foot, .to-top, .search-open { display: none !important; }
   .rv { padding-block: 0; }
 }
+/* Variance report (hubspot-plan.html): favourable and unfavourable readings, exception flag */
+.var-table .fav { color: var(--good); }
+.var-table .unfav { color: var(--bad); }
+.var-table .flag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--bad); border-radius: 4px; font: 500 0.75rem var(--font-data); color: var(--bad); }
