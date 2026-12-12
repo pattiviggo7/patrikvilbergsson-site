@@ -392,3 +392,8 @@ test('logos: every popular company has a website for its logo', () => {
   for (const t of all) assert.match(DOMAINS[t] || '', /^[a-z0-9-]+(\.[a-z0-9-]+)+$/, t);
   assert.deepEqual(Object.keys(DOMAINS).filter(t => !all.includes(t)), []);
 });
+
+test('clean text: no double negatives after a falling verb', () => {
+  assert.equal(cleanText('Revenue slipped -1.7% and net income fell -9.4%, which cut free cash flow by -36.7%.'), 'Revenue slipped 1.7% and net income fell 9.4%, which cut free cash flow by 36.7%.');
+  assert.equal(cleanText('Free cash flow was -$45.1 million.'), 'Free cash flow was -$45.1 million.');
+});
