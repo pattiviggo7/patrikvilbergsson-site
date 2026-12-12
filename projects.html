@@ -28,13 +28,24 @@
   <section class="hero">
     <div class="wrap stack">
       <h1>Dashboards</h1>
-      <p class="lede">Three projects, each built around a question a finance team would actually ask: an equity research memo on a listed utility, a client portfolio review for a wealth manager, and a deep dive into one company's filings. Every headline number is checked against the source in Python. Newest first.</p>
+      <p class="lede">Four projects, each built around a question a finance team would actually ask: a budget and variance review for a software company, an equity research memo on a listed utility, a client portfolio review for a wealth manager, and a deep dive into one company's filings. Every headline number is checked against the source in Python. Newest first.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <ul class="rows">
+        <li class="row" data-category="software">
+          <a class="thumb" href="hubspot-plan.html" tabindex="-1"><img src="img/thumbs/hubspot-plan.webp" alt="Two line charts: HubSpot's customers in 2026 tracked the worst case path while revenue per customer tracked the best case" loading="lazy" width="1200" height="750"></a>
+          <div>
+            <h3><a href="hubspot-plan.html">HubSpot's 2026 Budget: Right on Revenue, Wrong on Why</a></h3>
+            <p><strong>Question.</strong> What does a driver based budget say about HubSpot's 2026, which assumption matters most for profit, and where did the plan miss once three quarters were reported?</p>
+            <p><strong>Method.</strong> A four quarter driver model from the 2025 filings, worst, base and best scenarios, two sensitivity tornados, a variance engine with price and volume split, and a rolling forecast against guidance, in Excel and an interactive scenario engine.</p>
+            <p class="finding">Revenue landed within 0.35% of budget, but customers ran at the worst case and price at the best case. Operating income missed by $72.1M, mostly on one cost assumption the tornado had ranked riskiest.</p>
+            <div class="meta"><span class="chip">Excel</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SEC data</span></div>
+          </div>
+          <span class="tool">Excel, FP&amp;A model<br>Public SEC data</span>
+        </li>
         <li class="row" data-category="energy">
           <a class="thumb" href="eversource.html" tabindex="-1"><img src="img/thumbs/eversource.webp" alt="Scatter of six utilities: P/E on 2027 EPS against growth target, with Eversource lowest at 13.7x and on the peer median line" loading="lazy" width="1200" height="750"></a>
           <div>

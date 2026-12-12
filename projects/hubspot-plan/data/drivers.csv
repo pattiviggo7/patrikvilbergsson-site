@@ -1,0 +1,7 @@
+driver,label,worst,base,best
+adds,Net new customers a quarter,7500,10192,11500
+arpc_g,Revenue per customer growth a quarter,0.0,0.005,0.01
+gm,Gross margin,0.83,0.8376,0.845
+sm_pct,"Sales and marketing, % of revenue",0.4405,0.4167,0.3929
+rd_g,R&D spend growth a quarter,0.04,0.02,0.0
+ga_g,G&A spend growth a quarter,0.03,0.01,0.0

@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HubSpot's 2026 Budget: Right on Revenue, Wrong on Why | Patrik Vilbergsson</title>
+<meta name="description" content="FP&amp;A project on public SEC data: a driver based 2026 budget for HubSpot with worst, base and best scenarios, a sensitivity tornado, variance against the reported Q1 to Q3 results and a rolling forecast against guidance.">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="tools.html">Tools</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">Light</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow">Project 10 · FP&amp;A forecast, scenarios and variance · Excel and JavaScript on public SEC data</p>
+      <h1>HubSpot's 2026 Budget: Right on Revenue, Wrong on Why</h1>
+      <p class="lede">A driver based budget built only from HubSpot's 2025 numbers came within 0.35% of its revenue for the first nine months of 2026, but for the wrong reason: customer growth ran at the worst case and revenue per customer at the best case. Operating income missed by a third, mostly because one assumption, that sales and marketing would keep shrinking as a share of revenue, did not hold. The sensitivity analysis had ranked it as the riskiest driver.</p>
+      <div class="meta"><span class="chip">4 quarter driver model</span><span class="chip">3 scenarios</span><span class="chip">Q1 to Q3 2026 actuals</span><span class="chip">161 checks</span><span class="chip">Excel model</span><span class="chip">Public data (SEC filings)</span></div>
+      <div class="downloads">
+        <a class="btn primary" href="projects/hubspot-plan/hubspot_plan_model.xlsx" download>Excel model <small>23 KB</small></a>
+        <a class="btn" href="projects/hubspot-plan/data/quarterly_actuals.csv" download>Quarterly data <small>CSV, 2 KB</small></a>
+        <a class="jump" href="#dashboard">Jump to the scenario engine</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Business question</div>
+        <div class="body"><p>FP&amp;A is not about predicting one number. It is about building a model whose assumptions the business can argue about, then learning from where it misses. So I played HubSpot's planning analyst on 11 February 2026, the day it reported fiscal 2025: <strong>what does a driver based budget say about 2026, which assumption matters most for profit, and, now that three quarters have been reported, where did the plan miss and what does that say about the fourth quarter?</strong> HubSpot is a good test because its revenue is subscriptions, so it breaks down cleanly into customers times revenue per customer.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Data</div>
+        <div class="body"><ul>
+          <li><strong>Public data.</strong> HubSpot, Inc.'s quarterly earnings releases (Exhibit 99.1 to Form 8-K) for the first quarter of 2025 to the third quarter of 2026 (HubSpot, Inc., 2025a, 2025b, 2025c, 2026a, 2026b, 2026c, 2026d): customers, average subscription revenue per customer (ARPC), subscription and services revenue, gross profit, each operating expense line and GAAP operating income. Seven quarters, plus the customer count at the end of 2024 from the 2025 Form 10-K (HubSpot, Inc., 2026e).</li>
+          <li><strong>Guidance.</strong> HubSpot's revenue guidance for each 2026 quarter and for the full year, as issued in February, May, August and November 2026.</li>
+          <li><strong>Size and shape.</strong> One row per quarter, 12 columns, amounts in USD thousands. The same 2025 figures appear in the <a href="hubspot.html">HubSpot deep dive</a>, which uses the SEC's XBRL data; the two sources agree to within $1K.</li>
+          <li><strong>Limits.</strong> HubSpot reports quarterly, so the model is four quarters (12 months), not 12 monthly periods. It does not disclose gross new customers or churn, so customer growth is modelled as net new customers. Restructuring costs (about $1M a quarter) are the residual of the income statement.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body"><ol>
+          <li><strong>Drivers, not growth rates.</strong> Each quarter: customers = last quarter + net new customers; subscription revenue = average customers × ARPC ÷ 4; services revenue is 2.2% of subscription revenue (its 2025 share). Gross profit and sales and marketing follow revenue as percentages; R&amp;D and G&amp;A are spend that grows at its own rate. Six drivers in all, and nothing else is typed in.</li>
+          <li><strong>Three scenarios, each a consistent set.</strong> The base case uses 2025 facts: 10,192 net new customers a quarter (the 2025 average), the 2025 gross margin of 83.76%, and sales and marketing falling to 41.67% of revenue, one more year of its 2022 to 2025 trend (HubSpot, Inc., 2023, 2026e). The worst and best cases move every driver together (the table in the Excel model gives the rule for each).</li>
+          <li><strong>Two sensitivity views.</strong> The textbook tornado moves each driver ±10% of its own value. The second moves each driver alone to its worst and best scenario value, which is closer to what could really happen.</li>
+          <li><strong>Variance engine.</strong> Actual minus budget for every line, by quarter and year to date. Favourable means revenue above budget or cost below it, and lines that miss in the wrong direction by more than 5% are flagged. Subscription revenue variance is split into volume (fewer customers, at budget ARPC) and price (higher ARPC, on actual customers), and the operating income miss is bridged step by step.</li>
+          <li><strong>Rolling forecast.</strong> Q1 to Q3 actuals plus a Q4 reforecast that carries the Q3 drivers forward one quarter, compared with management's Q4 guidance.</li>
+          <li><strong>Excel model.</strong> <code>hubspot_plan_model.xlsx</code> has a scenario switch (a dropdown feeding INDEX and MATCH), a quarterly forecast, the variance tab with conditional formatting, closed form SUMPRODUCT rows for every scenario and sensitivity case, the rolling forecast and a Check figures tab.</li>
+          <li><strong>Reconciliation.</strong> <code>checks.py</code> recomputes every headline number from the CSV files with its own closed form formulas, then compares it with the Python engine, the recalculated Excel model and the page's JavaScript run in Node: 161 checks, all tie, and all 24 rows of the Excel Check figures tab say Ties. It also runs the build guide's tests: scenarios are ordered, every P&amp;L adds up and variance signs are right for revenue and cost lines.</li>
+        </ol></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Key findings</div>
+        <div class="body">
+          <ol class="findings">
+            <li><strong>The budget was right on revenue for the wrong reason.</strong> Year to date revenue was $2,740.3M against a budget of $2,749.8M, a 0.35% miss. Underneath, net new customers fell from 10,752 in Q1 to 6,988 and then 5,258, against a plan of 10,192 a quarter, so by Q3 HubSpot had 311,704 customers, 7,578 (2.4%) short of plan and within 498 of the worst case. Revenue per customer did the opposite: Q3 ARPC of $12,039 was 1.5% above plan and level with the best case ($12,037). In Q3 alone, $15.2M lost to volume was offset by $13.9M gained on price. Currency does not explain the Q3 price gain: HubSpot reports Q3 revenue growth of 17% both as reported and in constant currency (HubSpot, Inc., 2026d).</li>
+            <li><strong>Profit missed by a third, and one assumption explains most of it.</strong> Year to date GAAP operating income was $143.2M against a budget of $215.2M, $72.1M (33.5%) short. Revenue effects cost only $8.0M; costs and margin cost $64.1M (89%). The largest piece is sales and marketing, $39.9M over budget, because the plan assumed its 2022 to 2025 efficiency trend would run one more year. It did keep falling, from 44.05% of revenue in 2025 to 43.27%, but at a third of the pace (0.78 points against 2.38 a year). Had the budget held the ratio flat, the whole miss would shrink to $6.6M. Gross margin of 82.80% instead of 83.76% cost another $26.2M. So the reading is "efficiency gains slowed and margin slipped", not "spending ran away".</li>
+            <li><strong>The sensitivity analysis pointed at the right risk in February.</strong> For a one year plan, cost ratios matter far more than customer growth. 93.4% of 2026's budgeted subscription revenue comes from customers already on the books on 1 January, so even large swings in new customers barely move the year. Moving each driver across its realistic range, the sales and marketing ratio swings operating income by $177.9M, 4.4 times as much as net new customers ($40.8M). The textbook ±10% tornado ranks gross margin first ($626.1M), but a 10% move is 8.4 points of margin, which HubSpot has not seen in any recent year. On both views, cost ratios beat customer growth, and the driver ranked first on realistic ranges is the one that caused most of the miss.</li>
+            <li><strong>The Q4 guidance implies the first fall in revenue per customer in this data.</strong> Carrying Q3's drivers forward gives Q4 revenue of $963.7M, 1.9% above the $945M to $947M guidance, and full year revenue of $3,704.0M. To land on the guidance midpoint, ARPC would have to fall 1.8% from Q3 at the Q3 pace of new customers, and still 1.0% with none at all. ARPC rose in every one of the last seven quarters. Either management expects pricing pressure (it cited AI changing how customers buy software and price sensitive small customers; Rijo, 2026), or the guide carries the same cushion as earlier quarters: HubSpot beat its quarterly revenue guidance midpoint by 1.6% to 2.5% in Q1 to Q3, which applied to Q4 gives $961.0M to $969.6M.</li>
+          </ol>
+          <figure class="chart-fig">
+            <figcaption><strong>Customers tracked the worst case, revenue per customer the best case.</strong> Lines are the three scenarios set in February 2026; dots are what HubSpot reported.</figcaption>
+            <div class="chart-scroll">
+<!-- chart:paths -->
+<svg class="chart" viewBox="0 0 720 330" role="img" aria-labelledby="ch1-t ch1-d">
+<title id="ch1-t">Customers tracked the worst case, revenue per customer the best case</title>
+<desc id="ch1-d">Two line charts, end of 2025 to end of 2026. Left: customers. The base case adds 10,192 a quarter; HubSpot reported 311,704 customers at the end of Q3 2026, close to the worst case path of 311,206. Right: average subscription revenue per customer. HubSpot reported $12,038 in Q3 2026, level with the best case path of $12,037.</desc>
+<text class="axis-label" x="10" y="18">Customers</text>
+<line class="axis" x1="70" x2="310" y1="290.0" y2="290.0"/>
+<text class="tick" x="62" y="294.0" text-anchor="end">280K</text>
+<line class="grid" x1="70" x2="310" y1="248.3" y2="248.3"/>
+<text class="tick" x="62" y="252.3" text-anchor="end">290K</text>
+<line class="grid" x1="70" x2="310" y1="206.7" y2="206.7"/>
+<text class="tick" x="62" y="210.7" text-anchor="end">300K</text>
+<line class="grid" x1="70" x2="310" y1="165.0" y2="165.0"/>
+<text class="tick" x="62" y="169.0" text-anchor="end">310K</text>
+<line class="grid" x1="70" x2="310" y1="123.3" y2="123.3"/>
+<text class="tick" x="62" y="127.3" text-anchor="end">320K</text>
+<line class="grid" x1="70" x2="310" y1="81.7" y2="81.7"/>
+<text class="tick" x="62" y="85.7" text-anchor="end">330K</text>
+<line class="grid" x1="70" x2="310" y1="40.0" y2="40.0"/>
+<text class="tick" x="62" y="44.0" text-anchor="end">340K</text>
+<text class="tick" x="70.0" y="308" text-anchor="middle">Q4 25</text>
+<text class="tick" x="130.0" y="308" text-anchor="middle">Q1 26</text>
+<text class="tick" x="190.0" y="308" text-anchor="middle">Q2 26</text>
+<text class="tick" x="250.0" y="308" text-anchor="middle">Q3 26</text>
+<text class="tick" x="310.0" y="308" text-anchor="middle">Q4 26</text>
+<polyline class="line" style="stroke:var(--ink-soft);stroke-dasharray:4 4;stroke-width:1.8" points="70.0,253.7 130.0,222.5 190.0,191.2 250.0,160.0 310.0,128.7"><title>Worst case</title></polyline>
+<text class="lbl" x="316.0" y="132.7">Worst</text>
+<polyline class="line" style="stroke:var(--blue);stroke-width:1.8" points="70.0,253.7 130.0,211.3 190.0,168.8 250.0,126.3 310.0,83.9"><title>Base case</title></polyline>
+<text class="lbl" x="316.0" y="87.9">Base</text>
+<polyline class="line" style="stroke:var(--ink-soft);stroke-width:1.8" points="70.0,253.7 130.0,205.8 190.0,157.9 250.0,110.0 310.0,62.1"><title>Best case</title></polyline>
+<text class="lbl" x="316.0" y="66.1">Best</text>
+<polyline class="line actual" pathLength="1" points="70.0,253.7 130.0,208.9 190.0,179.8 250.0,157.9"/>
+<circle class="mark" cx="130.0" cy="208.9" r="5"><title>Q1 2026 reported: 299,458</title></circle>
+<circle class="mark" cx="190.0" cy="179.8" r="5"><title>Q2 2026 reported: 306,446</title></circle>
+<circle class="mark" cx="250.0" cy="157.9" r="5"><title>Q3 2026 reported: 311,704</title></circle>
+<text class="lbl big" x="258.0" y="179.9">311,704</text>
+<text class="axis-label" x="370" y="18">Revenue per customer (USD, annualised)</text>
+<line class="axis" x1="430" x2="670" y1="290.0" y2="290.0"/>
+<text class="tick" x="422" y="294.0" text-anchor="end">$11,500</text>
+<line class="grid" x1="430" x2="670" y1="227.5" y2="227.5"/>
+<text class="tick" x="422" y="231.5" text-anchor="end">$11,700</text>
+<line class="grid" x1="430" x2="670" y1="165.0" y2="165.0"/>
+<text class="tick" x="422" y="169.0" text-anchor="end">$11,900</text>
+<line class="grid" x1="430" x2="670" y1="102.5" y2="102.5"/>
+<text class="tick" x="422" y="106.5" text-anchor="end">$12,100</text>
+<line class="grid" x1="430" x2="670" y1="40.0" y2="40.0"/>
+<text class="tick" x="422" y="44.0" text-anchor="end">$12,300</text>
+<text class="tick" x="430.0" y="308" text-anchor="middle">Q4 25</text>
+<text class="tick" x="490.0" y="308" text-anchor="middle">Q1 26</text>
+<text class="tick" x="550.0" y="308" text-anchor="middle">Q2 26</text>
+<text class="tick" x="610.0" y="308" text-anchor="middle">Q3 26</text>
+<text class="tick" x="670.0" y="308" text-anchor="middle">Q4 26</text>
+<polyline class="line" style="stroke:var(--ink-soft);stroke-dasharray:4 4;stroke-width:1.8" points="430.0,232.8 490.0,232.8 550.0,232.8 610.0,232.8 670.0,232.8"><title>Worst case</title></polyline>
+<text class="lbl" x="676.0" y="236.8">Worst</text>
+<polyline class="line" style="stroke:var(--blue);stroke-width:1.8" points="430.0,232.8 490.0,214.6 550.0,196.2 610.0,177.8 670.0,159.2"><title>Base case</title></polyline>
+<text class="lbl" x="676.0" y="163.2">Base</text>
+<polyline class="line" style="stroke:var(--ink-soft);stroke-width:1.8" points="430.0,232.8 490.0,196.3 550.0,159.4 610.0,122.2 670.0,84.6"><title>Best case</title></polyline>
+<text class="lbl" x="676.0" y="88.6">Best</text>
+<polyline class="line actual" pathLength="1" points="430.0,232.8 490.0,220.6 550.0,196.2 610.0,121.9"/>
+<circle class="mark" cx="490.0" cy="220.6" r="5"><title>Q1 2026 reported: $11,722</title></circle>
+<circle class="mark" cx="550.0" cy="196.2" r="5"><title>Q2 2026 reported: $11,800</title></circle>
+<circle class="mark" cx="610.0" cy="121.9" r="5"><title>Q3 2026 reported: $12,038</title></circle>
+<text class="lbl big" x="610.0" y="109.9" text-anchor="middle">$12,038</text>
+</svg>
+<!-- /chart:paths -->
+            </div>
+          </figure>
+          <figure class="chart-fig">
+            <figcaption><strong>Costs and margin, not revenue, explain the profit miss.</strong> GAAP operating income, budget to actual, Q1 to Q3 2026 (USD millions).</figcaption>
+            <div class="chart-scroll">
+<!-- chart:bridge -->
+<svg class="chart" viewBox="0 0 720 360" role="img" aria-labelledby="ch2-t ch2-d">
+<title id="ch2-t">Costs and margin, not revenue, explain the profit miss</title>
+<desc id="ch2-d">Waterfall from budget to actual GAAP operating income, Q1 to Q3 2026: Budget $215.2M; Fewer customers -$14.6M; Higher revenue per customer $11.1M; Services revenue -$4.5M; Lower gross margin -$26.2M; Sales and marketing -$39.9M; R&D $5.9M; G&A -$3.7M; Restructuring -$0.1M; Actual $143.2M.</desc>
+<line class="axis" x1="56" x2="714" y1="270.0" y2="270.0"/>
+<text class="tick" x="48" y="274.0" text-anchor="end">$0M</text>
+<line class="grid" x1="56" x2="714" y1="230.0" y2="230.0"/>
+<text class="tick" x="48" y="234.0" text-anchor="end">$40M</text>
+<line class="grid" x1="56" x2="714" y1="190.0" y2="190.0"/>
+<text class="tick" x="48" y="194.0" text-anchor="end">$80M</text>
+<line class="grid" x1="56" x2="714" y1="150.0" y2="150.0"/>
+<text class="tick" x="48" y="154.0" text-anchor="end">$120M</text>
+<line class="grid" x1="56" x2="714" y1="110.0" y2="110.0"/>
+<text class="tick" x="48" y="114.0" text-anchor="end">$160M</text>
+<line class="grid" x1="56" x2="714" y1="70.0" y2="70.0"/>
+<text class="tick" x="48" y="74.0" text-anchor="end">$200M</text>
+<line class="grid" x1="56" x2="714" y1="30.0" y2="30.0"/>
+<text class="tick" x="48" y="34.0" text-anchor="end">$240M</text>
+<rect class="dot big" style="--i:0;--dy:0px" x="65.9" y="54.8" width="46.1" height="215.2" rx="2"><title>Budget: $215.2M</title></rect>
+<text class="lbl big" x="88.9" y="47.8" text-anchor="middle">$215.2M</text>
+<text class="tick" x="88.9" y="288" text-anchor="middle">Budget</text>
+<rect class="dot short" style="--i:1;--dy:0px" x="131.7" y="54.8" width="46.1" height="14.6" rx="2"><title>Fewer customers: -$14.6M</title></rect>
+<text class="lbl" x="154.7" y="47.8" text-anchor="middle">-$14.6M</text>
+<text class="tick" x="154.7" y="288" text-anchor="middle">Fewer</text>
+<text class="tick" x="154.7" y="302" text-anchor="middle">customers</text>
+<rect class="dot" style="--i:2;--dy:0px" x="197.5" y="58.3" width="46.1" height="11.1" rx="2"><title>Higher revenue per customer: $11.1M</title></rect>
+<text class="lbl" x="220.5" y="51.3" text-anchor="middle">+$11.1M</text>
+<text class="tick" x="220.5" y="288" text-anchor="middle">Higher</text>
+<text class="tick" x="220.5" y="302" text-anchor="middle">price</text>
+<rect class="dot short" style="--i:3;--dy:0px" x="263.3" y="58.3" width="46.1" height="4.5" rx="2"><title>Services revenue: -$4.5M</title></rect>
+<text class="lbl" x="286.3" y="51.3" text-anchor="middle">-$4.5M</text>
+<text class="tick" x="286.3" y="288" text-anchor="middle">Services</text>
+<rect class="dot short" style="--i:4;--dy:0px" x="329.1" y="62.8" width="46.1" height="26.2" rx="2"><title>Lower gross margin: -$26.2M</title></rect>
+<text class="lbl" x="352.1" y="55.8" text-anchor="middle">-$26.2M</text>
+<text class="tick" x="352.1" y="288" text-anchor="middle">Gross</text>
+<text class="tick" x="352.1" y="302" text-anchor="middle">margin</text>
+<rect class="dot short" style="--i:5;--dy:0px" x="394.9" y="89.0" width="46.1" height="39.9" rx="2"><title>Sales and marketing: -$39.9M</title></rect>
+<text class="lbl" x="417.9" y="82.0" text-anchor="middle">-$39.9M</text>
+<text class="tick" x="417.9" y="288" text-anchor="middle">Sales and</text>
+<text class="tick" x="417.9" y="302" text-anchor="middle">marketing</text>
+<rect class="dot" style="--i:6;--dy:0px" x="460.7" y="123.0" width="46.1" height="5.9" rx="2"><title>R&D: $5.9M</title></rect>
+<text class="lbl" x="483.7" y="116.0" text-anchor="middle">+$5.9M</text>
+<text class="tick" x="483.7" y="288" text-anchor="middle">R&D</text>
+<rect class="dot short" style="--i:7;--dy:0px" x="526.5" y="123.0" width="46.1" height="3.7" rx="2"><title>G&A: -$3.7M</title></rect>
+<text class="lbl" x="549.5" y="116.0" text-anchor="middle">-$3.7M</text>
+<text class="tick" x="549.5" y="288" text-anchor="middle">G&A</text>
+<rect class="dot short" style="--i:8;--dy:0px" x="592.3" y="126.7" width="46.1" height="1.5" rx="2"><title>Restructuring: -$0.1M</title></rect>
+<text class="lbl" x="615.3" y="119.7" text-anchor="middle">-$0.1M</text>
+<text class="tick" x="615.3" y="288" text-anchor="middle">Other</text>
+<rect class="dot big" style="--i:9;--dy:0px" x="658.1" y="126.8" width="46.1" height="143.2" rx="2"><title>Actual: $143.2M</title></rect>
+<text class="lbl big" x="681.1" y="119.8" text-anchor="middle">$143.2M</text>
+<text class="tick" x="681.1" y="288" text-anchor="middle">Actual</text>
+<text class="lbl" x="187.6" y="328" text-anchor="middle">Revenue side -$8.0M</text>
+<line class="grid" x1="127.8" x2="313.2" y1="314" y2="314"/>
+<text class="lbl" x="483.7" y="328" text-anchor="middle">Costs and margin -$64.1M</text>
+<line class="grid" x1="325.2" x2="642.2" y1="314" y2="314"/>
+</svg>
+<!-- /chart:bridge -->
+            </div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Variance report</div>
+        <div class="body">
+          <p style="margin-top:0">Budget against actual, Q1 to Q3 2026. Flagged lines missed in the wrong direction by more than 5%.</p>
+<!-- table:variance -->
+<div class="table-wrap">
+<table class="var-table">
+<thead><tr><th>Line, Q1 to Q3 2026</th><th class="num">Budget</th><th class="num">Actual</th><th class="num">Variance</th><th class="num">%</th><th>Reading</th></tr></thead>
+<tbody>
+<tr><td>Customers, end of Q3</td><td class="num">319,282</td><td class="num">311,704</td><td class="num">&minus;7,578</td><td class="num">&minus;2.4%</td><td class="unfav">Unfavourable</td></tr>
+<tr><td>Revenue per customer (USD)</td><td class="num">11,802</td><td class="num">11,860</td><td class="num">+58</td><td class="num">+0.5%</td><td class="fav">Favourable</td></tr>
+<tr><td>Subscription revenue</td><td class="num">2,690.7</td><td class="num">2,686.5</td><td class="num">&minus;4.2</td><td class="num">&minus;0.2%</td><td class="unfav">Unfavourable</td></tr>
+<tr><td>Services revenue</td><td class="num">59.1</td><td class="num">53.8</td><td class="num">&minus;5.4</td><td class="num">&minus;9.1%</td><td class="unfav">Unfavourable <span class="flag">Flag</span></td></tr>
+<tr style="font-weight:600"><td>Total revenue</td><td class="num">2,749.8</td><td class="num">2,740.3</td><td class="num">&minus;9.5</td><td class="num">&minus;0.3%</td><td class="unfav">Unfavourable</td></tr>
+<tr><td>Gross profit</td><td class="num">2,303.3</td><td class="num">2,269.0</td><td class="num">&minus;34.2</td><td class="num">&minus;1.5%</td><td class="unfav">Unfavourable</td></tr>
+<tr><td>Sales and marketing</td><td class="num">1,145.9</td><td class="num">1,185.7</td><td class="num">+39.9</td><td class="num">+3.5%</td><td class="unfav">Unfavourable</td></tr>
+<tr><td>R&amp;D</td><td class="num">689.2</td><td class="num">683.3</td><td class="num">&minus;5.9</td><td class="num">&minus;0.9%</td><td class="fav">Favourable</td></tr>
+<tr><td>G&amp;A</td><td class="num">249.9</td><td class="num">253.7</td><td class="num">+3.7</td><td class="num">+1.5%</td><td class="unfav">Unfavourable</td></tr>
+<tr><td>Restructuring</td><td class="num">3.0</td><td class="num">3.2</td><td class="num">+0.1</td><td class="num">+4.6%</td><td class="unfav">Unfavourable</td></tr>
+<tr style="font-weight:600"><td>Operating income (GAAP)</td><td class="num">215.2</td><td class="num">143.2</td><td class="num">&minus;72.1</td><td class="num">&minus;33.5%</td><td class="unfav">Unfavourable <span class="flag">Flag</span></td></tr>
+</tbody>
+</table>
+</div>
+<p style="font-size:.95rem;color:var(--ink-soft)">USD millions unless stated. Revenue per customer is year to date subscription revenue over average customers, annualised. Services revenue (2% of revenue) is the only revenue line flagged; the restructuring line is about $1M a quarter.</p>
+<!-- /table:variance -->
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Rolling forecast</div>
+        <div class="body">
+<!-- table:rolling -->
+<div class="table-wrap">
+<table class="text-cells">
+<thead><tr><th>Revenue</th><th class="num">USD</th></tr></thead>
+<tbody>
+<tr><td>Q1 to Q3 2026 revenue, reported</td><td class="num">$2,740.3M</td></tr>
+<tr><td>Q4 2026 reforecast (Q3 drivers carried forward)</td><td class="num">$963.7M</td></tr>
+<tr><td><strong>Full year 2026, rolling forecast</strong></td><td class="num"><strong>$3,704.0M</strong></td></tr>
+<tr><td>Q4 2026 guidance (4 November 2026)</td><td class="num">$945.0M to $947.0M</td></tr>
+<tr><td>Q4 guidance midpoint plus HubSpot's 2026 beat range (1.6% to 2.5%)</td><td class="num">$961.0M to $969.6M</td></tr>
+<tr><td>Full year guidance (4 November 2026)</td><td class="num">$3,685.0M to $3,687.0M</td></tr>
+<tr><td>Full year guidance (11 February 2026)</td><td class="num">$3,690.0M to $3,700.0M</td></tr>
+<tr><td>My February budget (base case)</td><td class="num">$3,737.6M</td></tr>
+</tbody>
+</table>
+</div>
+<!-- /table:rolling -->
+          <p style="font-size:.95rem;color:var(--ink-soft)">Operating income is GAAP throughout. HubSpot guides on non-GAAP operating income (before stock pay and other items), so only revenue is compared with its guidance.</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Robustness</div>
+        <div class="body"><ul>
+          <li><strong>Was the revenue match luck in one assumption?</strong> Partly, and that is the point. With the Q4 2025 pace of new customers (9,826) the year to date miss is 0.17%; with flat ARPC actual revenue beats the budget by 0.66%; with ARPC growing 1% a quarter it misses by 1.34%. Every reasonable base case lands within 2%, because most of the year's revenue is already contracted. That makes revenue accuracy a weak test of a subscription plan; the mix of volume and price is the real test.</li>
+          <li><strong>Does the profit finding depend on my sales and marketing assumption?</strong> Yes, heavily, and the write up says so. With the 2025 ratio held flat, the year to date miss is $6.6M instead of $72.1M, because a $25.6M sales and marketing saving almost offsets the $26.2M gross margin shortfall. What survives either way: margin slipped by about a point, and the efficiency trend slowed to a third of its earlier pace.</li>
+          <li><strong>Is the Q4 reading robust?</strong> The implied ARPC fall holds for any number of new customers from zero to the Q3 pace (1.0% to 1.8%). It rests on one guidance range, and the cushion explanation is equally consistent with the data, so the page states both and picks neither.</li>
+          <li><strong>Small sample.</strong> Three quarters of actuals. The variance pattern is a read on 2026 so far, not a trend.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Tools</div>
+        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">Excel (scenario switch, INDEX and MATCH, SUMPRODUCT, conditional formatting)</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SEC filings</span><span class="chip">FP&amp;A: driver model, variance, rolling forecast</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="dashboard">
+    <div class="wrap">
+      <h2 style="margin:0 0 .5rem">Scenario engine</h2>
+      <p style="max-width:68ch;color:var(--ink-soft)">The same formulas as the Excel model's Forecast tab. Pick a scenario or move the drivers: the quarterly chart shows the forecast against what HubSpot reported, and the tornado shows which driver matters most around your settings.</p>
+      <div class="ci-scenarios" role="group" aria-label="Scenarios" style="margin-top:1rem">
+        <button type="button" class="btn" data-fp-scenario="Worst">Worst</button>
+        <button type="button" class="btn" data-fp-scenario="Base">Base (the budget)</button>
+        <button type="button" class="btn" data-fp-scenario="Best">Best</button>
+      </div>
+      <form id="fp-form" class="dcf-in" onsubmit="return false">
+        <fieldset><legend>Customers and price</legend>
+          <label for="fp-adds">Net new customers a quarter: <strong id="fp-adds-v"></strong><input type="range" id="fp-adds" min="2000" max="14000" step="1"></label>
+          <label for="fp-arpc">Revenue per customer growth a quarter: <strong id="fp-arpc-v"></strong><input type="range" id="fp-arpc" min="-2" max="2.5" step="0.05"></label>
+        </fieldset>
+        <fieldset><legend>Margins</legend>
+          <label for="fp-gm">Gross margin: <strong id="fp-gm-v"></strong><input type="range" id="fp-gm" min="80" max="87" step="0.01"></label>
+          <label for="fp-sm">Sales and marketing, % of revenue: <strong id="fp-sm-v"></strong><input type="range" id="fp-sm" min="36" max="48" step="0.01"></label>
+        </fieldset>
+        <fieldset><legend>Fixed spend</legend>
+          <label for="fp-rd">R&amp;D spend growth a quarter: <strong id="fp-rd-v"></strong><input type="range" id="fp-rd" min="-3" max="6" step="0.1"></label>
+          <label for="fp-ga">G&amp;A spend growth a quarter: <strong id="fp-ga-v"></strong><input type="range" id="fp-ga" min="-3" max="5" step="0.1"></label>
+        </fieldset>
+      </form>
+      <p id="fp-headline" class="ci-headline" aria-live="polite"></p>
+      <p id="fp-sub" class="ci-sub"></p>
+      <dl class="ci-kpis">
+        <div><dt>FY 2026 revenue</dt><dd id="fp-k-rev"></dd></div>
+        <div><dt>Growth on 2025</dt><dd id="fp-k-g"></dd></div>
+        <div><dt>Operating income (GAAP)</dt><dd id="fp-k-oi"></dd></div>
+        <div><dt>Operating margin</dt><dd id="fp-k-m"></dd></div>
+        <div><dt>Customers, year end</dt><dd id="fp-k-c"></dd></div>
+      </dl>
+      <h3 style="margin:1.5rem 0 .25rem">Quarterly revenue: forecast against reported</h3>
+      <div class="ci-chart" id="fp-chart"></div>
+      <div class="ci-legend"><span><i class="ci-sw paid"></i> Forecast</span><span><i class="ci-sw real"></i> Reported, Q1 to Q3</span><span><i class="ci-sw growth"></i> Q4 guidance range</span></div>
+      <h3 style="margin:2rem 0 .25rem">Which driver matters most for full year operating income?</h3>
+      <div class="ci-scenarios" role="group" aria-label="Sensitivity view">
+        <button type="button" class="btn" data-fp-mode="range" aria-pressed="true">Realistic ranges</button>
+        <button type="button" class="btn" data-fp-mode="pct" aria-pressed="false">±10% each</button>
+      </div>
+      <p id="fp-t-top" class="ci-sub" style="margin-top:12px" aria-live="polite"></p>
+      <div class="ci-chart" id="fp-tornado"></div>
+      <div class="ci-legend"><span><i class="ci-sw growth"></i> Lowers operating income</span><span><i class="ci-sw paid"></i> Raises it</span></div>
+      <p class="be-test">Realistic ranges move each driver alone to its worst and best scenario value; ±10% moves it by a tenth of its own value. GAAP operating income, before interest and tax. An analytical exercise on public data, not investment advice.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">So what</div>
+        <div class="body"><p>A planning team that judged this budget on revenue would call it a success and learn nothing. The useful signals were underneath: new customer additions halved in two quarters while price held the line, and the margin plan rested on an efficiency trend that slowed. For 2027 planning, the questions to argue about are how long price can keep offsetting slower customer growth, and what sales and marketing ratio is realistic if inbound demand stays weak.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What I would do next</div>
+        <div class="body"><ul>
+          <li>Close the loop in February 2027: add the Q4 actual, score the rolling forecast against the guidance, and set the 2027 budget the same way.</li>
+          <li>Split customers by product tier and region from the 10-K, so volume and price can be read for small and large customers separately.</li>
+          <li>Add a cash view: billings, deferred revenue and free cash flow, linked to the HubSpot deep dive's stock pay adjustment.</li>
+          <li>Rebuild the scenario engine in Power BI with what if parameters, to show the same model in a BI tool.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">References</div>
+        <div class="body"><ul class="refs">
+          <li>HubSpot, Inc. (2023). <em>Form 10-K for the fiscal year ended December 31, 2022</em>. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1404655/000095017023003077/hubs-20221231.htm</li>
+          <li>HubSpot, Inc. (2025a, May 8). <em>HubSpot reports Q1 2025 results</em> [Exhibit 99.1 to Form 8-K]. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1404655/000095017025066998/hubs-ex99_1.htm</li>
+          <li>HubSpot, Inc. (2025b, August 6). <em>HubSpot reports Q2 2025 results</em> [Exhibit 99.1 to Form 8-K]. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1404655/000095017025104127/hubs-ex99_1.htm</li>
+          <li>HubSpot, Inc. (2025c, November 5). <em>HubSpot reports Q3 2025 results</em> [Exhibit 99.1 to Form 8-K]. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1404655/000119312525267023/hubs-ex99_1.htm</li>
+          <li>HubSpot, Inc. (2026a, February 11). <em>HubSpot reports strong Q4 and full year 2025 results</em> [Exhibit 99.1 to Form 8-K]. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1404655/000119312526046563/hubs-ex99_1.htm</li>
+          <li>HubSpot, Inc. (2026b, May 7). <em>HubSpot reports strong Q1 2026 results</em> [Press release]. Business Wire. https://www.businesswire.com/news/home/20260507857014/en/</li>
+          <li>HubSpot, Inc. (2026c, August 5). <em>HubSpot reports Q2 2026 results</em> [Press release]. Business Wire. https://www.businesswire.com/news/home/20260805185463/en/HubSpot-Reports-Q2-2026-Results</li>
+          <li>HubSpot, Inc. (2026d, November 4). <em>HubSpot reports Q3 2026 results</em> [Exhibit 99.1 to Form 8-K]. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/0001404655/000119312526447249/hubs-ex99_1.htm</li>
+          <li>HubSpot, Inc. (2026e). <em>Form 10-K for the fiscal year ended December 31, 2025</em>. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1404655/000119312526046646/hubs-20251231.htm</li>
+          <li>Rijo, L. (2026, November 6). <em>HubSpot forecasts Q4 revenue below Q3 as growth slows to 12% from 17%</em>. PPC Land. https://ppc.land/hubspot-forecasts-q4-revenue-below-q3-as-growth-slows-to-12-from-17/</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>Data on this page: public SEC filings and earnings releases by HubSpot, Inc. Scenario values are my assumptions, labelled as such.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="projects/hubspot-plan/engine.js" defer></script>
+</body>
+</html>
