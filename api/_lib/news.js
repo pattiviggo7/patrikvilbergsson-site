@@ -122,8 +122,9 @@ async function claudeHeadlines(company, apiKey, today) {
   if (resp.stop_reason === 'pause_turn') throw new Error('search did not finish');
   if (resp.stop_reason === 'refusal') throw new Error('model declined');
   const text = resp.content.filter(b => b.type === 'text').map(b => b.text).join('');
-  const { items, problems } = filterHeadlines(parseItems(text), searchedUrls(all), day);
-  return { items, problems, model: resp.model, searches: resp.usage && resp.usage.server_tool_use ? resp.usage.server_tool_use.web_search_requests : null };
+  const allowed = searchedUrls(all);
+  const { items, problems } = filterHeadlines(parseItems(text), allowed, day);
+  return { items, problems, debug: { reply: text.slice(-1500), searchedUrls: allowed.size, stop: resp.stop_reason, blocks: all.map(b => b.type).join(',') }, model: resp.model, searches: resp.usage && resp.usage.server_tool_use ? resp.usage.server_tool_use.web_search_requests : null };
 }
 
 module.exports = { claudeHeadlines, filterHeadlines, searchedUrls, parseItems, normUrl, cleanHeadline, SYSTEM, MODEL };

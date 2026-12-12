@@ -36,7 +36,7 @@ module.exports = async function handler(req, res) {
     if (out.problems.length) console.warn('news: dropped', ticker, out.problems);
     // An empty answer is retried sooner than a full one.
     res.setHeader('Cache-Control', out.items.length ? 'public, s-maxage=86400, stale-while-revalidate=172800' : 'public, s-maxage=3600');
-    return res.status(200).json({ ok: true, ticker, items: out.items, source: 'claude_web_search', model: out.model, ...(preview ? { dropped: out.problems, searches: out.searches } : {}) });
+    return res.status(200).json({ ok: true, ticker, items: out.items, source: 'claude_web_search', model: out.model, ...(preview ? { dropped: out.problems, searches: out.searches, debug: out.debug } : {}) });
   } catch (e) {
     console.warn('news: failed', ticker, e && e.message);
     return empty('model_error', 'public, s-maxage=600');
