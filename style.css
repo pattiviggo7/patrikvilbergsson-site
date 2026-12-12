@@ -802,4 +802,7 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
 .fx-ev-what { color: var(--ink); text-decoration-color: var(--rule); }
 .fx-ev-what:hover { text-decoration-color: var(--accent); }
 .fx-ev.serious .fx-ev-what { color: var(--bad); }
+.fx-news-wait { font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 8px; }
+.fx-news-item { display: flex; flex-direction: column; gap: 2px; }
+.fx-news-src { font-size: 0.8rem; color: var(--ink-soft); }
 @media (max-width: 560px) { .fx-ev { grid-template-columns: 1fr; gap: 2px; } }
