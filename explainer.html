@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Financial Statement Explainer | Patrik Vilbergsson</title>
+<meta name="description" content="Type a US stock ticker and get a plain English read of the latest annual report: margins, cash flow and debt, computed from SEC EDGAR filings with every source shown.">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Patrik Vilbergsson</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="tools.html" aria-current="page">Tools</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">Light</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap stack">
+      <p class="eyebrow"><a href="tools.html">Tools</a> · Public SEC filings · Numbers by code, words by Claude</p>
+      <h1>Financial Statement Explainer</h1>
+      <p class="lede">Type a US stock ticker and get a plain English read of the company's latest annual report: how profitable it is, whether profit turns into cash, and how much debt it carries. Every figure is calculated by code from the filing itself and shown with its source. The AI only writes the words, and a checker throws its text away if it contains a single number that is not in the figures.</p>
+      <p class="note"><strong>Not investment advice.</strong> This describes what a company reported in its last annual report. It says nothing about the share price, value or whether to buy or sell.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <form id="fx-form" class="fx-form" novalidate>
+        <label for="fx-ticker">Ticker</label>
+        <div class="fx-row">
+          <input id="fx-ticker" name="ticker" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="AAPL" required>
+          <button class="btn primary" type="submit" id="fx-go">Explain</button>
+        </div>
+        <div class="ci-scenarios" role="group" aria-label="Examples">
+          <span>Try:</span>
+          <button type="button" class="btn" data-t="AAPL">Apple</button>
+          <button type="button" class="btn" data-t="JPM">JPMorgan (bank)</button>
+          <button type="button" class="btn" data-t="ES">Eversource (utility)</button>
+          <button type="button" class="btn" data-t="O">Realty Income (REIT)</button>
+          <button type="button" class="btn" data-t="MCD">McDonald's</button>
+        </div>
+      </form>
+
+      <p id="fx-status" class="fx-status" role="status" aria-live="polite"></p>
+
+      <div id="fx-out" class="fx-out" hidden>
+        <p class="eyebrow" id="fx-co-meta"></p>
+        <h2 class="fx-co" id="fx-co"></h2>
+        <p class="ci-sub" id="fx-filing"></p>
+        <div id="fx-warn"></div>
+        <p class="ci-headline" id="fx-headline"></p>
+        <p class="fx-source" id="fx-source"></p>
+        <dl class="ci-kpis" id="fx-kpis"></dl>
+        <div class="fx-trend" id="fx-trend" hidden>
+          <h3 class="fx-trend-h" id="fx-trend-h">The last years at a glance</h3>
+          <div class="fx-charts" id="fx-charts"></div>
+          <p class="fx-trend-note" id="fx-trend-note"></p>
+        </div>
+        <div id="fx-sections"></div>
+        <div class="grid-2">
+          <div class="label">What to check next</div>
+          <div class="body"><ul id="fx-watch"></ul></div>
+        </div>
+        <div class="grid-2" id="fx-notes-wrap">
+          <div class="label">Notes on the figures</div>
+          <div class="body"><ul id="fx-notes"></ul></div>
+        </div>
+        <div class="ci-actions"><button type="button" class="btn" id="fx-link">Copy link to this company</button> <a class="btn" id="fx-json" href="#" rel="nofollow">Figures as JSON</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">How it works</div>
+        <div class="body"><ol>
+          <li><strong>The filing.</strong> The ticker is matched to its SEC company number, and the tool finds the latest annual report (Form 10-K) in the company's filing history. It reads the figures the company tagged in that report through the SEC's free XBRL company facts service (U.S. Securities and Exchange Commission, n.d.). Only that one filing is used, so last year's figures are the comparatives as restated in it.</li>
+          <li><strong>The arithmetic is code.</strong> Margins, free cash flow, net debt, EBITDA, interest cover and the rest are calculated in plain JavaScript, with the SEC tag behind every input listed under each table. Banks get bank measures (efficiency ratio, loans to deposits, equity to assets) because free cash flow and gross margin do not describe a bank (Koller et al., 2020).</li>
+          <li><strong>The words are Claude.</strong> Claude receives only the computed figures, already formatted, and writes the read. Before it reaches the page, every number in the text is matched against those figures. One number that is not there, a rounded one included, or any wording about buying, selling or valuing the shares, and the text is discarded for a read written by rules from the same figures.</li>
+          <li><strong>The trend.</strong> Up to five fiscal years of revenue, operating margin and free cash flow. Each past year uses the figure from the latest annual report that states it, so restated figures replace the originals, and revenue growth a year is compounded over the actual time between the first and last year ends.</li>
+          <li><strong>Honest gaps.</strong> A ratio that means nothing (return on equity when equity is negative, leverage for a company with net cash) shows n/m with the reason, and a figure the company did not tag shows n/a. When a balance the company tagged last year is missing this year, the page warns that the total may be understated.</li>
+          <li><strong>Reconciliation.</strong> Ten companies across tech, banking, utilities, REITs, restaurants and aerospace are tested against the statements in their filings: <code>projects/explainer/explainer.test.js</code> runs 44 tests, and <code>projects/explainer/checks.py</code> runs 253 checks: it recalculates the figures from the raw SEC data in Python, without sharing code with the site, and ties 42 headline inputs to the printed statements.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What it leaves out</div>
+        <div class="body"><ul>
+          <li>Lines a company tags with its own custom labels are not in the SEC's structured data. Debt or investments can therefore be lower than the balance sheet shows; the components used are listed with each figure.</li>
+          <li>Leases are not counted as debt, and EBITDA is not adjusted for one off items.</li>
+          <li>REIT funds from operations, insurance reserves and other industry measures that need custom tags are not calculated.</li>
+          <li>Foreign companies that file a 20-F or 40-F instead of a 10-K are not covered, and nor are quarterly reports.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Tools</div>
+        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">JavaScript</span><span class="chip">Vercel function</span><span class="chip">Claude API</span><span class="chip">SEC XBRL</span><span class="chip">Python (checks)</span></div></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">References</div>
+        <div class="body"><ul class="refs">
+          <li>Koller, T., Goedhart, M., &amp; Wessels, D. (2020). <em>Valuation: Measuring and managing the value of companies</em> (7th ed.). Wiley.</li>
+          <li>U.S. Securities and Exchange Commission. (n.d.). <em>EDGAR application programming interfaces (APIs)</em>. Retrieved December 10, 2026, from https://www.sec.gov/search-filings/edgar-application-programming-interfaces</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
+    <span>Figures from SEC EDGAR filings. Not investment advice.</span>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="projects/explainer/explainer.js"></script>
+</body>
+</html>

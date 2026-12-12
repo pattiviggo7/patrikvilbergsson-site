@@ -626,3 +626,44 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
 .var-table .fav { color: var(--good); }
 .var-table .unfav { color: var(--bad); }
 .var-table .flag { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--bad); border-radius: 4px; font: 500 0.75rem var(--font-data); color: var(--bad); }
+
+/* Financial statement explainer */
+.fx-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 640px; }
+.fx-form label { font-size: 0.9rem; color: var(--ink-soft); }
+.fx-row { display: flex; gap: 10px; }
+.fx-row input { flex: 1; min-width: 0; font: 500 1.2rem var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; }
+.fx-row input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.fx-row input::placeholder { color: var(--ink-soft); opacity: 0.6; }
+.fx-row .btn[disabled] { opacity: 0.6; cursor: progress; }
+.fx-status { min-height: 1.5em; color: var(--ink-soft); margin: 16px 0 0; }
+.fx-out { margin-top: 8px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.fx-co { margin: 4px 0 2px; }
+.fx-source { color: var(--ink-soft); font-size: 0.9rem; margin: 0 0 16px; }
+.fx-warning { margin: 12px 0; border-left: 2px solid var(--bad); }
+.ci-kpis .fx-key dd { color: var(--gold); font-size: 1.3rem; }
+.fx-read { max-width: var(--measure); margin-bottom: 14px; }
+.fx-table td small.fx-why { display: block; white-space: normal; max-width: 46ch; color: var(--ink-soft); font-size: 0.8rem; margin-top: 2px; }
+.fx-src { margin-top: 12px; font-size: 0.9rem; }
+.fx-src summary { cursor: pointer; color: var(--ink-soft); }
+.fx-src ul { margin-top: 8px; }
+.fx-src li { overflow-wrap: anywhere; }
+.fx-tags { display: block; color: var(--ink-soft); font: 0.8rem var(--font-data); margin-top: 2px; }
+.fx-tags code { color: var(--ink); }
+@media (max-width: 560px) {
+  .fx-table th, .fx-table td { padding: 8px 6px; font-size: 0.82rem; }
+  .fx-table td:first-child { white-space: normal; padding-left: 10px; }
+  .fx-table th:last-child, .fx-table td:last-child { padding-right: 10px; }
+}
+.fx-trend { margin: 8px 0 28px; }
+.fx-trend-h { font-size: 1rem; margin: 0 0 12px; }
+.fx-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px 28px; }
+.fx-chart { margin: 0; }
+.fx-chart figcaption { font-size: 0.9rem; color: var(--ink); margin-bottom: 6px; }
+.fx-chart svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-data); }
+.fx-zero { stroke: var(--rule); stroke-width: 1; }
+.fx-bar { fill: var(--ink-soft); opacity: 0.45; }
+.fx-bar.now { fill: var(--gold); opacity: 1; }
+.fx-tick { fill: var(--ink-soft); font-size: 11px; }
+.fx-val { fill: var(--ink-soft); font-size: 11px; }
+.fx-val.now { fill: var(--gold); font-weight: 500; }
+.fx-trend-note { color: var(--ink-soft); font-size: 0.8rem; margin-top: 10px; }
