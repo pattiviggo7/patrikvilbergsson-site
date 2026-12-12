@@ -5,7 +5,10 @@
 // stock tips. If anything fails, the page simply hides the section.
 'use strict';
 const MODEL = process.env.NEWS_MODEL || process.env.EXPLAINER_MODEL || 'claude-opus-5-5';
-const SEARCH_TOOL = process.env.NEWS_SEARCH_TOOL || 'web_search_20260318';
+// The basic search tool, on purpose: it hands back each result (URL, title, date) as its
+// own block, which is what lets the code check every link. The newer dynamic filtering
+// version runs searches inside code execution, so the results never reach us to check.
+const SEARCH_TOOL = process.env.NEWS_SEARCH_TOOL || 'web_search_20250305';
 const WINDOW_DAYS = 45;
 const MAX_ITEMS = 5;
 
@@ -14,7 +17,7 @@ const SYSTEM = `You find the most important recent news about one US public comp
 Search the web, then pick three to five separate stories from the last 30 days (up to ${WINDOW_DAYS} days if the company had little news) that matter most for understanding the business: results, guidance, deals, products, leadership, legal or regulatory events, major contracts.
 
 Rules, all strict:
-1. Only use articles that your searches returned, with the exact URL from the search result. Prefer established news outlets and the company's own newsroom. One link per story.
+1. Only use articles that your searches returned, with the exact URL from the search result. Prefer established news outlets and the company's own newsroom. One link per story: if several articles cover the same event (for example quarterly results), list it once.
 2. Skip stock tips and opinion: no "should you buy" pieces, price targets, analyst rating changes, share price move recaps or listicles.
 3. Write each headline yourself in plain, neutral English, at most 14 words, without dashes as punctuation and without hype. Report what happened; never judge whether the stock is a good investment.
 4. Give the publication date as YYYY-MM-DD, taken from the article or the search result. If you cannot tell the date, leave the story out.
@@ -72,6 +75,10 @@ function cleanHeadline(t) {
     .replace(/[.\s]+$/, '');
 }
 
+const STOP = new Set('a an and the of for to in on at as by with its it is are was were from new than into over after its'.split(' '));
+function wordSet(t) { return new Set(String(t).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w))); }
+function overlap(a, b) { let n = 0; for (const w of a) if (b.has(w)) n++; return n / Math.max(1, Math.min(a.size, b.size)); }
+
 function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
 
 // Keep only what the rules allow: searched links, dated in the window, no tips, no repeats.
@@ -90,12 +97,14 @@ function filterHeadlines(items, allowed, today) {
     if (!headline || headline.length > 160) { problems.push('bad_headline'); continue; }
     if (TIP.test(headline)) { problems.push('stock_tip'); continue; }
     if (!isFinite(t) || t > now + 86400e3 || now - t > WINDOW_DAYS * 86400e3) { problems.push('bad_date'); continue; }
+    const words = wordSet(headline);
+    if (out.some(o => Math.abs(Date.parse(o.date) - t) <= 2 * 86400e3 && overlap(o.words, words) >= 0.5)) { problems.push('same_story'); continue; }
     urls.add(n);
     const source = String(it.source || '').replace(/\s+/g, ' ').trim().slice(0, 60) || hostOf(url);
-    out.push({ headline, url, source, date });
+    out.push({ headline, url, source, date, words });
   }
   out.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
-  return { items: out.slice(0, MAX_ITEMS), problems };
+  return { items: out.slice(0, MAX_ITEMS).map(({ words, ...o }) => o), problems };
 }
 
 async function claudeHeadlines(company, apiKey, today) {
@@ -107,7 +116,7 @@ async function claudeHeadlines(company, apiKey, today) {
     max_tokens: 6000,
     system: SYSTEM,
     output_config: { effort: 'low' },
-    tools: [{ type: SEARCH_TOOL, name: 'web_search', max_uses: 3 }]
+    tools: [{ type: SEARCH_TOOL, name: 'web_search', max_uses: 4 }]
   };
   const all = [];
   let resp, container;

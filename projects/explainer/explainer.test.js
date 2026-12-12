@@ -438,6 +438,13 @@ test('news: keeps only links the search returned, in the window, newest first', 
   assert.deepEqual(items.map(i => i.source), ['AP', 'Reuters']);
   assert.equal(items[0].headline, 'Nvidia reports record quarter: data centre leads');
   assert.deepEqual(problems.sort(), ['bad_date', 'not_searched', 'stock_tip']);
+  const twice = news.filterHeadlines([
+    { headline: 'Target reports third quarter 2026 earnings', url: 'https://cnbc.com/t', source: 'CNBC', date: '2026-11-18' },
+    { headline: 'Target releases third quarter results for fiscal 2026', url: 'https://corporate.target.com/t', source: 'Target', date: '2026-11-18' },
+    { headline: 'Target announces holiday store hours', url: 'https://yahoo.com/t', source: 'Yahoo', date: '2026-11-17' }
+  ], news.searchedUrls([{ type: 'web_search_tool_result', content: ['https://cnbc.com/t', 'https://corporate.target.com/t', 'https://yahoo.com/t'].map(url => ({ type: 'web_search_result', url })) }]), '2026-12-10');
+  assert.equal(twice.items.length, 2);
+  assert.deepEqual(twice.problems, ['same_story']);
 });
 
 test('news: parses the JSON array out of the reply', () => {
@@ -462,7 +469,7 @@ test('news: calls web search, resumes a paused turn, and returns checked headlin
   try {
     const out = await news.claudeHeadlines({ name: 'NVIDIA', ticker: 'NVDA' }, 'k', '2026-12-10');
     assert.equal(calls.length, 2);
-    assert.equal(calls[0].tools[0].type, 'web_search_20260318');
+    assert.equal(calls[0].tools[0].type, 'web_search_20250305');
     assert.equal(calls[1].container, 'c1');
     assert.equal(calls[1].messages.at(-1).role, 'assistant');
     assert.deepEqual(out.items.map(i => i.url), ['https://www.reuters.com/n1']);
