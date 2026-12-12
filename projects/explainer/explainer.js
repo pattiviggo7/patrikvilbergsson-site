@@ -384,6 +384,25 @@
     showSector('pop');
   }
 
+  // Recent 8-K announcements, newest first, each linked to the filing on SEC EDGAR.
+  function renderEvents(r) {
+    var box = $('fx-events'), ul = $('fx-ev-list'); ul.textContent = '';
+    var ev = r.events || [];
+    ev.forEach(function (e) {
+      var li = el('li', 'fx-ev' + (e.serious ? ' serious' : ''));
+      li.appendChild(el('span', 'fx-ev-date', dayLabel(e.date)));
+      var a = el('a', 'fx-ev-what', e.labels.join(' · ') + (e.amended ? ' (amended)' : ''));
+      a.href = e.url; a.target = '_blank'; a.rel = 'noopener';
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    box.hidden = !ev.length;
+  }
+  function dayLabel(iso) {
+    var d = new Date(iso + 'T00:00:00Z');
+    return d.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+
   function fyLabel(iso) {
     if (!iso) return '';
     var d = new Date(iso + 'T00:00:00Z');
@@ -418,6 +437,7 @@
     (r.warnings || []).forEach(function (t) { var p = el('p', 'note fx-warning'); p.appendChild(el('strong', null, 'Check this. ')); p.appendChild(document.createTextNode(t)); wb.appendChild(p); });
     renderKpis(r);
     renderGlance(r);
+    renderEvents(r);
     renderTrend(r);
     renderSections(r, r.narrative);
     renderNarrative(r, r.narrative);

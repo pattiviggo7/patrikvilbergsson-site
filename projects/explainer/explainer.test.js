@@ -397,3 +397,21 @@ test('clean text: no double negatives after a falling verb', () => {
   assert.equal(cleanText('Revenue slipped -1.7% and net income fell -9.4%, which cut free cash flow by -36.7%.'), 'Revenue slipped 1.7% and net income fell 9.4%, which cut free cash flow by 36.7%.');
   assert.equal(cleanText('Free cash flow was -$45.1 million.'), 'Free cash flow was -$45.1 million.');
 });
+
+test('recent announcements: 8-Ks in the last year, labelled, newest first', () => {
+  const { recentEvents } = require('../../api/_lib/events');
+  const sub = { cik: 320193, filings: { recent: {
+    form: ['8-K', '10-Q', '8-K', '8-K/A', '8-K', '8-K'],
+    filingDate: ['2026-10-30', '2026-08-01', '2026-03-02', '2026-05-10', '2025-01-05', '2026-06-01'],
+    accessionNumber: ['0000320193-26-000100', 'x', '0000320193-26-000050', '0000320193-26-000060', 'y', 'z'],
+    primaryDocument: ['a.htm', 'b.htm', 'c.htm', 'd.htm', 'e.htm', 'f.htm'],
+    items: ['2.02,9.01', '', '5.02', '4.02', '2.02', '9.01']
+  } } };
+  const ev = recentEvents(sub, { today: '2026-12-12' });
+  assert.deepEqual(ev.map(e => e.date), ['2026-10-30', '2026-05-10', '2026-03-02']); // old one and exhibit-only one dropped
+  assert.deepEqual(ev[0].labels, ['Reported quarterly or annual results']);
+  assert.equal(ev[0].url, 'https://www.sec.gov/Archives/edgar/data/320193/000032019326000100/a.htm');
+  assert.equal(ev[1].serious, true);
+  assert.equal(ev[1].amended, true);
+  assert.equal(ev[2].labels[0], 'Director or executive change');
+});
