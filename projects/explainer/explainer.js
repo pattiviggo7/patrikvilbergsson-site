@@ -263,7 +263,7 @@
     if (nameFor(t)) {
       var img = new Image();
       img.alt = ''; img.decoding = 'async'; img.loading = 'lazy';
-      img.onload = function () { if (img.naturalWidth >= 16) c.classList.add('has-img'); else img.remove(); };
+      img.onload = function () { if (img.naturalWidth >= (big ? 40 : 16)) c.classList.add('has-img'); else img.remove(); }; // a blurry icon is worse than initials
       img.onerror = function () { img.remove(); };
       img.src = '/api/logo?t=' + encodeURIComponent(t);
       c.appendChild(img);
