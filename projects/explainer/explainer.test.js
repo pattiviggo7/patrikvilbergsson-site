@@ -348,3 +348,37 @@ test('debt: senior notes and loans tagged by current and non-current part (Equin
   assert.equal(d.val, 18912e6);
   assert.equal(d.family, 'instruments');
 });
+
+test('company search: names, tickers, share classes and order', () => {
+  const { searchCompanies } = require('../../api/_lib/search');
+  const L = [
+    { t: 'NVDA', n: 'NVIDIA CORP', cik: 1 }, { t: 'AAPL', n: 'Apple Inc.', cik: 2 }, { t: 'GOOGL', n: 'Alphabet Inc.', cik: 4 },
+    { t: 'GOOG', n: 'Alphabet Inc.', cik: 4 }, { t: 'APP', n: 'AppLovin Corp', cik: 5 }, { t: 'APH', n: 'AMPHENOL CORP', cik: 6 },
+    { t: 'JPM', n: 'JPMORGAN CHASE & CO', cik: 7 }, { t: 'T', n: 'AT&T INC.', cik: 9 }, { t: 'BRK-B', n: 'BERKSHIRE HATHAWAY INC', cik: 10 },
+    { t: 'HD', n: 'HOME DEPOT, INC.', cik: 12 }, { t: 'TGT', n: 'TARGET CORP', cik: 13 }
+  ];
+  const s = q => searchCompanies(L, q, 5).map(r => r.t);
+  assert.deepEqual(s('ap'), ['AAPL', 'APP', 'APH']);        // name prefix beats ticker prefix
+  assert.deepEqual(s('apple'), ['AAPL']);
+  assert.deepEqual(s('alphabet'), ['GOOGL']);               // one row per company
+  assert.deepEqual(s('chase'), ['JPM']);                    // any word of the name
+  assert.deepEqual(s('at&t'), ['T']);
+  assert.equal(s('t')[0], 'T');                             // exact ticker first
+  assert.deepEqual(s('brk.b'), ['BRK-B']);
+  assert.deepEqual(s('home depot'), ['HD']);
+  assert.deepEqual(s('zzz'), []);
+  assert.deepEqual(s(''), []);
+});
+
+test('popular company list: every ticker is unique and was in the wide test', () => {
+  const fs = require('fs'), vm = require('vm'), path = require('path');
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'companies.js'), 'utf8'), ctx);
+  const sweep = fs.readFileSync(path.join(__dirname, 'sweep.js'), 'utf8');
+  const tested = new Set(sweep.slice(sweep.indexOf('const TICKERS'), sweep.indexOf(".split(' ')")).match(/[A-Z][A-Z-]*/g));
+  const all = ctx.window.FX_SECTORS.flatMap(s => s.companies.map(c => c[0]));
+  assert.equal(new Set(all).size, all.length);
+  for (const t of all) assert.ok(tested.has(t), t + ' was not in the wide test');
+  for (const t of ctx.window.FX_POPULAR) assert.ok(all.includes(t), t);
+  assert.ok(!all.includes('XOM') && !all.includes('TSM'), 'companies the explainer cannot read are left out');
+});
