@@ -144,18 +144,6 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
       if (!queued) { queued = true; requestAnimationFrame(paint); }
     }, { passive: true });
   }
-
-  // Tilt: home feature images lean up to 3 degrees towards the mouse and settle back.
-  if (reduce) return;
-  document.querySelectorAll('.feature .thumb').forEach(function (t) {
-    t.addEventListener('pointermove', function (e) {
-      var r = t.getBoundingClientRect();
-      var px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-      t.style.setProperty('--ry', (px * 6).toFixed(2) + 'deg');
-      t.style.setProperty('--rx', (-py * 6).toFixed(2) + 'deg');
-    });
-    t.addEventListener('pointerleave', function () { t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
-  });
 })();
 
 // Eversource live check: fetch the latest ES price from /api/es-price (a small Vercel function
@@ -314,4 +302,68 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
       e.preventDefault(); if (dlg.open) dlg.close(); else show();
     }
   });
+})();
+
+// Home featured story. Each small chart plays when it comes into view. On a laptop (and not
+// with reduced motion or ?featured=cards) the three pieces become a scroll story: the text
+// scrolls on the left, and the chart on the right stays in place and switches to the piece
+// being read, replaying its motion each time.
+(function () {
+  var story = document.querySelector('[data-story]');
+  if (!story) return;
+  var steps = Array.prototype.slice.call(story.querySelectorAll('.story-step'));
+  var vizzes = steps.map(function (s) { return s.querySelector('.viz'); });
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) { vizzes.forEach(function (v) { v.classList.add('on'); }); return; }
+
+  var wide = window.matchMedia('(min-width: 861px)');
+  var cardsOnly = /[?&]featured=cards\b/.test(location.search);
+  var stage = null, pager = null, stepIO = null, cardIO = null;
+
+  function activate(i) {
+    steps.forEach(function (s, j) { s.classList.toggle('active', j === i); });
+    vizzes.forEach(function (v, j) {
+      v.classList.toggle('active', j === i);
+      if (j === i) { requestAnimationFrame(function () { requestAnimationFrame(function () { v.classList.add('on'); }); }); }
+      else v.classList.remove('on');
+    });
+    if (pager) Array.prototype.forEach.call(pager.children, function (d, j) { d.classList.toggle('on', j === i); });
+  }
+
+  function toStory() {
+    if (cardIO) { cardIO.disconnect(); cardIO = null; }
+    stage = document.createElement('div');
+    stage.className = 'story-stage';
+    vizzes.forEach(function (v) { v.classList.remove('on'); stage.appendChild(v); });
+    pager = document.createElement('div');
+    pager.className = 'story-pager';
+    pager.setAttribute('aria-hidden', 'true');
+    steps.forEach(function () { pager.appendChild(document.createElement('i')); });
+    stage.appendChild(pager);
+    story.appendChild(stage);
+    story.classList.add('is-scrolly');
+    stepIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) activate(steps.indexOf(e.target)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function (s) { stepIO.observe(s); });
+    activate(0);
+  }
+
+  function toCards() {
+    if (stepIO) { stepIO.disconnect(); stepIO = null; }
+    if (stage) {
+      vizzes.forEach(function (v, i) { v.classList.remove('active'); steps[i].appendChild(v); });
+      stage.remove(); stage = null; pager = null;
+    }
+    story.classList.remove('is-scrolly');
+    steps.forEach(function (s) { s.classList.remove('active'); });
+    cardIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); cardIO.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    vizzes.forEach(function (v) { v.classList.remove('on'); cardIO.observe(v); });
+  }
+
+  function pick() { if (wide.matches && !cardsOnly) { if (!stage) toStory(); } else toCards(); }
+  pick();
+  if (wide.addEventListener) wide.addEventListener('change', pick);
 })();
