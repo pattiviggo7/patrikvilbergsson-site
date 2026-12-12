@@ -135,6 +135,8 @@
       var p = el('p', 'fx-read', textFor[s.key] || '');
       p.setAttribute('data-sec', s.key);
       body.appendChild(p);
+      var figs = el('details', 'fx-figs');
+      figs.appendChild(el('summary', null, 'Show the figures'));
       var tw = el('div', 'table-wrap fx-table');
       var t = el('table');
       var head = el('tr');
@@ -150,7 +152,7 @@
         tr.appendChild(el('td', 'num', x.status === 'ok' && x.changeDisplay ? x.changeDisplay : ''));
         tb.appendChild(tr);
       });
-      t.appendChild(tb); tw.appendChild(t); body.appendChild(tw);
+      t.appendChild(tb); tw.appendChild(t); figs.appendChild(tw);
 
       var det = el('details', 'fx-src');
       det.appendChild(el('summary', null, 'How each figure is calculated, with its SEC tag'));
@@ -172,10 +174,281 @@
         ul.appendChild(li);
       });
       det.appendChild(ul);
-      body.appendChild(det);
+      figs.appendChild(det);
+      body.appendChild(figs);
       g.appendChild(body);
       wrap.appendChild(g);
     });
+  }
+
+  // At a glance: three small visuals that carry the main points, built only from the
+  // computed figures above (no new data). Each title states the finding.
+  function val(m, k) { return m[k] && m[k].status === 'ok' && m[k].value != null ? m[k].value : null; }
+  function revenueSplit(r, m) {
+    var n = val(m, 'netMargin'), segs;
+    if (n === null || n < 0) return null;
+    if (r.company.sector === 'bank') {
+      var e = val(m, 'efficiency'), p = val(m, 'provisionShare') || 0;
+      if (e === null) return null;
+      segs = [['Running costs (noninterest expense)', e], ['Provisions for loan losses', p], ['Tax and other items', 1 - e - p - n]];
+    } else {
+      var om = val(m, 'operatingMargin'), pt = val(m, 'pretaxMargin'), gm = val(m, 'grossMargin');
+      if (om !== null && gm !== null) segs = [['Cost of sales', 1 - gm], ['Running costs (sales, admin, R&D)', gm - om], ['Interest, tax and other', om - n]];
+      else if (om !== null) segs = [['Operating costs', 1 - om], ['Interest, tax and other', om - n]];
+      else if (pt !== null) segs = [['Costs before tax', 1 - pt], ['Tax', pt - n]];
+      else return null;
+    }
+    segs.push(['Profit', n]);
+    if (segs.some(function (s) { return s[1] < -0.005; })) return null; // e.g. one off gains above operating profit
+    // Whole dollars of each $100 that add up to exactly $100 (largest remainder).
+    var raw = segs.map(function (s) { return Math.max(0, s[1]) * 100; });
+    var tot = raw.reduce(function (a, b) { return a + b; }, 0) || 1;
+    raw = raw.map(function (x) { return x * 100 / tot; });
+    var fl = raw.map(Math.floor), left = 100 - fl.reduce(function (a, b) { return a + b; }, 0);
+    raw.map(function (x, i) { return [x - fl[i], i]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, left).forEach(function (x) { fl[x[1]]++; });
+    return segs.map(function (s, i) { return { label: s[0], share: raw[i], dollars: fl[i], profit: i === segs.length - 1 }; });
+  }
+  function card(title, sub) {
+    var c = el('figure', 'fx-card');
+    c.appendChild(el('figcaption', null, title));
+    if (sub) c.appendChild(el('p', 'fx-card-sub', sub));
+    return c;
+  }
+  function hbars(rows) {
+    var max = Math.max.apply(null, rows.map(function (x) { return Math.abs(x.v); }).concat([1]));
+    var box = el('div', 'fx-hbars');
+    rows.forEach(function (x) {
+      var row = el('div', 'fx-hrow' + (x.cls ? ' ' + x.cls : '') + (x.v < 0 && x.cls ? ' negv' : ''));
+      row.appendChild(el('span', 'fx-hlab', x.label));
+      var track = el('span', 'fx-htrack');
+      var bar = el('span', 'fx-hbar' + (x.v < 0 ? ' neg' : ''));
+      bar.style.width = Math.max(1, Math.abs(x.v) / max * 100) + '%';
+      track.appendChild(bar);
+      row.appendChild(track);
+      row.appendChild(el('span', 'fx-hval', x.text || usd(x.v)));
+      row.title = x.label + ': ' + (x.text || usd(x.v));
+      box.appendChild(row);
+    });
+    return box;
+  }
+  function renderGlance(r) {
+    var box = $('fx-glance'); box.textContent = '';
+    var m = allMetrics(r), bank = r.company.sector === 'bank';
+    // 1. Where each $100 of revenue went.
+    var sp = revenueSplit(r, m);
+    if (sp) {
+      var profit = sp[sp.length - 1];
+      var c1 = card('Of every $100 of revenue, ' + (profit.dollars ? '$' + profit.dollars : 'under $1') + ' was left as profit', 'Where each $100 of sales went in the year');
+      var bar = el('div', 'fx-split');
+      var leg = el('ul', 'fx-legend');
+      sp.forEach(function (s, i) {
+        var seg = el('span', 'fx-seg s' + i + (s.profit ? ' profit' : ''));
+        seg.style.width = s.share + '%';
+        seg.title = s.label + ': $' + s.dollars + ' of every $100';
+        if (s.dollars >= 9) seg.textContent = '$' + s.dollars;
+        bar.appendChild(seg);
+        var li = el('li', s.profit ? 'profit' : null);
+        var sw = el('span', 'fx-sw s' + i + (s.profit ? ' profit' : ''));
+        li.appendChild(sw);
+        li.appendChild(el('span', null, s.label));
+        li.appendChild(el('b', null, s.dollars ? '$' + s.dollars : 'under $1'));
+        li.addEventListener('mouseenter', function () { bar.children[i].classList.add('hi'); });
+        li.addEventListener('mouseleave', function () { bar.children[i].classList.remove('hi'); });
+        leg.appendChild(li);
+      });
+      c1.appendChild(bar); c1.appendChild(leg);
+      box.appendChild(c1);
+    }
+    // 2. Profit to cash (or, for a bank, cash returned to shareholders).
+    var ni = val(m, 'netIncome');
+    if (bank) {
+      var po = val(m, 'payout');
+      if (ni !== null && po !== null) {
+        var pr = m.payoutRatio && m.payoutRatio.status === 'ok' ? m.payoutRatio.display : null;
+        var c2 = card(pr ? 'It paid out ' + pr + ' of its profit to shareholders' : 'Profit and cash paid to shareholders', 'Dividends and buybacks against net income');
+        c2.appendChild(hbars([{ label: 'Net income', v: ni }, { label: 'Dividends and buybacks', v: po, cls: 'gold' }]));
+        box.appendChild(c2);
+      }
+    } else {
+      var cfo = val(m, 'cfo'), capex = val(m, 'capex'), fcf = val(m, 'fcf');
+      if (ni !== null && cfo !== null) {
+        var conv = m.fcfConversion && m.fcfConversion.status === 'ok' ? m.fcfConversion.display : null;
+        var t2 = fcf === null ? 'Cash from operations against profit'
+          : fcf < 0 ? 'Investment spending was more than the cash the business made'
+          : conv ? 'Free cash flow was ' + conv + ' of net income' : 'It turned profit into ' + usd(fcf) + ' of free cash flow';
+        var c2b = card(t2, 'From profit to the cash left after investment');
+        var rows = [{ label: 'Net income', v: ni }, { label: 'Cash from operations', v: cfo }];
+        if (capex !== null) rows.push({ label: 'Capital spending', v: -Math.abs(capex) });
+        if (fcf !== null) rows.push({ label: 'Free cash flow', v: fcf, cls: 'gold' });
+        c2b.appendChild(hbars(rows));
+        box.appendChild(c2b);
+      }
+    }
+    // 3. Debt (or, for a bank, the capital cushion).
+    if (bank) {
+      var eta = val(m, 'equityToAssets');
+      if (eta !== null) {
+        var c3 = card('Shareholders fund ' + m.equityToAssets.display + ' of the balance sheet', 'Equity as a share of total assets; deposits and other borrowing fund the rest');
+        var b3 = el('div', 'fx-split');
+        var s1 = el('span', 'fx-seg profit'); s1.style.width = eta * 100 + '%'; s1.title = 'Equity: ' + m.equityToAssets.display;
+        var s2 = el('span', 'fx-seg s0'); s2.style.width = (100 - eta * 100) + '%'; s2.title = 'Deposits and other liabilities';
+        b3.appendChild(s1); b3.appendChild(s2); c3.appendChild(b3);
+        var ld = m.loansToDeposits && m.loansToDeposits.status === 'ok' ? m.loansToDeposits.display : null;
+        if (ld) c3.appendChild(el('p', 'fx-card-note', 'It has lent out ' + ld + ' of its deposits.'));
+        box.appendChild(c3);
+      }
+    } else {
+      var nd = m.netDebt, lev = m.netDebtToEbitda, debt = val(m, 'debt'), liq = val(m, 'liquid');
+      var cov = m.interestCoverage && m.interestCoverage.status === 'ok' ? m.interestCoverage.display : null;
+      if (nd && nd.netCash && debt !== null && liq !== null) {
+        var c3b = card('More cash than debt: ' + usd(liq - debt) + ' of net cash', 'Borrowings against cash and short-term investments');
+        c3b.appendChild(hbars([{ label: 'Debt', v: debt }, { label: 'Cash and investments', v: liq, cls: 'gold' }]));
+        box.appendChild(c3b);
+      } else if (lev && lev.status === 'ok') {
+        var x = lev.value, top = Math.max(5, Math.ceil(x * 1.15));
+        var c3c = card('Net debt is ' + lev.display + ' a year of EBITDA', 'Years of operating earnings (before depreciation) it would take to repay net debt');
+        var g = el('div', 'fx-gauge');
+        [[0, 1, 'Low'], [1, 3, 'Moderate'], [3, top, 'High']].forEach(function (z, i) {
+          var b = el('span', 'fx-zone z' + i, z[2]);
+          b.style.left = z[0] / top * 100 + '%'; b.style.width = (z[1] - z[0]) / top * 100 + '%';
+          g.appendChild(b);
+        });
+        var mk = el('span', 'fx-mark'); mk.style.left = Math.min(x, top) / top * 100 + '%';
+        mk.appendChild(el('span', null, lev.display));
+        g.appendChild(mk);
+        c3c.appendChild(g);
+        var sc = el('div', 'fx-scale');
+        [0, 1, 3, top].forEach(function (t) { var s = el('span', null, t + 'x'); s.style.left = t / top * 100 + '%'; sc.appendChild(s); });
+        c3c.appendChild(sc);
+        var note = 'Bands are a common rule of thumb' + (r.company.sector === 'utility' || r.company.sector === 'reit' ? '; utilities and REITs normally run higher.' : '.');
+        if (cov) note += ' Operating profit covers interest ' + cov + '.';
+        c3c.appendChild(el('p', 'fx-card-note', note));
+        box.appendChild(c3c);
+      } else if (debt !== null && liq !== null) {
+        var c3d = card('Debt against cash', 'Borrowings against cash and short-term investments');
+        c3d.appendChild(hbars([{ label: 'Debt', v: debt }, { label: 'Cash and investments', v: liq, cls: 'gold' }]));
+        if (lev && lev.why) c3d.appendChild(el('p', 'fx-card-note', lev.why));
+        box.appendChild(c3d);
+      }
+    }
+    box.hidden = !box.children.length;
+  }
+
+  // Search: popular companies match instantly on this page; the full SEC list (about
+  // 10,000 companies) is searched by /api/search as you type.
+  var LOCAL = [];
+  (window.FX_SECTORS || []).forEach(function (s) { s.companies.forEach(function (c) { LOCAL.push({ t: c[0], n: c[1] }); }); });
+  function nameFor(t) { for (var i = 0; i < LOCAL.length; i++) if (LOCAL[i].t === t) return LOCAL[i].n; return null; }
+  function normName(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[.,'’()\/-]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function matchLocal(q) {
+    var qt = q.trim().toUpperCase().replace(/\./g, '-'), qn = normName(q);
+    if (!qn) return [];
+    var hits = [];
+    LOCAL.forEach(function (c, i) {
+      var n = normName(c.n), sc = null;
+      if (c.t === qt) sc = 0;
+      else if (n.indexOf(qn) === 0) sc = 1;
+      else if (c.t.indexOf(qt) === 0) sc = 2;
+      else if ((' ' + n).indexOf(' ' + qn) >= 0) sc = 3;
+      if (sc !== null) hits.push([sc, i, c]);
+    });
+    hits.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    return hits.map(function (h) { return h[2]; });
+  }
+  var sugg = [], active = -1, qseq = 0, timer = null;
+  var list = $('fx-suggest');
+  function closeSuggest() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); active = -1; }
+  function showSuggest(items, q) {
+    sugg = items.slice(0, 8); active = -1; list.textContent = '';
+    if (!sugg.length) { closeSuggest(); return; }
+    sugg.forEach(function (c, i) {
+      var li = el('li', 'fx-opt'); li.id = 'fx-opt-' + i; li.setAttribute('role', 'option');
+      li.appendChild(el('span', 'fx-opt-n', c.n));
+      li.appendChild(el('span', 'fx-opt-t', c.t));
+      li.addEventListener('mousedown', function (e) { e.preventDefault(); explain(c.t, c.n); });
+      list.appendChild(li);
+    });
+    list.hidden = false; input.setAttribute('aria-expanded', 'true');
+  }
+  function setActive(i) {
+    if (!sugg.length) return;
+    active = (i + sugg.length) % sugg.length;
+    Array.prototype.forEach.call(list.children, function (li, j) { li.setAttribute('aria-selected', j === active ? 'true' : 'false'); });
+    input.setAttribute('aria-activedescendant', 'fx-opt-' + active);
+  }
+  function merge(a, b) {
+    var seen = {}, out = [];
+    a.concat(b).forEach(function (c) { if (!seen[c.t]) { seen[c.t] = 1; out.push(c); } });
+    return out;
+  }
+  function remote(q) {
+    return fetch('/api/search?q=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (j) { return j.results || []; }).catch(function () { return []; });
+  }
+  function onType() {
+    var q = input.value, my = ++qseq;
+    clearTimeout(timer);
+    if (!q.trim()) { closeSuggest(); return; }
+    var local = matchLocal(q);
+    showSuggest(local, q);
+    timer = setTimeout(function () {
+      remote(q).then(function (rs) { if (my === qseq && input.value === q) { var a = active; showSuggest(merge(local, rs), q); if (a >= 0) setActive(a); } });
+    }, 160);
+  }
+  function submitSearch() {
+    if (active >= 0 && sugg[active]) { explain(sugg[active].t, sugg[active].n); return; }
+    var v = input.value.trim();
+    var paren = v.match(/\(([A-Za-z0-9.\-]{1,10})\)$/);
+    if (paren) { explain(paren[1], v.replace(/\s*\([^)]*\)$/, '')); return; }
+    if (!v) { status.textContent = 'Type a company name or ticker.'; input.focus(); return; }
+    var local = matchLocal(v);
+    if (local.length && (local[0].t === v.toUpperCase() || local.length === 1 || normName(local[0].n).indexOf(normName(v)) === 0)) { explain(local[0].t, local[0].n); return; }
+    status.textContent = 'Searching…';
+    remote(v).then(function (rs) {
+      status.textContent = '';
+      var best = merge(local, rs)[0];
+      if (best) explain(best.t, best.n);
+      else if (/^[A-Za-z][A-Za-z0-9.\-]{0,9}$/.test(v)) explain(v);
+      else { status.textContent = 'No US listed company matches “' + v + '”. Try a shorter name or the ticker.'; }
+    });
+  }
+  function setupSearch() {
+    input.addEventListener('input', onType);
+    input.addEventListener('focus', function () { if (input.value.trim() && !/\)$/.test(input.value)) onType(); else if (/\)$/.test(input.value)) input.select(); });
+    input.addEventListener('blur', function () { setTimeout(closeSuggest, 120); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) onType(); else setActive(active + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+      else if (e.key === 'Escape') { closeSuggest(); }
+    });
+  }
+
+  // Browse by sector.
+  var SECTORS = [{ key: 'pop', name: 'Popular', companies: (window.FX_POPULAR || []).map(function (t) { return [t, nameFor(t) || t]; }) }].concat(window.FX_SECTORS || []);
+  function showSector(key) {
+    var tabs = $('fx-sectors'), cos = $('fx-cos');
+    Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute('aria-selected', b.getAttribute('data-s') === key ? 'true' : 'false'); });
+    var s = SECTORS.filter(function (x) { return x.key === key; })[0];
+    cos.textContent = '';
+    s.companies.forEach(function (c) {
+      var b = el('button', 'fx-co-btn'); b.type = 'button'; b.setAttribute('data-t', c[0]);
+      b.appendChild(el('span', null, c[1]));
+      b.appendChild(el('small', null, c[0]));
+      b.addEventListener('click', function () { explain(c[0], c[1]); });
+      cos.appendChild(b);
+    });
+    markSector(current && current.company ? current.company.ticker : null);
+  }
+  function markSector(t) {
+    Array.prototype.forEach.call($('fx-cos').children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-t') === t ? 'true' : 'false'); });
+  }
+  function setupSectors() {
+    var tabs = $('fx-sectors');
+    SECTORS.forEach(function (s) {
+      var b = el('button', 'fx-sector', s.name); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('data-s', s.key);
+      b.addEventListener('click', function () { showSector(s.key); });
+      tabs.appendChild(b);
+    });
+    showSector('pop');
   }
 
   function fyLabel(iso) {
@@ -210,6 +483,7 @@
     var wb = $('fx-warn'); wb.textContent = '';
     (r.warnings || []).forEach(function (t) { var p = el('p', 'note fx-warning'); p.appendChild(el('strong', null, 'Check this. ')); p.appendChild(document.createTextNode(t)); wb.appendChild(p); });
     renderKpis(r);
+    renderGlance(r);
     renderTrend(r);
     renderSections(r, r.narrative);
     renderNarrative(r, r.narrative);
@@ -227,10 +501,13 @@
     });
   }
 
-  function explain(raw) {
+  function explain(raw, label) {
     var t = String(raw || '').trim().toUpperCase().replace(/\./g, '-');
-    if (!/^[A-Z][A-Z0-9-]{0,9}$/.test(t)) { status.textContent = 'Enter a US stock ticker, such as AAPL or JPM.'; input.focus(); return; }
-    input.value = t;
+    if (!/^[A-Z][A-Z0-9-]{0,9}$/.test(t)) { status.textContent = 'Pick a company from the suggestions, or type its ticker, such as AAPL.'; input.focus(); return; }
+    closeSuggest();
+    label = label || nameFor(t);
+    input.value = label ? label + ' (' + t + ')' : t;
+    markSector(t);
     var my = ++seq;
     setBusy(true);
     status.textContent = 'Reading ' + t + '’s latest annual report from SEC EDGAR…';
@@ -257,8 +534,9 @@
     });
   }
 
-  form.addEventListener('submit', function (e) { e.preventDefault(); explain(input.value); });
-  form.querySelectorAll('[data-t]').forEach(function (b) { b.addEventListener('click', function () { explain(b.getAttribute('data-t')); }); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); submitSearch(); });
+  setupSearch();
+  setupSectors();
   $('fx-link').addEventListener('click', function () {
     var b = this, old = b.textContent;
     if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = old; }, 1600); }, function () {});

@@ -29,28 +29,34 @@
     <div class="wrap stack">
       <p class="eyebrow"><a href="tools.html">Tools</a> · Public SEC filings · Numbers by code, words by Claude</p>
       <h1>Financial Statement Explainer</h1>
-      <p class="lede">Type a US stock ticker and get a plain English read of the company's latest annual report: how profitable it is, whether profit turns into cash, and how much debt it carries. Every figure is calculated by code from the filing itself and shown with its source. The AI only writes the words, and a checker throws its text away if it contains a single number that is not in the figures.</p>
-      <p class="note"><strong>Not investment advice.</strong> This describes what a company reported in its last annual report. It says nothing about the share price, value or whether to buy or sell.</p>
+      <p class="lede">Search any US listed company and get a plain English read of its latest annual report: how profitable it is, whether profit turns into cash, and how much debt it carries.</p>
+      <ol class="fx-steps" aria-label="How it works">
+        <li><strong>Reads the filing</strong><span>The latest annual report, straight from SEC EDGAR.</span></li>
+        <li><strong>Code does the maths</strong><span>Every figure is calculated, with its source shown.</span></li>
+        <li><strong>Claude writes the words</strong><span>Any number not in the figures and the text is thrown away.</span></li>
+      </ol>
+      <p class="note"><strong>Not investment advice.</strong> It describes what a company reported, nothing about the share price or whether to buy or sell.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <form id="fx-form" class="fx-form" novalidate>
-        <label for="fx-ticker">Ticker</label>
+      <form id="fx-form" class="fx-form" novalidate role="search">
+        <label for="fx-ticker">Company name or ticker</label>
         <div class="fx-row">
-          <input id="fx-ticker" name="ticker" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="AAPL" required>
+          <div class="fx-combo">
+            <input id="fx-ticker" name="q" type="text" autocomplete="off" spellcheck="false" maxlength="40" placeholder="Start typing, e.g. Apple or AAPL" required
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fx-suggest">
+            <ul id="fx-suggest" class="fx-suggest" role="listbox" aria-label="Matching companies" hidden></ul>
+          </div>
           <button class="btn primary" type="submit" id="fx-go">Explain</button>
         </div>
-        <div class="ci-scenarios" role="group" aria-label="Examples">
-          <span>Try:</span>
-          <button type="button" class="btn" data-t="AAPL">Apple</button>
-          <button type="button" class="btn" data-t="JPM">JPMorgan (bank)</button>
-          <button type="button" class="btn" data-t="ES">Eversource (utility)</button>
-          <button type="button" class="btn" data-t="O">Realty Income (REIT)</button>
-          <button type="button" class="btn" data-t="MCD">McDonald's</button>
-        </div>
       </form>
+      <div class="fx-browse">
+        <p class="fx-browse-h">Or pick a company by sector</p>
+        <div class="fx-sectors" id="fx-sectors" role="tablist" aria-label="Sectors"></div>
+        <div class="fx-cos" id="fx-cos" role="tabpanel"></div>
+      </div>
 
       <p id="fx-status" class="fx-status" role="status" aria-live="polite"></p>
 
@@ -62,6 +68,7 @@
         <p class="ci-headline" id="fx-headline"></p>
         <p class="fx-source" id="fx-source"></p>
         <dl class="ci-kpis" id="fx-kpis"></dl>
+        <div class="fx-glance" id="fx-glance"></div>
         <div class="fx-trend" id="fx-trend" hidden>
           <h3 class="fx-trend-h" id="fx-trend-h">The last years at a glance</h3>
           <div class="fx-charts" id="fx-charts"></div>
@@ -83,6 +90,8 @@
 
   <section>
     <div class="wrap">
+      <details class="fx-method">
+        <summary>Method, checks and limits</summary>
       <div class="grid-2">
         <div class="label">How it works</div>
         <div class="body"><ol>
@@ -91,7 +100,7 @@
           <li><strong>The words are Claude.</strong> Claude receives only the computed figures, already formatted, and writes the read. Before it reaches the page, every number in the text is matched against those figures. One number that is not there, a rounded one included, or any wording about buying, selling or valuing the shares, and the text is discarded for a read written by rules from the same figures.</li>
           <li><strong>The trend.</strong> Up to five fiscal years of revenue, operating margin and free cash flow. Each past year uses the figure from the latest annual report that states it, so restated figures replace the originals, and revenue growth a year is compounded over the actual time between the first and last year ends.</li>
           <li><strong>Honest gaps.</strong> A ratio that means nothing (return on equity when equity is negative, leverage for a company with net cash) shows n/m with the reason, and a figure the company did not tag shows n/a. When a balance the company tagged last year is missing this year, the page warns that the total may be understated.</li>
-          <li><strong>Reconciliation.</strong> Ten companies across tech, banking, utilities, REITs, restaurants and aerospace are tested against the statements in their filings: <code>projects/explainer/explainer.test.js</code> runs 44 tests, and <code>projects/explainer/checks.py</code> runs 253 checks: it recalculates the figures from the raw SEC data in Python, without sharing code with the site, and ties 42 headline inputs to the printed statements.</li>
+          <li><strong>Reconciliation.</strong> Ten companies across tech, banking, utilities, REITs, restaurants and aerospace are tested against the statements in their filings: <code>projects/explainer/explainer.test.js</code> runs 47 tests, and <code>projects/explainer/checks.py</code> runs 253 checks: it recalculates the figures from the raw SEC data in Python, without sharing code with the site, and ties 42 headline inputs to the printed statements.</li>
         </ol></div>
       </div>
       <div class="grid-2">
@@ -114,6 +123,7 @@
           <li>U.S. Securities and Exchange Commission. (n.d.). <em>EDGAR application programming interfaces (APIs)</em>. Retrieved December 10, 2026, from https://www.sec.gov/search-filings/edgar-application-programming-interfaces</li>
         </ul></div>
       </div>
+      </details>
     </div>
   </section>
 </main>
@@ -125,6 +135,7 @@
   </div>
 </footer>
 <script src="main.js"></script>
+<script src="projects/explainer/companies.js"></script>
 <script src="projects/explainer/explainer.js"></script>
 </body>
 </html>

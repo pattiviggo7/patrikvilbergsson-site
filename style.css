@@ -627,7 +627,8 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
 .fx-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 640px; }
 .fx-form label { font-size: 0.9rem; color: var(--ink-soft); }
 .fx-row { display: flex; gap: 10px; }
-.fx-row input { flex: 1; min-width: 0; font: 500 1.2rem var(--font-data); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; }
+.fx-combo { position: relative; flex: 1; min-width: 0; }
+.fx-row input { width: 100%; min-width: 0; font: 400 1.1rem var(--font-body, inherit); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; }
 .fx-row input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .fx-row input::placeholder { color: var(--ink-soft); opacity: 0.6; }
 .fx-row .btn[disabled] { opacity: 0.6; cursor: progress; }
@@ -663,3 +664,95 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
 .fx-val { fill: var(--ink-soft); font-size: 11px; }
 .fx-val.now { fill: var(--gold); font-weight: 500; }
 .fx-trend-note { color: var(--ink-soft); font-size: 0.8rem; margin-top: 10px; }
+
+/* Explainer: how it works strip */
+.fx-steps { list-style: none; padding: 0; margin: 8px 0 4px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; counter-reset: step; max-width: 860px; }
+.fx-steps li { counter-increment: step; background: var(--panel); border-radius: 4px; padding: 10px 12px 10px 40px; position: relative; font-size: 0.9rem; }
+.fx-steps li::before { content: counter(step); position: absolute; left: 12px; top: 10px; width: 18px; height: 18px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); font: 500 0.75rem/18px var(--font-data); text-align: center; }
+.fx-steps strong { display: block; }
+.fx-steps span { color: var(--ink-soft); }
+
+/* Explainer: search box suggestions */
+.fx-suggest { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); max-height: 340px; overflow-y: auto; }
+.fx-opt { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 10px; border-radius: 3px; cursor: pointer; }
+.fx-opt:hover, .fx-opt[aria-selected="true"] { background: var(--gold-soft); }
+.fx-opt-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fx-opt-t { font: 500 0.85rem var(--font-data); color: var(--ink-soft); flex: none; }
+.fx-opt[aria-selected="true"] .fx-opt-t { color: var(--gold); }
+
+/* Explainer: browse by sector */
+.fx-browse { margin-top: 22px; }
+.fx-browse-h { font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 8px; }
+.fx-sectors { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.fx-sector { font: inherit; font-size: 0.85rem; color: var(--ink-soft); background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.fx-sector:hover { color: var(--ink); border-color: var(--ink-soft); }
+.fx-sector[aria-selected="true"] { color: var(--ink); border-color: var(--gold); background: var(--gold-soft); }
+.fx-cos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.fx-co-btn { font: inherit; text-align: left; color: var(--ink); background: var(--panel); border: 1px solid transparent; border-radius: 4px; padding: 9px 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.fx-co-btn small { font: 0.75rem var(--font-data); color: var(--ink-soft); }
+.fx-co-btn:hover { border-color: var(--ink-soft); }
+.fx-co-btn[aria-pressed="true"] { border-color: var(--gold); }
+.fx-co-btn:focus-visible, .fx-sector:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+
+/* Explainer: at a glance cards */
+.fx-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin: 0 0 28px; }
+.fx-card { margin: 0; background: var(--panel); border-radius: 6px; padding: 16px; }
+.fx-card figcaption { font-weight: 500; line-height: 1.35; }
+.fx-card-sub { color: var(--ink-soft); font-size: 0.8rem; margin: 4px 0 14px; }
+.fx-card-note { color: var(--ink-soft); font-size: 0.8rem; margin: 12px 0 0; }
+.fx-split { display: flex; height: 30px; border-radius: 3px; overflow: hidden; gap: 2px; }
+.fx-seg { display: flex; align-items: center; justify-content: center; font: 500 0.75rem var(--font-data); color: #0b0f14; min-width: 2px; transition: opacity 0.15s; }
+.fx-split:hover .fx-seg { opacity: 0.55; }
+.fx-split .fx-seg:hover, .fx-split .fx-seg.hi { opacity: 1; }
+.fx-seg.s0, .fx-sw.s0 { background: #5d6b7a; }
+.fx-seg.s1, .fx-sw.s1 { background: #7d8a98; }
+.fx-seg.s2, .fx-sw.s2 { background: #a3adb8; }
+.fx-seg.profit, .fx-sw.profit { background: var(--gold); }
+.fx-legend { list-style: none; padding: 0; margin: 12px 0 0; font-size: 0.85rem; }
+.fx-legend li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+.fx-legend li b { margin-left: auto; font: 500 0.85rem var(--font-data); }
+.fx-legend li.profit b { color: var(--gold); }
+.fx-sw { width: 10px; height: 10px; border-radius: 2px; flex: none; }
+.fx-hbars { display: grid; gap: 8px; }
+.fx-hrow { display: grid; grid-template-columns: 9.5em 1fr auto; align-items: center; gap: 10px; font-size: 0.85rem; }
+.fx-hlab { color: var(--ink-soft); }
+.fx-htrack { height: 14px; }
+.fx-hbar { display: block; height: 100%; background: var(--ink-soft); opacity: 0.55; border-radius: 2px; }
+.fx-hbar.neg { background: var(--bad); opacity: 0.7; }
+.fx-hrow.gold .fx-hbar { background: var(--gold); opacity: 1; }
+.fx-hrow.gold .fx-hval { color: var(--gold); }
+.fx-hval { font: 500 0.85rem var(--font-data); font-variant-numeric: tabular-nums; text-align: right; min-width: 4.5em; }
+.fx-hrow:hover .fx-hbar { opacity: 1; }
+.fx-gauge { position: relative; height: 30px; margin-top: 30px; }
+.fx-zone { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; color: var(--ink); }
+.fx-zone.z0 { background: rgba(127, 209, 160, 0.22); border-radius: 3px 0 0 3px; }
+.fx-zone.z1 { background: rgba(232, 163, 61, 0.22); }
+.fx-zone.z2 { background: rgba(229, 138, 128, 0.24); border-radius: 0 3px 3px 0; }
+.fx-mark { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; background: var(--gold); border-radius: 2px; }
+.fx-mark span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 2px; font: 500 0.8rem var(--font-data); color: var(--gold); white-space: nowrap; }
+.fx-scale { position: relative; height: 18px; margin-top: 8px; font: 0.72rem var(--font-data); color: var(--ink-soft); }
+.fx-scale span { position: absolute; transform: translateX(-50%); }
+.fx-scale span:first-child { transform: none; }
+.fx-scale span:last-child { transform: translateX(-100%); }
+
+/* Explainer: collapsed figure tables and method */
+.fx-figs { margin: 4px 0 8px; }
+.fx-figs > summary, .fx-method > summary { cursor: pointer; color: var(--ink-soft); font-size: 0.9rem; }
+.fx-figs > summary:hover, .fx-method > summary:hover { color: var(--ink); }
+.fx-figs[open] > summary { margin-bottom: 10px; }
+.fx-method > summary { font-size: 1rem; padding: 6px 0; }
+.fx-method[open] > summary { margin-bottom: 16px; }
+@media (max-width: 560px) {
+  .fx-hrow { grid-template-columns: 7.5em 1fr auto; }
+  .fx-cos { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+}
+.fx-hrow .fx-hbar.neg { background: var(--bad); opacity: 0.75; }
+.fx-hrow.negv .fx-hval { color: var(--bad); }
+@media (max-width: 560px) {
+  .fx-steps { gap: 6px; }
+  .fx-steps li { padding: 8px 10px 8px 38px; }
+  .fx-steps li::before { top: 8px; }
+  .fx-steps span { display: none; }
+  .fx-sectors { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .fx-sector { flex: none; }
+}

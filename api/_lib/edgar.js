@@ -35,15 +35,26 @@ function normaliseTicker(raw) {
   return t;
 }
 
-async function resolveTicker(ticker) {
+// The SEC's ticker list (about 10,000 companies, roughly in order of market value). Loaded
+// once a day per warm instance; shared by the ticker lookup and the company search.
+async function tickerList() {
   if (!tickerCache.map || Date.now() - tickerCache.at > 24 * HOUR) {
     const j = await getJson('https://www.sec.gov/files/company_tickers.json', 10000);
     if (!j) throw new ExplainerError('sec_unavailable', 'Could not load the SEC ticker list.');
-    const map = new Map();
-    for (const k of Object.keys(j)) map.set(String(j[k].ticker).toUpperCase(), { cik: j[k].cik_str, title: j[k].title });
-    tickerCache.map = map; tickerCache.at = Date.now();
+    const map = new Map(), list = [];
+    for (const k of Object.keys(j)) {
+      const t = String(j[k].ticker).toUpperCase();
+      map.set(t, { cik: j[k].cik_str, title: j[k].title });
+      list.push({ t, n: j[k].title, cik: j[k].cik_str });
+    }
+    tickerCache.map = map; tickerCache.list = list; tickerCache.at = Date.now();
   }
-  const hit = tickerCache.map.get(ticker);
+  return tickerCache;
+}
+
+async function resolveTicker(ticker) {
+  const { map } = await tickerList();
+  const hit = map.get(ticker);
   if (!hit) throw new ExplainerError('unknown_ticker', `${ticker} is not in the SEC's list of company tickers. US listed companies only; funds and most foreign listings are not included.`);
   return { ticker, cik: hit.cik, title: hit.title };
 }
@@ -85,4 +96,4 @@ async function loadCompany(cik) {
   return data;
 }
 
-module.exports = { normaliseTicker, resolveTicker, loadCompany, trimFacts, trimSubmissions, UA };
+module.exports = { normaliseTicker, tickerList, resolveTicker, loadCompany, trimFacts, trimSubmissions, UA };
