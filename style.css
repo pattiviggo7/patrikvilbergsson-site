@@ -695,7 +695,7 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
 .fx-co-btn:focus-visible, .fx-sector:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 
 /* Explainer: at a glance cards */
-.fx-glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin: 0 0 28px; }
+.fx-glance { max-width: 640px; margin: 0 0 28px; }
 .fx-card { margin: 0; background: var(--panel); border-radius: 6px; padding: 16px; }
 .fx-card figcaption { font-weight: 500; line-height: 1.35; }
 .fx-card-sub { color: var(--ink-soft); font-size: 0.8rem; margin: 4px 0 14px; }
@@ -713,27 +713,6 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
 .fx-legend li b { margin-left: auto; font: 500 0.85rem var(--font-data); }
 .fx-legend li.profit b { color: var(--gold); }
 .fx-sw { width: 10px; height: 10px; border-radius: 2px; flex: none; }
-.fx-hbars { display: grid; gap: 8px; }
-.fx-hrow { display: grid; grid-template-columns: 9.5em 1fr auto; align-items: center; gap: 10px; font-size: 0.85rem; }
-.fx-hlab { color: var(--ink-soft); }
-.fx-htrack { height: 14px; }
-.fx-hbar { display: block; height: 100%; background: var(--ink-soft); opacity: 0.55; border-radius: 2px; }
-.fx-hbar.neg { background: var(--bad); opacity: 0.7; }
-.fx-hrow.gold .fx-hbar { background: var(--gold); opacity: 1; }
-.fx-hrow.gold .fx-hval { color: var(--gold); }
-.fx-hval { font: 500 0.85rem var(--font-data); font-variant-numeric: tabular-nums; text-align: right; min-width: 4.5em; }
-.fx-hrow:hover .fx-hbar { opacity: 1; }
-.fx-gauge { position: relative; height: 30px; margin-top: 30px; }
-.fx-zone { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; color: var(--ink); }
-.fx-zone.z0 { background: rgba(127, 209, 160, 0.22); border-radius: 3px 0 0 3px; }
-.fx-zone.z1 { background: rgba(232, 163, 61, 0.22); }
-.fx-zone.z2 { background: rgba(229, 138, 128, 0.24); border-radius: 0 3px 3px 0; }
-.fx-mark { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; background: var(--gold); border-radius: 2px; }
-.fx-mark span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 2px; font: 500 0.8rem var(--font-data); color: var(--gold); white-space: nowrap; }
-.fx-scale { position: relative; height: 18px; margin-top: 8px; font: 0.72rem var(--font-data); color: var(--ink-soft); }
-.fx-scale span { position: absolute; transform: translateX(-50%); }
-.fx-scale span:first-child { transform: none; }
-.fx-scale span:last-child { transform: translateX(-100%); }
 
 /* Explainer: collapsed figure tables and method */
 .fx-figs { margin: 4px 0 8px; }
@@ -743,11 +722,8 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
 .fx-method > summary { font-size: 1rem; padding: 6px 0; }
 .fx-method[open] > summary { margin-bottom: 16px; }
 @media (max-width: 560px) {
-  .fx-hrow { grid-template-columns: 7.5em 1fr auto; }
   .fx-cos { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 }
-.fx-hrow .fx-hbar.neg { background: var(--bad); opacity: 0.75; }
-.fx-hrow.negv .fx-hval { color: var(--bad); }
 @media (max-width: 560px) {
   .fx-steps { gap: 6px; }
   .fx-steps li { padding: 8px 10px 8px 38px; }

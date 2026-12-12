@@ -181,8 +181,8 @@
     });
   }
 
-  // At a glance: three small visuals that carry the main points, built only from the
-  // computed figures above (no new data). Each title states the finding.
+  // At a glance: where each $100 of revenue went, built only from the computed figures
+  // above (no new data). The title states the finding.
   function val(m, k) { return m[k] && m[k].status === 'ok' && m[k].value != null ? m[k].value : null; }
   function revenueSplit(r, m) {
     var n = val(m, 'netMargin'), segs;
@@ -214,31 +214,14 @@
     if (sub) c.appendChild(el('p', 'fx-card-sub', sub));
     return c;
   }
-  function hbars(rows) {
-    var max = Math.max.apply(null, rows.map(function (x) { return Math.abs(x.v); }).concat([1]));
-    var box = el('div', 'fx-hbars');
-    rows.forEach(function (x) {
-      var row = el('div', 'fx-hrow' + (x.cls ? ' ' + x.cls : '') + (x.v < 0 && x.cls ? ' negv' : ''));
-      row.appendChild(el('span', 'fx-hlab', x.label));
-      var track = el('span', 'fx-htrack');
-      var bar = el('span', 'fx-hbar' + (x.v < 0 ? ' neg' : ''));
-      bar.style.width = Math.max(1, Math.abs(x.v) / max * 100) + '%';
-      track.appendChild(bar);
-      row.appendChild(track);
-      row.appendChild(el('span', 'fx-hval', x.text || usd(x.v)));
-      row.title = x.label + ': ' + (x.text || usd(x.v));
-      box.appendChild(row);
-    });
-    return box;
-  }
   function renderGlance(r) {
     var box = $('fx-glance'); box.textContent = '';
-    var m = allMetrics(r), bank = r.company.sector === 'bank';
+    var m = allMetrics(r);
     // 1. Where each $100 of revenue went.
     var sp = revenueSplit(r, m);
     if (sp) {
       var profit = sp[sp.length - 1];
-      var c1 = card('Of every $100 of revenue, ' + (profit.dollars ? '$' + profit.dollars : 'under $1') + ' was left as profit', 'Where each $100 of sales went in the year');
+      var c1 = card('Of every $100 of revenue, ' + (profit.dollars ? '$' + profit.dollars : 'under $1') + ' was left as profit', 'Where each $100 of revenue went in the year');
       var bar = el('div', 'fx-split');
       var leg = el('ul', 'fx-legend');
       sp.forEach(function (s, i) {
@@ -258,78 +241,6 @@
       });
       c1.appendChild(bar); c1.appendChild(leg);
       box.appendChild(c1);
-    }
-    // 2. Profit to cash (or, for a bank, cash returned to shareholders).
-    var ni = val(m, 'netIncome');
-    if (bank) {
-      var po = val(m, 'payout');
-      if (ni !== null && po !== null) {
-        var pr = m.payoutRatio && m.payoutRatio.status === 'ok' ? m.payoutRatio.display : null;
-        var c2 = card(pr ? 'It paid out ' + pr + ' of its profit to shareholders' : 'Profit and cash paid to shareholders', 'Dividends and buybacks against net income');
-        c2.appendChild(hbars([{ label: 'Net income', v: ni }, { label: 'Dividends and buybacks', v: po, cls: 'gold' }]));
-        box.appendChild(c2);
-      }
-    } else {
-      var cfo = val(m, 'cfo'), capex = val(m, 'capex'), fcf = val(m, 'fcf');
-      if (ni !== null && cfo !== null) {
-        var conv = m.fcfConversion && m.fcfConversion.status === 'ok' ? m.fcfConversion.display : null;
-        var t2 = fcf === null ? 'Cash from operations against profit'
-          : fcf < 0 ? 'Investment spending was more than the cash the business made'
-          : conv ? 'Free cash flow was ' + conv + ' of net income' : 'It turned profit into ' + usd(fcf) + ' of free cash flow';
-        var c2b = card(t2, 'From profit to the cash left after investment');
-        var rows = [{ label: 'Net income', v: ni }, { label: 'Cash from operations', v: cfo }];
-        if (capex !== null) rows.push({ label: 'Capital spending', v: -Math.abs(capex) });
-        if (fcf !== null) rows.push({ label: 'Free cash flow', v: fcf, cls: 'gold' });
-        c2b.appendChild(hbars(rows));
-        box.appendChild(c2b);
-      }
-    }
-    // 3. Debt (or, for a bank, the capital cushion).
-    if (bank) {
-      var eta = val(m, 'equityToAssets');
-      if (eta !== null) {
-        var c3 = card('Shareholders fund ' + m.equityToAssets.display + ' of the balance sheet', 'Equity as a share of total assets; deposits and other borrowing fund the rest');
-        var b3 = el('div', 'fx-split');
-        var s1 = el('span', 'fx-seg profit'); s1.style.width = eta * 100 + '%'; s1.title = 'Equity: ' + m.equityToAssets.display;
-        var s2 = el('span', 'fx-seg s0'); s2.style.width = (100 - eta * 100) + '%'; s2.title = 'Deposits and other liabilities';
-        b3.appendChild(s1); b3.appendChild(s2); c3.appendChild(b3);
-        var ld = m.loansToDeposits && m.loansToDeposits.status === 'ok' ? m.loansToDeposits.display : null;
-        if (ld) c3.appendChild(el('p', 'fx-card-note', 'It has lent out ' + ld + ' of its deposits.'));
-        box.appendChild(c3);
-      }
-    } else {
-      var nd = m.netDebt, lev = m.netDebtToEbitda, debt = val(m, 'debt'), liq = val(m, 'liquid');
-      var cov = m.interestCoverage && m.interestCoverage.status === 'ok' ? m.interestCoverage.display : null;
-      if (nd && nd.netCash && debt !== null && liq !== null) {
-        var c3b = card('More cash than debt: ' + usd(liq - debt) + ' of net cash', 'Borrowings against cash and short-term investments');
-        c3b.appendChild(hbars([{ label: 'Debt', v: debt }, { label: 'Cash and investments', v: liq, cls: 'gold' }]));
-        box.appendChild(c3b);
-      } else if (lev && lev.status === 'ok') {
-        var x = lev.value, top = Math.max(5, Math.ceil(x * 1.15));
-        var c3c = card('Net debt is ' + lev.display + ' a year of EBITDA', 'Years of operating earnings (before depreciation) it would take to repay net debt');
-        var g = el('div', 'fx-gauge');
-        [[0, 1, 'Low'], [1, 3, 'Moderate'], [3, top, 'High']].forEach(function (z, i) {
-          var b = el('span', 'fx-zone z' + i, z[2]);
-          b.style.left = z[0] / top * 100 + '%'; b.style.width = (z[1] - z[0]) / top * 100 + '%';
-          g.appendChild(b);
-        });
-        var mk = el('span', 'fx-mark'); mk.style.left = Math.min(x, top) / top * 100 + '%';
-        mk.appendChild(el('span', null, lev.display));
-        g.appendChild(mk);
-        c3c.appendChild(g);
-        var sc = el('div', 'fx-scale');
-        [0, 1, 3, top].forEach(function (t) { var s = el('span', null, t + 'x'); s.style.left = t / top * 100 + '%'; sc.appendChild(s); });
-        c3c.appendChild(sc);
-        var note = 'Bands are a common rule of thumb' + (r.company.sector === 'utility' || r.company.sector === 'reit' ? '; utilities and REITs normally run higher.' : '.');
-        if (cov) note += ' Operating profit covers interest ' + cov + '.';
-        c3c.appendChild(el('p', 'fx-card-note', note));
-        box.appendChild(c3c);
-      } else if (debt !== null && liq !== null) {
-        var c3d = card('Debt against cash', 'Borrowings against cash and short-term investments');
-        c3d.appendChild(hbars([{ label: 'Debt', v: debt }, { label: 'Cash and investments', v: liq, cls: 'gold' }]));
-        if (lev && lev.why) c3d.appendChild(el('p', 'fx-card-note', lev.why));
-        box.appendChild(c3d);
-      }
     }
     box.hidden = !box.children.length;
   }
