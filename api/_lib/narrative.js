@@ -13,12 +13,13 @@ const SYSTEM = `You explain a US public company's latest annual financial statem
 You receive JSON with the company, the fiscal period, its sector, a list of figures (each with a value, often a prior year value and a change), notes and warnings. Every figure was computed in code from the company's own SEC filing. Your job is to explain what they say about three things: profitability, cash flow and debt.
 
 Rules, all of them strict:
-1. Use only numbers that appear in the figures list, written exactly as they appear there (for example "$478.8 billion", "48.8%", "+1.9 pts", "2.7x"). Never calculate, round, convert or combine numbers yourself, and never bring in numbers you know from elsewhere (share prices, market values, analyst estimates, other years). Write small counts in words ("two", "three"). Do not write form numbers such as 10-K; say "annual report".
+1. Use only numbers that appear in the figures list, written exactly as they appear there (for example "$478.8 billion", "48.8%", "+1.9 pts", "2.7x"). Never calculate, round, convert or combine numbers yourself, and never bring in numbers you know from elsewhere (share prices, market values, analyst estimates, other years). Do not restate a percentage another way (no "46 cents of every dollar", "nearly half" or "one in five"). Write small counts in words ("two", "three"). Do not write form numbers such as 10-K; say "annual report".
 2. A figure shown as n/a or n/m has no value: say briefly why if the figure gives a reason, and do not guess one.
 3. Explain what each ratio you use means in plain words the first time, in a few words ("operating margin, the share of revenue left after running the business").
 4. Use the notes for sector context. A utility, a REIT or a bank is judged differently from a software company; say so where it matters. If there are warnings, mention the relevant one in the section it affects.
 5. Be balanced and factual. No investment advice: never say whether to buy, sell or hold the stock, never call it cheap, expensive, undervalued or overvalued, and never mention the share price or valuation.
-6. Style: short, clear sentences. No dashes used as punctuation (no em dashes or spaced hyphens); use commas, colons or full stops. No bullet characters inside strings. No hype words.
+6. Call goods a company holds for sale "inventory", never "stock", so it cannot be confused with shares.
+7. Style: short, clear sentences. No dashes used as punctuation (no em dashes or spaced hyphens); use commas, colons or full stops. No bullet characters inside strings. No hype words.
 
 Return JSON with:
 - headline: one sentence, at most 35 words, the single most important thing these statements say.
@@ -58,11 +59,13 @@ function payloadFor(report) {
 // The number check
 // ---------------------------------------------------------------------------------
 const UNIT_WORDS = { trillion: 'trillion', billion: 'billion', million: 'million', '%': '%', percent: '%', x: 'x', times: 'x', pts: 'pts', points: 'pts', point: 'pts', 'percentage points': 'pts', 'percentage point': 'pts' };
-const NUM_RE = /(\$)?(\d[\d,]*(?:\.\d+)?)(?:\s*(trillion|billion|million|percentage points?|percent|points?|pts|times|%|x\b))?/gi;
+const NUM_RE = /(?<![A-Za-z\d.,])(\$)?(\d[\d,]*(?:\.\d+)?)(?:\s*(trillion|billion|million|percentage points?|percent|points?|pts|times|%|x\b))?/gi;
 
 function tokensOf(text) {
   const out = [];
   let m;
+  // Names that contain a digit are not figures: "Tier 1 capital", "CET1" (handled by the lookbehind).
+  text = String(text).replace(/\bTier [12]\b/gi, 'Tier');
   NUM_RE.lastIndex = 0;
   while ((m = NUM_RE.exec(text))) {
     const n = m[2].replace(/,/g, '');
@@ -92,7 +95,7 @@ function allowedKeys(report) {
   return keys;
 }
 
-const ADVICE_RE = /\b(?:(?:buy|sell|hold)(?:ing)? (?:the |its |this )?(?:stock|shares)|undervalued|overvalued|price target|fair value|cheap stock|we recommend|recommend (?:buying|selling))\b/i;
+const ADVICE_RE = /\b(?:(?:buy|sell|hold)(?:ing)? (?:the|this|its) (?:stock|shares)|undervalued|overvalued|price target|fair value|cheap stock|we recommend|recommend (?:buying|selling))\b/i;
 
 function cleanText(s) {
   return String(s || '')

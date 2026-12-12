@@ -206,6 +206,16 @@ test('number check: invented or altered numbers are rejected', () => {
   assert.ok(!bad('headline', 'You should buy the stock: revenue grew 15.1%.').ok, 'advice');
 });
 
+test('number check: false alarms from the first live test pass', () => {
+  const r = reports.AAPL;
+  const good = rulesNarrative(r);
+  const ok = (field, text) => validate({ ...good, [field]: text }, r).ok;
+  assert.ok(ok('balance_sheet', 'Regulatory capital ratios such as CET1 and Tier 1 capital are not in these figures, and debt was $80.1 billion.'), 'CET1 and Tier 1 are names, not figures');
+  assert.ok(ok('balance_sheet', 'Retailers often sell stock before paying suppliers, and debt was $80.1 billion.'), 'selling inventory is not advice');
+  assert.ok(!ok('headline', 'Investors may want to sell the stock: revenue grew 15.1%.'), 'selling the stock still is');
+  assert.ok(!ok('headline', 'Apple kept 33 cents of every dollar: revenue grew 15.1%.'), 'restated percentage still rejected');
+});
+
 test('tokeniser reads units', () => {
   assert.deepEqual(tokensOf('$478.8 billion, 48.8%, +1.9 pts, 2.7x, 7.8 times, 1,234').map(t => t.key),
     ['478.8|billion', '48.8|%', '1.9|pts', '2.7|x', '7.8|x', '1234|bare']);
