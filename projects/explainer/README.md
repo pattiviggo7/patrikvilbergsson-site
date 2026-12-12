@@ -22,7 +22,7 @@ Public data only: SEC EDGAR XBRL company facts and filing history (`data.sec.gov
 
 ## Settings (Vercel environment variables)
 
-* `ANTHROPIC_API_KEY`: needed for the AI read. Without it the page uses the rule-based read.
+* `ANTHROPIC_API_KEY`: needed for the AI read. Without it the page uses the rule-based read. Paste only the key itself (one unbroken string starting `sk-ant-`), tick Production and Preview, then redeploy: Vercel only reads environment variables when a deployment is built. If the read falls back, the function logs the stored value's length and whether it starts with `sk-ant-` (never its characters) in Vercel's runtime logs.
 * `EXPLAINER_MODEL`: optional, defaults to `claude-opus-5-5`.
 * `EXPLAINER_DAILY_CAP`: AI reads per function instance per day, default 150. Each IP gets 6 per 10 minutes.
 * `EXPLAINER_AI=off`: switches the AI read off without a deploy.
