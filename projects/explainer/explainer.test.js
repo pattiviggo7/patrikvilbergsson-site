@@ -382,3 +382,13 @@ test('popular company list: every ticker is unique and was in the wide test', ()
   for (const t of ctx.window.FX_POPULAR) assert.ok(all.includes(t), t);
   assert.ok(!all.includes('XOM') && !all.includes('TSM'), 'companies the explainer cannot read are left out');
 });
+
+test('logos: every popular company has a website for its logo', () => {
+  const fs = require('fs'), vm = require('vm'), path = require('path');
+  const { DOMAINS } = require('../../api/_lib/domains');
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'companies.js'), 'utf8'), ctx);
+  const all = ctx.window.FX_SECTORS.flatMap(s => s.companies.map(c => c[0]));
+  for (const t of all) assert.match(DOMAINS[t] || '', /^[a-z0-9-]+(\.[a-z0-9-]+)+$/, t);
+  assert.deepEqual(Object.keys(DOMAINS).filter(t => !all.includes(t)), []);
+});

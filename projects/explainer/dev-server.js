@@ -13,7 +13,7 @@ const edgar = require('../../api/_lib/edgar');
 edgar.resolveTicker = async t => { if (!fx[t]) { const { ExplainerError } = require('../../api/_lib/metrics'); throw new ExplainerError('unknown_ticker', `${t} is not in the local fixtures (${Object.keys(fx).join(', ')}).`); } return { cik: t }; };
 edgar.loadCompany = async t => fx[t];
 edgar.tickerList = async () => ({ list: Object.keys(fx).map((t, i) => ({ t, n: fx[t].companyfacts.entityName, cik: i })) });
-const routes = { '/api/financials': require('../../api/financials'), '/api/explain': require('../../api/explain'), '/api/search': require('../../api/search') };
+const routes = { '/api/financials': require('../../api/financials'), '/api/explain': require('../../api/explain'), '/api/search': require('../../api/search'), '/api/logo': require('../../api/logo') };
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.json': 'application/json' };
 
 http.createServer(async (req, res) => {
@@ -21,6 +21,7 @@ http.createServer(async (req, res) => {
   if (routes[u.pathname]) {
     req.query = Object.fromEntries(u.searchParams);
     res.status = c => { res.statusCode = c; return res; };
+    res.send = b => res.end(b);
     res.json = o => { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(o)); };
     res.redirect = (c, l) => { res.statusCode = c; res.setHeader('location', l); res.end(); };
     return routes[u.pathname](req, res);

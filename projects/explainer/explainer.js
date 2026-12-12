@@ -250,6 +250,26 @@
   var LOCAL = [];
   (window.FX_SECTORS || []).forEach(function (s) { s.companies.forEach(function (c) { LOCAL.push({ t: c[0], n: c[1] }); }); });
   function nameFor(t) { for (var i = 0; i < LOCAL.length; i++) if (LOCAL[i].t === t) return LOCAL[i].n; return null; }
+  // Company logo in a small circle: the site icon for popular companies (served and cached
+  // by /api/logo), and the company's initials for everything else or if the icon fails.
+  function initials(name, t) {
+    var w = String(name || t || '').replace(/\(.*?\)/g, '').replace(/^the\s+/i, '').split(/[\s&.\-]+/).filter(function (x) { return /^[A-Za-z0-9]/.test(x); });
+    return ((w[0] || t || '?').charAt(0) + (w.length > 1 && !/^(inc|corp|co|ltd|plc|group|holdings?|company)$/i.test(w[1]) ? w[1].charAt(0) : '')).toUpperCase();
+  }
+  function logoEl(t, name, big) {
+    var c = el('span', 'fx-logo' + (big ? ' big' : ''));
+    c.setAttribute('aria-hidden', 'true');
+    c.appendChild(el('span', 'fx-ini', initials(name, t)));
+    if (nameFor(t)) {
+      var img = new Image();
+      img.alt = ''; img.decoding = 'async'; img.loading = 'lazy';
+      img.onload = function () { if (img.naturalWidth >= 16) c.classList.add('has-img'); else img.remove(); };
+      img.onerror = function () { img.remove(); };
+      img.src = '/api/logo?t=' + encodeURIComponent(t);
+      c.appendChild(img);
+    }
+    return c;
+  }
   function normName(s) { return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/[.,'’()\/-]/g, ' ').replace(/\s+/g, ' ').trim(); }
   function matchLocal(q) {
     var qt = q.trim().toUpperCase().replace(/\./g, '-'), qn = normName(q);
@@ -274,6 +294,7 @@
     if (!sugg.length) { closeSuggest(); return; }
     sugg.forEach(function (c, i) {
       var li = el('li', 'fx-opt'); li.id = 'fx-opt-' + i; li.setAttribute('role', 'option');
+      li.appendChild(logoEl(c.t, c.n));
       li.appendChild(el('span', 'fx-opt-n', c.n));
       li.appendChild(el('span', 'fx-opt-t', c.t));
       li.addEventListener('mousedown', function (e) { e.preventDefault(); explain(c.t, c.n); });
@@ -342,7 +363,8 @@
     cos.textContent = '';
     s.companies.forEach(function (c) {
       var b = el('button', 'fx-co-btn'); b.type = 'button'; b.setAttribute('data-t', c[0]);
-      b.appendChild(el('span', null, c[1]));
+      b.appendChild(logoEl(c[0], c[1]));
+      b.appendChild(el('span', 'fx-co-name', c[1]));
       b.appendChild(el('small', null, c[0]));
       b.addEventListener('click', function () { explain(c[0], c[1]); });
       cos.appendChild(b);
@@ -387,6 +409,7 @@
     var c = r.company, f = r.filing;
     $('fx-co-meta').textContent = [c.ticker, c.sicDescription, c.sector !== 'general' ? sectorName(c.sector) + ' measures' : null].filter(Boolean).join(' · ');
     $('fx-co').textContent = c.displayName || c.name;
+    var lg = $('fx-co-logo'); lg.textContent = ''; lg.appendChild(logoEl(c.ticker, nameFor(c.ticker) || c.displayName || c.name, true));
     var fl = $('fx-filing'); fl.textContent = '';
     fl.appendChild(document.createTextNode('Annual report (Form ' + f.form + ') for the ' + f.periodLabel + ', filed ' + f.filedLabel + '. '));
     var a = el('a', null, 'Open the filing on SEC EDGAR'); a.href = f.url; a.rel = 'noopener'; a.target = '_blank';
