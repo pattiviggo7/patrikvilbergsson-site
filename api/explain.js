@@ -29,7 +29,10 @@ module.exports = async function handler(req, res) {
   if (!key || process.env.EXPLAINER_AI === 'off') {
     narrative.reason = 'ai_off';
   } else {
-    const gate = limits.allow(limits.clientIp(req));
+    // Preview deployments sit behind Vercel's login, so only Patrik can reach them: skip the
+    // per visitor limit there so a full test run fits (the daily cap still applies).
+    const preview = process.env.VERCEL_ENV === 'preview';
+    const gate = limits.allow(preview ? `preview-${Date.now()}-${Math.random()}` : limits.clientIp(req));
     if (!gate.ok) {
       narrative.reason = gate.reason;
       cache = 'public, s-maxage=600'; // try the model again soon for this ticker
@@ -38,7 +41,7 @@ module.exports = async function handler(req, res) {
         const out = await claudeNarrative(report, key);
         const check = validate(out.narrative, report);
         if (check.ok) narrative = { source: 'claude', model: out.model, ...out.narrative };
-        else { narrative.reason = 'check_failed'; narrative.problems = check.problems.slice(0, 5); console.warn('explain: narrative rejected', report.company.ticker, check.problems); }
+        else { narrative.reason = 'check_failed'; narrative.problems = check.problems.slice(0, 5); if (preview) narrative.rejected = out.narrative; console.warn('explain: narrative rejected', report.company.ticker, check.problems); }
       } catch (e) {
         narrative.reason = 'model_error';
         cache = 'public, s-maxage=600';
