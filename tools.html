@@ -35,6 +35,17 @@
   <section>
     <div class="wrap">
       <ul class="rows">
+        <li class="row" data-tool="explainer">
+          <a class="thumb" href="explainer.html" tabindex="-1"><img src="img/thumbs/explainer.webp" alt="Financial statement explainer: Apple's latest annual report read in plain English, with revenue, margin, free cash flow and net debt figures" loading="lazy" width="1200" height="750"></a>
+          <div>
+            <h3><a href="explainer.html">Financial Statement Explainer</a></h3>
+            <p><strong>Question.</strong> What does a company's latest annual report say about its margins, its cash and its debt, in plain English, for any US listed ticker?</p>
+            <p><strong>Method.</strong> Figures calculated by code from the company's 10-K through the SEC's XBRL data, with the source tag shown for each. Claude writes the read from those figures only, and a checker discards any text with a number that is not in them. Banks get bank measures. Tested on ten companies against their filed statements and checked in Python.</p>
+            <p class="finding">Apple turned 102.9% of its net income into free cash flow in its 2026 fiscal year. McDonald's shows n/m for return on equity, because buybacks have made its equity negative.</p>
+            <div class="meta"><span class="chip">JavaScript</span><span class="chip">Claude API</span><span class="chip">Python</span></div>
+          </div>
+          <span class="tool">Live SEC data<br>Checked in Python</span>
+        </li>
         <li class="row" data-tool="dcf">
           <a class="thumb" href="dcf.html" tabindex="-1"><img src="img/thumbs/dcf.webp" alt="DCF valuation tool: growth and margin inputs by year, value per share and a WACC by terminal growth sensitivity table" loading="lazy" width="1200" height="750"></a>
           <div>

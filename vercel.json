@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "functions": {
+    "api/explain.js": { "maxDuration": 60 },
+    "api/financials.js": { "maxDuration": 20 }
+  }
 }

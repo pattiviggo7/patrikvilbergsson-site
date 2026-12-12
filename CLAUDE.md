@@ -26,6 +26,7 @@ You are the builder of Patrik Vilbergsson's portfolio website. Patrik is an MFin
 * Static HTML, CSS and a little vanilla JavaScript. No frameworks, no build step.
 * Flat structure: HTML pages, `style.css`, `main.js`, `vercel.json` and the CV PDF at the root. Project data and scripts live in `projects/<slug>/`.
 * One exception to "static only": `api/es-price.js`, a tiny Vercel function that fetches the latest Eversource share price from free public quote endpoints (no API key, no account) and is cached for 15 minutes. Any future function must also need no secret key, cache its answer, and leave the page correct if it fails.
+* Exception approved by Patrik (Dec 2026): the Financial Statement Explainer (`api/financials.js`, `api/explain.js`) reads public SEC data with no key, and `api/explain.js` may use one secret, `ANTHROPIC_API_KEY`, stored only in Vercel environment variables (never in the repo). It must keep a daily call cap and per visitor rate limit, cache answers, check every number Claude writes against the computed figures, and fall back to the rule-based read whenever the key is missing or the call fails. Patrik sets a spend limit in the Claude Console.
 * Responsive on phone and laptop. Check pages at 375px and 1280px wide before opening a pull request.
 * Tableau Public: embed with Tableau's embed code. Ask Patrik to set dashboard size to Automatic so it works on phones.
 * Power BI: Publish to web iframe inside a responsive wrapper (`aspect-ratio: 16/10`, iframe absolutely positioned).
