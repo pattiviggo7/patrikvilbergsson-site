@@ -52,12 +52,12 @@ for cat, n in re.findall(r'data-filter="(\w+)"[^>]*>[^<]*<span>(\d+)</span>', pr
 
 # 3. Every project and tool appears on the home page
 linked = set(re.findall(r'class="row"[^>]*>\s*<a class="thumb" href="([^"]+)"', projects + tools))
-home_links = set(re.findall(r'<a class="thumb" href="([^"]+)"', home))
+home_links = set(re.findall(r'<a class="thumb" href="([^"]+)"', home)) | set(re.findall(r'<a class="more" href="([^"]+)"', home))
 check("Home links every project and tool", linked <= home_links, ", ".join(sorted(linked - home_links)))
 
 # 4. Every figure in a home row or the featured block appears on the page it links to
 blocks = re.findall(r'<li class="row">.*?</li>', home, re.S)
-blocks.append(re.search(r'<section class="band" aria-labelledby="featured-title">.*?</section>', home, re.S).group(0))
+blocks.append(re.search(r'<section class="band" id="featured" aria-labelledby="featured-title">.*?</section>', home, re.S).group(0))
 blocks += re.findall(r'<div class="skill">.*?</div>', home, re.S)
 num_re = re.compile(r'\$?\d[\d,]*(?:\.\d+)?(?:%|x|B|M)?')
 for b in blocks:
@@ -123,6 +123,32 @@ if live:
         pct = (v / 72.52 - 1) * 100
         check(f"Eversource fallback {k} wording", f"{abs(pct):.1f}% {'above' if pct >= 0 else 'below'}" in ev)
 check("Price function exists", os.path.exists("api/es-price.js"))
+
+# 10. Home featured charts: every position comes from the project's own published data
+fp = read("hubspot-plan.html")
+def q3(panel_x):
+    """Q3 y value of the worst, base, best and reported lines in one hubspot-plan chart panel."""
+    out = []
+    for pts in re.findall(r'<polyline class="line[^"]*"[^>]*points="([^"]+)"', fp):
+        xy = [tuple(map(float, q.split(","))) for q in pts.split()]
+        if xy[0][0] == panel_x: out.append(xy[3][1])
+    return out
+for name, x0 in (("customers", 70.0), ("revenue per customer", 430.0)):
+    worst, plan, best, actual = q3(x0)
+    pos = lambda y: round(min(100.0, (worst - y) / (worst - best) * 100), 1)
+    row = re.search(r'<i class="vplan" style="left:([\d.]+)%"></i><b class="vdot" style="--from:([\d.]+)%;--to:([\d.]+)%"', home[home.index(">Customers<" if name == "customers" else ">Revenue per customer<"):])
+    check(f"Home budget chart: {name} plan at {pos(plan)}%", row and float(row.group(1)) == pos(plan) == float(row.group(2)), row and row.groups())
+    check(f"Home budget chart: {name} reported at {pos(actual)}%", row and float(row.group(3)) == pos(actual), row and row.groups())
+if live:
+    evpos = lambda v: round((v - lo) / (hi - lo) * 100, 2)
+    for label, v in (("bear", bear), ("base", base), ("price", 72.52), ("bull", bull)):
+        check(f"Home Eversource chart places {label} at {evpos(v)}%", f"left:{evpos(v)}%" in home.split('class="viz viz-ev"')[1].split("</figure>")[0])
+cp = read("client-portfolio.html")
+hits = [i + 1 for i, li in enumerate(re.findall(r"<li[^>]*></li>", home.split('class="cpranks"')[1].split("</ol>")[0])) if "hit" in li]
+ranks = sorted(int(r) for r in re.findall(r"(?:Cadence is|Tractor Supply|Baidu|Rockwell) (\d+)(?:th|st)", cp))
+check("Home client chart highlights ranks 15, 16, 17, 21 of 27", hits == ranks == [15, 16, 17, 21], f"{hits} vs {ranks}")
+check("Home Eversource range width", f"width:{round(evpos(bull) - evpos(bear), 2)}%" in home)
+check("Home client chart bar is 61.1%", "--w:61.1%" in home and "together hold 61.1%" in cp)
 
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:

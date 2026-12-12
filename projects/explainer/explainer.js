@@ -372,8 +372,8 @@
   function renderNarrative(r, n) {
     $('fx-headline').textContent = n.headline;
     var src = $('fx-source');
-    if (n.source === 'claude') src.textContent = 'Read written by Claude from the figures below and checked number by number against them.';
-    else if (n.pending) src.textContent = 'Read written by rules from the figures below. Asking Claude for a fuller read…';
+    if (n.source === 'claude') src.textContent = 'Read written by AI from the figures below and checked number by number against them.';
+    else if (n.pending) src.textContent = 'Read written by rules from the figures below. Fetching a fuller AI read…';
     else src.textContent = REASONS[n.reason] || 'Read written by rules from the figures below.';
     document.querySelectorAll('.fx-read').forEach(function (p) {
       var k = p.getAttribute('data-sec');

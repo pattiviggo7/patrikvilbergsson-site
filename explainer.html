@@ -27,13 +27,13 @@
 <main>
   <section class="hero">
     <div class="wrap stack">
-      <p class="eyebrow"><a href="tools.html">Tools</a> · Public SEC filings · Numbers by code, words by Claude</p>
+      <p class="eyebrow"><a href="tools.html">Tools</a> · Public SEC filings · Numbers by code, plain English by AI</p>
       <h1>Financial Statement Explainer</h1>
       <p class="lede">Search any US listed company and get a plain English read of its latest annual report: how profitable it is, whether profit turns into cash, and how much debt it carries.</p>
       <ol class="fx-steps" aria-label="How it works">
         <li><strong>Reads the filing</strong><span>The latest annual report, straight from SEC EDGAR.</span></li>
         <li><strong>Code does the maths</strong><span>Every figure is calculated, with its source shown.</span></li>
-        <li><strong>Claude writes the words</strong><span>Any number not in the figures and the text is thrown away.</span></li>
+        <li><strong>AI writes the words</strong><span>Any text with a number not in the figures is thrown away.</span></li>
       </ol>
       <p class="note"><strong>Not investment advice.</strong> It describes what a company reported, nothing about the share price or whether to buy or sell.</p>
     </div>
@@ -97,7 +97,7 @@
         <div class="body"><ol>
           <li><strong>The filing.</strong> The ticker is matched to its SEC company number, and the tool finds the latest annual report (Form 10-K) in the company's filing history. It reads the figures the company tagged in that report through the SEC's free XBRL company facts service (U.S. Securities and Exchange Commission, n.d.). Only that one filing is used, so last year's figures are the comparatives as restated in it.</li>
           <li><strong>The arithmetic is code.</strong> Margins, free cash flow, net debt, EBITDA, interest cover and the rest are calculated in plain JavaScript, with the SEC tag behind every input listed under each table. Banks get bank measures (efficiency ratio, loans to deposits, equity to assets) because free cash flow and gross margin do not describe a bank (Koller et al., 2020).</li>
-          <li><strong>The words are Claude.</strong> Claude receives only the computed figures, already formatted, and writes the read. Before it reaches the page, every number in the text is matched against those figures. One number that is not there, a rounded one included, or any wording about buying, selling or valuing the shares, and the text is discarded for a read written by rules from the same figures.</li>
+          <li><strong>The words come from a language model, held to the figures.</strong> The tool sends the model (Claude, through Anthropic's API) only the computed figures, already formatted, and asks for the read. Before it reaches the page, every number in the text is matched against those figures. One number that is not there, a rounded one included, or any wording about buying, selling or valuing the shares, and the text is discarded for a read written by rules from the same figures.</li>
           <li><strong>The trend.</strong> Up to five fiscal years of revenue, operating margin and free cash flow. Each past year uses the figure from the latest annual report that states it, so restated figures replace the originals, and revenue growth a year is compounded over the actual time between the first and last year ends.</li>
           <li><strong>Honest gaps.</strong> A ratio that means nothing (return on equity when equity is negative, leverage for a company with net cash) shows n/m with the reason, and a figure the company did not tag shows n/a. When a balance the company tagged last year is missing this year, the page warns that the total may be understated.</li>
           <li><strong>Reconciliation.</strong> Ten companies across tech, banking, utilities, REITs, restaurants and aerospace are tested against the statements in their filings: <code>projects/explainer/explainer.test.js</code> runs 47 tests, and <code>projects/explainer/checks.py</code> runs 253 checks: it recalculates the figures from the raw SEC data in Python, without sharing code with the site, and ties 42 headline inputs to the printed statements.</li>

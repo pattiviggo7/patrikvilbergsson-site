@@ -53,7 +53,7 @@ Body is 1.0625rem (17px). Headlines are at least three times body on a laptop.
 
 * **Header**: name on the left, five nav links, Light/Dark button. The active page gets a 2px accent underline.
 * **Intro (home only)**: large name, one plain sentence, an "at a glance" list whose counts are read from the Projects and Tools pages by `main.js`.
-* **Feature grid (home only)**: one large project with two big figures, two smaller pieces stacked beside it. Each one leads with a number.
+* **Featured story (home only)**: three projects of equal weight, each with a small chart drawn from its published data and led by one accent figure (`.viz`). On a laptop it is a scroll story: the text scrolls on the left while the chart on the right stays in place and switches to the piece being read. On a phone, without JavaScript, with reduced motion or with `?featured=cards` the three sit as even cards. Every chart position is checked against the project page in `projects/site/checks.py`.
 * **Work rows** (`.rows` / `.row`): thumbnail, question as the title, one line finding, tool and data type on the right. Used on Home, Projects and Tools.
 * **Thumbnails**: real screenshots only, 16:10, WebP under 100 KB, `width` and `height` set, `loading="lazy"` below the fold, alt text that says what the chart shows.
 * **Skills**: a skill name and the links that prove it. No ratings, no bars, no icons.
@@ -69,9 +69,9 @@ Body is 1.0625rem (17px). Headlines are at least three times body on a laptop.
 
 One load reveal on the home intro (`.reveal`, 0.5s rise). Hover changes colour or underline thickness only. Everything respects `prefers-reduced-motion`.
 
-Interaction layer (added Dec 2026 at Patrik's request): the header is sticky and, once the page scrolls, tightens and gets a frosted background. A soft accent spotlight follows the mouse along thumbnail borders. Home feature images tilt at most 3 degrees towards the mouse. Sections below the first screen fade in once. Work rows take a faint panel tint on hover. A small "Top" button appears after one screen. Smooth scrolling for in-page links. Mouse effects need a fine pointer; tilt, reveal and smooth scrolling switch off with reduced motion. Not used, on purpose: magnetic buttons, a custom cursor, dropdown menus.
+Interaction layer (added Dec 2026 at Patrik's request): the header is sticky and, once the page scrolls, tightens and gets a frosted background. A soft accent spotlight follows the mouse along thumbnail borders. Sections below the first screen fade in once. Work rows take a faint panel tint on hover. A small "Top" button appears after one screen. Smooth scrolling for in-page links. Mouse effects need a fine pointer; reveal, the scroll story and smooth scrolling switch off with reduced motion. Not used, on purpose: magnetic buttons, a custom cursor, dropdown menus.
 
-Data charts (`.chart`, inline SVG drawn by a project's own Python script from its published data) may animate once when they scroll into view: dots rise from the zero line, the key line draws in, labels fade in last. The motion explains the finding (where the dots land, how far the line falls); it never loops and never decorates. Without JavaScript the finished chart shows.
+The home featured charts (`.viz`) play once when they come into view, or each time their step becomes active in the scroll story: a dot moves from the plan or base case to what happened, a bar fills to its share. Data charts (`.chart`, inline SVG drawn by a project's own Python script from its published data) may animate once when they scroll into view: dots rise from the zero line, the key line draws in, labels fade in last. The motion explains the finding (where the dots land, how far the line falls); it never loops and never decorates. Without JavaScript the finished chart shows.
 
 ## Never do
 
