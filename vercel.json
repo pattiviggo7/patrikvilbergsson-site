@@ -3,6 +3,7 @@
   "trailingSlash": false,
   "functions": {
     "api/explain.js": { "maxDuration": 60 },
+    "api/news.js": { "maxDuration": 60 },
     "api/financials.js": { "maxDuration": 20 }
   }
 }

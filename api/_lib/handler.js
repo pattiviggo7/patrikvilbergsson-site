@@ -3,6 +3,7 @@
 const { buildReport, ExplainerError } = require('./metrics');
 const { displayName } = require('./narrative');
 const { normaliseTicker, resolveTicker, loadCompany } = require('./edgar');
+const { recentEvents } = require('./events');
 
 const MESSAGES = {
   bad_ticker: 'Enter a US stock ticker, such as AAPL or JPM.'
@@ -16,6 +17,7 @@ async function reportFor(rawTicker) {
   const report = buildReport(data.companyfacts, data.submissions);
   report.company.ticker = ticker;
   report.company.displayName = displayName(report.company.name);
+  report.events = recentEvents(data.submissions);
   return report;
 }
 

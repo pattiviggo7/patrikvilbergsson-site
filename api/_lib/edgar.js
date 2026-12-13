@@ -77,7 +77,7 @@ function trimSubmissions(s) {
   const idx = (r.form || []).map((f, i) => i).filter(i => i < 400 || ANNUAL.has(r.form[i]));
   const pick = k => idx.map(i => (r[k] || [])[i]);
   return { cik: s.cik, name: s.name, sic: s.sic, sicDescription: s.sicDescription, tickers: s.tickers, fiscalYearEnd: s.fiscalYearEnd,
-    filings: { recent: { form: pick('form'), accessionNumber: pick('accessionNumber'), filingDate: pick('filingDate'), reportDate: pick('reportDate'), primaryDocument: pick('primaryDocument') } } };
+    filings: { recent: { form: pick('form'), accessionNumber: pick('accessionNumber'), filingDate: pick('filingDate'), reportDate: pick('reportDate'), primaryDocument: pick('primaryDocument'), items: pick('items') } } };
 }
 
 async function loadCompany(cik) {

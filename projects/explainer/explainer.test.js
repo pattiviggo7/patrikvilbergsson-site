@@ -397,3 +397,107 @@ test('clean text: no double negatives after a falling verb', () => {
   assert.equal(cleanText('Revenue slipped -1.7% and net income fell -9.4%, which cut free cash flow by -36.7%.'), 'Revenue slipped 1.7% and net income fell 9.4%, which cut free cash flow by 36.7%.');
   assert.equal(cleanText('Free cash flow was -$45.1 million.'), 'Free cash flow was -$45.1 million.');
 });
+
+test('recent announcements: 8-Ks in the last year, labelled, newest first', () => {
+  const { recentEvents } = require('../../api/_lib/events');
+  const sub = { cik: 320193, filings: { recent: {
+    form: ['8-K', '10-Q', '8-K', '8-K/A', '8-K', '8-K'],
+    filingDate: ['2026-10-30', '2026-08-01', '2026-03-02', '2026-05-10', '2025-01-05', '2026-06-01'],
+    accessionNumber: ['0000320193-26-000100', 'x', '0000320193-26-000050', '0000320193-26-000060', 'y', 'z'],
+    primaryDocument: ['a.htm', 'b.htm', 'c.htm', 'd.htm', 'e.htm', 'f.htm'],
+    items: ['2.02,9.01', '', '5.02', '4.02', '2.02', '9.01']
+  } } };
+  const ev = recentEvents(sub, { today: '2026-12-12' });
+  assert.deepEqual(ev.map(e => e.date), ['2026-10-30', '2026-05-10', '2026-03-02']); // old one and exhibit-only one dropped
+  assert.deepEqual(ev[0].labels, ['Reported quarterly or annual results']);
+  assert.equal(ev[0].url, 'https://www.sec.gov/Archives/edgar/data/320193/000032019326000100/a.htm');
+  assert.equal(ev[1].serious, true);
+  assert.equal(ev[1].amended, true);
+  assert.equal(ev[2].labels[0], 'Director or executive change');
+});
+
+// ---------------------------------------------------------------------------------
+// Press headlines (api/news.js): only searched links, dated, no stock tips.
+// ---------------------------------------------------------------------------------
+const news = require('../../api/_lib/news');
+
+test('news: keeps only links the search returned, in the window, newest first', () => {
+  const allowed = news.searchedUrls([{ type: 'web_search_tool_result', content: [
+    { type: 'web_search_result', url: 'https://www.reuters.com/tech/nvidia-deal/', title: 'x' },
+    { type: 'web_search_result', url: 'https://example.com/old', title: 'y' },
+    { type: 'web_search_result', url: 'https://example.com/tip', title: 'z' }
+  ] }, { type: 'text', text: 'a', citations: [{ type: 'web_search_result_location', url: 'https://apnews.com/a?utm_source=x' }] }]);
+  const { items, problems } = news.filterHeadlines([
+    { headline: 'Nvidia agrees to buy a chip startup', url: 'https://reuters.com/tech/nvidia-deal', source: 'Reuters', date: '2026-12-01' },
+    { headline: 'Nvidia reports record quarter — data centre leads', url: 'https://apnews.com/a', source: 'AP', date: '2026-12-08' },
+    { headline: 'Made up story', url: 'https://invented.com/x', source: 'Nobody', date: '2026-12-05' },
+    { headline: 'Old story', url: 'https://example.com/old', source: 'Ex', date: '2026-09-01' },
+    { headline: 'Analyst raises price target on Nvidia', url: 'https://example.com/tip', source: 'Ex', date: '2026-12-02' },
+    { headline: 'Duplicate', url: 'https://www.reuters.com/tech/nvidia-deal/', source: 'Reuters', date: '2026-12-01' }
+  ], allowed, '2026-12-10');
+  assert.deepEqual(items.map(i => i.source), ['AP', 'Reuters']);
+  assert.equal(items[0].headline, 'Nvidia reports record quarter: data centre leads');
+  assert.deepEqual(problems.sort(), ['bad_date', 'not_searched', 'stock_tip']);
+  const twice = news.filterHeadlines([
+    { headline: 'Target reports third quarter 2026 earnings', url: 'https://cnbc.com/t', source: 'CNBC', date: '2026-11-18' },
+    { headline: 'Target releases third quarter results for fiscal 2026', url: 'https://corporate.target.com/t', source: 'Target', date: '2026-11-18' },
+    { headline: 'Target announces holiday store hours', url: 'https://yahoo.com/t', source: 'Yahoo', date: '2026-11-17' }
+  ], news.searchedUrls([{ type: 'web_search_tool_result', content: ['https://cnbc.com/t', 'https://corporate.target.com/t', 'https://yahoo.com/t'].map(url => ({ type: 'web_search_result', url })) }]), '2026-12-10');
+  assert.equal(twice.items.length, 2);
+  assert.deepEqual(twice.problems, ['same_story']);
+});
+
+test('news: parses the JSON array out of the reply', () => {
+  assert.deepEqual(news.parseItems('Here you go:\n[{"headline":"a"}]'), [{ headline: 'a' }]);
+  assert.deepEqual(news.parseItems('[]'), []);
+  assert.throws(() => news.parseItems('nothing found'));
+});
+
+test('news: calls web search, resumes a paused turn, and returns checked headlines', async () => {
+  const sdk = require.resolve('@anthropic-ai/sdk');
+  const saved = require.cache[sdk];
+  const calls = [];
+  const replies = [
+    { stop_reason: 'pause_turn', model: 'claude-opus-5-5', container: { id: 'c1' }, content: [{ type: 'server_tool_use', id: 's1', name: 'web_search', input: { query: 'Nvidia news' } }] },
+    { stop_reason: 'end_turn', model: 'claude-opus-5-5', usage: { server_tool_use: { web_search_requests: 2 } }, content: [
+      { type: 'web_search_tool_result', tool_use_id: 's1', content: [{ type: 'web_search_result', url: 'https://www.reuters.com/n1', title: 'n1' }] },
+      { type: 'text', text: '[{"headline":"Nvidia opens a new research centre","url":"https://www.reuters.com/n1","source":"Reuters","date":"2026-12-09"},{"headline":"Invented","url":"https://fake.example/n2","source":"X","date":"2026-12-09"}]' }
+    ] }
+  ];
+  function Fake() { this.messages = { create: async p => { calls.push(p); return replies[calls.length - 1]; } }; }
+  require.cache[sdk] = { id: sdk, filename: sdk, loaded: true, exports: Fake };
+  try {
+    const out = await news.claudeHeadlines({ name: 'NVIDIA', ticker: 'NVDA' }, 'k', '2026-12-10');
+    assert.equal(calls.length, 2);
+    assert.equal(calls[0].tools[0].type, 'web_search_20250305');
+    assert.equal(calls[1].container, 'c1');
+    assert.equal(calls[1].messages.at(-1).role, 'assistant');
+    assert.deepEqual(out.items.map(i => i.url), ['https://www.reuters.com/n1']);
+    assert.equal(out.searches, 2);
+  } finally { if (saved) require.cache[sdk] = saved; else delete require.cache[sdk]; }
+});
+
+test('news: has its own daily cap, separate from the explanations', () => {
+  limits._reset(); limits.news._reset();
+  for (let i = 0; i < 6; i++) assert.ok(limits.news.allow('9.9.9.9').ok);
+  assert.equal(limits.news.allow('9.9.9.9').reason, 'rate_limited');
+  assert.ok(limits.allow('9.9.9.9').ok);
+  limits.news._reset();
+});
+
+test('news endpoint: with no key it returns an empty list, never an error', async () => {
+  const edgar = require('../../api/_lib/edgar');
+  const orig = edgar.resolveTicker;
+  edgar.resolveTicker = async t => ({ ticker: t, cik: 1, title: 'NVIDIA CORP' });
+  const key = process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_API_KEY;
+  delete require.cache[require.resolve('../../api/news')];
+  const handler = require('../../api/news');
+  let status, body; const headers = {};
+  const res = { setHeader: (k, v) => { headers[k] = v; }, status: c => { status = c; return res; }, json: o => { body = o; return res; }, redirect: () => {} };
+  try {
+    await handler({ query: { ticker: 'NVDA' }, headers: {} }, res);
+    assert.equal(status, 200);
+    assert.deepEqual(body.items, []);
+    assert.equal(body.reason, 'ai_off');
+  } finally { edgar.resolveTicker = orig; if (key !== undefined) process.env.ANTHROPIC_API_KEY = key; }
+});

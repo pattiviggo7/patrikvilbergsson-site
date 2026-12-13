@@ -384,6 +384,48 @@
     showSector('pop');
   }
 
+  // Recent 8-K announcements, newest first, each linked to the filing on SEC EDGAR.
+  function renderEvents(r) {
+    var box = $('fx-events'), ul = $('fx-ev-list'); ul.textContent = '';
+    var ev = r.events || [];
+    ev.forEach(function (e) {
+      var li = el('li', 'fx-ev' + (e.serious ? ' serious' : ''));
+      li.appendChild(el('span', 'fx-ev-date', dayLabel(e.date)));
+      var a = el('a', 'fx-ev-what', e.labels.join(' · ') + (e.amended ? ' (amended)' : ''));
+      a.href = e.url; a.target = '_blank'; a.rel = 'noopener';
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    box.hidden = !ev.length;
+  }
+  // Press headlines load separately (they take a web search), and the block hides itself
+  // when there are none or the search is unavailable.
+  function loadNews(t, my) {
+    var box = $('fx-news'), ul = $('fx-news-list'), wait = $('fx-news-wait');
+    ul.textContent = ''; wait.hidden = false; box.hidden = false;
+    getJson('/api/news?ticker=' + encodeURIComponent(t)).then(function (j) {
+      if (my !== seq) return;
+      var items = (j && j.ok && j.items) || [];
+      wait.hidden = true;
+      items.forEach(function (n) {
+        var li = el('li', 'fx-ev');
+        li.appendChild(el('span', 'fx-ev-date', dayLabel(n.date)));
+        var d = el('div', 'fx-news-item');
+        var a = el('a', 'fx-ev-what', n.headline);
+        a.href = n.url; a.target = '_blank'; a.rel = 'noopener nofollow';
+        d.appendChild(a);
+        d.appendChild(el('span', 'fx-news-src', n.source));
+        li.appendChild(d);
+        ul.appendChild(li);
+      });
+      box.hidden = !items.length;
+    }).catch(function () { if (my === seq) box.hidden = true; });
+  }
+  function dayLabel(iso) {
+    var d = new Date(iso + 'T00:00:00Z');
+    return d.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+
   function fyLabel(iso) {
     if (!iso) return '';
     var d = new Date(iso + 'T00:00:00Z');
@@ -418,6 +460,7 @@
     (r.warnings || []).forEach(function (t) { var p = el('p', 'note fx-warning'); p.appendChild(el('strong', null, 'Check this. ')); p.appendChild(document.createTextNode(t)); wb.appendChild(p); });
     renderKpis(r);
     renderGlance(r);
+    renderEvents(r);
     renderTrend(r);
     renderSections(r, r.narrative);
     renderNarrative(r, r.narrative);
@@ -453,6 +496,7 @@
       current = r;
       render(r);
       status.textContent = '';
+      loadNews(t, my);
       return getJson('/api/explain?ticker=' + encodeURIComponent(t)).then(function (x) {
         if (my !== seq) return;
         setBusy(false);
