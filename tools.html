@@ -6,35 +6,42 @@
 <title>Tools | Patrik Vilbergsson</title>
 <meta name="description" content="Interactive finance tools by Patrik Vilbergsson, built in plain JavaScript and checked in Python.">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="index.html">Patrik Vilbergsson</a>
+    <a class="brand" href="index.html"><b>Patrik Vilbergsson</b><span>Finance and investment research</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="index.html">Home</a>
       <a href="projects.html">Projects</a>
       <a href="tools.html" aria-current="page">Tools</a>
       <a href="process.html">Process</a>
       <a href="about.html">About</a>
+      <a href="recruiter.html">Recruiter view</a>
     </nav>
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">Light</button>
+    <div class="head-cta">
+      <a class="btn sm" href="about.html#contact">Contact</a>
+      <a class="btn sm primary" href="Patrik-Vilbergsson-CV.pdf">CV</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">Dark</button>
+    </div>
   </div>
 </header>
 
-<main>
-  <section class="hero">
+<main id="main">
+  <section class="hero navy">
     <div class="wrap stack">
-      <h1>Finance tools</h1>
-      <p class="lede">Calculators you can use and share by link, built in plain JavaScript. Each one shows its method and is checked against an independent Python calculation.</p>
+      <p class="eyebrow">Finance applications</p>
+      <h1>A collection of finance tools you can use and share</h1>
+      <p class="lede">Five working applications for reading filings, valuing a company, testing a portfolio and running the numbers behind everyday finance decisions. Built in plain JavaScript, each one shows its method and is checked against an independent Python calculation.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <ul class="rows">
+      <ul class="rows collection">
         <li class="row" data-tool="explainer">
           <a class="thumb" href="explainer.html" tabindex="-1"><img src="img/thumbs/explainer.webp" alt="Financial statement explainer: Apple's latest annual report read in plain English, with revenue, margin, free cash flow and net debt figures" loading="lazy" width="1200" height="750"></a>
           <div>
@@ -43,8 +50,9 @@
             <p><strong>Method.</strong> Figures calculated by code from the company's 10-K through the SEC's XBRL data, with the source tag shown for each. A language model writes the read from those figures only, and a checker discards any text with a number that is not in them. Banks get bank measures. Tested on ten companies against their filed statements and checked in Python.</p>
             <p class="finding">Apple turned 102.9% of its net income into free cash flow in its 2026 fiscal year. McDonald's shows n/m for return on equity, because buybacks have made its equity negative.</p>
             <div class="meta"><span class="chip">JavaScript</span><span class="chip">Claude API</span><span class="chip">Python</span></div>
+            <a class="btn primary open" href="explainer.html">Open the tool <span class="arr" aria-hidden="true">→</span></a>
           </div>
-          <span class="tool">Live SEC data<br>Checked in Python</span>
+          <span class="tool">Live SEC data · Checked in Python</span>
         </li>
         <li class="row" data-tool="dcf">
           <a class="thumb" href="dcf.html" tabindex="-1"><img src="img/thumbs/dcf.webp" alt="DCF valuation tool: growth and margin inputs by year, value per share and a WACC by terminal growth sensitivity table" loading="lazy" width="1200" height="750"></a>
@@ -54,8 +62,9 @@
             <p><strong>Method.</strong> Five year free cash flow forecast with stock pay counted as a cost, a terminal value by perpetual growth or exit multiple, each cross checked against the other, and a WACC sensitivity table. Opens on HubSpot's 2025 10-K. Checked in Python against a 600 year explicit sum of the perpetuity.</p>
             <p class="finding">On illustrative assumptions HubSpot comes out at $246.47 a share, and 84% of the value comes from the years after 2030.</p>
             <div class="meta"><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">SEC data</span></div>
+            <a class="btn primary open" href="dcf.html">Open the tool <span class="arr" aria-hidden="true">→</span></a>
           </div>
-          <span class="tool">JavaScript<br>Public SEC data</span>
+          <span class="tool">JavaScript · Public SEC data</span>
         </li>
         <li class="row" data-tool="portfolio">
           <a class="thumb" href="portfolio.html" tabindex="-1"><img src="img/thumbs/portfolio.webp" alt="Portfolio analyzer: growth of $10,000 in a 60/40 mix against US stocks, with risk statistics" loading="lazy" width="1200" height="750"></a>
@@ -65,8 +74,9 @@
             <p><strong>Method.</strong> 22 public monthly return series (Kenneth French Data Library, Treasury returns rebuilt from FRED yields) or your own price file. Return, volatility, Sharpe ratio, beta, drawdowns, correlations and each holding's share of risk, checked in Python with 932 tests.</p>
             <p class="finding">In a 60/40 portfolio the bonds are 40% of the money but only 6% of the risk. It still fell 28% at worst, against 50% for US stocks.</p>
             <div class="meta"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python</span></div>
+            <a class="btn primary open" href="portfolio.html">Open the tool <span class="arr" aria-hidden="true">→</span></a>
           </div>
-          <span class="tool">JavaScript<br>Public data</span>
+          <span class="tool">JavaScript · Public data</span>
         </li>
         <li class="row" data-tool="break-even">
           <a class="thumb" href="break-even.html" tabindex="-1"><img src="img/thumbs/break-even.webp" alt="Break even calculator: revenue and total cost lines crossing at the break even point" loading="lazy" width="1200" height="750"></a>
@@ -76,8 +86,9 @@
             <p><strong>Method.</strong> Cost volume profit model with break even, margin of safety, target profit and the degrees of operating, financial and total leverage. The page tests its own leverage figures against a recomputed income statement.</p>
             <p class="finding">A café that could lose 29% of its sales before breaking even sees profit move 3.5 times as much as sales. With only 9% to spare, it moves 11 times as much.</p>
             <div class="meta"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python</span></div>
+            <a class="btn primary open" href="break-even.html">Open the tool <span class="arr" aria-hidden="true">→</span></a>
           </div>
-          <span class="tool">JavaScript<br>Checked in Python</span>
+          <span class="tool">JavaScript · Checked in Python</span>
         </li>
         <li class="row" data-tool="compound-interest">
           <a class="thumb" href="compound-interest.html" tabindex="-1"><img src="img/thumbs/compound-interest.webp" alt="Compound interest calculator: balance split into money paid in and growth over 30 years" loading="lazy" width="1200" height="750"></a>
@@ -87,18 +98,28 @@
             <p><strong>Method.</strong> Monthly compounding with fees charged on the balance, results in today's money, a year by year table that reconciles every row, shareable links and a CSV download. Checked in Python against the SEC's example on fees.</p>
             <p class="finding">Saving $500 a month for 30 years ends at about $596,000, of which 68% is growth. A 1.5% fee takes 37% of the growth.</p>
             <div class="meta"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python</span></div>
+            <a class="btn primary open" href="compound-interest.html">Open the tool <span class="arr" aria-hidden="true">→</span></a>
           </div>
-          <span class="tool">JavaScript<br>Checked in Python</span>
+          <span class="tool">JavaScript · Checked in Python</span>
         </li>
       </ul>
     </div>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <span>© <span data-year>2026</span> Patrik Vilbergsson</span>
-    <span>Tools are illustrations, not financial advice.</span>
+<footer class="site-foot navy">
+  <div class="wrap foot-grid">
+    <div class="foot-id">
+      <b>Patrik Vilbergsson</b>
+      <p>Master of Finance candidate, Hult International Business School, Boston. Open to analyst roles from 2027.</p>
+    </div>
+    <ul class="foot-links" aria-label="Contact and pages">
+      <li><a href="mailto:pattiviggo7@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="Patrik-Vilbergsson-CV.pdf">CV (PDF)</a></li>
+      <li><a href="recruiter.html">Recruiter view</a></li>
+    </ul>
+    <p class="foot-note">© <span data-year>2026</span> Patrik Vilbergsson. Tools are illustrations, not financial advice.</p>
   </div>
 </footer>
 <script src="main.js"></script>

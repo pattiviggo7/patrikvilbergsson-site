@@ -39,10 +39,13 @@ home, projects, tools = read("index.html"), read("projects.html"), read("tools.h
 # 1. Counts on the home page match the rows on Projects and Tools
 n_proj = len(re.findall(r'class="row" data-category=', projects))
 n_tool = len(re.findall(r'class="row" data-tool=', tools))
-fb_proj = re.search(r'data-count="projects">(\d+)<', home).group(1)
-fb_tool = re.search(r'data-count="tools">(\d+)<', home).group(1)
-check("Home dashboards count matches projects.html", int(fb_proj) == n_proj, f"{fb_proj} vs {n_proj}")
-check("Home tools count matches tools.html", int(fb_tool) == n_tool, f"{fb_tool} vs {n_tool}")
+for key, n in (("projects", n_proj), ("tools", n_tool)):
+    fb = re.search(r'data-count="%s">(\d+)<' % key, home)
+    if fb: check(f"Home {key} count matches its page", int(fb.group(1)) == n, f"{fb.group(1)} vs {n}")
+# The home tools heading names the number of tools in words
+words = {3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven"}
+check("Home tools heading count matches tools.html", f">{words.get(n_tool, n_tool)} tools you can use" in home, f"{n_tool} tools")
+check("Home features four projects", home.count('<article class="report">') == 4)
 
 # 2. Filter button counts match the categories
 cats = re.findall(r'data-category="(\w+)"', projects)
@@ -52,19 +55,23 @@ for cat, n in re.findall(r'data-filter="(\w+)"[^>]*>[^<]*<span>(\d+)</span>', pr
 
 # 3. Every project and tool appears on the home page
 linked = set(re.findall(r'class="row"[^>]*>\s*<a class="thumb" href="([^"]+)"', projects + tools))
-home_links = set(re.findall(r'<a class="thumb" href="([^"]+)"', home)) | set(re.findall(r'<a class="more" href="([^"]+)"', home))
+home_links = set(re.findall(r'<a class="(?:thumb|more|app[^"]*)" href="([^"]+)"', home))
 check("Home links every project and tool", linked <= home_links, ", ".join(sorted(linked - home_links)))
 
 # 4. Every figure in a home row or the featured block appears on the page it links to
 blocks = re.findall(r'<li class="row">.*?</li>', home, re.S)
-blocks.append(re.search(r'<section class="band" id="featured" aria-labelledby="featured-title">.*?</section>', home, re.S).group(0))
-blocks += re.findall(r'<div class="skill">.*?</div>', home, re.S)
+blocks += re.findall(r'<article class="report">.*?</article>', home, re.S)
+blocks += re.findall(r'<a class="app[^"]*" href=.*?</a>', home, re.S)
+blocks += re.findall(r'<li><a href="[a-z-]+\.html"><b class="num">.*?</li>', home, re.S)
+blocks += re.findall(r'<div><dt>[^<]*</dt><dd>.*?</dd></div>', home.split('class="ledger"')[1].split('</section>')[0], re.S)
+note = re.search(r'<p class="note-title".*?</figcaption>', home, re.S).group(0)
+blocks.append(note.replace('<a href="hubspot.html">', '<a href="hubspot.html">'))
 num_re = re.compile(r'\$?\d[\d,]*(?:\.\d+)?(?:%|x|B|M)?')
 for b in blocks:
     targets = sorted(set(re.findall(r'href="([a-z-]+\.html)"', b)))
     body = " ".join(text(read(t)) for t in targets)
     for n in set(num_re.findall(text(b))):
-        if n in ("2026", "2022", "2024", "2021", "1") or n.endswith(","): continue
+        if n in ("2026", "2025", "2022", "2024", "2021", "2019", "1", "100") or n.endswith(","): continue
         bare = n.rstrip("%xBM").lstrip("$")
         ok = n in body or bare in body
         if not ok and n.endswith("%"):

@@ -1,55 +1,60 @@
-# patrikvilbergsson.com design system ("Ledger")
+# patrikvilbergsson.com design system ("Private Office")
 
 Every page and tool on this site follows this file. If a new page needs something that is not here, add it here first, then build it.
 
-The idea: a serious financial publication's data pages. A strict grid, confident type, numbers as the hero, almost no decoration. The reader is a recruiter or hiring manager in PE, IB, asset management or corporate finance, and they spend under a minute on the site.
+The idea (Dec 2026 redesign, Patrik's brief): the website of an emerging finance professional, in the register of a private investment office or an institutional research platform. Warm off-white paper, deep navy sections, a muted gold accent used sparingly, serif headings, numbers as the hero. The reader is a recruiter or hiring manager in IB, asset management or private markets, and they spend under a minute on the site.
 
 ## Typefaces
 
-* **IBM Plex Sans** (400, 500, 600) for all text. Chosen because it was drawn for IBM's corporate and technical documents: it reads as institutional rather than trendy, has real tabular figures and is not one of the faces AI tools reach for by default.
-* **IBM Plex Mono** (400, 500) for figures, eyebrows, table numbers and code. It is the same family, so the two never fight.
-* Both are self hosted in `/fonts` (SIL Open Font License). No Google Fonts, no other families.
+* **Source Serif 4** (400, 600) for h1, h2, h3, card titles and the brand.
+* **IBM Plex Sans** (400, 500, 600) for all body text.
+* **IBM Plex Mono** (400, 500) for figures, eyebrows, meta lines and table numbers.
+* All self hosted in `/fonts` (SIL Open Font License). No Google Fonts, no other families.
 
 ## Colour tokens (in `style.css` `:root`)
 
-| Token | Dark (default) | Light | Use |
-|---|---|---|---|
-| `--paper` | #0b0f14 | #fbfaf7 | Page background |
-| `--band` | #10161d | #f2f0ea | Alternating section bands |
-| `--panel` | #151d26 | #ebe8e1 | Thumbnail and input backgrounds |
-| `--rule` | #222d39 | #d9d4ca | Hairlines and borders |
-| `--ink` | #e6ebf0 | #15191e | Main text |
-| `--ink-soft` | #95a2b0 | #56606c | Secondary text |
-| `--accent` | #5fa3ff | #1d5fc2 | **The one accent** (blue since Dec 2026; Patrik found the gold looked AI-made): the key number, the active nav item, link underlines |
-| `--blue` | #5fc4b8 | #1f7a70 | Second data series inside charts only (teal, despite the name, so it stays distinct from the blue accent) |
-| `--good`, `--bad` | green, red | darker | Check passed or failed, gain or loss |
+Brand colours: deep navy #101B2B, warm off-white #F3F0E9, muted gold #C5A46D, slate blue #263B54, dark charcoal #222923.
 
-Dark is the default. The Light button in the header sets `data-theme="light"` on `<html>` and stores the choice in `localStorage.theme`.
+| Token | Light (default) | Navy (`.navy` sections and dark theme) | Use |
+|---|---|---|---|
+| `--paper` | #F3F0E9 | #101B2B | Page or section background |
+| `--band` | #ECE7DC | #142236 | Alternating bands |
+| `--card` | #FAF8F3 | #16263B | Cards |
+| `--panel` | #E5DFD2 | #1C2E46 | Inputs, chart tracks |
+| `--rule` | #D8D0BF | #2A3D56 | Hairlines and borders |
+| `--ink` | #101B2B | #F3F0E9 | Main text |
+| `--ink-soft` | #4B5A6C | #A9B4C2 | Secondary text |
+| `--gold` | #C5A46D | #C5A46D | Decorative only: rules, chart markers, fills, the primary button on navy |
+| `--accent` | #7D5F2A | #C5A46D | Gold dark enough for text on the current surface (5.2:1 and 7.3:1) |
+| `--blue` | #263B54 | #8FA9C6 | Second data series in charts (slate blue) |
+| `--good`, `--bad` | green, red | lighter | Check passed or failed |
+
+Light is the default. The Dark button in the header sets `data-theme="dark"` on `<html>` and stores the choice in `localStorage.theme`. Any element with class `navy` redefines the tokens, so components work inside navy sections without extra rules. Project and tool pages open on a navy cover (`section.hero.navy`). Gold stays small: Patrik found large gold areas looked AI made, so never use it for big fills, headlines or backgrounds.
 
 ## Type scale
 
-Body is 1.0625rem (17px). Headlines are at least three times body on a laptop.
-
 | Element | Size | Weight |
 |---|---|---|
-| Home name (`.intro h1`) | clamp(2.75rem, 7vw, 4.5rem) | 600 |
-| Page h1 | clamp(2.25rem, 4.6vw, 3.25rem) | 600 |
-| h2 | clamp(1.3rem, 2.2vw, 1.5rem) | 600 |
-| h3 | 1.15rem | 600 |
-| Lede | 1.15rem, `--ink-soft` | 400 |
-| Body | 1.0625rem, line height 1.6, max 68ch | 400 |
-| Eyebrow and small labels | 0.85rem Plex Mono, `--accent`, sentence case | 400 |
-| Big figures (`.bignums b`) | 2.4rem Plex Mono, `--accent` | 500 |
+| Home hero h1 | clamp(2.3rem, 4.3vw, 3.5rem), one phrase per line | 600 serif |
+| Page h1 | clamp(2.2rem, 4.4vw, 3.3rem) | 600 serif |
+| h2 | clamp(1.55rem, 2.6vw, 2rem) | 600 serif |
+| h3 | 1.2rem | 600 serif |
+| Body | 1.0625rem, line height 1.6, max 68ch | 400 sans |
+| Eyebrow | 0.82rem Plex Mono, `--accent`, sentence case, a short gold rule before it | 400 |
 
 ## Spacing and grid
 
-* Content width 1160px (`.wrap`), side padding 20px minimum.
-* Sections: 56px top and bottom. Bands alternate `--paper` and `--band`; never two bands of the same colour in a row.
+* Content width 1200px (`.wrap`), side padding 24px (18px under 480px).
+* Sections: 72px top and bottom (52px on phones). Bands alternate `--paper` and `--band`; never two bands of the same colour in a row.
 * Gaps come from 4, 8, 12, 16, 20, 24, 28, 32, 40, 48, 56.
-* Corners: 4px everywhere. Borders: 1px `--rule`.
+* Corners: 6px on cards, 4px on buttons and inputs. Borders: 1px `--rule`.
 * Breakpoints: 860px (two columns become one) and 480px (row thumbnails go full width).
 
 ## Components
+
+* **Home (Dec 2026)**: navy hero (status pill, headline, supporting line, Explore, CV and LinkedIn buttons, four fact rows, and a research note card with the HubSpot index chart drawn from `projects/hubspot/data/kpi_10k.csv` plus three linked headline figures); four research cards (`.report`: meta line, serif title, insight, small chart `.viz`, tools, link); navy tools collection (`.app-grid`, Explainer as the lead card); skills ledger (`.ledger`: each skill with the links that prove it); About teaser with a Beyond Finance card; navy contact block. Every figure is checked against its project page by `projects/site/checks.py`.
+* **Header**: serif name, five nav links, Contact and CV buttons, Search, Dark/Light. Skip link first.
+* **Footer**: navy, name and status, Email, LinkedIn, CV and Recruiter view links, and the page's own data note.
 
 * **Header**: name on the left, five nav links, Light/Dark button. The active page gets a 2px accent underline.
 * **Intro (home only)**: large name, one plain sentence, an "at a glance" list whose counts are read from the Projects and Tools pages by `main.js`.
@@ -75,11 +80,11 @@ The home featured charts (`.viz`) play once when they come into view, or each ti
 
 ## Never do
 
-* Gradients over large areas, glass or blur panels (the sticky header is the one exception), glows (the thumbnail spotlight is the one exception), drop shadows.
-* Purple, or any second accent colour.
-* Small uppercase labels above headings, or letter spaced capitals.
+* Gradients over large areas, glass or blur panels (the sticky header is the one exception), glows (the thumbnail spotlight is the one exception), heavy drop shadows (one soft shadow on card hover is allowed).
+* Purple, or any accent beyond gold (slate blue is a chart series, not an accent).
+* Letter spaced capitals.
 * Rows of pill buttons or tags.
-* Three identical cards in a row, or a four box stats strip.
+* A four box stats strip of vanity counts.
 * Centring everything. Text aligns left; only figures in tables align right.
 * Stock photos, illustrations, emoji or icon sets.
 * Placeholder or mock screenshots on the live site.
