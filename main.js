@@ -41,21 +41,21 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   apply(location.hash.slice(1) || 'all');
 })();
 
-// Theme: dark by default. The header button switches to light and the choice is
+// Theme: light by default. The header button switches to dark (navy) and the choice is
 // remembered in localStorage. A small script in each page's <head> applies it before paint.
 (function () {
   var btn = document.querySelector('[data-theme-toggle]');
   if (!btn) return;
   var root = document.documentElement;
   function label() {
-    var light = root.getAttribute('data-theme') === 'light';
-    btn.textContent = light ? 'Dark' : 'Light';
-    btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    var dark = root.getAttribute('data-theme') === 'dark';
+    btn.textContent = dark ? 'Light' : 'Dark';
+    btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   }
   btn.addEventListener('click', function () {
-    var light = root.getAttribute('data-theme') !== 'light';
-    if (light) root.setAttribute('data-theme', 'light'); else root.removeAttribute('data-theme');
-    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+    var dark = root.getAttribute('data-theme') !== 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
     label();
   });
   label();
@@ -80,7 +80,7 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
 
 // Charts: start each chart's one-time draw-in when it scrolls into view.
 (function () {
-  var charts = document.querySelectorAll('.chart');
+  var charts = document.querySelectorAll('.chart, .note-chart');
   if (!charts.length) return;
   if (!('IntersectionObserver' in window)) { charts.forEach(function (c) { c.classList.add('on'); }); return; }
   var io = new IntersectionObserver(function (entries) {
@@ -199,7 +199,7 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   open.type = 'button'; open.className = 'search-open';
   open.innerHTML = 'Search <kbd>' + (mac ? '⌘K' : 'Ctrl K') + '</kbd>';
   open.setAttribute('aria-label', 'Search the site (' + (mac ? 'Command' : 'Control') + ' K)');
-  head.insertBefore(open, toggle);
+  if (toggle && toggle.parentNode) toggle.parentNode.insertBefore(open, toggle); else head.appendChild(open);
 
   var items = [
     { t: 'Recruiter view', d: 'The 60 second version: pitch, three projects, CV', h: 'recruiter.html', g: 'Pages' },
@@ -210,6 +210,7 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
     { t: 'About', d: 'Background, strengths, career goals', h: 'about.html', g: 'Pages' },
     { t: 'Download CV (PDF)', d: 'One page resume', h: 'Patrik-Vilbergsson-CV.pdf', g: 'Actions' },
     { t: 'Contact', d: 'Email and LinkedIn', h: 'about.html#contact', g: 'Actions' },
+    { t: 'LinkedIn', d: 'Profile', h: 'https://www.linkedin.com/in/patrikvilbergsson/', g: 'Actions' },
     { t: 'Switch light or dark theme', d: 'Theme', run: function () { if (toggle) toggle.click(); }, g: 'Actions' }
   ];
   // Sections of the current page that carry an id, so a long page can be jumped through.
@@ -310,7 +311,17 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
 // being read, replaying its motion each time.
 (function () {
   var story = document.querySelector('[data-story]');
-  if (!story) return;
+  if (!story) {
+    // Pages without a story (the home research cards): each small chart plays once in view.
+    var loose = document.querySelectorAll('.viz');
+    if (!loose.length) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { loose.forEach(function (v) { v.classList.add('on'); }); return; }
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); vio.unobserve(e.target); } });
+    }, { threshold: 0.45 });
+    loose.forEach(function (v) { vio.observe(v); });
+    return;
+  }
   var steps = Array.prototype.slice.call(story.querySelectorAll('.story-step'));
   var vizzes = steps.map(function (s) { return s.querySelector('.viz'); });
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
