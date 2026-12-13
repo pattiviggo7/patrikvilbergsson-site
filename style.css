@@ -1064,3 +1064,9 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
 .home-hero h1 span { display: block; }
 .contact-cta h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); max-width: 28ch; }
 .about-grid h2 { max-width: 26ch; }
+.rows.collection .row:first-child { grid-template-areas: "thumb tool" "thumb body"; grid-template-rows: auto 1fr; align-items: start; }
+.rows.collection .row:first-child .thumb { grid-area: thumb; align-self: center; }
+.rows.collection .row:first-child .tool { grid-area: tool; }
+.rows.collection .row:first-child > div { grid-area: body; }
+@media (max-width: 860px) { .rows.collection .row:first-child { grid-template-areas: "tool" "thumb" "body"; grid-template-rows: auto; } }
+.rows .row .open.more { display: inline-flex; gap: 6px; margin-top: 14px; font-size: 0.92rem; }
