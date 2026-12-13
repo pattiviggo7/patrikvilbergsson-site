@@ -1,8 +1,102 @@
 // Small helpers: current year, copy to clipboard, filters, theme, counts, charts, interactions,
-// the Eversource live price check and the Cmd+K command palette.
+// the Eversource live price check, the Cmd+K command palette and anonymous visitor analytics.
 document.querySelectorAll('[data-year]').forEach(function (el) {
   el.textContent = new Date().getFullYear();
 });
+
+// Visitor analytics, cookie free and anonymous. Two light services:
+// 1. Vercel Web Analytics: visitors, page views, referrers, countries, devices.
+//    Starts collecting once it is switched on in the Vercel project (Analytics tab).
+// 2. Umami Cloud (free Hobby plan): named events for the clicks that matter and
+//    time on page. Stays off until UMAMI_ID below holds the site's website ID.
+// Both run only on the live domain, so previews and local tests are never counted.
+// Visiting any page with ?notrack once switches counting off on that browser
+// (for Patrik's own devices); ?track switches it back on.
+(function () {
+  var UMAMI_ID = '';
+  var live = /(^|\.)patrikvilbergsson\.com$/.test(location.hostname);
+  var off = false;
+  try {
+    var qs = new URLSearchParams(location.search);
+    if (qs.has('notrack')) localStorage.setItem('pv-notrack', '1');
+    if (qs.has('track')) localStorage.removeItem('pv-notrack');
+    off = localStorage.getItem('pv-notrack') === '1';
+  } catch (e) {}
+
+  var queue = [];
+  window.pvTrack = function (name, data) {
+    if (!live || off || !UMAMI_ID) return;
+    try {
+      if (window.umami && window.umami.track) window.umami.track(name, data);
+      else queue.push([name, data]);
+    } catch (e) {}
+  };
+  if (!live || off) return;
+
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  var va = document.createElement('script');
+  va.defer = true; va.src = '/_vercel/insights/script.js';
+  document.head.appendChild(va);
+
+  if (!UMAMI_ID) return;
+  var um = document.createElement('script');
+  um.defer = true; um.src = 'https://cloud.umami.is/script.js';
+  um.setAttribute('data-website-id', UMAMI_ID);
+  um.onload = function () { queue.splice(0).forEach(function (q) { window.pvTrack(q[0], q[1]); }); };
+  document.head.appendChild(um);
+
+  var page = location.pathname.replace(/^\/|\.html$/g, '') || 'home';
+
+  // Clicks: CV, other downloads, LinkedIn, email.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href');
+    var file = href.split(/[?#]/)[0].split('/').pop();
+    if (/Patrik-Vilbergsson-CV\.pdf$/.test(href)) window.pvTrack('CV download', { page: page });
+    else if (a.hasAttribute('download') || /\.(pdf|xlsx|csv|pbix|twbx|zip)$/i.test(file)) window.pvTrack('File download', { file: file });
+    else if (/linkedin\.com/.test(href)) window.pvTrack('LinkedIn click', { page: page });
+    else if (/^mailto:/.test(href)) window.pvTrack('Email click', { page: page });
+  }, true);
+
+  // Dashboards: counted once per page when a Tableau or Power BI embed is mostly on screen.
+  var embeds = document.querySelectorAll('.embed');
+  if (embeds.length && 'IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        seen.unobserve(en.target);
+        window.pvTrack('Dashboard view', { dashboard: page });
+      });
+    }, { threshold: 0.4 });
+    embeds.forEach(function (f) { seen.observe(f); });
+  }
+
+  // Calculators and the explainer: the first time a visitor types into the page's form.
+  var used = false;
+  document.addEventListener('input', function (e) {
+    if (used || !e.target.closest || !e.target.closest('main form') || e.target.closest('.palette')) return;
+    used = true;
+    window.pvTrack('Tool used', { tool: page });
+  }, true);
+
+  // Time on page: seconds the tab was visible, sent once as a range the first time the visitor
+  // leaves or hides the tab (the moment browsers reliably allow a last message).
+  var shown = 0, since = document.visibilityState === 'visible' ? Date.now() : 0, sent = false;
+  function leave() {
+    if (since) { shown += Date.now() - since; since = 0; }
+    if (sent) return;
+    sent = true;
+    var s = shown / 1000;
+    var range = s < 10 ? 'under 10s' : s < 30 ? '10 to 30s' : s < 60 ? '30 to 60s' : s < 180 ? '1 to 3 min' : s < 600 ? '3 to 10 min' : 'over 10 min';
+    window.pvTrack('Time on page', { range: range, page: page });
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') since = Date.now();
+    else leave();
+  });
+  window.addEventListener('pagehide', leave);
+})();
 
 document.querySelectorAll('[data-copy]').forEach(function (btn) {
   btn.addEventListener('click', function () {
@@ -370,7 +464,7 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
     steps.forEach(function (s) { s.classList.remove('active'); });
     cardIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); cardIO.unobserve(e.target); } });
-    }, { threshold: 0.5 });
+    }, { threshold: 0.4 });
     vizzes.forEach(function (v) { v.classList.remove('on'); cardIO.observe(v); });
   }
 

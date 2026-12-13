@@ -485,6 +485,7 @@
     label = label || nameFor(t);
     input.value = label ? label + ' (' + t + ')' : t;
     markSector(t);
+    if (window.pvTrack) window.pvTrack('Explainer search', { ticker: t });
     var my = ++seq;
     setBusy(true);
     status.textContent = 'Reading ' + t + '’s latest annual report from SEC EDGAR…';
