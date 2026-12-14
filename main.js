@@ -8,12 +8,12 @@ document.querySelectorAll('[data-year]').forEach(function (el) {
 // 1. Vercel Web Analytics: visitors, page views, referrers, countries, devices.
 //    Starts collecting once it is switched on in the Vercel project (Analytics tab).
 // 2. Umami Cloud (free Hobby plan): named events for the clicks that matter and
-//    time on page. Stays off until UMAMI_ID below holds the site's website ID.
+//    time on page. UMAMI_ID below is the site's public website ID (not a secret).
 // Both run only on the live domain, so previews and local tests are never counted.
 // Visiting any page with ?notrack once switches counting off on that browser
 // (for Patrik's own devices); ?track switches it back on.
 (function () {
-  var UMAMI_ID = '';
+  var UMAMI_ID = 'a0ee9681-28d9-4070-bd49-8fc8825518b0';
   var live = /(^|\.)patrikvilbergsson\.com$/.test(location.hostname);
   var off = false;
   try {
