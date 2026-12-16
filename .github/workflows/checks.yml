@@ -1,0 +1,43 @@
+# Runs every project's checks.py, the site checks and the Explainer unit tests on each pull
+# request and on every push to main. A failing check marks the pull request red.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install LibreOffice (recalculates the Excel models)
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libreoffice-calc
+
+      - name: Install Python and Node packages
+        run: |
+          pip install --quiet pandas numpy openpyxl
+          npm ci
+
+      - name: Explainer unit tests
+        run: npm test
+
+      - name: Every project's checks
+        run: |
+          python3 projects/site/run_checks.py | tee checks.md
+          { echo "## Checks"; echo; grep '^|' checks.md; echo; tail -1 checks.md; } >> "$GITHUB_STEP_SUMMARY"

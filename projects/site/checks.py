@@ -4,7 +4,8 @@ Every figure on the home page must also appear on the page it links to, the home
 counts must match the Projects and Tools pages, every thumbnail must exist, be WebP under
 100 KB and carry alt text, and no page may use dashes as punctuation. Recruiter view figures
 must appear on the pages they link to, every local link and download must exist, and the
-Eversource live price check must use the memo's fair values.
+Eversource live price check must use the memo's fair values. Every indexable page carries
+sharing tags, and the sitemap matches the indexable pages.
 """
 import glob, os, re, sys
 from html.parser import HTMLParser
@@ -156,6 +157,50 @@ ranks = sorted(int(r) for r in re.findall(r"(?:Cadence is|Tractor Supply|Baidu|R
 check("Home client chart highlights ranks 15, 16, 17, 21 of 27", hits == ranks == [15, 16, 17, 21], f"{hits} vs {ranks}")
 check("Home Eversource range width", f"width:{round(evpos(bull) - evpos(bear), 2)}%" in home)
 check("Home client chart bar is 61.1%", "--w:61.1%" in home and "together hold 61.1%" in cp)
+
+# 11. Sharing and search: every indexable page has a canonical URL, a favicon and a social card
+#     whose image exists; the sitemap lists exactly the indexable pages; robots.txt and 404 exist.
+SITE = "https://patrikvilbergsson.com"
+SHARE_EXEMPT = {"whoop.html"}  # edited in its own project branch; gets its tags there
+indexable = [p for p in pages if p != "404.html" and 'name="robots" content="noindex"' not in read(p)]
+for p in pages:
+    if p in SHARE_EXEMPT: continue
+    h = read(p)
+    check(f"{p}: favicon linked", 'rel="icon" href="/favicon.svg"' in h and 'rel="apple-touch-icon"' in h)
+for p in indexable:
+    if p in SHARE_EXEMPT: continue
+    h, slug = read(p), p[:-5]
+    url = SITE + ("/" if slug == "index" else "/" + slug)
+    check(f"{p}: canonical is {url}", f'<link rel="canonical" href="{url}">' in h)
+    check(f"{p}: og:url matches canonical", f'<meta property="og:url" content="{url}">' in h)
+    t = re.search(r"<title>(.*?)</title>", h); ot = re.search(r'property="og:title" content="(.*?)"', h)
+    check(f"{p}: og:title equals the title", t and ot and t.group(1) == ot.group(1))
+    d = re.search(r'name="description" content="(.*?)"', h); od = re.search(r'property="og:description" content="(.*?)"', h)
+    check(f"{p}: og:description equals the description", d and od and d.group(1) == od.group(1))
+    img = re.search(r'property="og:image" content="' + re.escape(SITE) + r'/(.*?)"', h)
+    check(f"{p}: social card image exists", img and os.path.exists(img.group(1)), img and img.group(1))
+    check(f"{p}: large card for LinkedIn and X", 'name="twitter:card" content="summary_large_image"' in h)
+sm = read("sitemap.xml")
+listed = sorted(re.findall(r"<loc>" + re.escape(SITE) + r"/(.*?)</loc>", sm))
+want = sorted("" if p == "index.html" else p[:-5] for p in indexable)
+check("Sitemap lists exactly the indexable pages", listed == want, f"{listed} vs {want}")
+check("robots.txt points to the sitemap", SITE + "/sitemap.xml" in read("robots.txt"))
+check("404 page exists and is noindex", os.path.exists("404.html") and 'content="noindex"' in read("404.html"))
+check("404 page uses root relative links only", not re.search(r'(?:href|src)="(?!https?:|mailto:|/|#)', read("404.html")))
+for f in ("favicon.ico", "favicon.svg", "apple-touch-icon.png"):
+    check(f"{f} exists", os.path.exists(f))
+
+# 12. Process page: the check counts and total match projects/site/checks-summary.json, which
+#     run_checks.py writes after running every script (CI warns when the summary is out of date).
+import json
+summary = json.load(open("projects/site/checks-summary.json"))
+proc = read("process.html")
+for row in summary["projects"]:
+    m = re.search(r'data-checks="' + row["slug"] + r'">([\d,]+)<', proc)
+    check(f"Process page: {row['name']} shows {row['checks']:,} checks", m and int(m.group(1).replace(",", "")) == row["checks"], m and m.group(1))
+    check(f"Process page: {row['name']} links to {row['page']}", f'<a href="{row["page"]}">{row["name"]}</a>' in proc)
+m = re.search(r"data-checks-total>([\d,]+) checks", proc)
+check("Process page total equals the sum of its rows", m and int(m.group(1).replace(",", "")) == summary["live_total"] == sum(r["checks"] for r in summary["projects"]), m and m.group(1))
 
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:

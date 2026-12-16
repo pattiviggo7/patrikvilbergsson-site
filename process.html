@@ -3,8 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Process | Patrik Vilbergsson</title>
-<meta name="description" content="The data model, DAX measures and check figures behind the dashboards.">
+<title>Process: how every number is checked | Patrik Vilbergsson</title>
+<meta name="description" content="How every number on the site is checked: one Python script per project that recomputes the published figures a second way, run on every change, plus the Power BI data model and DAX measures.">
+<link rel="canonical" href="https://patrikvilbergsson.com/process">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#101B2B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patrik Vilbergsson">
+<meta property="og:title" content="Process: how every number is checked | Patrik Vilbergsson">
+<meta property="og:description" content="How every number on the site is checked: one Python script per project that recomputes the published figures a second way, run on every change, plus the Power BI data model and DAX measures.">
+<meta property="og:url" content="https://patrikvilbergsson.com/process">
+<meta property="og:image" content="https://patrikvilbergsson.com/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Patrik Vilbergsson, finance portfolio: equity research, FP&amp;A and valuation work built on public filings">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,16 +48,61 @@
 <main id="main">
   <section class="hero navy">
     <div class="wrap stack">
-      <h1>How the dashboards are built and checked</h1>
-      <p class="lede">A dashboard is only as good as the model behind it. This page shows the data model, the DAX measures, and the check figures I use to prove the dashboards match the source data.</p>
+      <p class="eyebrow">Process</p>
+      <h1>How every number is checked</h1>
+      <p class="lede">Each project has a Python script that recomputes its published numbers a second way, from the raw data, and stops with an error if anything does not tie. Across the live projects and tools that is <strong data-checks-total>2,830 checks</strong>, all passing on <span data-checks-date>16 December 2026</span>.</p>
+    </div>
+  </section>
+
+  <section id="scripts">
+    <div class="wrap stack">
+      <p class="eyebrow">01 One script per project</p>
+      <h2>Recomputed a second way, not read back</h2>
+      <p>A check that reuses the model's own code only proves the code ran. Each script shares no code with the page or the workbook: it rebuilds the figures by a different route and compares the two.</p>
+      <div class="table-wrap">
+        <table class="text-cells checks-table">
+          <thead><tr><th>Project or tool</th><th>How the numbers are rebuilt</th><th class="num">Checks</th></tr></thead>
+          <tbody>
+            <tr><td><a href="whoop.html">WHOOP reverse valuation</a></td><td>Year by year loop and a bisection search, compared with the Excel model and the page's JavaScript</td><td class="num" data-checks="whoop">186</td></tr>
+            <tr><td><a href="hubspot-plan.html">HubSpot 2026 budget</a></td><td>Closed form sums from the filings data, compared with the Excel model and the scenario engine</td><td class="num" data-checks="hubspot-plan">161</td></tr>
+            <tr><td><a href="eversource.html">Eversource research memo</a></td><td>Filing identities and the fair value range, compared with the Excel model and the explorer</td><td class="num" data-checks="eversource">92</td></tr>
+            <tr><td><a href="client-portfolio.html">Client portfolio review</a></td><td>pandas from the raw tables, compared with the SQL query results and the Tableau figures</td><td class="num" data-checks="client-portfolio">43</td></tr>
+            <tr><td><a href="hubspot.html">HubSpot deep dive</a></td><td>Raw XBRL facts read with the csv module, compared with the model and the Tableau extracts</td><td class="num" data-checks="hubspot">169</td></tr>
+            <tr><td><a href="explainer.html">Financial Statement Explainer</a></td><td>Ratios for ten companies rebuilt from raw XBRL facts, compared with the site's JavaScript</td><td class="num" data-checks="explainer">253</td></tr>
+            <tr><td><a href="dcf.html">DCF valuation tool</a></td><td>Terminal value as a 600 year explicit sum, sensitivity table rebuilt cell by cell</td><td class="num" data-checks="dcf">176</td></tr>
+            <tr><td><a href="portfolio.html">Portfolio analyzer</a></td><td>Every statistic in pandas and numpy, compared with the page's JavaScript</td><td class="num" data-checks="portfolio-analyzer">932</td></tr>
+            <tr><td><a href="break-even.html">Break even calculator</a></td><td>A full income statement at two volumes, and the leverage identities</td><td class="num" data-checks="break-even">51</td></tr>
+            <tr><td><a href="compound-interest.html">Compound interest calculator</a></td><td>Closed form annuity and a monthly loop, plus the SEC fee example</td><td class="num" data-checks="compound-interest">25</td></tr>
+            <tr><td><a href="index.html">The site itself</a></td><td>Each figure on Home and Recruiter view appears on its project page; links and sharing tags</td><td class="num" data-checks="site">742</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Three lines from the DCF tool's script, comparing Python with the page:</p>
+<pre><code>OK   Free cash flow 2026     python=   175.8769  page=   175.8769
+OK   Free cash flow 2027     python=   305.5973  page=   305.5973
+All checks tie.</code></pre>
+      <p>Every script is public in the <a href="https://github.com/pattiviggo7/patrikvilbergsson-site/tree/main/projects" rel="noopener" target="_blank">site's GitHub repository</a>, next to the data it checks.</p>
+    </div>
+  </section>
+
+  <section id="gate" class="band">
+    <div class="wrap stack">
+      <p class="eyebrow">02 Every change</p>
+      <h2>Nothing reaches the site without passing</h2>
+      <ol class="timeline">
+        <li><span class="when">Step 1</span><div><h3>A branch and a pull request</h3><p>Every change, from a new project to one word, is made on its own branch.</p></div></li>
+        <li><span class="when">Step 2</span><div><h3>All checks run on GitHub</h3><p>A GitHub Actions workflow runs every script above, plus the Explainer's unit tests. One failure marks the pull request red.</p></div></li>
+        <li><span class="when">Step 3</span><div><h3>A preview link</h3><p>Vercel builds the change at its own link, so I can read it on a phone and a laptop before anyone else sees it.</p></div></li>
+        <li><span class="when">Step 4</span><div><h3>Review and merge</h3><p>Only then does it go live. The site is plain HTML, CSS and JavaScript with no framework and no build step, so what I review is exactly what is served.</p></div></li>
+      </ol>
     </div>
   </section>
 
   <section id="model">
     <div class="wrap stack">
-      <p class="eyebrow">01 Data model</p>
+      <p class="eyebrow">03 Power BI data model</p>
       <h2>A star schema with one fact table</h2>
-      <p>Each deal is one row in the fact table. It points to the company that raised the money and to the investor that led the round. Both relationships are one to many, so filters flow from the dimensions into the deals and every measure aggregates correctly.</p>
+      <p>Built on my Boston venture practice dataset: 60 fictional companies, 30 investors and 197 deals, made to practise modelling in Power BI and Tableau. Each deal is one row in the fact table and points to the company that raised the money and the investor that led the round. Both relationships are one to many, so filters flow from the dimensions into the deals and every measure aggregates correctly.</p>
       <div class="diagram" role="img" aria-label="Star schema: Companies and Investors dimension tables each relate one to many to the Deals fact table.">
         <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg">
           <!-- Companies -->
@@ -92,14 +152,8 @@
           <text x="626" y="74" class="card-lbl">1</text>
         </svg>
       </div>
-    </div>
-  </section>
-
-  <section id="dax">
-    <div class="wrap stack">
-      <p class="eyebrow">02 DAX measures</p>
-      <h2>The measures behind the Power BI report</h2>
-      <p>These are written in the semantic model, so every visual uses the same definition. A few of the important ones:</p>
+      <h3 id="dax">The DAX measures</h3>
+      <p>Written in the semantic model, so every visual uses the same definition.</p>
 <pre><code><span class="measure-name">Exit Rate</span> =
 DIVIDE ( [Exited Companies], [Company Count] )
 
@@ -123,14 +177,8 @@ DIVIDE (
     [Backed Companies]
 )</code></pre>
       <p class="note"><strong>Why "+ 0".</strong> Without it, a sector with no exits returns a blank instead of 0% and silently disappears from the chart. <strong>Why only funding rounds in Backed Companies.</strong> Acquirers appear as the lead on the acquisition itself, which would give them credit for exits they bought rather than backed.</p>
-    </div>
-  </section>
-
-  <section id="checks">
-    <div class="wrap stack">
-      <p class="eyebrow">03 Check figures</p>
-      <h2>Every headline number reconciles to the source</h2>
-      <p>Before publishing, I recalculate the key figures independently in Python from the raw CSV files and compare them with what each dashboard shows.</p>
+      <h3 id="check-figures">Check figures against both dashboards</h3>
+      <p>The key figures recalculated in Python from the raw CSV files, next to what each dashboard shows.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Check</th><th class="num">Source (Python)</th><th class="num">Tableau</th><th class="num">Power BI</th><th>Status</th></tr></thead>

@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-16",
+  "live_total": 2830,
+  "projects": [
+    {
+      "slug": "whoop",
+      "name": "WHOOP reverse valuation",
+      "page": "whoop.html",
+      "checks": 186
+    },
+    {
+      "slug": "hubspot-plan",
+      "name": "HubSpot 2026 budget",
+      "page": "hubspot-plan.html",
+      "checks": 161
+    },
+    {
+      "slug": "eversource",
+      "name": "Eversource research memo",
+      "page": "eversource.html",
+      "checks": 92
+    },
+    {
+      "slug": "client-portfolio",
+      "name": "Client portfolio review",
+      "page": "client-portfolio.html",
+      "checks": 43
+    },
+    {
+      "slug": "hubspot",
+      "name": "HubSpot deep dive",
+      "page": "hubspot.html",
+      "checks": 169
+    },
+    {
+      "slug": "explainer",
+      "name": "Financial Statement Explainer",
+      "page": "explainer.html",
+      "checks": 253
+    },
+    {
+      "slug": "dcf",
+      "name": "DCF valuation tool",
+      "page": "dcf.html",
+      "checks": 176
+    },
+    {
+      "slug": "portfolio-analyzer",
+      "name": "Portfolio analyzer",
+      "page": "portfolio.html",
+      "checks": 932
+    },
+    {
+      "slug": "break-even",
+      "name": "Break even calculator",
+      "page": "break-even.html",
+      "checks": 51
+    },
+    {
+      "slug": "compound-interest",
+      "name": "Compound interest calculator",
+      "page": "compound-interest.html",
+      "checks": 25
+    },
+    {
+      "slug": "site",
+      "name": "The site itself",
+      "page": "index.html",
+      "checks": 742
+    }
+  ]
+}

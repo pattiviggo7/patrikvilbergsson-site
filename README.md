@@ -31,6 +31,7 @@ Each project folder in `projects/<name>/` holds its data, the scripts that build
 
 ```bash
 python3 projects/hubspot-plan/checks.py   # any project
+python3 projects/site/run_checks.py       # every project, with a summary table
 npm test                                  # Explainer unit tests
 ```
 
