@@ -88,12 +88,24 @@
       <div class="sec-head split-head">
         <div>
           <p class="eyebrow">Selected research</p>
-          <h2 id="featured-title">Four questions an investor would ask, answered from public filings</h2>
+          <h2 id="featured-title">Four questions an investor would ask, answered from public data</h2>
         </div>
         <p>Each project starts from one decision, builds the model behind it, and recomputes every headline number in Python before it goes on the page. <a href="projects.html">All projects</a></p>
       </div>
 
       <div class="reports" id="featured">
+        <article class="report">
+          <header class="report-meta"><span>Reverse valuation · Private company</span><span class="num">WHOOP</span></header>
+          <h3><a href="whoop.html">What Has to Be True for WHOOP to Be Worth $10.1 Billion?</a></h3>
+          <p class="report-insight">The $10.1B price needs about 11.4M members by 2030, 4.5x today: roughly WHOOP's current pace held for five more years. Margins move the answer more than growth.</p>
+          <figure class="viz viz-cp" aria-label="WHOOP's 2.5M members today are 22% of the 11.4M it needs by 2030">
+            <p class="viz-head"><b class="num">11.4M</b><span>members needed by 2030, against 2.5M today</span></p>
+            <div class="cpbar"><i style="--w:21.98%"></i></div>
+            <p class="vnote">Bar: today's 2.5M members as a share of the 11.4M needed</p>
+          </figure>
+          <footer class="report-foot"><span class="tech">Excel · JavaScript · Python · Tableau</span><a class="more" href="whoop.html">Explore the project <span class="arr" aria-hidden="true">→</span></a></footer>
+        </article>
+
         <article class="report">
           <header class="report-meta"><span>FP&amp;A · Budget and variance</span><span class="num">HUBS</span></header>
           <h3><a href="hubspot-plan.html">HubSpot 2026 Budget: Right on Revenue, Wrong on Why</a></h3>
@@ -148,18 +160,7 @@
           <footer class="report-foot"><span class="tech">MySQL · Excel · Tableau</span><a class="more" href="client-portfolio.html">Explore the project <span class="arr" aria-hidden="true">→</span></a></footer>
         </article>
 
-        <article class="report">
-          <header class="report-meta"><span>Company deep dive · Software</span><span class="num">HUBS</span></header>
-          <h3><a href="hubspot.html">HubSpot: Growing on New Customers, Breaking Even on Stock Pay</a></h3>
-          <p class="report-insight">Free cash flow looks like 18% of revenue, but stock based pay absorbs 92% of it. Growth now comes from new customers, not from existing ones spending more.</p>
-          <figure class="viz viz-sbc" aria-label="Stock based pay absorbs 92% of HubSpot's free cash flow, leaving 1.6% of revenue">
-            <p class="viz-head"><b class="num">92%</b><span>of free cash flow absorbed by stock pay</span></p>
-            <div class="sbcbar"><i class="sbc" style="--w:92%"></i><i class="left"></i></div>
-            <div class="sbclabels"><span>Stock based pay</span><span>1.6% of revenue left</span></div>
-            <p class="vnote">2025 free cash flow, 18% of revenue before stock pay</p>
-          </figure>
-          <footer class="report-foot"><span class="tech">Tableau · Excel · Python · SEC XBRL</span><a class="more" href="hubspot.html">Explore the project <span class="arr" aria-hidden="true">→</span></a></footer>
-        </article>
+
       </div>
     </div>
   </section>
@@ -234,7 +235,7 @@
         <div class="ledger-col">
           <h3>Technical</h3>
           <dl>
-            <div><dt>Excel</dt><dd><a href="hubspot-plan.html">Budget model</a>, <a href="eversource.html">Eversource model</a>, <a href="hubspot.html">HubSpot model</a>, all downloadable</dd></div>
+            <div><dt>Excel</dt><dd><a href="hubspot-plan.html">Budget model</a>, <a href="whoop.html">WHOOP reverse valuation</a>, <a href="eversource.html">Eversource model</a>, <a href="hubspot.html">HubSpot model</a>, all downloadable</dd></div>
             <div><dt>Python</dt><dd>Every headline number recomputed: 932 checks in the <a href="portfolio.html">portfolio analyzer</a>, 169 in <a href="hubspot.html">HubSpot</a></dd></div>
             <div><dt>SQL and MySQL</dt><dd><a href="client-portfolio.html">Joins, a view and window functions</a> on a client database</dd></div>
             <div><dt>Tableau</dt><dd><a href="client-portfolio.html">Client portfolio</a>, <a href="hubspot.html">HubSpot</a> on Tableau Public</dd></div>

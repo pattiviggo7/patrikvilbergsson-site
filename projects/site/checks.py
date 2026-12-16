@@ -55,7 +55,7 @@ for cat, n in re.findall(r'data-filter="(\w+)"[^>]*>[^<]*<span>(\d+)</span>', pr
 
 # 3. Every project and tool appears on the home page
 linked = set(re.findall(r'class="row"[^>]*>\s*<a class="thumb" href="([^"]+)"', projects + tools))
-home_links = set(re.findall(r'<a class="(?:thumb|more|app[^"]*)" href="([^"]+)"', home))
+home_links = set(re.findall(r'<a (?:class="[^"]*" )?href="([^"#]+\.html)"', home))
 check("Home links every project and tool", linked <= home_links, ", ".join(sorted(linked - home_links)))
 
 # 4. Every figure in a home row or the featured block appears on the page it links to

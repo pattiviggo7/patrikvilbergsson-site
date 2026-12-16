@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Has to Be True for WHOOP to Be Worth $10.1 Billion? | Patrik Vilbergsson</title>
+<meta name="description" content="Reverse valuation of WHOOP on public data: the number of members WHOOP needs by 2030 to justify its $10.1B Series G price, with a member engine, unit economics, scenarios, peer multiples and an interactive explorer.">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><b>Patrik Vilbergsson</b><span>Finance and investment research</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="tools.html">Tools</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+      <a href="recruiter.html">Recruiter view</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn sm" href="about.html#contact">Contact</a>
+      <a class="btn sm primary" href="Patrik-Vilbergsson-CV.pdf">CV</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero navy">
+    <div class="wrap stack">
+      <p class="eyebrow">Project 11 · Reverse valuation · Excel, JavaScript and Tableau on public data</p>
+      <h1>What Has to Be True for WHOOP to Be Worth $10.1 Billion?</h1>
+      <div class="wh-big">
+        <div><span class="wh-big-n">11.4M</span><span class="wh-big-l">members needed by 2030</span></div>
+        <div class="wh-big-vs" aria-hidden="true">vs</div>
+        <div><span class="wh-big-n soft">2.5M</span><span class="wh-big-l">members today</span></div>
+      </div>
+      <p class="lede">To be worth $10.1B, WHOOP needs about 11.4 million members by 2030, 4.5x today's 2.5 million. That is 1.77M net new members a year, about the pace it is growing at now (1.71M), held for five more years with no slowdown.</p>
+      <div class="meta"><span class="chip">Member engine to 2035</span><span class="chip">3 scenarios</span><span class="chip">4 peers</span><span class="chip">30 check figures, all TRUE</span><span class="chip">Public facts and labelled estimates</span></div>
+      <div class="downloads">
+        <a class="btn primary" href="projects/whoop/whoop_model.xlsx" download>Excel model <small>22 KB</small></a>
+        <a class="btn" href="projects/whoop/data/inputs.csv" download>Inputs <small>CSV, 1 KB</small></a>
+        <a class="jump" href="#explorer">Jump to the explorer</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Business question</div>
+        <div class="body"><p>In March 2026 investors valued WHOOP, the Boston maker of a screenless fitness strap sold as a membership, at $10.1B. The company says an IPO is next. Instead of guessing a fair value, I turned the question around: <strong>what would WHOOP have to achieve for that price to make sense, and is that believable?</strong> A growth investor or a future IPO buyer can then argue about one concrete number, members in 2030, instead of a multiple.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Data</div>
+        <div class="body">
+          <ul>
+            <li><strong>Public facts.</strong> WHOOP's Series G release: $10.1B valuation, $575M raised, over 2.5 million members, a $1.1B bookings run rate at the end of 2025, 103% bookings growth and positive cash flow in 2025 (WHOOP, 2026a). The 2021 round valued it at $3.6B, so the price has risen 2.8x (Nguyen, 2026). Three million members by July 2026, the last million in seven months (WHOOP, 2026b). Memberships cost $199 to $359 a year (WHOOP, 2026c).</li>
+            <li><strong>Public peers.</strong> Peloton's and Garmin's results for churn, margins and sales; Oura's private round as a second private comparison.</li>
+            <li><strong>Labelled estimates.</strong> Churn, gross margin, up front cost per new member, other operating costs and the discount rate. Each has a low, base and high value anchored on a cited peer figure.</li>
+            <li><strong>One caveat.</strong> WHOOP reports bookings, not revenue. I use the $1.1B run rate as a revenue proxy: $1.1B / 2.5M = $440 a member a year.</li>
+          </ul>
+          <details class="wh-more">
+            <summary>The six estimates and their anchors</summary>
+            <div class="table-wrap">
+<!-- table:inputs -->
+<table class="text-cells">
+<thead><tr><th>Estimate</th><th class="num">Low</th><th class="num">Base</th><th class="num">High</th><th>Anchored on</th></tr></thead><tbody>
+<tr><td>Revenue per member a year</td><td class="num">$400</td><td class="num"><strong>$440</strong></td><td class="num">$480</td><td>Base = $1.1B bookings run rate / 2.5M members (WHOOP, 2026a); list prices $199 to $359 a year (WHOOP, 2026c)</td></tr>
+<tr><td>Members who leave each year</td><td class="num">18%</td><td class="num"><strong>25%</strong></td><td class="num">32%</td><td>Peloton connected fitness churn 1.2% to 1.9% a month, about 14% to 21% a year (Peloton, 2025, 2026)</td></tr>
+<tr><td>Gross margin</td><td class="num">58%</td><td class="num"><strong>65%</strong></td><td class="num">72%</td><td>Garmin fitness segment 59.5% (Garmin, 2026a); Peloton subscription 69.1% (Peloton, 2025)</td></tr>
+<tr><td>Up front cost per new member (strap plus marketing)</td><td class="num">$160</td><td class="num"><strong>$220</strong></td><td class="num">$260</td><td>Estimate: strap about $60 plus marketing; Peloton spends 16.9% of revenue on sales and marketing (Peloton, 2025)</td></tr>
+<tr><td>Other operating costs, share of revenue</td><td class="num">20%</td><td class="num"><strong>25%</strong></td><td class="num">28%</td><td>Garmin operating costs are 32.8% of revenue including advertising (Garmin, 2026a); marketing is counted in the up front cost here</td></tr>
+<tr><td>Discount rate</td><td class="num">10%</td><td class="num"><strong>12%</strong></td><td class="num">14%</td><td>Estimate for a late stage private company; tested at plus and minus 2 points</td></tr>
+</tbody></table>
+<!-- /table:inputs -->
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body">
+          <p>A reverse valuation: start from the price, work back to the members it needs. Built in Excel, checked in Python, rebuilt in JavaScript for the explorer.</p>
+          <details class="wh-more">
+            <summary>How the model works, in five steps</summary>
+            <ol>
+              <li><strong>Member engine to 2035.</strong> Members at the end of each year = start + new members won − members who leave. Members grow in a straight line from 2.5M to the 2030 number, then growth slows from 15% to 3% by 2035.</li>
+              <li><strong>Unit economics.</strong> One member brings in $440 a year at a 65% gross margin, about $23.83 a month. Winning one costs $220 up front (the free strap plus marketing). That gives the payback month and lifetime value to acquisition cost.</li>
+              <li><strong>Cash flow.</strong> Revenue × (gross margin − other operating costs) − the up front cost of new members, less 21% tax.</li>
+              <li><strong>Reverse valuation.</strong> Discount the cash flows at 12% and add a value for the years after 2035. $575M of the $10.1B is cash just raised, so the business itself must be worth $9.525B. Then solve for the 2030 member count that gets there. Value rises in a straight line with members, so one formula solves it exactly (no Goal Seek), and the Model tab shows the year by year value landing on $9.525B.</li>
+              <li><strong>Scenarios and cross checks.</strong> Bear, base and bull cases, a churn by price grid, and a check against peer multiples.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Key findings</div>
+        <div class="body">
+          <ol class="findings">
+            <li><strong>The price assumes WHOOP keeps today's pace for five years.</strong> 11.4M members by 2030 means 1.77M net new members a year. WHOOP added its latest million in seven months, a pace of 1.71M a year, which held to 2030 gives 11.1M.
+              <details class="wh-test"><summary>How I tested it</summary><p>A discount rate 2 points lower or higher moves the answer to 8.1M or 15.2M members; churn of 18% or 32% moves it to 9.8M or 13.4M. Today's pace sits inside every range, so "about today's pace, with no slowdown" holds even though the exact number does not. Keeping the same net adds is harder than it sounds: as the base grows, more members leave each year, so WHOOP must win more new ones every year just to stand still.</p></details></li>
+            <li><strong>Margins matter more than members.</strong> In the base case a new member pays back in month 10 and earns 5.2x their up front cost over an average four year life. But a gross margin of 58% instead of 65% lifts the members needed to 16.7M, and 72% cuts it to 8.6M.
+              <details class="wh-test"><summary>How I tested it</summary><p>The bull case needs only 5.3M members. In the bear case (lower price, higher churn, thinner margin) a member barely earns back what it costs to win, and about 97M members would be needed: out of reach at any realistic size. The scenarios spread far wider than any realistic change in growth, so WHOOP's margins, once it files to go public, will say more about this price than its member count.</p></details></li>
+            <li><strong>Investors are paying a platform price, not a hardware price.</strong> $10.1B is 9.2x bookings, against 6.1x sales for Garmin and 0.8x for Peloton. Only Oura, also private, is higher at 11.0x.
+              <details class="wh-test"><summary>How I tested it</summary><p>If WHOOP were worth Garmin's multiple in 2030, 6.6M members would be enough, but Garmin earns a 26% operating margin that WHOOP has not shown. WHOOP's multiple uses an end of year run rate, which flatters it against peers' full year sales. And 61% of the value comes from after 2035: normal for a company this young, but it makes the price a long dated bet.</p></details></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="explorer">
+    <div class="wrap">
+      <h2 style="margin:0 0 .5rem">Explorer: change the assumptions</h2>
+      <p style="max-width:68ch;color:var(--ink-soft)">The same maths as the Excel model. Move a slider and the members WHOOP needs by 2030 update live. The up front cost ($220) and other operating costs (25% of revenue) stay at the base case.</p>
+      <form id="wh-form" class="wh-in" onsubmit="return false">
+        <label for="wh-price">Revenue per member a year <strong id="wh-price-v">$440</strong><input type="range" id="wh-price" min="300" max="600" step="10" value="440"></label>
+        <label for="wh-churn">Members who leave each year <strong id="wh-churn-v">25%</strong><input type="range" id="wh-churn" min="10" max="45" step="1" value="25"></label>
+        <label for="wh-gm">Gross margin <strong id="wh-gm-v">65%</strong><input type="range" id="wh-gm" min="45" max="80" step="1" value="65"></label>
+        <label for="wh-r">Discount rate <strong id="wh-r-v">12%</strong><input type="range" id="wh-r" min="8" max="16" step="0.5" value="12"></label>
+      </form>
+      <p id="wh-headline" class="ci-headline" aria-live="polite">WHOOP needs 11.4M members by 2030, a little more than today's pace delivers (11.1M).</p>
+      <dl class="ci-kpis">
+        <div class="fx-key"><dt>Members needed by 2030</dt><dd id="wh-n">11.4M</dd></div>
+        <div><dt>Against today's 2.5M</dt><dd id="wh-x">4.5x today</dd></div>
+        <div><dt>Net new members needed</dt><dd id="wh-adds">1.77M a year</dd></div>
+        <div><dt>Today's pace</dt><dd>1.71M a year</dd></div>
+      </dl>
+      <h3 style="margin:1.25rem 0 .25rem">The path $10.1B needs runs just above today's pace</h3>
+      <div class="ci-chart" id="wh-chart"></div>
+      <div class="ci-legend"><span><i class="ci-sw growth"></i> Needed for $10.1B</span><span><i class="ci-sw real"></i> Today's pace held (1.71M a year)</span><span>● 3M members reported, July 2026</span></div>
+      <p style="margin-top:12px"><button type="button" class="btn sm" id="wh-reset">Back to the base case</button></p>
+
+      <div class="wh-card">
+        <h3 id="wh-pb-head">A new member pays back their up front cost in month 10.</h3>
+        <p class="ci-sub">Cumulative cash from one new member: the up front cost first, then gross profit each month. The gold bar is the payback month. It moves with the price and margin sliders.</p>
+        <dl class="ci-kpis">
+          <div><dt>Gross profit a month</dt><dd id="wh-pb-gp">$23.83</dd></div>
+          <div><dt>Up front cost</dt><dd id="wh-pb-cac">$220</dd></div>
+          <div><dt>Lifetime value to cost</dt><dd id="wh-pb-ltv">5.2x</dd></div>
+        </dl>
+        <div class="ci-chart" id="wh-payback"></div>
+      </div>
+      <p class="be-test">Public facts plus my estimates, labelled as such. An analytical exercise, not investment advice.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <figure class="chart-fig">
+        <figcaption><strong>WHOOP is priced closer to Oura than to Garmin or Peloton.</strong> Equity value to latest yearly sales (the bookings run rate for WHOOP).</figcaption>
+        <div class="chart-scroll">
+<!-- chart:peers -->
+<svg class="chart" viewBox="0 0 720 242" role="img" aria-labelledby="pe-t pe-d">
+<title id="pe-t">WHOOP is priced closer to Oura than to Garmin or Peloton</title>
+<desc id="pe-d">Oura (private, Oct 2025): 11.0x; WHOOP (private, Mar 2026): 9.2x; Garmin (listed): 6.1x; Peloton (listed): 0.8x</desc>
+<line class="grid" x1="210.0" x2="210.0" y1="10" y2="220"/>
+<text class="tick" x="210.0" y="236" text-anchor="middle">0x</text>
+<line class="grid" x1="320.0" x2="320.0" y1="10" y2="220"/>
+<text class="tick" x="320.0" y="236" text-anchor="middle">3x</text>
+<line class="grid" x1="430.0" x2="430.0" y1="10" y2="220"/>
+<text class="tick" x="430.0" y="236" text-anchor="middle">6x</text>
+<line class="grid" x1="540.0" x2="540.0" y1="10" y2="220"/>
+<text class="tick" x="540.0" y="236" text-anchor="middle">9x</text>
+<line class="grid" x1="650.0" x2="650.0" y1="10" y2="220"/>
+<text class="tick" x="650.0" y="236" text-anchor="middle">12x</text>
+<text class="tick" x="198" y="25" text-anchor="end" style="fill:var(--ink);font-size:13px">Oura</text>
+<text class="tick" x="198" y="40" text-anchor="end">private, Oct 2025</text>
+<rect class="dot" style="--i:0" x="210" y="10" width="403.3" height="34" rx="2"><title>Oura (private, Oct 2025): 11.0x</title></rect>
+<text class="lbl" x="621.3" y="32">11.0x</text>
+<text class="tick" x="198" y="77" text-anchor="end" style="fill:var(--ink);font-size:13px">WHOOP</text>
+<text class="tick" x="198" y="92" text-anchor="end">private, Mar 2026</text>
+<rect class="dot big" style="--i:1" x="210" y="62" width="336.7" height="34" rx="2"><title>WHOOP (private, Mar 2026): 9.2x</title></rect>
+<text class="lbl big" x="554.7" y="84">9.2x</text>
+<text class="tick" x="198" y="129" text-anchor="end" style="fill:var(--ink);font-size:13px">Garmin</text>
+<text class="tick" x="198" y="144" text-anchor="end">listed</text>
+<rect class="dot" style="--i:2" x="210" y="114" width="224.7" height="34" rx="2"><title>Garmin (listed): 6.1x</title></rect>
+<text class="lbl" x="442.7" y="136">6.1x</text>
+<text class="tick" x="198" y="181" text-anchor="end" style="fill:var(--ink);font-size:13px">Peloton</text>
+<text class="tick" x="198" y="196" text-anchor="end">listed</text>
+<rect class="dot" style="--i:3" x="210" y="166" width="30.9" height="34" rx="2"><title>Peloton (listed): 0.8x</title></rect>
+<text class="lbl" x="248.9" y="188">0.8x</text>
+</svg>
+<!-- /chart:peers -->
+        </div>
+      </figure>
+      <figure class="chart-fig" style="margin-bottom:0">
+        <figcaption><strong>Higher churn needs millions more members; a higher price needs millions fewer.</strong> Members needed by 2030 (millions) for each pair, other inputs at base. The shaded cell is the base case.</figcaption>
+        <div class="table-wrap">
+<!-- table:sens -->
+<table>
+<thead><tr><th>Churn a year</th><th class="num">$360 a member</th><th class="num">$400 a member</th><th class="num">$440 a member</th><th class="num">$480 a member</th><th class="num">$520 a member</th></tr></thead><tbody>
+<tr><td>15%</td><td class="num">12.9</td><td class="num">10.8</td><td class="num">9.3</td><td class="num">8.1</td><td class="num">7.2</td></tr>
+<tr><td>20%</td><td class="num">14.7</td><td class="num">12.1</td><td class="num">10.2</td><td class="num">8.9</td><td class="num">7.8</td></tr>
+<tr><td>25%</td><td class="num">17.0</td><td class="num">13.7</td><td class="num wh-base">11.4</td><td class="num">9.7</td><td class="num">8.5</td></tr>
+<tr><td>30%</td><td class="num">20.2</td><td class="num">15.7</td><td class="num">12.8</td><td class="num">10.7</td><td class="num">9.3</td></tr>
+<tr><td>35%</td><td class="num">24.9</td><td class="num">18.4</td><td class="num">14.5</td><td class="num">12.0</td><td class="num">10.2</td></tr>
+</tbody></table>
+<!-- /table:sens -->
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2">
+        <div class="label">Tools</div>
+        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">Excel (live formulas, scenario switch, sensitivity grid, check figures)</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">Tableau Public</span><span class="chip">Reverse DCF and unit economics</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="dashboard">
+    <div class="wrap">
+      <h2 style="margin:0 0 .5rem">Live dashboard</h2>
+      <!-- TABLEAU EMBED: replace this paragraph with Tableau Public's embed code once the workbook is published -->
+      <p class="be-test">The Tableau Public dashboard will appear here.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid-2" id="checks">
+        <div class="label">Check the numbers</div>
+        <div class="body">
+          <p>Every number on this page is in the Excel model's Check figures tab with the cell that computes it, an independent Python result and a match flag. All 30 rows say TRUE.</p>
+          <details class="wh-more">
+            <summary>The reconciled totals</summary>
+            <div class="table-wrap">
+<!-- table:checks -->
+<table class="text-cells">
+<thead><tr><th>Number</th><th class="num">On the page</th><th>Excel cell</th><th class="num">Python</th><th>Match</th></tr></thead><tbody>
+<tr><td>Revenue per member a year</td><td class="num">$440</td><td>Inputs!B11 = B9/B10</td><td class="num">440.0000</td><td>TRUE</td></tr>
+<tr><td>Value to bookings</td><td class="num">9.2x</td><td>Inputs!B12 = B6/B9</td><td class="num">9.1818</td><td>TRUE</td></tr>
+<tr><td>Business value to support (USD M)</td><td class="num">$9.5B</td><td>Inputs!B8 = B6-B7</td><td class="num">9,525.0000</td><td>TRUE</td></tr>
+<tr><td>Members needed by 2030 (M)</td><td class="num">11.4M</td><td>Scenarios!C10 (Engine formula)</td><td class="num">11.3714</td><td>TRUE</td></tr>
+<tr><td>Times today&#x27;s members</td><td class="num">4.5x</td><td>Scenarios!C11</td><td class="num">4.5486</td><td>TRUE</td></tr>
+<tr><td>Net new members needed a year (M)</td><td class="num">1.77M</td><td>Scenarios!C12</td><td class="num">1.7743</td><td>TRUE</td></tr>
+<tr><td>Today&#x27;s pace, net new members a year (M)</td><td class="num">1.71M</td><td>Inputs!B14 = 12/7</td><td class="num">1.7143</td><td>TRUE</td></tr>
+<tr><td>Today&#x27;s pace held to 2030 (M)</td><td class="num">11.1M</td><td>Inputs!B10 + 5 x B14</td><td class="num">11.0714</td><td>TRUE</td></tr>
+<tr><td>Model value at the solved N (USD M)</td><td class="num">$9.5B</td><td>Model!B28 (year by year)</td><td class="num">9,525.0000</td><td>TRUE</td></tr>
+<tr><td>Share of value from after 2035</td><td class="num">61%</td><td>Model!B31</td><td class="num">0.6053</td><td>TRUE</td></tr>
+<tr><td>Free cash flow margin 2026</td><td class="num">3.6%</td><td>Model!C20</td><td class="num">0.0362</td><td>TRUE</td></tr>
+<tr><td>Free cash flow margin 2030</td><td class="num">15.9%</td><td>Model!G20</td><td class="num">0.1588</td><td>TRUE</td></tr>
+<tr><td>Gross profit per member a month (USD)</td><td class="num">$23.83</td><td>Unit economics!B5</td><td class="num">23.8333</td><td>TRUE</td></tr>
+<tr><td>Payback, months</td><td class="num">9.2</td><td>Unit economics!B7</td><td class="num">9.2308</td><td>TRUE</td></tr>
+<tr><td>LTV to up front cost</td><td class="num">5.2x</td><td>Unit economics!B11</td><td class="num">5.2000</td><td>TRUE</td></tr>
+<tr><td>Bear case members needed (M)</td><td class="num">96.5M</td><td>Scenarios!B10</td><td class="num">96.5072</td><td>TRUE</td></tr>
+<tr><td>Bull case members needed (M)</td><td class="num">5.3M</td><td>Scenarios!D10</td><td class="num">5.3199</td><td>TRUE</td></tr>
+<tr><td>Discount rate 2 points lower (M)</td><td class="num">8.1M</td><td>Scenarios!B19</td><td class="num">8.0647</td><td>TRUE</td></tr>
+<tr><td>Discount rate 2 points higher (M)</td><td class="num">15.2M</td><td>Scenarios!B20</td><td class="num">15.2087</td><td>TRUE</td></tr>
+<tr><td>Churn low (M)</td><td class="num">9.8M</td><td>Scenarios!B21</td><td class="num">9.8390</td><td>TRUE</td></tr>
+<tr><td>Churn high (M)</td><td class="num">13.4M</td><td>Scenarios!B22</td><td class="num">13.4297</td><td>TRUE</td></tr>
+<tr><td>Gross margin low (M)</td><td class="num">16.7M</td><td>Scenarios!B23</td><td class="num">16.7158</td><td>TRUE</td></tr>
+<tr><td>Gross margin high (M)</td><td class="num">8.6M</td><td>Scenarios!B24</td><td class="num">8.5593</td><td>TRUE</td></tr>
+<tr><td>Garmin value to sales</td><td class="num">6.1x</td><td>Peers!D6</td><td class="num">6.1281</td><td>TRUE</td></tr>
+<tr><td>Peloton value to sales</td><td class="num">0.8x</td><td>Peers!D7</td><td class="num">0.8431</td><td>TRUE</td></tr>
+<tr><td>Oura value to sales</td><td class="num">11.0x</td><td>Peers!D4</td><td class="num">11.0000</td><td>TRUE</td></tr>
+<tr><td>Exit cross check at Garmin&#x27;s multiple (M)</td><td class="num">6.6M</td><td>Peers!B13</td><td class="num">6.6395</td><td>TRUE</td></tr>
+<tr><td>Valuation step up since 2021</td><td class="num">2.8x</td><td>Inputs!B6 / B13</td><td class="num">2.8056</td><td>TRUE</td></tr>
+<tr><td>Sensitivity: churn 15%, $520 (M)</td><td class="num">7.2M</td><td>Sensitivity!F5</td><td class="num">7.2334</td><td>TRUE</td></tr>
+<tr><td>Sensitivity: churn 35%, $360 (M)</td><td class="num">24.9M</td><td>Sensitivity!B9</td><td class="num">24.9084</td><td>TRUE</td></tr>
+</tbody></table>
+<!-- /table:checks -->
+            </div>
+            <p class="be-test"><code>checks.py</code> recomputes everything with its own code (a separate cash flow loop and a bisection search), then compares it with the Excel file recalculated in LibreOffice and with this page's JavaScript run in Node: 186 checks, all tie.</p>
+          </details>
+          <div class="downloads" style="margin-top:16px"><a class="btn primary" href="projects/whoop/whoop_model.xlsx" download>Excel model <small>22 KB</small></a></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What I would do next</div>
+        <div class="body"><ul>
+          <li>When WHOOP files its S-1, replace every estimate with the real figures (revenue, churn, gross margin, marketing spend) and show how far off each one was.</li>
+          <li>Split members by region: 58% now live outside the US, where prices and churn may differ (WHOOP, 2026b).</li>
+          <li>Model hardware upgrades and new services, such as blood testing, as separate revenue lines.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">References</div>
+        <div class="body"><ul class="refs">
+          <li>Garmin Ltd. (2026a, February 18). <em>Garmin announces fourth quarter and fiscal year 2025 results</em> [Press release]. https://www8.garmin.com/aboutGarmin/invRelations/reports/2025_Q4_Earnings_Press_Release.pdf</li>
+          <li>Garmin Ltd. (2026b). <em>Form 10-Q for the quarter ended March 28, 2026</em>. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1121788/000119312526188908/grmn-20260328.htm</li>
+          <li>GuruFocus. (2026, March 31). <em>Garmin Ltd (GRMN) shares up 1.87% on Mar 31</em>. https://www.gurufocus.com/news/8762103/garmin-ltd-grmn-shares-up-187-on-mar-31</li>
+          <li>Jin, B. (2025, October 14). <em>Smart ring maker Oura raises $900M from Fidelity</em>. TechCrunch. https://techcrunch.com/2025/10/14/smart-ring-maker-oura-raises-900m-from-fidelity</li>
+          <li>Motley Fool. (2026, April 18). <em>Peloton Interactive: Bargain of the year or value trap in 2026?</em> https://www.fool.com/investing/2026/04/18/peloton-bargain-of-the-year-value-trap-2026/</li>
+          <li>Nguyen, K. P. (2026, March 31). <em>Whoop raises $575 million at $10.1 billion valuation, reports 103% growth</em>. Yahoo Finance. https://finance.yahoo.com/sectors/healthcare/articles/whoop-raises-575-million-10-204207038.html</li>
+          <li>Peloton Interactive, Inc. (2025). <em>Q4 fiscal 2025 shareholder letter</em> [Exhibit 99.1 to Form 8-K]. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/0001639825/000163982525000132/q42025shareholderletter.htm</li>
+          <li>Peloton Interactive, Inc. (2026, May 7). <em>Peloton announces Q3 FY2026 financial results</em> [Press release]. https://www.nasdaq.com/press-release/peloton-announces-q3-fy2026-financial-results-2026-05-07</li>
+          <li>WHOOP. (2026a, March 31). <em>WHOOP raises $575 million at $10.1 billion valuation to advance global health platform</em> [Press release]. Business Wire. https://www.businesswire.com/news/home/20260331399622/en/</li>
+          <li>WHOOP. (2026b, July 8). <em>WHOOP names Dirk-Jan "DJ" van Hameren Chief Marketing Officer as member base surpasses 3 million</em> [Press release]. Business Wire. https://www.businesswire.com/news/home/20260708877245/en/</li>
+          <li>WHOOP. (2026c). <em>Memberships built around you</em>. Retrieved December 16, 2026, from https://whoop.com/us/en/membership/</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot navy">
+  <div class="wrap foot-grid">
+    <div class="foot-id">
+      <b>Patrik Vilbergsson</b>
+      <p>Master of Finance candidate, Hult International Business School, Boston. Open to analyst roles from 2027.</p>
+    </div>
+    <ul class="foot-links" aria-label="Contact and pages">
+      <li><a href="mailto:pattiviggo7@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="Patrik-Vilbergsson-CV.pdf">CV (PDF)</a></li>
+      <li><a href="recruiter.html">Recruiter view</a></li>
+    </ul>
+    <p class="foot-note">© <span data-year>2026</span> Patrik Vilbergsson. Data on this page: public press releases and filings by WHOOP, Garmin and Peloton, and press reports on Oura. Churn, margins, costs and the discount rate are my estimates, labelled as such. Visits are counted anonymously, without cookies.</p>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="projects/whoop/engine.js" defer></script>
+</body>
+</html>

@@ -98,6 +98,7 @@ Every project opens with a one line summary that states the insight, not the top
 * **How Long Until the Money Comes Back? Time to Exit for Boston Venture Companies** (Power BI, `projects/time-to-exit/`, fictional 900 company dataset, survival analysis in DAX)
 * **HubSpot's 2026 Budget: Right on Revenue, Wrong on Why** (FP&A: Excel model and in page JavaScript scenario engine, `projects/hubspot-plan/`, public SEC filings and earnings releases; driver budget, scenarios, sensitivity, variance, rolling forecast)
 * **Eversource: Is the Discount to Peers a Bargain or a Growth Gap?** (Excel model and research thesis memo, `projects/eversource/`, public SEC and company filings; neutral memo format: estimated fair value range, no rating or price target)
+* **What Has to Be True for WHOOP to Be Worth $10.1 Billion?** (reverse valuation: Excel model, JavaScript explorer and Tableau Public, `projects/whoop/`, public WHOOP releases and peer filings plus labelled estimates)
 
 ## Idea backlog
 

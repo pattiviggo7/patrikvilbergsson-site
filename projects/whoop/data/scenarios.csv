@@ -1,0 +1,4 @@
+scenario,price,churn,gm,cac,opex,r,members_needed,times_today,payback_months,ltv_cac,reachable
+Bear,400.0,0.32,0.58,260.0,0.28,0.12,96.5072,38.6029,13.4483,2.7885,out of reach
+Base,440.0,0.25,0.65,220.0,0.25,0.12,11.3714,4.5486,9.2308,5.2,yes
+Bull,480.0,0.18,0.72,160.0,0.2,0.12,5.3199,2.128,5.5556,12.0,yes
