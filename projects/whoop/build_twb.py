@@ -241,9 +241,9 @@ def usr(source, calc, kind="qk"):
     return f"[{DS_NAME[source]}].[usr:{calc}:{kind}]"
 
 
-KPIS = ["Members needed by 2030", "Members today", "Times today", "Needed a year", "Today's pace"]
+KPIS = ["Members needed by 2030", "At today's pace by 2030", "Needed against today", "Needed a year", "Today's pace"]
 SHEETS = [
-    worksheet("Headline", "To be worth $10.1B, WHOOP needs about 11.4M members by 2030", KP, ["kpi", "kpi_order", "display"], [],
+    worksheet("Headline", "To be worth $10.1B, WHOOP needs about 17.0M members by 2030", KP, ["kpi", "kpi_order", "display"], [],
               [("kpi", "None", "nk", "nominal"), ("display", "None", "nk", "nominal")],
               rows="", cols=inst(KP, "kpi", "none", "nk"), mark="Text",
               encodings=[("text", inst(KP, "display", "none", "nk"))],
@@ -251,22 +251,22 @@ SHEETS = [
               ws_style="<style-rule element='worksheet'><format attr='display-field-labels' scope='cols' "
                        "value='false' /></style-rule><style-rule element='cell'><format attr='font-size' value='22' />"
                        "<format attr='font-weight' value='bold' /><format attr='color' value='#7D5F2A' /></style-rule>"),
-    worksheet("Path", "The path $10.1B needs (11.4M by 2030) runs just above today's pace (11.1M)", PA,
+    worksheet("Path", "The path $10.1B needs (17.0M by 2030) climbs far faster than today's pace (10.4M)", PA,
               ["year", "series", "members"], ["Calculation_members"],
               [("year", "None", "ok", "ordinal"), ("series", "None", "nk", "nominal"),
                ("Calculation_members", "User", "qk", "quantitative")],
               rows=usr(PA, "Calculation_members"), cols=inst(PA, "year", "none", "ok"), mark="Line",
               encodings=[("color", inst(PA, "series", "none", "nk"))],
               sorts=[manual_sort(PA, "series", "nk", SERIES)],
-              caption="Members at year end (millions). Today's pace: one million members in seven months (WHOOP, July 2026)."),
-    worksheet("Payback", "A new member pays back their up front cost in month 10", PB,
+              caption="Members at year end (millions). Today's pace: 2.5M in March to 3.5M in November 2026, 1.57M a year (WHOOP; Fierce Healthcare)."),
+    worksheet("Payback", "A new member pays back their up front cost in month 13", PB,
               ["month", "status", "cumulative_cash"], ["Calculation_cash"],
               [("month", "None", "ok", "ordinal"), ("status", "None", "nk", "nominal"),
                ("Calculation_cash", "User", "qk", "quantitative")],
               rows=usr(PB, "Calculation_cash"), cols=inst(PB, "month", "none", "ok"), mark="Bar",
               encodings=[("color", inst(PB, "status", "none", "nk"))],
               sorts=[manual_sort(PB, "status", "nk", STATUS)],
-              caption="Cumulative cash from one new member: $220 up front, then $23.83 gross profit a month (estimates)."),
+              caption="Expected cumulative cash from one new member: $220 up front, then $19.50 gross profit a month, counting members who leave (estimates)."),
     worksheet("Peers", "WHOOP is priced closer to Oura than to Garmin or Peloton", PE,
               ["company", "kind", "multiple"], ["Calculation_multiple"],
               [("company", "None", "nk", "nominal"), ("kind", "None", "nk", "nominal"),
@@ -281,7 +281,7 @@ SHEETS = [
                ("Calculation_needed", "User", "qk", "quantitative")],
               rows=inst(SE, "churn", "none", "nk"), cols=inst(SE, "price", "none", "nk"), mark="Text",
               encodings=[("text", usr(SE, "Calculation_needed"))],
-              caption="Members needed by 2030 (millions). Base case: 25% churn, $440 a member."),
+              caption="Members needed by 2030 (millions). Base case: 25% churn, $360 a member."),
 ]
 SHEET_NAMES = ["Headline", "Path", "Payback", "Peers", "Sensitivity"]
 
@@ -309,8 +309,7 @@ def dashboard_xml():
 
     zones += [
         text("What Has to Be True for WHOOP to Be Worth $10.1 Billion?", 1000, 800, 98000, 4200, 18, True),
-        text("Reverse valuation on public facts (WHOOP's March 2026 Series G release, Garmin and Peloton results) "
-             "and labelled estimates. WHOOP reports bookings, not revenue: the $1.1B run rate is a revenue proxy.",
+        text("Reverse valuation on public facts (WHOOP, Garmin and Peloton releases) and labelled estimates. Bookings run ahead of revenue, so the base case uses $360 a member, not $1.1B / 2.5M = $440.",
              1000, 5000, 98000, 4000, 10, False),
         z("Headline", 1000, 9200, 98000, 12500),
         z("Path", 1000, 22500, 62000, 36000),
@@ -318,10 +317,10 @@ def dashboard_xml():
         z("Peers", 64000, 30500, 35000, 28000),
         z("Payback", 1000, 59500, 62000, 35000),
         legend("Payback", PB, "status", 64000, 59500, 35000, 9000),
-        text("Margins matter more than members: at a 58% gross margin WHOOP would need 16.7M members by 2030, "
-             "at 72% only 8.6M. A discount rate 2 points lower or higher gives 8.1M or 15.2M.",
+        text("Margins matter more than members: at a 58% gross margin WHOOP would need 27.5M members by 2030, "
+             "at 72% only 12.2M. A discount rate 2 points lower or higher gives 11.9M or 23.1M.",
              64000, 69500, 35000, 25000, 11, False),
-        text("Sources: WHOOP press releases (31 Mar and 8 Jul 2026), Garmin and Peloton earnings releases and filings, "
+        text("Sources: WHOOP press releases (31 Mar and 8 Jul 2026), Fierce Healthcare (18 Nov 2026), Garmin and Peloton earnings releases and filings, "
              "TechCrunch on Oura. Estimates are labelled on patrikvilbergsson.com. Not investment advice. "
              "Built by Patrik Vilbergsson.", 1000, 95000, 98000, 4500, 9, False),
     ]
@@ -386,8 +385,8 @@ def prep_extracts():
     rd = lambda n: list(csv.DictReader(open(HERE / "data" / n)))   # noqa: E731
     h = rd("headline.csv")[0]
     kpi = [(1, "Members needed by 2030", f"{float(h['members_needed']):.1f}M"),
-           (2, "Members today", "2.5M"),
-           (3, "Times today", f"{float(h['times_today']):.1f}x"),
+           (2, "At today's pace by 2030", f"{float(h['momentum_2030']):.1f}M"),
+           (3, "Needed against today", f"{float(h['adds_needed']) / float(h['pace_adds']):.1f}x the pace"),
            (4, "Needed a year", f"{float(h['adds_needed']):.2f}M net new"),
            (5, "Today's pace", f"{float(h['pace_adds']):.2f}M a year")]
     def w(name, header, rows):

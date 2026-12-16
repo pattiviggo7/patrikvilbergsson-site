@@ -70,7 +70,7 @@ lines = [
     ("Patrik Vilbergsson, patrikvilbergsson.com. Public facts from WHOOP's press releases and peer filings; every other input is a labelled estimate.", None),
     ("", None),
     ("The answer (Base case)", BOLD),
-    ("WHOOP needs about 11.4 million members by 2030, 4.5 times today's 2.5 million: 1.77 million net new members a year, about today's pace of 1.71 million (one million in seven months).", None),
+    ("WHOOP needs about 17.0 million members by 2030, 6.8 times the 2.5 million it had at the March 2026 raise: 2.90 million net new members a year, 1.8 times its current pace of 1.57 million (2.5M in March to 3.5M in November 2026).", None),
     ("", None),
     ("Tabs", BOLD),
     ("Inputs: public facts and the six estimates (low, base, high, with the peer figure each is anchored on). Pick Bear, Base or Bull in B3. Blue = typed, black = formula.", None),
@@ -83,8 +83,8 @@ lines = [
     ("Check figures: every number on the web page, the cell that computes it here, the Python result from checks.py and a match flag.", None),
     ("", None),
     ("Key simplifications", BOLD),
-    ("WHOOP reports bookings, not revenue: the $1.1B bookings run rate is used as a revenue proxy. $10.1B is a post money value, so the $575M just raised is taken off: the cash flows must support $9.525B.", None),
-    ("Members grow in a straight line to N in 2030, then growth slows from 15% to 3% by 2035. Cash flows fall at year ends from the start of 2026. Tax at 21% is applied to losses as a credit, which keeps value a straight line in N.", None),
+    ("WHOOP reports bookings, not revenue. Memberships are paid up front for 12 or 24 months, so in a fast growing year bookings run ahead of revenue: $1.1B / 2.5M = $440 a member is above the top plan price ($359), so it is used only as the high case. The base case uses $360. $10.1B is a post money value, so the $575M just raised is taken off: the cash flows must support $9.525B.", None),
+    ("The model starts at the 2.5M members reported with the March 2026 raise; model year 2026 is the first year after it. Members grow in a straight line to N in 2030, then growth slows from 15% to 3% by 2035. Cash flows fall at year ends. Tax at 21% is applied to losses as a credit, which keeps value a straight line in N (checks.py shows dropping the credit changes the answer by less than 1%).", None),
     ("An analytical exercise on public information, not investment advice.", None),
 ]
 for i, (t, f) in enumerate(lines, start=1):
@@ -107,12 +107,12 @@ facts = [
     (6, "Post money valuation, Series G (31 Mar 2026)", W.POST_MONEY, "USD M", "WHOOP (2026a)", M1),
     (7, "New cash raised in the round", W.RAISED, "USD M", "WHOOP (2026a)", M1),
     (8, "Business value the cash flows must support", "=B6-B7", "USD M", "Post money less new cash", M1),
-    (9, "Bookings run rate, end 2025 (revenue proxy)", W.BOOKINGS, "USD M", "WHOOP (2026a)", M1),
-    (10, "Members, end 2025", W.MEMBERS_0, "M", "WHOOP (2026a): over 2.5 million", M2),
-    (11, "Revenue per member a year today", "=B9/B10", "USD", "Bookings / members", M2),
+    (9, "Bookings run rate, end 2025 (not revenue)", W.BOOKINGS, "USD M", "WHOOP (2026a)", M1),
+    (10, "Members at the March 2026 raise (model start)", W.MEMBERS_0, "M", "WHOOP (2026a): over 2.5 million", M2),
+    (11, "Bookings per member (a ceiling for revenue per member)", "=B9/B10", "USD", "Bookings / members; top plan is $359 a year (WHOOP, 2026c)", M2),
     (12, "Value to bookings", "=B6/B9", "x", "Valuation / bookings", X),
     (13, "Valuation, 2021 round", W.VAL_2021, "USD M", "Nguyen (2026)", M1),
-    (14, "Today's pace: net new members a year", "=1/7*12", "M", "WHOOP (2026b): one million members in seven months", M2),
+    (14, "Today's pace: net new members a year", "=1/(232/365.25)", "M", "2.5M on 31 Mar 2026 (WHOOP, 2026a) to 3.5M on 18 Nov 2026 (Landi, 2026): 1.0M in 232 days", M2),
     (15, "Tax rate on profits", W.TAX, "share", "US federal rate (estimate)", PCT),
     (16, "Growth after 2035", W.G_TERM, "share", "Estimate, about inflation", PCT),
 ]
@@ -328,15 +328,18 @@ ue = [
     ("Average membership life, years (1 / churn)", f"=1/{p_('churn')}", M2),
     ("Lifetime gross profit (LTV)", "=B4*B9", M2),
     ("LTV to up front cost", "=B10/B6", X),
+    ("Monthly chance a member stays", f"=(1-{p_('churn')})^(1/12)", '0.0000'),
+    ("Payback month counting members who leave", "=ROUNDUP(LN(1-B6*(1-B12)/B5)/LN(B12),0)", "0"),
 ]
 for i, (lbl, f, fmt) in enumerate(ue):
     ws.cell(3 + i, 1, lbl)
     ws.cell(3 + i, 2, f).number_format = fmt
-header(ws, 14, ["Month", "Cumulative cash from one member (USD)"])
+header(ws, 15, ["Month", "Cumulative cash, if the member stays (USD)", "Expected cumulative cash, counting members who leave (USD)"])
 for mo in range(0, 25):
-    ws.cell(15 + mo, 1, mo)
-    ws.cell(15 + mo, 2, f"=-$B$6+$B$5*A{15 + mo}").number_format = M2
-widths(ws, {"A": 58, "B": 18})
+    ws.cell(16 + mo, 1, mo)
+    ws.cell(16 + mo, 2, f"=-$B$6+$B$5*A{16 + mo}").number_format = M2
+    ws.cell(16 + mo, 3, f"=-$B$6+$B$5*(1-$B$12^A{16 + mo})/(1-$B$12)").number_format = M2
+widths(ws, {"A": 58, "B": 22, "C": 30})
 
 # ------------------------------------------------------------------ Scenarios
 ws = wb.create_sheet("Scenarios")
@@ -385,7 +388,7 @@ widths(ws, {"A": 48, "B": 16, "C": 16, "D": 16})
 # ------------------------------------------------------------------ Sensitivity
 ws = wb.create_sheet("Sensitivity")
 put(ws, "A1", "Members needed by 2030 (M): churn by revenue per member (other inputs at Base)", font=TITLE)
-prices = [360, 400, 440, 480, 520]
+prices = [300, 330, 360, 400, 440]
 churns = [0.15, 0.20, 0.25, 0.30, 0.35]
 header(ws, 3, ["Churn a year  /  revenue per member"] + [f"${p}" for p in prices])
 for j, pr in enumerate(prices):
@@ -443,36 +446,41 @@ put(ws, "A1", "Check figures: every number on the web page, its Excel cell, the 
 ws["A2"] = "Python values are written by projects/whoop/checks.py (independent bisection on a separate cash flow loop). Match = TRUE when the two agree to 1 part in a million."
 header(ws, 4, ["Number on the page", "Shown as", "Excel value", "Python value", "Match", "Formula / cell"])
 CHECKS = [
-    ("Revenue per member a year", "$440", "=Inputs!B11", "Inputs!B11 = B9/B10"),
+    ("Bookings per member (high case)", "$440", "=Inputs!B11", "Inputs!B11 = B9/B10"),
+    ("Revenue per member a year, base", "$360", "=Scenarios!C4", "Scenarios!C4"),
     ("Value to bookings", "9.2x", "=Inputs!B12", "Inputs!B12 = B6/B9"),
     ("Business value to support (USD M)", "$9.5B", "=Inputs!B8", "Inputs!B8 = B6-B7"),
-    ("Members needed by 2030 (M)", "11.4M", "=Scenarios!C10", "Scenarios!C10 (Engine formula)"),
-    ("Times today's members", "4.5x", "=Scenarios!C11", "Scenarios!C11"),
-    ("Net new members needed a year (M)", "1.77M", "=Scenarios!C12", "Scenarios!C12"),
-    ("Today's pace, net new members a year (M)", "1.71M", "=Inputs!B14", "Inputs!B14 = 12/7"),
-    ("Today's pace held to 2030 (M)", "11.1M", "=Inputs!B10+5*Inputs!B14", "Inputs!B10 + 5 x B14"),
+    ("Members needed by 2030 (M)", "17.0M", "=Scenarios!C10", "Scenarios!C10 (Engine formula)"),
+    ("Times today's members", "6.8x", "=Scenarios!C11", "Scenarios!C11"),
+    ("Net new members needed a year (M)", "2.90M", "=Scenarios!C12", "Scenarios!C12"),
+    ("Today's pace, net new members a year (M)", "1.57M", "=Inputs!B14", "Inputs!B14 = 1/(232/365.25)"),
+    ("Needed pace to today's pace", "1.8x", "=Scenarios!C12/Inputs!B14", "Scenarios!C12 / Inputs!B14"),
+    ("Today's pace held to 2030 (M)", "10.4M", "=Inputs!B10+5*Inputs!B14", "Inputs!B10 + 5 x B14"),
     ("Model value at the solved N (USD M)", "$9.5B", "=Model!B28", "Model!B28 (year by year)"),
-    ("Share of value from after 2035", "61%", "=Model!B31", "Model!B31"),
-    ("Free cash flow margin 2026", "3.6%", "=Model!C20", "Model!C20"),
-    ("Free cash flow margin 2030", "15.9%", "=Model!G20", "Model!G20"),
-    ("Gross profit per member a month (USD)", "$23.83", "='Unit economics'!B5", "Unit economics!B5"),
-    ("Payback, months", "9.2", "='Unit economics'!B7", "Unit economics!B7"),
-    ("LTV to up front cost", "5.2x", "='Unit economics'!B11", "Unit economics!B11"),
-    ("Bear case members needed (M)", "96.5M", "=Scenarios!B10", "Scenarios!B10"),
-    ("Bull case members needed (M)", "5.3M", "=Scenarios!D10", "Scenarios!D10"),
-    ("Discount rate 2 points lower (M)", "8.1M", "=Scenarios!B19", "Scenarios!B19"),
-    ("Discount rate 2 points higher (M)", "15.2M", "=Scenarios!B20", "Scenarios!B20"),
-    ("Churn low (M)", "9.8M", "=Scenarios!B21", "Scenarios!B21"),
-    ("Churn high (M)", "13.4M", "=Scenarios!B22", "Scenarios!B22"),
-    ("Gross margin low (M)", "16.7M", "=Scenarios!B23", "Scenarios!B23"),
-    ("Gross margin high (M)", "8.6M", "=Scenarios!B24", "Scenarios!B24"),
+    ("Share of value from after 2035", "65%", "=Model!B31", "Model!B31"),
+    ("Free cash flow 2026 (USD M)", "-$164M", "=Model!C19", "Model!C19"),
+    ("Free cash flow margin 2030", "11.7%", "=Model!G20", "Model!G20"),
+    ("Gross new members needed in 2030 (M)", "6.4M", "=Model!G11", "Model!G11"),
+    ("Gross new members a year today (M)", "2.2M", "=Inputs!B14+Scenarios!C5*Inputs!B10", "Inputs!B14 + churn x B10"),
+    ("Gross profit per member a month (USD)", "$19.50", "='Unit economics'!B5", "Unit economics!B5"),
+    ("Payback, months, if the member stays", "11.3", "='Unit economics'!B7", "Unit economics!B7"),
+    ("Payback month counting members who leave", "month 13", "='Unit economics'!B13", "Unit economics!B13"),
+    ("LTV to up front cost", "4.3x", "='Unit economics'!B11", "Unit economics!B11"),
+    ("Bull case members needed (M)", "6.0M", "=Scenarios!D10", "Scenarios!D10"),
+    ("Discount rate 2 points lower (M)", "11.9M", "=Scenarios!B19", "Scenarios!B19"),
+    ("Discount rate 2 points higher (M)", "23.1M", "=Scenarios!B20", "Scenarios!B20"),
+    ("Churn low (M)", "13.9M", "=Scenarios!B21", "Scenarios!B21"),
+    ("Churn high (M)", "21.9M", "=Scenarios!B22", "Scenarios!B22"),
+    ("Gross margin low (M)", "27.5M", "=Scenarios!B23", "Scenarios!B23"),
+    ("Gross margin high (M)", "12.2M", "=Scenarios!B24", "Scenarios!B24"),
+    ("Members needed at the $440 bookings ceiling (M)", "11.4M", "=Sensitivity!F7", "Sensitivity!F7"),
     ("Garmin value to sales", "6.1x", f"=Peers!D{GR}", f"Peers!D{GR}"),
     ("Peloton value to sales", "0.8x", f"=Peers!D{peer_rows['Peloton (listed)']}", "Peers!D7"),
     ("Oura value to sales", "11.0x", f"=Peers!D{peer_rows['Oura (private, Oct 2025)']}", "Peers!D4"),
-    ("Exit cross check at Garmin's multiple (M)", "6.6M", "=Peers!B13", "Peers!B13"),
+    ("Exit cross check at Garmin's multiple (M)", "8.2M", "=Peers!B13", "Peers!B13"),
     ("Valuation step up since 2021", "2.8x", "=Inputs!B6/Inputs!B13", "Inputs!B6 / B13"),
-    ("Sensitivity: churn 15%, $520 (M)", "7.2M", "=Sensitivity!F5", "Sensitivity!F5"),
-    ("Sensitivity: churn 35%, $360 (M)", "24.9M", "=Sensitivity!B9", "Sensitivity!B9"),
+    ("Sensitivity: churn 15%, $440 (M)", "9.3M", "=Sensitivity!F5", "Sensitivity!F5"),
+    ("Sensitivity: churn 35%, $300 (M)", "52.1M", "=Sensitivity!B9", "Sensitivity!B9"),
 ]
 for i, (lbl, shown, f, ref) in enumerate(CHECKS):
     r = 5 + i

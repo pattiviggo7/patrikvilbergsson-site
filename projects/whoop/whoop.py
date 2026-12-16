@@ -31,9 +31,11 @@ TARGET = POST_MONEY - RAISED   # business value the cash flows must support
 BOOKINGS = 1_100.0         # USD M run rate, end 2025 (WHOOP, 2026a)
 MEMBERS_0 = 2.5            # M members (WHOOP, 2026a)
 VAL_2021 = 3_600.0         # USD M, 2021 Series F
-PACE_ADDS = 1.0 / 7 * 12   # M net adds a year: "latest one million members in just seven months" (WHOOP, 2026b)
+PACE_DAYS = 232            # 31 Mar 2026 (2.5M, WHOOP, 2026a) to 18 Nov 2026 (3.5M, Landi, 2026)
+PACE_ADDS = 1.0 / (PACE_DAYS / 365.25)   # M net adds a year, about 1.57M
+REPORTED = [(2025 + 3.25 / 12, 3.0, "3.0M, Jul 2026"), (2025 + 7.6 / 12, 3.5, "3.5M, Nov 2026")]
 
-ARPM_0 = BOOKINGS / MEMBERS_0          # 440 USD a member a year
+ARPM_0 = BOOKINGS / MEMBERS_0          # 440 USD: a ceiling, prepaid bookings run ahead of revenue
 MULT_0 = POST_MONEY / BOOKINGS         # 9.18x
 
 YEARS = list(range(2026, 2036))
@@ -43,11 +45,11 @@ TAX = 0.21
 
 # ----------------------------------------------------------------- estimates: low / base / high
 # (value for the base case first; the scenario table sets bear and bull)
-BASE = dict(price=440.0, churn=0.25, gm=0.65, cac=220.0, opex=0.25, r=0.12)
+BASE = dict(price=360.0, churn=0.25, gm=0.65, cac=220.0, opex=0.25, r=0.12)
 SCEN = {
-    "Bear": dict(price=400.0, churn=0.32, gm=0.58, cac=260.0, opex=0.28, r=0.12),
+    "Bear": dict(price=300.0, churn=0.32, gm=0.58, cac=260.0, opex=0.28, r=0.12),
     "Base": dict(BASE),
-    "Bull": dict(price=480.0, churn=0.18, gm=0.72, cac=160.0, opex=0.20, r=0.12),
+    "Bull": dict(price=440.0, churn=0.18, gm=0.72, cac=160.0, opex=0.20, r=0.12),
 }
 
 
@@ -92,6 +94,8 @@ def run(n2030, p):
 def solve(p, target=TARGET):
     v0 = run(MEMBERS_0, p)["value"]
     v1 = run(MEMBERS_0 + 1, p)["value"]
+    if v1 <= v0:            # each new member destroys value: no member count works
+        return float("inf")
     return MEMBERS_0 + (target - v0) / (v1 - v0)
 
 
@@ -105,7 +109,13 @@ def unit(p):
     payback = p["cac"] / gp_month
     life_years = 1 / p["churn"]
     ltv = p["price"] * p["gm"] * life_years
-    return dict(gp_month=gp_month, payback=payback, ltv=ltv, ltv_cac=ltv / p["cac"], life=life_years)
+    s = (1 - p["churn"]) ** (1 / 12)          # monthly survival
+    cum, month = -p["cac"], 0
+    while cum < 0 and month < 600:
+        month += 1
+        cum += gp_month * s ** (month - 1)     # expected gross profit from one new member
+    return dict(gp_month=gp_month, payback=payback, payback_churn_month=month, ltv=ltv,
+                ltv_cac=ltv / p["cac"], life=life_years)
 
 
 # peers: equity value / latest yearly sales (or bookings)
@@ -145,8 +155,8 @@ def write(name, rows):
 
 ESTIMATES = [
     # key, label, low, base, high, unit, anchor
-    ("price", "Revenue per member a year", 400.0, 440.0, 480.0, "USD",
-     "Base = $1.1B bookings run rate / 2.5M members (WHOOP, 2026a); list prices $199 to $359 a year (WHOOP, 2026c)"),
+    ("price", "Revenue per member a year", 300.0, 360.0, 440.0, "USD",
+     "Base = the top plan, $359 a year, standing in for a mix of plans plus lab tests and accessories (WHOOP, 2026c). High = $1.1B bookings / 2.5M members, a ceiling because prepaid bookings run ahead of revenue (WHOOP, 2026a)"),
     ("churn", "Members who leave each year", 0.18, 0.25, 0.32, "share",
      "Peloton connected fitness churn 1.2% to 1.9% a month, about 14% to 21% a year (Peloton, 2025, 2026)"),
     ("gm", "Gross margin", 0.58, 0.65, 0.72, "share",
@@ -172,7 +182,9 @@ def headline():
         value_check=res["value"], pv_flows=res["pv_flows"], pv_tv=res["pv_tv"], tv_share=res["pv_tv"] / res["value"],
         fcf_margin_2026=rows[0]["fcf"] / rows[0]["revenue"], fcf_margin_2030=rows[4]["fcf"] / rows[4]["revenue"],
         revenue_2030=rows[4]["revenue"], implied_2030_ev_rev=v2030 / rows[4]["revenue"],
-        gp_month=u["gp_month"], payback=u["payback"], ltv=u["ltv"], ltv_cac=u["ltv_cac"],
+        gp_month=u["gp_month"], payback=u["payback"], payback_churn_month=u["payback_churn_month"],
+        gross_adds_2030=rows[4]["new"], gross_adds_now=PACE_ADDS + BASE["churn"] * MEMBERS_0,
+        cash_burn_2026=rows[0]["fcf"], cum_fcf_low=min(sum(x["fcf"] for x in rows[:k]) for k in range(1, 11)), ltv=u["ltv"], ltv_cac=u["ltv_cac"],
         n_bear=solve(SCEN["Bear"]), n_bull=solve(SCEN["Bull"]),
         n_r_low=solve(dict(BASE, r=BASE["r"] - 0.02)), n_r_high=solve(dict(BASE, r=BASE["r"] + 0.02)),
         n_churn_low=solve(dict(BASE, churn=0.18)), n_churn_high=solve(dict(BASE, churn=0.32)),
@@ -201,18 +213,19 @@ def main():
         nn = solve(p)
         sc.append(dict(scenario=k, **p, members_needed=round(nn, 4), times_today=round(nn / MEMBERS_0, 4),
                        payback_months=round(u["payback"], 4), ltv_cac=round(u["ltv_cac"], 4),
-                       reachable="yes" if nn <= 25 else "out of reach"))
+                       reachable="yes" if 0 < nn <= 40 else "out of reach"))
     write("scenarios.csv", sc)
     grid = []
     for c in (0.15, 0.20, 0.25, 0.30, 0.35):
-        for pp in (360.0, 400.0, 440.0, 480.0, 520.0):
+        for pp in (300.0, 330.0, 360.0, 400.0, 440.0):
             grid.append(dict(churn=c, price=pp, members_needed=round(solve(dict(BASE, churn=c, price=pp)), 4)))
     write("sensitivity.csv", grid)
     write("peers.csv", [dict(company=p["company"], kind=p["kind"], equity_value_musd=round(p["value"], 1),
                              sales_musd=p["sales"], multiple=round(peer_multiple(p), 4), source=p["note"]) for p in PEERS])
     u = unit(BASE)
-    pay = math.ceil(u["payback"])
-    pb = [dict(month=mo, cumulative_cash=round(-BASE["cac"] + u["gp_month"] * mo, 4),
+    pay = u["payback_churn_month"]
+    surv = (1 - BASE["churn"]) ** (1 / 12)
+    pb = [dict(month=mo, cumulative_cash=round(-BASE["cac"] + u["gp_month"] * sum(surv ** k for k in range(mo)), 4),
                status="Payback month" if mo == pay else ("Paid back" if mo > pay else "Still paying back"))
           for mo in range(0, 25)]
     write("payback.csv", pb)
