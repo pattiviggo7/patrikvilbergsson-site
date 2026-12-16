@@ -300,7 +300,7 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
     { t: 'Home', d: 'Featured work and contact', h: '/index.html', g: 'Pages' },
     { t: 'Projects', d: 'Every dashboard and research project', h: '/projects.html', g: 'Pages' },
     { t: 'Tools', d: 'Interactive finance calculators', h: '/tools.html', g: 'Pages' },
-    { t: 'Process', d: 'Data model, DAX measures and check figures', h: '/process.html', g: 'Pages' },
+    { t: 'Process', d: 'How every number is checked, and the Power BI model', h: '/process.html', g: 'Pages' },
     { t: 'About', d: 'Background, strengths, career goals', h: '/about.html', g: 'Pages' },
     { t: 'Download CV (PDF)', d: 'One page resume', h: '/Patrik-Vilbergsson-CV.pdf', g: 'Actions' },
     { t: 'Contact', d: 'Email and LinkedIn', h: '/about.html#contact', g: 'Actions' },

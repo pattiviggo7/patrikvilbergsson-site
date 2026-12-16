@@ -190,6 +190,18 @@ check("404 page uses root relative links only", not re.search(r'(?:href|src)="(?
 for f in ("favicon.ico", "favicon.svg", "apple-touch-icon.png"):
     check(f"{f} exists", os.path.exists(f))
 
+# 12. Process page: the check counts and total match projects/site/checks-summary.json, which
+#     run_checks.py writes after running every script (CI warns when the summary is out of date).
+import json
+summary = json.load(open("projects/site/checks-summary.json"))
+proc = read("process.html")
+for row in summary["projects"]:
+    m = re.search(r'data-checks="' + row["slug"] + r'">([\d,]+)<', proc)
+    check(f"Process page: {row['name']} shows {row['checks']:,} checks", m and int(m.group(1).replace(",", "")) == row["checks"], m and m.group(1))
+    check(f"Process page: {row['name']} links to {row['page']}", f'<a href="{row["page"]}">{row["name"]}</a>' in proc)
+m = re.search(r"data-checks-total>([\d,]+) checks", proc)
+check("Process page total equals the sum of its rows", m and int(m.group(1).replace(",", "")) == summary["live_total"] == sum(r["checks"] for r in summary["projects"]), m and m.group(1))
+
 failed = [r for r in results if not r[1]]
 for name, ok, detail in results:
     if not ok or "-v" in sys.argv:
