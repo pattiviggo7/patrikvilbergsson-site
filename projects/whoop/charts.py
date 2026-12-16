@@ -73,7 +73,7 @@ def sens_table():
         cells = []
         for p in prices:
             v = val[(c, p)]
-            base = abs(c - 0.25) < 1e-9 and abs(p - 440) < 1e-9
+            base = abs(c - 0.25) < 1e-9 and abs(p - 360) < 1e-9
             cells.append(f'<td class="num{" wh-base" if base else ""}">{v:.1f}</td>')
         rows.append(f"<tr><td>{c:.0%}</td>{''.join(cells)}</tr>")
     rows.append("</tbody></table>")
