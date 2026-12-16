@@ -46,13 +46,13 @@
 </header>
 
 <main id="main">
-  <section class="hero navy">
+<section class="hero navy">
     <div class="wrap stack">
       <p class="eyebrow">Equity research thesis memo · Excel on public SEC filings</p>
       <h1>Eversource: Is the Discount to Peers a Bargain or a Growth Gap?</h1>
-      <p class="lede">Eversource's 14% P/E discount to its peers is explained by its lower growth target, not by mispricing. At $72.52 the shares already price about 6.5% a year of EPS growth, the top half of a plan that its own rate base math can only just reach, and the 12 month fair value range leans down: $52 to $84 around a $66 base case.</p>
-      <div class="meta"><span class="chip">12 month horizon</span><span class="chip">$34.0B rate base (2025)</span><span class="chip">5 peers</span><span class="chip">46 reconciled figures</span><span class="chip">Excel model</span><span class="chip">Public data (SEC and company filings)</span></div>
-      <p class="note"><strong>An analytical thesis, not investment advice.</strong> This memo organises research on a listed company from its public filings. It gives an estimated fair value range with its assumptions, and it does not tell anyone what to do with the shares.</p>
+      <div class="stats"><div><b>$65.75</b><span>base case fair value, 9.3% below the $72.52 price on 3 Dec 2026</span></div><div><b>6.5%</b><span>EPS growth a year the price implies, the most the rate base math gives</span></div><div><b>$52 to $84</b><span>12 month fair value range, bear to bull: it leans down about 1.7 to 1</span></div></div>
+      <p class="lede">Eversource's discount to its peers is a growth discount, not a bargain: at $72.52 the shares already price the top half of its plan, and the fair value range leans down.</p>
+      <p class="note"><strong>An analytical thesis, not investment advice.</strong> It gives an estimated fair value range with its assumptions, not a recommendation.</p>
       <div class="downloads">
         <a class="btn primary" href="projects/eversource/Eversource-thesis-memo.pdf">PDF memo <small>136 KB</small></a>
         <a class="btn" href="projects/eversource/eversource_model.xlsx" download>Excel model <small>27 KB</small></a>
@@ -77,62 +77,11 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="grid-2">
-        <div class="label">Business question</div>
-        <div class="body"><p>Eversource Energy runs electric and gas networks in Connecticut, Massachusetts and New Hampshire. In 2026 it finished leaving offshore wind and sold its water business, so it is now a pure "wires and pipes" utility: it earns an allowed return on the assets it builds (its rate base). Management plans to grow that rate base 8.3% a year to 2030, yet it only targets 5 to 7% EPS growth, and in 2026 it cut its EPS base by 4.4%. The question an investment committee would ask: <strong>is Eversource's discount to other utilities a bargain, or a fair price for slower growth and Connecticut risk, and what would change the answer over the next 12 months?</strong></p>
-        <p>I worked in corporate accounting at Reykjavík Energy, a regulated utility, so this is the kind of business I know from the inside: regulated returns, capital plans and the timing gap between spending and recovery.</p></div>
-      </div>
-      <div class="grid-2">
-        <div class="label">Data</div>
-        <div class="body"><ul>
-          <li><strong>Public data only.</strong> Income statement, balance sheet and cash flow for 2023 to 2025 from Eversource's Form 10-K for 2025 (Eversource Energy, 2026a). Segment earnings, the 2026 to 2030 capital plan, rate base, credit metrics and guidance from the company's 2026 earnings releases, presentation and calls (Eversource Energy, 2026b, 2026c, 2026d; The Motley Fool, 2026a, 2026b).</li>
-          <li><strong>Connecticut.</strong> The July 2026 CL&amp;P rate case request (Acadia Center, 2026; Eversource Energy, 2026c) and the 2018 precedent, when regulators granted $154M of a $336M request (Inside Investigator, n.d.).</li>
-          <li><strong>Peers.</strong> Five utilities with large wires businesses in the Northeast and Mid Atlantic (Con Edison, PSEG, Exelon, PPL, FirstEnergy), each valued against its own 2026 guidance and growth target from its third quarter release. All six prices are closes on one date, 23 October 2026 (StockAnalysis, 2026), because a fair comparison needs one pricing date. Five peers is a small sample, so the peer median is indicative.</li>
-          <li><strong>Market inputs.</strong> Share price $72.52 and the $3.15 dividend (Baseball News Source, 2026), the 10 year Treasury at 4.93% (Stock Market Watch, 2026) and a 5.0% equity risk premium (Kroll, 2024).</li>
-          <li><strong>No licensed data.</strong> No PitchBook, Bloomberg or broker figures are used. Everything is in <code>projects/eversource/data/</code> with its source on each row.</li>
-        </ul></div>
-      </div>
-      <div class="grid-2">
-        <div class="label">Method</div>
-        <div class="body"><ol>
-          <li><strong>Rate base to EPS bridge.</strong> If every utility earns a constant return, earnings grow with rate base. EPS then loses the new shares from the equity plan. Whatever is left between that and management's target is the leak: parent company interest and regulatory lag.</li>
-          <li><strong>Peer comparison.</strong> P/E on 2027 EPS (each company's 2026 guidance midpoint grown at the midpoint of its own target), then P/E per point of growth, so a slow grower is not called cheap just for being slow.</li>
-          <li><strong>Two valuations, blended.</strong> A relative value (the peer median P/E per point of growth times Eversource's growth, on run rate 2027 EPS) and a two stage dividend discount model at a CAPM cost of equity of 8.69% (Blume adjusted beta 0.75; Blume, 1971). Each gets half the weight. The expected after tax FERC refund per share is deducted.</li>
-          <li><strong>Bear, base and bull.</strong> Seven drivers, all on one Scenarios tab: EPS growth (5, 6, 7%), the FERC ROE, the share of the Connecticut request granted (30%, 46%, 70%), the chance the refund is paid (100%, 50%, 0%), the cost of equity and long run dividend growth.</li>
-          <li><strong>Reconciliation.</strong> <code>checks.py</code> rebuilds all 46 model figures from the raw CSVs in plain Python, tests the filings against accounting identities (the balance sheet balances to the dollar; revenue minus expenses equals operating income in all three years), and runs this page's calculator in Node. All checks tie, and the Excel Check figures tab says Ties on every row.</li>
-        </ol></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <h2 style="margin:0 0 .5rem">The thesis</h2>
-      <p class="lede" style="max-width:68ch"><strong>One line:</strong> Eversource's discount to peers is a growth discount, not a mispricing. The market already pays for upper half growth, while the $880M FERC refund risk and a Connecticut rate case that has gone badly before skew the 12 month range down.</p>
-      <div class="grid-2" style="margin-top:2rem">
-        <div class="label">Variant perception</div>
-        <div class="body"><ul>
-          <li><strong>What the market believes.</strong> Analysts expect $4.95 of EPS in 2027, management's 6% midpoint on the $4.66 base, so consensus treats the 2026 reset as finished. The shares rose 13.5% from $63.90 on 29 September to $72.52 on 3 December as the overhangs cleared: S&amp;P moved its outlook to stable, Revolution Wind reached commercial operation and the water sale closed.</li>
-          <li><strong>Where this memo differs.</strong> On one pricing date, Eversource's P/E per point of growth was 2.28x against a peer median of 2.27x: the discount was fully explained. Since then the stock has outrun that. At $72.52 and peer multiples, the price implies 6.5% growth a year, and 6.5% is the most the rate base math gives if returns stay where they are.</li>
-          <li><strong>What supports it.</strong> The bridge below, the $0.215 cut to the 2026 guidance midpoint (most of it the FERC ROE cut), Parent and Other costs up $0.12 a share in nine months, and a refund exposure that management's equity plan does not include.</li>
-        </ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="grid-2">
-        <div class="label">Key findings</div>
-        <div class="body">
-          <ol class="findings">
-            <li><strong>Pillar 1. Rate base growth is real and mostly self funded.</strong> The 2026 to 2030 capital plan is $26.5B, rising from $5.07B in 2026 to $5.54B in 2030, and takes rate base from $34.0B to $49.3B, 7.7% a year. Operating cash funds about 70% of five year needs and new common equity only $0.8B to $1.1B. Free cash flow improved from minus $2.69B in 2023 to minus $0.05B in 2025. S&amp;P FFO to debt is 14.3% against a 12% downgrade threshold.<br><em>Confirms it:</em> capital spending on plan (2026: $5.07B) and a higher rate base at the February 2027 update. <em>Weakens it:</em> deferred projects or a larger equity need.</li>
-            <li><strong>Pillar 2. EPS keeps at most 6.5% of that 7.7%.</strong> Planned equity and plan shares add 1.1% a year to the share count, so constant returns give 6.5% EPS growth. Management's 6% midpoint leaves a 0.5 point a year leak, and the top of the range (7%) needs earnings to grow 8.2% a year, faster than rate base: returns would have to rise. The 2026 midpoint was cut from $4.875 to $4.66; the FERC ROE cut (about $70M after tax) explains $0.19 of the $0.215. Parent and Other lost $0.37 a share in the first nine months of 2026 against $0.25 a year earlier.<br><em>Confirms it:</em> Parent and Other losses staying well above 2025's $0.22 a share even after the $1.7B water proceeds repay parent debt. <em>Weakens it:</em> 2027 guidance at or above $4.94 with "upper half by 2028" repeated in February.</li>
-            <li><strong>Pillar 3. Connecticut and FERC decide which half of the range Eversource lands in.</strong> CL&amp;P filed its first rate case since 2018 in July 2026: a $451M deficiency and a 10.25% ROE against 9.25% allowed today. In 2018 regulators granted 46% of the request, and in July 2026 they approved $870M of $975M of storm costs, excluded $40M and denied carrying charges. Directly, each 10 points of the request is about $0.09 of EPS and 100 bp of FERC ROE about $0.19, so the decisions move fair value by only $64 to $69 on their own. Their real weight is on the growth rate the market pays for: each point of growth is worth about $11 a share of relative P/E value.<br><em>Confirms it:</em> a PURA draft decision (May 2027) near 50% of the request or lower. <em>Weakens it:</em> a settlement above 60% with the proposed performance based plan approved.</li>
-          </ol>
-          <figure class="chart-fig">
+<section>
+<div class="wrap takes">
+<h2>Key findings</h2>
+<div class="take"><span class="take-n">1</span><div><h3>Rate base grows 7.7% a year, but EPS keeps at most 6.5%</h3><p>A $26.5B plan takes rate base from $34.0B to $49.3B by 2030, mostly self funded. New shares cost 1.1% a year, so the top of the 5 to 7% EPS target needs returns to rise.</p></div></div>
+<figure class="chart-fig">
             <figcaption><strong>Rate base grows 7.7% a year, but EPS keeps 6.5% of it at best.</strong> Each bar is growth a year from 2025 to 2030. Hollow bars are what is lost on the way.</figcaption>
             <div class="chart-scroll">
 <!-- chart:eps-bridge -->
@@ -171,7 +120,8 @@
 <!-- /chart:eps-bridge -->
             </div>
           </figure>
-          <figure class="chart-fig">
+<div class="take"><span class="take-n">2</span><div><h3>The discount to peers is explained by slower growth</h3><p>Per point of growth, Eversource trades on 2.28x P/E against a peer median of 2.27x. Cheap on P/E, fairly priced on growth.</p></div></div>
+<figure class="chart-fig">
             <figcaption><strong>Eversource's P/E discount matches its lower growth target.</strong> P/E on 2027 EPS against the midpoint of each company's growth target, closing prices on 23 October 2026. The dashed line is the peer median P/E per point of growth. Five peers only.</figcaption>
             <div class="chart-scroll">
 <!-- chart:peer-pe -->
@@ -219,32 +169,8 @@
 <!-- /chart:peer-pe -->
             </div>
           </figure>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="label">Estimated fair value</div>
-        <div class="body">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>12 month view</th><th class="num">Bear</th><th class="num">Base</th><th class="num">Bull</th></tr></thead>
-              <tbody>
-                <tr><td>EPS growth a year to 2030</td><td class="num">5%</td><td class="num">6%</td><td class="num">7%</td></tr>
-                <tr><td>FERC base ROE</td><td class="num">9.57%</td><td class="num">9.57%</td><td class="num">10.57%</td></tr>
-                <tr><td>Share of the CL&amp;P request granted</td><td class="num">30%</td><td class="num">46%</td><td class="num">70%</td></tr>
-                <tr><td>Chance the $880M refund is paid</td><td class="num">100%</td><td class="num">50%</td><td class="num">0%</td></tr>
-                <tr><td>Cost of equity</td><td class="num">9.19%</td><td class="num">8.69%</td><td class="num">8.19%</td></tr>
-                <tr><td>Run rate 2027 EPS</td><td class="num">$4.75</td><td class="num">$4.94</td><td class="num">$5.38</td></tr>
-                <tr><td>Relative P/E value</td><td class="num">$53.86</td><td class="num">$67.14</td><td class="num">$85.35</td></tr>
-                <tr><td>Dividend discount value</td><td class="num">$54.40</td><td class="num">$66.07</td><td class="num">$83.37</td></tr>
-                <tr><td>Expected refund per share</td><td class="num">−$1.70</td><td class="num">−$0.85</td><td class="num">$0.00</td></tr>
-                <tr><td><strong>Estimated fair value</strong></td><td class="num"><strong>$52.43</strong></td><td class="num"><strong>$65.75</strong></td><td class="num"><strong>$84.36</strong></td></tr>
-                <tr><td>Against $72.52 (3 Dec 2026)</td><td class="num">−27.7%</td><td class="num">−9.3%</td><td class="num">+16.3%</td></tr>
-                <tr data-lp-row hidden><td data-lp-row-label>Against the latest price</td><td class="num" data-lp-row-bear></td><td class="num" data-lp-row-base></td><td class="num" data-lp-row-bull></td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p><strong>Asymmetry.</strong> The bear case is 27.7% below the price and the bull case 16.3% above it, so the range leans down by about 1.7 to 1. The base 2027 EPS of $4.94 sits within a cent of consensus ($4.95), so the gap to the price is about the multiple, not the earnings. The two methods agree within $2 in every case.</p>
-          <figure class="chart-fig">
+<div class="take"><span class="take-n">3</span><div><h3>The 12 month range leans down</h3><p>Bear $52.43, base $65.75, bull $84.36: up to 27.7% below the price against 16.3% above. Connecticut's rate case and the $880M FERC refund decide which half it lands in.</p></div></div>
+<figure class="chart-fig">
             <figcaption><strong>The base case sits below today's price, and the range leans down.</strong> Bars run from bear to bull; the white tick is the base case.</figcaption>
             <div class="chart-scroll">
 <!-- chart:fair-value -->
@@ -295,40 +221,10 @@
 <!-- /chart:fair-value -->
             </div>
           </figure>
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="label">Robustness</div>
-        <div class="body"><ul>
-          <li><strong>Is the "growth discount" finding just the peer choice?</strong> No. Dropping any one peer moves the peer median P/E per point of growth between 2.24x and 2.35x, against Eversource's 2.28x. On 2026 P/E instead of 2027 the discount is 14.4% against 13.6%. With the mean instead of the median it is 14.8%.</li>
-          <li><strong>Does the base case land below the price under other choices?</strong> Yes, in every variant tested: all relative value ($66.29), all dividend discount ($65.22), no refund risk at all ($66.60), and peer multiples raised 3.6% for their move since 23 October ($66.97). Base fair value stays between $62.71 and $66.97.</li>
-          <li><strong>What softens it.</strong> Read literally, peers' "top end" growth wording (Exelon 7%, FirstEnergy 8%, PPL 8.5%) makes Eversource look more expensive, not less (2.28x against 2.06x). The peer prices are from 23 October, so the comparison is only as fresh as that date.</li>
-          <li><strong>What did not make it.</strong> A per state rate base split: Eversource does not publish one, and backing it out from segment earnings would rest on guessed equity ratios. The Connecticut sensitivity uses the revenue request instead, which is published.</li>
-        </ul></div>
-      </div>
-      <div class="grid-2">
-        <div class="label">Reconciled totals</div>
-        <div class="body">
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Check</th><th class="num">Excel</th><th class="num">Python</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td>Rate base growth 2024 to 2030 (company: 8.3%)</td><td class="num">8.27%</td><td class="num">8.27%</td><td class="ok">Ties</td></tr>
-                <tr><td>2026 to 2030 capital plan ($M)</td><td class="num">26,514</td><td class="num">26,514</td><td class="ok">Ties</td></tr>
-                <tr><td>EPS growth if returns stay constant</td><td class="num">6.50%</td><td class="num">6.50%</td><td class="ok">Ties</td></tr>
-                <tr><td>Free cash flow 2025 ($M)</td><td class="num">−45.1</td><td class="num">−45.1</td><td class="ok">Ties</td></tr>
-                <tr><td>Peer median P/E per point of growth</td><td class="num">2.27</td><td class="num">2.27</td><td class="ok">Ties</td></tr>
-                <tr><td>Estimated fair value, bear / base / bull ($)</td><td class="num">52.43 / 65.75 / 84.36</td><td class="num">52.43 / 65.75 / 84.36</td><td class="ok">Ties</td></tr>
-                <tr><td>Balance sheet, assets minus liabilities and capital ($000)</td><td class="num">0</td><td class="num">0</td><td class="ok">Ties</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+</div>
+</section>
 
-  <section class="band" id="dashboard">
+<section class="band" id="dashboard">
     <div class="wrap">
       <h2 style="margin:0 0 .5rem">Fair value explorer</h2>
       <p style="max-width:68ch;color:var(--ink-soft)">The same formulas as the Excel model's Fair value tab. Pick a case or move the drivers. Everything else stays at the base case.</p>
@@ -365,9 +261,128 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 1rem">The project in brief</h2>
+<dl class="brief">
+<div><dt>Business question</dt><dd>Is Eversource's discount to other utilities a bargain, or a fair price for slower growth and Connecticut risk?</dd></div>
+<div><dt>Data</dt><dd>Public: the 2025 10-K, 2026 earnings releases and calls, the Connecticut rate case, and five peer utilities priced on one date.</dd></div>
+<div><dt>Method</dt><dd>A rate base to EPS bridge, peer P/E per point of growth, and a dividend discount model, blended into bear, base and bull cases. 46 figures reconciled in Python.</dd></div>
+<div><dt>Tools</dt><dd><div class="meta"><span class="chip">Excel (formula driven model)</span><span class="chip">Python (checks)</span><span class="chip">JavaScript</span><span class="chip">SEC filings</span><span class="chip">Dividend discount model</span><span class="chip">Trading comparables</span></div></dd></div>
+<div><dt>What I would do next</dt><dd>Rebuild the Connecticut sensitivity on CL&amp;P's own rate base and ROE once the PURA filing is pulled.</dd></div>
+</dl>
+<details class="how" id="how">
+<summary><b>How I did it</b><small>The thesis, full findings, fair value table, catalysts, risks, robustness checks and sources</small></summary>
+<div class="how-body">
+<div class="how-part">
+<div class="grid-2">
+        <div class="label">Business question</div>
+        <div class="body"><p>Eversource Energy runs electric and gas networks in Connecticut, Massachusetts and New Hampshire. In 2026 it finished leaving offshore wind and sold its water business, so it is now a pure "wires and pipes" utility: it earns an allowed return on the assets it builds (its rate base). Management plans to grow that rate base 8.3% a year to 2030, yet it only targets 5 to 7% EPS growth, and in 2026 it cut its EPS base by 4.4%. The question an investment committee would ask: <strong>is Eversource's discount to other utilities a bargain, or a fair price for slower growth and Connecticut risk, and what would change the answer over the next 12 months?</strong></p>
+        <p>I worked in corporate accounting at Reykjavík Energy, a regulated utility, so this is the kind of business I know from the inside: regulated returns, capital plans and the timing gap between spending and recovery.</p></div>
+      </div>
       <div class="grid-2">
+        <div class="label">Data</div>
+        <div class="body"><ul>
+          <li><strong>Public data only.</strong> Income statement, balance sheet and cash flow for 2023 to 2025 from Eversource's Form 10-K for 2025 (Eversource Energy, 2026a). Segment earnings, the 2026 to 2030 capital plan, rate base, credit metrics and guidance from the company's 2026 earnings releases, presentation and calls (Eversource Energy, 2026b, 2026c, 2026d; The Motley Fool, 2026a, 2026b).</li>
+          <li><strong>Connecticut.</strong> The July 2026 CL&amp;P rate case request (Acadia Center, 2026; Eversource Energy, 2026c) and the 2018 precedent, when regulators granted $154M of a $336M request (Inside Investigator, n.d.).</li>
+          <li><strong>Peers.</strong> Five utilities with large wires businesses in the Northeast and Mid Atlantic (Con Edison, PSEG, Exelon, PPL, FirstEnergy), each valued against its own 2026 guidance and growth target from its third quarter release. All six prices are closes on one date, 23 October 2026 (StockAnalysis, 2026), because a fair comparison needs one pricing date. Five peers is a small sample, so the peer median is indicative.</li>
+          <li><strong>Market inputs.</strong> Share price $72.52 and the $3.15 dividend (Baseball News Source, 2026), the 10 year Treasury at 4.93% (Stock Market Watch, 2026) and a 5.0% equity risk premium (Kroll, 2024).</li>
+          <li><strong>No licensed data.</strong> No PitchBook, Bloomberg or broker figures are used. Everything is in <code>projects/eversource/data/</code> with its source on each row.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body"><ol>
+          <li><strong>Rate base to EPS bridge.</strong> If every utility earns a constant return, earnings grow with rate base. EPS then loses the new shares from the equity plan. Whatever is left between that and management's target is the leak: parent company interest and regulatory lag.</li>
+          <li><strong>Peer comparison.</strong> P/E on 2027 EPS (each company's 2026 guidance midpoint grown at the midpoint of its own target), then P/E per point of growth, so a slow grower is not called cheap just for being slow.</li>
+          <li><strong>Two valuations, blended.</strong> A relative value (the peer median P/E per point of growth times Eversource's growth, on run rate 2027 EPS) and a two stage dividend discount model at a CAPM cost of equity of 8.69% (Blume adjusted beta 0.75; Blume, 1971). Each gets half the weight. The expected after tax FERC refund per share is deducted.</li>
+          <li><strong>Bear, base and bull.</strong> Seven drivers, all on one Scenarios tab: EPS growth (5, 6, 7%), the FERC ROE, the share of the Connecticut request granted (30%, 46%, 70%), the chance the refund is paid (100%, 50%, 0%), the cost of equity and long run dividend growth.</li>
+          <li><strong>Reconciliation.</strong> <code>checks.py</code> rebuilds all 46 model figures from the raw CSVs in plain Python, tests the filings against accounting identities (the balance sheet balances to the dollar; revenue minus expenses equals operating income in all three years), and runs this page's calculator in Node. All checks tie, and the Excel Check figures tab says Ties on every row.</li>
+        </ol></div>
+      </div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">The thesis</h2>
+      <p class="lede" style="max-width:68ch"><strong>One line:</strong> Eversource's discount to peers is a growth discount, not a mispricing. The market already pays for upper half growth, while the $880M FERC refund risk and a Connecticut rate case that has gone badly before skew the 12 month range down.</p>
+      <div class="grid-2" style="margin-top:2rem">
+        <div class="label">Variant perception</div>
+        <div class="body"><ul>
+          <li><strong>What the market believes.</strong> Analysts expect $4.95 of EPS in 2027, management's 6% midpoint on the $4.66 base, so consensus treats the 2026 reset as finished. The shares rose 13.5% from $63.90 on 29 September to $72.52 on 3 December as the overhangs cleared: S&amp;P moved its outlook to stable, Revolution Wind reached commercial operation and the water sale closed.</li>
+          <li><strong>Where this memo differs.</strong> On one pricing date, Eversource's P/E per point of growth was 2.28x against a peer median of 2.27x: the discount was fully explained. Since then the stock has outrun that. At $72.52 and peer multiples, the price implies 6.5% growth a year, and 6.5% is the most the rate base math gives if returns stay where they are.</li>
+          <li><strong>What supports it.</strong> The bridge below, the $0.215 cut to the 2026 guidance midpoint (most of it the FERC ROE cut), Parent and Other costs up $0.12 a share in nine months, and a refund exposure that management's equity plan does not include.</li>
+        </ul></div>
+      </div>
+</div>
+<div class="how-part">
+<div class="grid-2">
+        <div class="label">Key findings</div>
+        <div class="body">
+          <ol class="findings">
+            <li><strong>Pillar 1. Rate base growth is real and mostly self funded.</strong> The 2026 to 2030 capital plan is $26.5B, rising from $5.07B in 2026 to $5.54B in 2030, and takes rate base from $34.0B to $49.3B, 7.7% a year. Operating cash funds about 70% of five year needs and new common equity only $0.8B to $1.1B. Free cash flow improved from minus $2.69B in 2023 to minus $0.05B in 2025. S&amp;P FFO to debt is 14.3% against a 12% downgrade threshold.<br><em>Confirms it:</em> capital spending on plan (2026: $5.07B) and a higher rate base at the February 2027 update. <em>Weakens it:</em> deferred projects or a larger equity need.</li>
+            <li><strong>Pillar 2. EPS keeps at most 6.5% of that 7.7%.</strong> Planned equity and plan shares add 1.1% a year to the share count, so constant returns give 6.5% EPS growth. Management's 6% midpoint leaves a 0.5 point a year leak, and the top of the range (7%) needs earnings to grow 8.2% a year, faster than rate base: returns would have to rise. The 2026 midpoint was cut from $4.875 to $4.66; the FERC ROE cut (about $70M after tax) explains $0.19 of the $0.215. Parent and Other lost $0.37 a share in the first nine months of 2026 against $0.25 a year earlier.<br><em>Confirms it:</em> Parent and Other losses staying well above 2025's $0.22 a share even after the $1.7B water proceeds repay parent debt. <em>Weakens it:</em> 2027 guidance at or above $4.94 with "upper half by 2028" repeated in February.</li>
+            <li><strong>Pillar 3. Connecticut and FERC decide which half of the range Eversource lands in.</strong> CL&amp;P filed its first rate case since 2018 in July 2026: a $451M deficiency and a 10.25% ROE against 9.25% allowed today. In 2018 regulators granted 46% of the request, and in July 2026 they approved $870M of $975M of storm costs, excluded $40M and denied carrying charges. Directly, each 10 points of the request is about $0.09 of EPS and 100 bp of FERC ROE about $0.19, so the decisions move fair value by only $64 to $69 on their own. Their real weight is on the growth rate the market pays for: each point of growth is worth about $11 a share of relative P/E value.<br><em>Confirms it:</em> a PURA draft decision (May 2027) near 50% of the request or lower. <em>Weakens it:</em> a settlement above 60% with the proposed performance based plan approved.</li>
+          </ol>
+          
+          
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Estimated fair value</div>
+        <div class="body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>12 month view</th><th class="num">Bear</th><th class="num">Base</th><th class="num">Bull</th></tr></thead>
+              <tbody>
+                <tr><td>EPS growth a year to 2030</td><td class="num">5%</td><td class="num">6%</td><td class="num">7%</td></tr>
+                <tr><td>FERC base ROE</td><td class="num">9.57%</td><td class="num">9.57%</td><td class="num">10.57%</td></tr>
+                <tr><td>Share of the CL&amp;P request granted</td><td class="num">30%</td><td class="num">46%</td><td class="num">70%</td></tr>
+                <tr><td>Chance the $880M refund is paid</td><td class="num">100%</td><td class="num">50%</td><td class="num">0%</td></tr>
+                <tr><td>Cost of equity</td><td class="num">9.19%</td><td class="num">8.69%</td><td class="num">8.19%</td></tr>
+                <tr><td>Run rate 2027 EPS</td><td class="num">$4.75</td><td class="num">$4.94</td><td class="num">$5.38</td></tr>
+                <tr><td>Relative P/E value</td><td class="num">$53.86</td><td class="num">$67.14</td><td class="num">$85.35</td></tr>
+                <tr><td>Dividend discount value</td><td class="num">$54.40</td><td class="num">$66.07</td><td class="num">$83.37</td></tr>
+                <tr><td>Expected refund per share</td><td class="num">−$1.70</td><td class="num">−$0.85</td><td class="num">$0.00</td></tr>
+                <tr><td><strong>Estimated fair value</strong></td><td class="num"><strong>$52.43</strong></td><td class="num"><strong>$65.75</strong></td><td class="num"><strong>$84.36</strong></td></tr>
+                <tr><td>Against $72.52 (3 Dec 2026)</td><td class="num">−27.7%</td><td class="num">−9.3%</td><td class="num">+16.3%</td></tr>
+                <tr data-lp-row hidden><td data-lp-row-label>Against the latest price</td><td class="num" data-lp-row-bear></td><td class="num" data-lp-row-base></td><td class="num" data-lp-row-bull></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Asymmetry.</strong> The bear case is 27.7% below the price and the bull case 16.3% above it, so the range leans down by about 1.7 to 1. The base 2027 EPS of $4.94 sits within a cent of consensus ($4.95), so the gap to the price is about the multiple, not the earnings. The two methods agree within $2 in every case.</p>
+          
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Robustness</div>
+        <div class="body"><ul>
+          <li><strong>Is the "growth discount" finding just the peer choice?</strong> No. Dropping any one peer moves the peer median P/E per point of growth between 2.24x and 2.35x, against Eversource's 2.28x. On 2026 P/E instead of 2027 the discount is 14.4% against 13.6%. With the mean instead of the median it is 14.8%.</li>
+          <li><strong>Does the base case land below the price under other choices?</strong> Yes, in every variant tested: all relative value ($66.29), all dividend discount ($65.22), no refund risk at all ($66.60), and peer multiples raised 3.6% for their move since 23 October ($66.97). Base fair value stays between $62.71 and $66.97.</li>
+          <li><strong>What softens it.</strong> Read literally, peers' "top end" growth wording (Exelon 7%, FirstEnergy 8%, PPL 8.5%) makes Eversource look more expensive, not less (2.28x against 2.06x). The peer prices are from 23 October, so the comparison is only as fresh as that date.</li>
+          <li><strong>What did not make it.</strong> A per state rate base split: Eversource does not publish one, and backing it out from segment earnings would rest on guessed equity ratios. The Connecticut sensitivity uses the revenue request instead, which is published.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Reconciled totals</div>
+        <div class="body">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Check</th><th class="num">Excel</th><th class="num">Python</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Rate base growth 2024 to 2030 (company: 8.3%)</td><td class="num">8.27%</td><td class="num">8.27%</td><td class="ok">Ties</td></tr>
+                <tr><td>2026 to 2030 capital plan ($M)</td><td class="num">26,514</td><td class="num">26,514</td><td class="ok">Ties</td></tr>
+                <tr><td>EPS growth if returns stay constant</td><td class="num">6.50%</td><td class="num">6.50%</td><td class="ok">Ties</td></tr>
+                <tr><td>Free cash flow 2025 ($M)</td><td class="num">−45.1</td><td class="num">−45.1</td><td class="ok">Ties</td></tr>
+                <tr><td>Peer median P/E per point of growth</td><td class="num">2.27</td><td class="num">2.27</td><td class="ok">Ties</td></tr>
+                <tr><td>Estimated fair value, bear / base / bull ($)</td><td class="num">52.43 / 65.75 / 84.36</td><td class="num">52.43 / 65.75 / 84.36</td><td class="ok">Ties</td></tr>
+                <tr><td>Balance sheet, assets minus liabilities and capital ($000)</td><td class="num">0</td><td class="num">0</td><td class="ok">Ties</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+</div>
+<div class="how-part">
+<div class="grid-2">
         <div class="label">Catalyst path</div>
         <div class="body">
           <div class="table-wrap">
@@ -476,16 +491,10 @@
           </figure>
         </div>
       </div>
-      <div class="grid-2">
-        <div class="label">Tools</div>
-        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">Excel (formula driven model)</span><span class="chip">Python (checks)</span><span class="chip">JavaScript</span><span class="chip">SEC filings</span><span class="chip">Dividend discount model</span><span class="chip">Trading comparables</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="grid-2">
+      
+</div>
+<div class="how-part">
+<div class="grid-2">
         <div class="label">So what</div>
         <div class="body"><p>Eversource is a cleaner company than it was two years ago, and its rate base growth is real. But the share price already assumes the clean version delivers the top half of its plan, while the arithmetic says the top half needs better returns in Connecticut and at FERC. The next 12 months will answer that with dated decisions, which is what makes it a good research question: the evidence arrives on a timetable.</p></div>
       </div>
@@ -521,8 +530,11 @@
         </ul>
         <p style="font-size:.9rem;color:var(--ink-soft)">Peer price histories (Con Edison, PSEG, Exelon, PPL, FirstEnergy) come from the same StockAnalysis pages; each is listed with its link in <code>projects/eversource/README.md</code>.</p></div>
       </div>
-    </div>
-  </section>
+</div>
+</div>
+</details>
+</div>
+</section>
 </main>
 
 <footer class="site-foot navy">

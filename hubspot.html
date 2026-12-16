@@ -46,12 +46,12 @@
 </header>
 
 <main id="main">
-  <section class="hero navy">
+<section class="hero navy">
     <div class="wrap stack">
       <p class="eyebrow">Company deep dive · Tableau on public SEC filings</p>
       <h1>HubSpot: Growing on New Customers, Breaking Even on Stock Pay</h1>
-      <p class="lede">HubSpot's 19% revenue growth in 2025 came almost entirely from signing more customers, while revenue per customer has barely moved since 2022. Its free cash flow looks like 18% of revenue, but stock based pay absorbs 92% of it, leaving 1.6%.</p>
-      <div class="meta"><span class="chip">13 fiscal years</span><span class="chip">7 Form 10-K filings</span><span class="chip">$3.13B revenue (2025)</span><span class="chip">Tableau Public</span><span class="chip">Public data (SEC)</span></div>
+      <div class="stats"><div><b>+72.5%</b><span>more customers from 2022 to 2025, while revenue per customer rose 2.2%</span></div><div><b>91.5%</b><span>of 2025 free cash flow absorbed by stock based pay</span></div><div><b>1.6%</b><span>free cash flow margin left after stock pay, against 18.4% before it</span></div></div>
+      <p class="lede">HubSpot grows by adding customers, not by selling more to the ones it has, and stock based pay absorbs almost all of its free cash flow.</p>
       <div class="downloads">
         <a class="btn" href="projects/hubspot/hubspot_model.xlsx" download>Excel model <small>25 KB</small></a>
         <a class="btn" href="projects/hubspot/data/annual.csv" download>Annual data <small>CSV, 5 KB</small></a>
@@ -60,9 +60,43 @@
     </div>
   </section>
 
-  <section>
+<section>
+<div class="wrap takes">
+<h2>Key findings</h2>
+<div class="take"><span class="take-n">1</span><div><h3>Growth now comes from new customers, not bigger ones</h3><p>Customers rose from 167,386 to 288,706 between 2022 and 2025; revenue per customer only moved from $11,163 to $11,414.</p></div></div>
+<div class="take"><span class="take-n">2</span><div><h3>Stock pay absorbs almost all free cash flow</h3><p>2025 free cash flow was $576.9M and stock based pay $528.2M. In no year since 2013 has free cash flow after stock pay topped 2% of revenue.</p></div></div>
+<div class="take"><span class="take-n">3</span><div><h3>Break even came from cutting sales and marketing</h3><p>Sales and marketing fell from 51.2% to 44.1% of revenue (2022 to 2025), more than the whole 6.2 point gain in operating margin.</p></div></div>
+</div>
+</section>
+
+<section class="band" id="dashboard">
     <div class="wrap">
-      <div class="grid-2">
+      <h2 style="margin:0 0 1.25rem">Live dashboard</h2>
+      <div class="embed tableau">
+        <iframe title="HubSpot: Growing on New Customers, Breaking Even on Stock Pay dashboard" src="https://public.tableau.com/views/HubSpotDeepDive/HubSpot?:showVizHome=no&amp;:embed=y&amp;:toolbar=yes&amp;:display_count=no" style="height:1000px;min-width:900px" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <div class="embed-foot">
+        <span>Use the Stock pay switch at the top right to count stock based pay as a cost or ignore it. Hover any point for exact values. On a phone, swipe sideways to see the whole dashboard.</span>
+        <a href="https://public.tableau.com/app/profile/patrik.vilbergsson/viz/HubSpotDeepDive/HubSpot" target="_blank" rel="noopener">Open full screen on Tableau Public →</a>
+      </div>
+    </div>
+  </section>
+
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 1rem">The project in brief</h2>
+<dl class="brief">
+<div><dt>Business question</dt><dd>Is HubSpot's growth still coming from existing customers spending more, and is its free cash flow real once stock pay is counted?</dd></div>
+<div><dt>Data</dt><dd>Public: 13 fiscal years of HubSpot's SEC filings (XBRL API), plus customer metrics from its 10-K filings.</dd></div>
+<div><dt>Method</dt><dd>Split revenue growth into more customers and more per customer, then restate cash flow with stock pay as a cost. 169 Python checks tie to the model and the dashboard.</dd></div>
+<div><dt>Tools</dt><dd><div class="meta"><span class="chip">Tableau Public</span><span class="chip">Excel</span><span class="chip">Python (pandas)</span><span class="chip">SEC XBRL API</span><span class="chip">Financial statement analysis</span></div></dd></div>
+<div><dt>What I would do next</dt><dd>Run the same model on Salesforce and Klaviyo to see whether flat revenue per customer is HubSpot specific or industry wide.</dd></div>
+</dl>
+<details class="how" id="how">
+<summary><b>How I did it</b><small>Full data notes, method, robustness checks, reconciled totals and sources</small></summary>
+<div class="how-body">
+<div class="how-part">
+<div class="grid-2">
         <div class="label">Business question</div>
         <div class="body"><p>HubSpot, the Cambridge, Massachusetts maker of marketing, sales and customer service software, is often held up as a model of efficient software growth. An equity analyst or a growth investor would ask two things: is growth still coming from existing customers spending more, or only from adding new ones, and is the company's free cash flow real once the cost of paying staff in shares is counted? The answers decide whether HubSpot deserves a growth multiple or a mature software multiple.</p></div>
       </div>
@@ -122,29 +156,10 @@
           </div>
         </div>
       </div>
-      <div class="grid-2">
-        <div class="label">Tools</div>
-        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">Tableau Public</span><span class="chip">Excel</span><span class="chip">Python (pandas)</span><span class="chip">SEC XBRL API</span><span class="chip">Financial statement analysis</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="dashboard">
-    <div class="wrap">
-      <h2 style="margin:0 0 1.25rem">Live dashboard</h2>
-      <div class="embed tableau">
-        <iframe title="HubSpot: Growing on New Customers, Breaking Even on Stock Pay dashboard" src="https://public.tableau.com/views/HubSpotDeepDive/HubSpot?:showVizHome=no&amp;:embed=y&amp;:toolbar=yes&amp;:display_count=no" style="height:1000px;min-width:900px" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="embed-foot">
-        <span>Use the Stock pay switch at the top right to count stock based pay as a cost or ignore it. Hover any point for exact values. On a phone, swipe sideways to see the whole dashboard.</span>
-        <a href="https://public.tableau.com/app/profile/patrik.vilbergsson/viz/HubSpotDeepDive/HubSpot" target="_blank" rel="noopener">Open full screen on Tableau Public →</a>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="grid-2">
+      
+</div>
+<div class="how-part">
+<div class="grid-2">
         <div class="label">So what</div>
         <div class="body"><p>HubSpot is still a strong growth business, but its growth now depends on winning new, mostly smaller customers rather than expanding existing ones, and its cash generation is largely paid out to employees in shares. An investor valuing it on "18% free cash flow margin" is valuing a number that is closer to 2% once dilution is treated as a real cost. The thing to watch is whether net revenue retention climbs back above 105%, which would show existing customers buying more again.</p></div>
       </div>
@@ -166,8 +181,11 @@
         </ul>
         <p style="font-size:.9rem;color:var(--ink-soft)">The other 10-K filings used for customer metrics (fiscal years 2019 to 2022) are listed with their links in <code>projects/hubspot/README.md</code>.</p></div>
       </div>
-    </div>
-  </section>
+</div>
+</div>
+</details>
+</div>
+</section>
 </main>
 
 <footer class="site-foot navy">
