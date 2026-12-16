@@ -474,3 +474,20 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   pick();
   if (wide.addEventListener) wide.addEventListener('change', pick);
 })();
+
+// Findings first (Dec 2026): a link to anything folded inside "How I did it" opens it.
+(function () {
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var opened = false;
+    if (el.tagName === "DETAILS" && !el.open) { el.open = true; opened = true; }
+    for (var d = el.parentElement && el.parentElement.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) {
+      if (!d.open) { d.open = true; opened = true; }
+    }
+    if (opened) el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openTarget);
+  if (location.hash) openTarget();
+})();

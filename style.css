@@ -1153,5 +1153,4 @@ td.wh-base { background: var(--panel); font-weight: 600; }
 .how-part > h2 + .lede { font-size: 1.05rem; }
 @media (max-width: 480px) { .how > summary { padding: 16px; } .how-body { padding: 4px 16px 24px; } }
 .takes .chart-fig { max-width: 760px; margin-left: 52px; }
-.takes .chart-fig figcaption strong { display: none; }
 @media (max-width: 760px) { .take { grid-template-columns: 28px minmax(0, 1fr); } .takes .chart-fig { margin-left: 0; } }
