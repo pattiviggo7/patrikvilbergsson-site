@@ -19,6 +19,7 @@ The model, in plain words:
 """
 from pathlib import Path
 import csv
+import math
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data"
@@ -210,7 +211,10 @@ def main():
     write("peers.csv", [dict(company=p["company"], kind=p["kind"], equity_value_musd=round(p["value"], 1),
                              sales_musd=p["sales"], multiple=round(peer_multiple(p), 4), source=p["note"]) for p in PEERS])
     u = unit(BASE)
-    pb = [dict(month=mo, cumulative_cash=round(-BASE["cac"] + u["gp_month"] * mo, 4)) for mo in range(0, 25)]
+    pay = math.ceil(u["payback"])
+    pb = [dict(month=mo, cumulative_cash=round(-BASE["cac"] + u["gp_month"] * mo, 4),
+               status="Payback month" if mo == pay else ("Paid back" if mo > pay else "Still paying back"))
+          for mo in range(0, 25)]
     write("payback.csv", pb)
     write("inputs.csv", [dict(input=lbl, key=k, low=lo, base=b, high=hi, unit=un, type="Estimate", anchor=a)
                           for k, lbl, lo, b, hi, un, a in ESTIMATES])
