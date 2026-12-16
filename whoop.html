@@ -31,7 +31,7 @@
 </header>
 
 <main id="main">
-  <section class="hero navy">
+<section class="hero navy">
     <div class="wrap stack">
       <p class="eyebrow">Project 11 · Reverse valuation · Excel, JavaScript and Tableau on public data</p>
       <h1>What Has to Be True for WHOOP to Be Worth $10.1 Billion?</h1>
@@ -40,8 +40,7 @@
         <div class="wh-big-vs" aria-hidden="true">vs</div>
         <div><span class="wh-big-n soft">10.4M</span><span class="wh-big-l">at today's pace</span></div>
       </div>
-      <p class="lede">To be worth $10.1B, WHOOP needs about 17 million members by 2030, 6.8x the 2.5 million it had when the price was set. That is 2.90M net new members a year, 1.8x the pace it is growing at now (1.57M a year). The price is a bet that WHOOP speeds up, not just that it keeps going.</p>
-      <div class="meta"><span class="chip">Member engine to 2035</span><span class="chip">3 scenarios</span><span class="chip">4 peers</span><span class="chip">35 check figures, all TRUE</span><span class="chip">Public facts and labelled estimates</span></div>
+      <p class="lede">The $10.1B price needs WHOOP to add members almost twice as fast as it does today. It is a bet that growth speeds up, not just that it continues.</p>
       <div class="downloads">
         <a class="btn primary" href="projects/whoop/whoop_model.xlsx" download>Excel model <small>23 KB</small></a>
         <a class="btn" href="projects/whoop/data/inputs.csv" download>Inputs <small>CSV, 1 KB</small></a>
@@ -50,9 +49,127 @@
     </div>
   </section>
 
-  <section>
+<section class="band">
+<div class="wrap takes">
+<h2>Key findings</h2>
+<div class="take"><span class="take-n">1</span><div><h3>The price needs WHOOP to grow almost twice as fast as it does now</h3><p>17.0M members by 2030 means 2.90M net new members a year. Today's pace, about 1.57M a year, reaches 10.4M.</p></div></div>
+<div class="take"><span class="take-n">2</span><div><h3>Margins matter more than members</h3><p>A new member pays back in month 13, but a 58% gross margin instead of 65% lifts the members needed to 27.5M, and 72% cuts it to 12.2M.</p></div></div>
+<figure class="chart-fig">
+        <figcaption><strong>Higher churn needs millions more members; a higher price needs millions fewer.</strong> Members needed by 2030 (millions) for each pair, other inputs at base. The shaded cell is the base case.</figcaption>
+        <div class="table-wrap">
+<!-- table:sens -->
+<table>
+<thead><tr><th>Churn a year</th><th class="num">$300 a member</th><th class="num">$330 a member</th><th class="num">$360 a member</th><th class="num">$400 a member</th><th class="num">$440 a member</th></tr></thead><tbody>
+<tr><td>15%</td><td class="num">17.9</td><td class="num">15.0</td><td class="num">12.9</td><td class="num">10.8</td><td class="num">9.3</td></tr>
+<tr><td>20%</td><td class="num">21.5</td><td class="num">17.4</td><td class="num">14.7</td><td class="num">12.1</td><td class="num">10.2</td></tr>
+<tr><td>25%</td><td class="num">26.8</td><td class="num">20.8</td><td class="num wh-base">17.0</td><td class="num">13.7</td><td class="num">11.4</td></tr>
+<tr><td>30%</td><td class="num">35.4</td><td class="num">25.8</td><td class="num">20.2</td><td class="num">15.7</td><td class="num">12.8</td></tr>
+<tr><td>35%</td><td class="num">52.1</td><td class="num">33.8</td><td class="num">24.9</td><td class="num">18.4</td><td class="num">14.5</td></tr>
+</tbody></table>
+<!-- /table:sens -->
+        </div>
+      </figure>
+
+<div class="take"><span class="take-n">3</span><div><h3>Investors are paying a platform price, not a hardware price</h3><p>$10.1B is 9.2x bookings, against 6.1x sales for Garmin and 0.8x for Peloton. Only Oura, also private, is higher.</p></div></div>
+<figure class="chart-fig">
+        <figcaption><strong>WHOOP is priced closer to Oura than to Garmin or Peloton.</strong> Equity value to latest yearly sales (the bookings run rate for WHOOP).</figcaption>
+        <div class="chart-scroll">
+<!-- chart:peers -->
+<svg class="chart" viewBox="0 0 720 242" role="img" aria-labelledby="pe-t pe-d">
+<title id="pe-t">WHOOP is priced closer to Oura than to Garmin or Peloton</title>
+<desc id="pe-d">Oura (private, Oct 2025): 11.0x; WHOOP (private, Mar 2026): 9.2x; Garmin (listed): 6.1x; Peloton (listed): 0.8x</desc>
+<line class="grid" x1="210.0" x2="210.0" y1="10" y2="220"/>
+<text class="tick" x="210.0" y="236" text-anchor="middle">0x</text>
+<line class="grid" x1="320.0" x2="320.0" y1="10" y2="220"/>
+<text class="tick" x="320.0" y="236" text-anchor="middle">3x</text>
+<line class="grid" x1="430.0" x2="430.0" y1="10" y2="220"/>
+<text class="tick" x="430.0" y="236" text-anchor="middle">6x</text>
+<line class="grid" x1="540.0" x2="540.0" y1="10" y2="220"/>
+<text class="tick" x="540.0" y="236" text-anchor="middle">9x</text>
+<line class="grid" x1="650.0" x2="650.0" y1="10" y2="220"/>
+<text class="tick" x="650.0" y="236" text-anchor="middle">12x</text>
+<text class="tick" x="198" y="25" text-anchor="end" style="fill:var(--ink);font-size:13px">Oura</text>
+<text class="tick" x="198" y="40" text-anchor="end">private, Oct 2025</text>
+<rect class="dot" style="--i:0" x="210" y="10" width="403.3" height="34" rx="2"><title>Oura (private, Oct 2025): 11.0x</title></rect>
+<text class="lbl" x="621.3" y="32">11.0x</text>
+<text class="tick" x="198" y="77" text-anchor="end" style="fill:var(--ink);font-size:13px">WHOOP</text>
+<text class="tick" x="198" y="92" text-anchor="end">private, Mar 2026</text>
+<rect class="dot big" style="--i:1" x="210" y="62" width="336.7" height="34" rx="2"><title>WHOOP (private, Mar 2026): 9.2x</title></rect>
+<text class="lbl big" x="554.7" y="84">9.2x</text>
+<text class="tick" x="198" y="129" text-anchor="end" style="fill:var(--ink);font-size:13px">Garmin</text>
+<text class="tick" x="198" y="144" text-anchor="end">listed</text>
+<rect class="dot" style="--i:2" x="210" y="114" width="224.7" height="34" rx="2"><title>Garmin (listed): 6.1x</title></rect>
+<text class="lbl" x="442.7" y="136">6.1x</text>
+<text class="tick" x="198" y="181" text-anchor="end" style="fill:var(--ink);font-size:13px">Peloton</text>
+<text class="tick" x="198" y="196" text-anchor="end">listed</text>
+<rect class="dot" style="--i:3" x="210" y="166" width="30.9" height="34" rx="2"><title>Peloton (listed): 0.8x</title></rect>
+<text class="lbl" x="248.9" y="188">0.8x</text>
+</svg>
+<!-- /chart:peers -->
+        </div>
+      </figure>
+</div>
+</section>
+
+<section id="explorer">
     <div class="wrap">
-      <div class="grid-2">
+      <h2 style="margin:0 0 .5rem">Explorer: change the assumptions</h2>
+      <p style="max-width:68ch;color:var(--ink-soft)">The same maths as the Excel model. Move a slider and the members WHOOP needs by 2030 update live. The up front cost ($220) and other operating costs (25% of revenue) stay at the base case.</p>
+      <form id="wh-form" class="wh-in" onsubmit="return false">
+        <label for="wh-price">Revenue per member a year <strong id="wh-price-v">$360</strong><input type="range" id="wh-price" min="250" max="500" step="10" value="360"></label>
+        <label for="wh-churn">Members who leave each year <strong id="wh-churn-v">25%</strong><input type="range" id="wh-churn" min="10" max="45" step="1" value="25"></label>
+        <label for="wh-gm">Gross margin <strong id="wh-gm-v">65%</strong><input type="range" id="wh-gm" min="45" max="80" step="1" value="65"></label>
+        <label for="wh-r">Discount rate <strong id="wh-r-v">12%</strong><input type="range" id="wh-r" min="8" max="16" step="0.5" value="12"></label>
+      </form>
+      <p id="wh-headline" class="ci-headline" aria-live="polite">WHOOP needs 17.0M members by 2030: 1.8 times the members it adds a year today (10.4M by 2030 at today's pace).</p>
+      <dl class="ci-kpis">
+        <div class="fx-key"><dt>Members needed by 2030</dt><dd id="wh-n">17.0M</dd></div>
+        <div><dt>Against 2.5M at the raise</dt><dd id="wh-x">6.8x</dd></div>
+        <div><dt>Net new members needed</dt><dd id="wh-adds">2.90M a year</dd></div>
+        <div><dt>Today's pace</dt><dd>1.57M a year</dd></div>
+      </dl>
+      <h3 style="margin:1.25rem 0 .25rem">The path $10.1B needs climbs far faster than today's pace</h3>
+      <div class="ci-chart" id="wh-chart"></div>
+      <div class="ci-legend"><span><i class="ci-sw growth"></i> Needed for $10.1B</span><span><i class="ci-sw real"></i> Today's pace held (1.57M a year)</span><span>● Reported: 3.0M in July, 3.5M in November 2026</span></div>
+      <p style="margin-top:12px"><button type="button" class="btn sm" id="wh-reset">Back to the base case</button></p>
+
+      <div class="wh-card">
+        <h3 id="wh-pb-head">A new member pays back their up front cost in month 13.</h3>
+        <p class="ci-sub">Expected cumulative cash from one new member: the up front cost first, then gross profit each month, counting the chance they leave (about 2.4% a month at 25% churn a year). A member who stays pays back in 11.3 months. The gold bar is the payback month; it moves with the sliders.</p>
+        <dl class="ci-kpis">
+          <div><dt>Gross profit a month</dt><dd id="wh-pb-gp">$19.50</dd></div>
+          <div><dt>Up front cost</dt><dd id="wh-pb-cac">$220</dd></div>
+          <div><dt>Lifetime value to cost</dt><dd id="wh-pb-ltv">4.3x</dd></div>
+        </dl>
+        <div class="ci-chart" id="wh-payback"></div>
+      </div>
+      <p class="be-test">Public facts plus my estimates, labelled as such. An analytical exercise, not investment advice.</p>
+    </div>
+  </section>
+
+<section class="band" id="dashboard">
+    <div class="wrap">
+      <h2 style="margin:0 0 .5rem">Live dashboard</h2>
+      <!-- TABLEAU EMBED: replace this paragraph with Tableau Public's embed code once the workbook is published -->
+      <p class="be-test">The Tableau Public dashboard will appear here.</p>
+    </div>
+  </section>
+
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 1rem">The project in brief</h2>
+<dl class="brief">
+<div><dt>Business question</dt><dd>What would WHOOP have to achieve for its $10.1B price to make sense, and is that believable?</dd></div>
+<div><dt>Data</dt><dd>Public WHOOP releases and peer results (Garmin, Peloton, Oura), plus six labelled estimates, each anchored on a cited peer figure.</dd></div>
+<div><dt>Method</dt><dd>A reverse valuation on a member engine to 2035: solve for the 2030 member count that gives $9.525B of business value. 208 checks tie across Excel, Python and JavaScript.</dd></div>
+<div><dt>Tools</dt><dd><div class="meta"><span class="chip">Excel (live formulas, scenario switch, sensitivity grid, check figures)</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">Tableau Public</span><span class="chip">Reverse DCF and unit economics</span></div></dd></div>
+<div><dt>What I would do next</dt><dd>When WHOOP files its S-1, replace every estimate with the real figures and show how far off each one was.</dd></div>
+</dl>
+<details class="how" id="how">
+<summary><b>How I did it</b><small>Data and estimates, the five step method, how each finding was tested, check figures and sources</small></summary>
+<div class="how-body">
+<div class="how-part">
+<div class="grid-2">
         <div class="label">Business question</div>
         <div class="body"><p>In March 2026 investors valued WHOOP, the Boston maker of a screenless fitness strap sold as a membership, at $10.1B. The company says an IPO is next. Instead of guessing a fair value, I turned the question around: <strong>what would WHOOP have to achieve for that price to make sense, and is that believable?</strong> A growth investor or a future IPO buyer can then argue about one concrete number, members in 2030, instead of a multiple.</p></div>
       </div>
@@ -99,12 +216,9 @@
           </details>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <div class="grid-2">
+</div>
+<div class="how-part">
+<div class="grid-2">
         <div class="label">Key findings</div>
         <div class="body">
           <ol class="findings">
@@ -117,122 +231,9 @@
           </ol>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="explorer">
-    <div class="wrap">
-      <h2 style="margin:0 0 .5rem">Explorer: change the assumptions</h2>
-      <p style="max-width:68ch;color:var(--ink-soft)">The same maths as the Excel model. Move a slider and the members WHOOP needs by 2030 update live. The up front cost ($220) and other operating costs (25% of revenue) stay at the base case.</p>
-      <form id="wh-form" class="wh-in" onsubmit="return false">
-        <label for="wh-price">Revenue per member a year <strong id="wh-price-v">$360</strong><input type="range" id="wh-price" min="250" max="500" step="10" value="360"></label>
-        <label for="wh-churn">Members who leave each year <strong id="wh-churn-v">25%</strong><input type="range" id="wh-churn" min="10" max="45" step="1" value="25"></label>
-        <label for="wh-gm">Gross margin <strong id="wh-gm-v">65%</strong><input type="range" id="wh-gm" min="45" max="80" step="1" value="65"></label>
-        <label for="wh-r">Discount rate <strong id="wh-r-v">12%</strong><input type="range" id="wh-r" min="8" max="16" step="0.5" value="12"></label>
-      </form>
-      <p id="wh-headline" class="ci-headline" aria-live="polite">WHOOP needs 17.0M members by 2030: 1.8 times the members it adds a year today (10.4M by 2030 at today's pace).</p>
-      <dl class="ci-kpis">
-        <div class="fx-key"><dt>Members needed by 2030</dt><dd id="wh-n">17.0M</dd></div>
-        <div><dt>Against 2.5M at the raise</dt><dd id="wh-x">6.8x</dd></div>
-        <div><dt>Net new members needed</dt><dd id="wh-adds">2.90M a year</dd></div>
-        <div><dt>Today's pace</dt><dd>1.57M a year</dd></div>
-      </dl>
-      <h3 style="margin:1.25rem 0 .25rem">The path $10.1B needs climbs far faster than today's pace</h3>
-      <div class="ci-chart" id="wh-chart"></div>
-      <div class="ci-legend"><span><i class="ci-sw growth"></i> Needed for $10.1B</span><span><i class="ci-sw real"></i> Today's pace held (1.57M a year)</span><span>● Reported: 3.0M in July, 3.5M in November 2026</span></div>
-      <p style="margin-top:12px"><button type="button" class="btn sm" id="wh-reset">Back to the base case</button></p>
-
-      <div class="wh-card">
-        <h3 id="wh-pb-head">A new member pays back their up front cost in month 13.</h3>
-        <p class="ci-sub">Expected cumulative cash from one new member: the up front cost first, then gross profit each month, counting the chance they leave (about 2.4% a month at 25% churn a year). A member who stays pays back in 11.3 months. The gold bar is the payback month; it moves with the sliders.</p>
-        <dl class="ci-kpis">
-          <div><dt>Gross profit a month</dt><dd id="wh-pb-gp">$19.50</dd></div>
-          <div><dt>Up front cost</dt><dd id="wh-pb-cac">$220</dd></div>
-          <div><dt>Lifetime value to cost</dt><dd id="wh-pb-ltv">4.3x</dd></div>
-        </dl>
-        <div class="ci-chart" id="wh-payback"></div>
-      </div>
-      <p class="be-test">Public facts plus my estimates, labelled as such. An analytical exercise, not investment advice.</p>
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap">
-      <figure class="chart-fig">
-        <figcaption><strong>WHOOP is priced closer to Oura than to Garmin or Peloton.</strong> Equity value to latest yearly sales (the bookings run rate for WHOOP).</figcaption>
-        <div class="chart-scroll">
-<!-- chart:peers -->
-<svg class="chart" viewBox="0 0 720 242" role="img" aria-labelledby="pe-t pe-d">
-<title id="pe-t">WHOOP is priced closer to Oura than to Garmin or Peloton</title>
-<desc id="pe-d">Oura (private, Oct 2025): 11.0x; WHOOP (private, Mar 2026): 9.2x; Garmin (listed): 6.1x; Peloton (listed): 0.8x</desc>
-<line class="grid" x1="210.0" x2="210.0" y1="10" y2="220"/>
-<text class="tick" x="210.0" y="236" text-anchor="middle">0x</text>
-<line class="grid" x1="320.0" x2="320.0" y1="10" y2="220"/>
-<text class="tick" x="320.0" y="236" text-anchor="middle">3x</text>
-<line class="grid" x1="430.0" x2="430.0" y1="10" y2="220"/>
-<text class="tick" x="430.0" y="236" text-anchor="middle">6x</text>
-<line class="grid" x1="540.0" x2="540.0" y1="10" y2="220"/>
-<text class="tick" x="540.0" y="236" text-anchor="middle">9x</text>
-<line class="grid" x1="650.0" x2="650.0" y1="10" y2="220"/>
-<text class="tick" x="650.0" y="236" text-anchor="middle">12x</text>
-<text class="tick" x="198" y="25" text-anchor="end" style="fill:var(--ink);font-size:13px">Oura</text>
-<text class="tick" x="198" y="40" text-anchor="end">private, Oct 2025</text>
-<rect class="dot" style="--i:0" x="210" y="10" width="403.3" height="34" rx="2"><title>Oura (private, Oct 2025): 11.0x</title></rect>
-<text class="lbl" x="621.3" y="32">11.0x</text>
-<text class="tick" x="198" y="77" text-anchor="end" style="fill:var(--ink);font-size:13px">WHOOP</text>
-<text class="tick" x="198" y="92" text-anchor="end">private, Mar 2026</text>
-<rect class="dot big" style="--i:1" x="210" y="62" width="336.7" height="34" rx="2"><title>WHOOP (private, Mar 2026): 9.2x</title></rect>
-<text class="lbl big" x="554.7" y="84">9.2x</text>
-<text class="tick" x="198" y="129" text-anchor="end" style="fill:var(--ink);font-size:13px">Garmin</text>
-<text class="tick" x="198" y="144" text-anchor="end">listed</text>
-<rect class="dot" style="--i:2" x="210" y="114" width="224.7" height="34" rx="2"><title>Garmin (listed): 6.1x</title></rect>
-<text class="lbl" x="442.7" y="136">6.1x</text>
-<text class="tick" x="198" y="181" text-anchor="end" style="fill:var(--ink);font-size:13px">Peloton</text>
-<text class="tick" x="198" y="196" text-anchor="end">listed</text>
-<rect class="dot" style="--i:3" x="210" y="166" width="30.9" height="34" rx="2"><title>Peloton (listed): 0.8x</title></rect>
-<text class="lbl" x="248.9" y="188">0.8x</text>
-</svg>
-<!-- /chart:peers -->
-        </div>
-      </figure>
-      <figure class="chart-fig" style="margin-bottom:0">
-        <figcaption><strong>Higher churn needs millions more members; a higher price needs millions fewer.</strong> Members needed by 2030 (millions) for each pair, other inputs at base. The shaded cell is the base case.</figcaption>
-        <div class="table-wrap">
-<!-- table:sens -->
-<table>
-<thead><tr><th>Churn a year</th><th class="num">$300 a member</th><th class="num">$330 a member</th><th class="num">$360 a member</th><th class="num">$400 a member</th><th class="num">$440 a member</th></tr></thead><tbody>
-<tr><td>15%</td><td class="num">17.9</td><td class="num">15.0</td><td class="num">12.9</td><td class="num">10.8</td><td class="num">9.3</td></tr>
-<tr><td>20%</td><td class="num">21.5</td><td class="num">17.4</td><td class="num">14.7</td><td class="num">12.1</td><td class="num">10.2</td></tr>
-<tr><td>25%</td><td class="num">26.8</td><td class="num">20.8</td><td class="num wh-base">17.0</td><td class="num">13.7</td><td class="num">11.4</td></tr>
-<tr><td>30%</td><td class="num">35.4</td><td class="num">25.8</td><td class="num">20.2</td><td class="num">15.7</td><td class="num">12.8</td></tr>
-<tr><td>35%</td><td class="num">52.1</td><td class="num">33.8</td><td class="num">24.9</td><td class="num">18.4</td><td class="num">14.5</td></tr>
-</tbody></table>
-<!-- /table:sens -->
-        </div>
-      </figure>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="grid-2">
-        <div class="label">Tools</div>
-        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">Excel (live formulas, scenario switch, sensitivity grid, check figures)</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">Tableau Public</span><span class="chip">Reverse DCF and unit economics</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="dashboard">
-    <div class="wrap">
-      <h2 style="margin:0 0 .5rem">Live dashboard</h2>
-      <!-- TABLEAU EMBED: replace this paragraph with Tableau Public's embed code once the workbook is published -->
-      <p class="be-test">The Tableau Public dashboard will appear here.</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="grid-2" id="checks">
+</div>
+<div class="how-part">
+<div class="grid-2" id="checks">
         <div class="label">Check the numbers</div>
         <div class="body">
           <p>Every number on this page is in the Excel model's Check figures tab with the cell that computes it, an independent Python result and a match flag. All 35 rows say TRUE.</p>
@@ -311,8 +312,11 @@
           <li>WHOOP. (2026c). <em>Memberships built around you</em>. Retrieved December 16, 2026, from https://whoop.com/us/en/membership/</li>
         </ul></div>
       </div>
-    </div>
-  </section>
+</div>
+</div>
+</details>
+</div>
+</section>
 </main>
 
 <footer class="site-foot navy">

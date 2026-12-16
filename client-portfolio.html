@@ -46,12 +46,12 @@
 </header>
 
 <main id="main">
-  <section class="hero navy">
+<section class="hero navy">
     <div class="wrap stack">
       <p class="eyebrow">Client portfolio review · SQL, Excel and Tableau on a course database</p>
       <h1>One Client, Four Stocks: A Portfolio Review in SQL, Excel and Tableau</h1>
-      <p class="lede">Four stocks hold 61.1% of a $1.23M client portfolio, yet they rank 15th to 21st of 27 holdings on return per unit of risk. Moving 10% into Consolidated Edison, which barely moves with the rest of the portfolio, would cut daily volatility from 1.378% to 1.262%.</p>
-      <div class="meta"><span class="chip">27 securities</span><span class="chip">2 accounts</span><span class="chip">$1,225,776 under management</span><span class="chip">MySQL, Excel, Tableau Public</span><span class="chip">Course database</span></div>
+      <div class="stats"><div><b>61.1%</b><span>of the $1.23M portfolio sits in four stocks</span></div><div><b>15th to 21st</b><span>where those four rank of 27 holdings on return per unit of risk</span></div><div><b>1.262%</b><span>daily volatility after moving 10% into Consolidated Edison, down from 1.378%</span></div></div>
+      <p class="lede">Four stocks hold most of this client's money and earned the least for their risk; one small move into a low correlation stock cuts risk.</p>
       <div class="downloads">
         <a class="btn" href="projects/client-portfolio/sql/01_client_holdings.sql" download>SQL: holdings query <small>1 KB</small></a>
         <a class="btn" href="projects/client-portfolio/sql/02_client_view.sql" download>SQL: client view <small>1 KB</small></a>
@@ -60,45 +60,12 @@
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="grid-2">
-        <div class="label">Business question</div>
-        <div class="body"><p>A wealth manager inherits a client and has one meeting to prepare for. The client has two accounts, 27 securities and $1.23M invested. Before that meeting the adviser needs to know three things: what the client actually owns, whether the portfolio has been paid for the risk it carried, and which single change would do the most good. This project answers those questions the way an analyst at a private bank would: pull the data with SQL, check it in Excel, and show it in a dashboard the client can follow.</p></div>
-      </div>
-      <div class="grid-2">
-        <div class="label">Data</div>
-        <div class="body"><ul>
-          <li><strong>Course database.</strong> Built for my Business Insights through Data course at Hult International Business School. It is a MySQL schema called <code>invest</code> with five tables: customers, accounts, current holdings, a security master list (453 securities with asset classes) and daily adjusted prices.</li>
-          <li><strong>What is real and what is not.</strong> The client holdings are a teaching example assigned to each student. The securities and their daily adjusted prices are real market data. The snapshot date is 9 September 2022, the last day of prices in the database.</li>
-          <li><strong>Privacy.</strong> The course database names its clients after real students. The client here is shown only as customer 128, and the files published with this project hold no names or emails.</li>
-          <li><strong>Size.</strong> 29 positions in 27 securities across a main account and a sub account (two securities are held in both). For returns and risk, the 27 securities plus Consolidated Edison have 26,504 daily prices.</li>
-        </ul></div>
-      </div>
-      <div class="grid-2">
-        <div class="label">Method</div>
-        <div class="body"><ol>
-          <li><strong>SQL: find the client.</strong> Joined four tables in a chain (customer to account on client id, account to holdings on account id, holdings to the security master on ticker) and valued each position as quantity times price. <code>sql/01_client_holdings.sql</code></li>
-          <li><strong>SQL: a reusable view.</strong> Created a view that keeps every daily adjusted price for the client's holdings, so returns can be measured over any window. <code>sql/02_client_view.sql</code></li>
-          <li><strong>SQL: returns and risk.</strong> Window functions on the view: <code>LAG(price, 252)</code>, <code>504</code> and <code>756</code> for one, two and three year returns; <code>LAG(price, 1)</code> for daily returns, then the mean (mu), standard deviation (sigma) and mu divided by sigma, a Sharpe style ratio without a risk free rate (Sharpe, 1994). A screen of every security the client does not own, with at least 200 trading days, found the candidate to add.</li>
-          <li><strong>SQL to Excel.</strong> Exported the view to a CSV and opened it in Excel to check row counts and totals against the SQL output, and to prepare the two derived fields: average daily AUM (sum of AUM divided by trading days in the month) and yearly risk (standard deviation of price divided by average price).</li>
-          <li><strong>Excel to Tableau.</strong> Five sheets (asset classes, ETFs against stocks, value over time, risk over time, risk against return) on one dashboard, with filter actions by asset class, highlighting on hover and a risk threshold parameter that moves a reference line.</li>
-          <li><strong>Checks.</strong> <code>checks.py</code> recomputes every number on this page in Python from the published data files, using population standard deviations to match MySQL's <code>STDDEV</code>: 43 checks, all tie.</li>
-        </ol></div>
-      </div>
-      <div class="grid-2">
-        <div class="label">Key findings</div>
-        <div class="body"><ol class="findings">
-          <li><strong>The risk is four names, not the stock market.</strong> Equity is 75.0% of the portfolio, but Rockwell Automation (20.6%), Tractor Supply, Cadence Design Systems and Baidu together hold 61.1%. All other equity is only 13.9%. Commodities (8.9%), fixed income (8.4%) and alternatives (7.7%) are all held through ETFs.</li>
-          <li><strong>A bad year inside a good three years.</strong> The portfolio lost 8.63% over the last 12 months, gained 24.75% over 24 months and 50.62% over 36. The loss came from the large positions (Rockwell −17.5%, Baidu −15.4%) and from Disney (−38.0%) and Alphabet (−22.9%). Commodity funds were the cushion (natural gas fund UNG +59.5%, DBC +32.9%), but at 8.9% of the money they could only soften the fall.</li>
-          <li><strong>The biggest positions earned the least for their risk.</strong> Ranked on mu divided by sigma over the last year, Cadence is 15th of 27, Tractor Supply 16th, Baidu 17th and Rockwell 21st. The three best ranked holdings after the Treasury bill fund (CEG, CTA and LBAY) make up only 3.95% of the money.</li>
-          <li><strong>Adding a low correlation stock lowers risk by more than its own volatility suggests.</strong> Consolidated Edison has a daily sigma of 1.221% against 1.378% for the portfolio. A simple weighted average would put a 90/10 mix at 1.362%, but the blended daily returns give 1.262%, because ED's daily returns have a correlation of only 0.13 with the portfolio. That is diversification at work (Markowitz, 1952).</li>
-        </ol></div>
-      </div>
-      <div class="grid-2">
-        <div class="label">The findings in two charts</div>
-        <div class="body">
-          <figure class="chart-fig">
+<section>
+<div class="wrap takes">
+<h2>Key findings</h2>
+<div class="take"><span class="take-n">1</span><div><h3>The risk is four names, not the stock market</h3><p>Rockwell Automation (20.6%), Tractor Supply, Cadence and Baidu hold 61.1% of the money; all other equity is 13.9%.</p></div></div>
+<div class="take"><span class="take-n">2</span><div><h3>The biggest positions earned the least for their risk</h3><p>Ranked on return over volatility in the last year, the four largest holdings sit 15th, 16th, 17th and 21st of 27.</p></div></div>
+<figure class="chart-fig">
             <figcaption><strong>The four biggest positions earned the least for their risk.</strong> Each dot is one holding. Gold dots are the four largest; hollow dots have under a year of prices.</figcaption>
             <div class="chart-scroll">
             <!-- chart:weight-vs-ratio -->
@@ -160,7 +127,8 @@
 <!-- /chart:weight-vs-ratio -->
             </div>
           </figure>
-          <figure class="chart-fig">
+<div class="take"><span class="take-n">3</span><div><h3>A low correlation stock cuts risk by more than its volatility suggests</h3><p>With a 0.13 correlation to the portfolio, a 10% move into Consolidated Edison gives 1.262% daily volatility, not the 1.362% a simple average predicts.</p></div></div>
+<figure class="chart-fig">
             <figcaption><strong>Each step into Consolidated Edison lowers risk more than a simple average predicts.</strong> The gap between the two lines is the diversification effect of a 0.13 correlation.</figcaption>
             <div class="chart-scroll">
             <!-- chart:ed-blend -->
@@ -197,6 +165,74 @@
 <!-- /chart:ed-blend -->
             </div>
           </figure>
+</div>
+</section>
+
+<section class="band" id="dashboard">
+    <div class="wrap">
+      <h2 style="margin:0 0 1.25rem">Live dashboard</h2>
+      <div class="embed tableau">
+        <iframe title="Client portfolio review dashboard: asset classes, value over time, risk over time and risk against return" src="https://public.tableau.com/views/BojanasPortfolio/BojanasportfolioAssetsperformanceandrisk?:showVizHome=no&amp;:embed=y&amp;:toolbar=yes&amp;:display_count=no" style="height:1000px;min-width:900px" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <div class="embed-foot">
+        <span>Click an asset class to filter every chart, and move the risk threshold to see which holdings sit above it. On a phone, swipe sideways to see the whole dashboard.</span>
+        <a href="https://public.tableau.com/app/profile/patrik.vilbergsson/viz/BojanasPortfolio/BojanasportfolioAssetsperformanceandrisk" target="_blank" rel="noopener">Open full screen on Tableau Public →</a>
+      </div>
+    </div>
+  </section>
+
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 1rem">The project in brief</h2>
+<dl class="brief">
+<div><dt>Business question</dt><dd>A wealth manager inherits a $1.23M client: what does the client own, was the risk paid for, and which one change helps most?</dd></div>
+<div><dt>Data</dt><dd>Course database from Hult: a teaching example client priced with real daily market data, snapshot 9 September 2022. The client is shown only by number.</dd></div>
+<div><dt>Method</dt><dd>MySQL joins, a view and window functions for returns and risk, checked in Excel and shown in Tableau. 43 Python checks tie.</dd></div>
+<div><dt>Tools</dt><dd><div class="meta"><span class="chip">MySQL (joins, views, window functions)</span><span class="chip">Excel</span><span class="chip">Tableau Public</span><span class="chip">Python (pandas)</span></div></dd></div>
+<div><dt>What I would do next</dt><dd>Compare the portfolio with a 60/40 benchmark and test the rebalance on the full price history, not one year.</dd></div>
+</dl>
+<details class="how" id="how">
+<summary><b>How I did it</b><small>Full data notes, method, robustness checks, reconciled totals and sources</small></summary>
+<div class="how-body">
+<div class="how-part">
+<div class="grid-2">
+        <div class="label">Business question</div>
+        <div class="body"><p>A wealth manager inherits a client and has one meeting to prepare for. The client has two accounts, 27 securities and $1.23M invested. Before that meeting the adviser needs to know three things: what the client actually owns, whether the portfolio has been paid for the risk it carried, and which single change would do the most good. This project answers those questions the way an analyst at a private bank would: pull the data with SQL, check it in Excel, and show it in a dashboard the client can follow.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Data</div>
+        <div class="body"><ul>
+          <li><strong>Course database.</strong> Built for my Business Insights through Data course at Hult International Business School. It is a MySQL schema called <code>invest</code> with five tables: customers, accounts, current holdings, a security master list (453 securities with asset classes) and daily adjusted prices.</li>
+          <li><strong>What is real and what is not.</strong> The client holdings are a teaching example assigned to each student. The securities and their daily adjusted prices are real market data. The snapshot date is 9 September 2022, the last day of prices in the database.</li>
+          <li><strong>Privacy.</strong> The course database names its clients after real students. The client here is shown only as customer 128, and the files published with this project hold no names or emails.</li>
+          <li><strong>Size.</strong> 29 positions in 27 securities across a main account and a sub account (two securities are held in both). For returns and risk, the 27 securities plus Consolidated Edison have 26,504 daily prices.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body"><ol>
+          <li><strong>SQL: find the client.</strong> Joined four tables in a chain (customer to account on client id, account to holdings on account id, holdings to the security master on ticker) and valued each position as quantity times price. <code>sql/01_client_holdings.sql</code></li>
+          <li><strong>SQL: a reusable view.</strong> Created a view that keeps every daily adjusted price for the client's holdings, so returns can be measured over any window. <code>sql/02_client_view.sql</code></li>
+          <li><strong>SQL: returns and risk.</strong> Window functions on the view: <code>LAG(price, 252)</code>, <code>504</code> and <code>756</code> for one, two and three year returns; <code>LAG(price, 1)</code> for daily returns, then the mean (mu), standard deviation (sigma) and mu divided by sigma, a Sharpe style ratio without a risk free rate (Sharpe, 1994). A screen of every security the client does not own, with at least 200 trading days, found the candidate to add.</li>
+          <li><strong>SQL to Excel.</strong> Exported the view to a CSV and opened it in Excel to check row counts and totals against the SQL output, and to prepare the two derived fields: average daily AUM (sum of AUM divided by trading days in the month) and yearly risk (standard deviation of price divided by average price).</li>
+          <li><strong>Excel to Tableau.</strong> Five sheets (asset classes, ETFs against stocks, value over time, risk over time, risk against return) on one dashboard, with filter actions by asset class, highlighting on hover and a risk threshold parameter that moves a reference line.</li>
+          <li><strong>Checks.</strong> <code>checks.py</code> recomputes every number on this page in Python from the published data files, using population standard deviations to match MySQL's <code>STDDEV</code>: 43 checks, all tie.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Key findings</div>
+        <div class="body"><ol class="findings">
+          <li><strong>The risk is four names, not the stock market.</strong> Equity is 75.0% of the portfolio, but Rockwell Automation (20.6%), Tractor Supply, Cadence Design Systems and Baidu together hold 61.1%. All other equity is only 13.9%. Commodities (8.9%), fixed income (8.4%) and alternatives (7.7%) are all held through ETFs.</li>
+          <li><strong>A bad year inside a good three years.</strong> The portfolio lost 8.63% over the last 12 months, gained 24.75% over 24 months and 50.62% over 36. The loss came from the large positions (Rockwell −17.5%, Baidu −15.4%) and from Disney (−38.0%) and Alphabet (−22.9%). Commodity funds were the cushion (natural gas fund UNG +59.5%, DBC +32.9%), but at 8.9% of the money they could only soften the fall.</li>
+          <li><strong>The biggest positions earned the least for their risk.</strong> Ranked on mu divided by sigma over the last year, Cadence is 15th of 27, Tractor Supply 16th, Baidu 17th and Rockwell 21st. The three best ranked holdings after the Treasury bill fund (CEG, CTA and LBAY) make up only 3.95% of the money.</li>
+          <li><strong>Adding a low correlation stock lowers risk by more than its own volatility suggests.</strong> Consolidated Edison has a daily sigma of 1.221% against 1.378% for the portfolio. A simple weighted average would put a 90/10 mix at 1.362%, but the blended daily returns give 1.262%, because ED's daily returns have a correlation of only 0.13 with the portfolio. That is diversification at work (Markowitz, 1952).</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">The findings in two charts</div>
+        <div class="body">
+          
+          
           <p class="chart-note">Drawn from the same data files as <code>checks.py</code> by <code>projects/client-portfolio/charts.py</code>.</p>
         </div>
       </div>
@@ -227,29 +263,10 @@
           </div>
         </div>
       </div>
-      <div class="grid-2">
-        <div class="label">Tools</div>
-        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">MySQL (joins, views, window functions)</span><span class="chip">Excel</span><span class="chip">Tableau Public</span><span class="chip">Python (pandas)</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="dashboard">
-    <div class="wrap">
-      <h2 style="margin:0 0 1.25rem">Live dashboard</h2>
-      <div class="embed tableau">
-        <iframe title="Client portfolio review dashboard: asset classes, value over time, risk over time and risk against return" src="https://public.tableau.com/views/BojanasPortfolio/BojanasportfolioAssetsperformanceandrisk?:showVizHome=no&amp;:embed=y&amp;:toolbar=yes&amp;:display_count=no" style="height:1000px;min-width:900px" loading="lazy" allowfullscreen></iframe>
-      </div>
-      <div class="embed-foot">
-        <span>Click an asset class to filter every chart, and move the risk threshold to see which holdings sit above it. On a phone, swipe sideways to see the whole dashboard.</span>
-        <a href="https://public.tableau.com/app/profile/patrik.vilbergsson/viz/BojanasPortfolio/BojanasportfolioAssetsperformanceandrisk" target="_blank" rel="noopener">Open full screen on Tableau Public →</a>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="grid-2">
+      
+</div>
+<div class="how-part">
+<div class="grid-2">
         <div class="label">So what</div>
         <div class="body"><p>The first conversation with this client is about risk tolerance, not stock picks. If the goal is long term growth with a medium appetite for risk, I would trim the four largest positions gradually towards 10% to 15% each, bring equity from 75% towards 60% (about $184,000), and put about 10% (about $123,000) into a defensive holding such as Consolidated Edison. The commodity funds stay: they were the only part of the portfolio that rose in a year when stocks and bonds fell together.</p></div>
       </div>
@@ -268,8 +285,11 @@
           <li>Sharpe, W. F. (1994). The Sharpe ratio. <em>The Journal of Portfolio Management, 21</em>(1), 49–58. https://doi.org/10.3905/jpm.1994.409501</li>
         </ul></div>
       </div>
-    </div>
-  </section>
+</div>
+</div>
+</details>
+</div>
+</section>
 </main>
 
 <footer class="site-foot navy">

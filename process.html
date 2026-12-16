@@ -152,8 +152,7 @@ All checks tie.</code></pre>
           <text x="626" y="74" class="card-lbl">1</text>
         </svg>
       </div>
-      <h3 id="dax">The DAX measures</h3>
-      <p>Written in the semantic model, so every visual uses the same definition.</p>
+      <details class="how" id="dax"><summary><b>The DAX measures</b><small>Five measures written once in the semantic model, so every visual uses the same definition</small></summary><div class="how-body"><div class="how-part">
 <pre><code><span class="measure-name">Exit Rate</span> =
 DIVIDE ( [Exited Companies], [Company Count] )
 
@@ -176,7 +175,7 @@ DIVIDE (
     CALCULATE ( [Backed Companies], Companies[Outcome] = "Exited" ) + 0,
     [Backed Companies]
 )</code></pre>
-      <p class="note"><strong>Why "+ 0".</strong> Without it, a sector with no exits returns a blank instead of 0% and silently disappears from the chart. <strong>Why only funding rounds in Backed Companies.</strong> Acquirers appear as the lead on the acquisition itself, which would give them credit for exits they bought rather than backed.</p>
+      <p class="note"><strong>Why "+ 0".</strong> Without it, a sector with no exits returns a blank instead of 0% and silently disappears from the chart. <strong>Why only funding rounds in Backed Companies.</strong> Acquirers appear as the lead on the acquisition itself, which would give them credit for exits they bought rather than backed.</p></div></div></details>
       <h3 id="check-figures">Check figures against both dashboards</h3>
       <p>The key figures recalculated in Python from the raw CSV files, next to what each dashboard shows.</p>
       <div class="table-wrap">
