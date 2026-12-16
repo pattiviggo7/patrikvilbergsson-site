@@ -161,7 +161,7 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
 (function () {
   var targets = document.querySelectorAll('[data-count]');
   if (!targets.length || !window.fetch || !window.DOMParser) return;
-  var sources = { projects: ['projects.html', '.row[data-category]'], tools: ['tools.html', '.row[data-tool]'] };
+  var sources = { projects: ['/projects.html', '.row[data-category]'], tools: ['/tools.html', '.row[data-tool]'] };
   Object.keys(sources).forEach(function (key) {
     var els = document.querySelectorAll('[data-count="' + key + '"]');
     if (!els.length) return;
@@ -297,13 +297,13 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
 
   var items = [
     { t: 'Recruiter view', d: 'The 60 second version: pitch, three projects, CV', h: 'recruiter.html', g: 'Pages' },
-    { t: 'Home', d: 'Featured work and contact', h: 'index.html', g: 'Pages' },
-    { t: 'Projects', d: 'Every dashboard and research project', h: 'projects.html', g: 'Pages' },
-    { t: 'Tools', d: 'Interactive finance calculators', h: 'tools.html', g: 'Pages' },
-    { t: 'Process', d: 'Data model, DAX measures and check figures', h: 'process.html', g: 'Pages' },
-    { t: 'About', d: 'Background, strengths, career goals', h: 'about.html', g: 'Pages' },
-    { t: 'Download CV (PDF)', d: 'One page resume', h: 'Patrik-Vilbergsson-CV.pdf', g: 'Actions' },
-    { t: 'Contact', d: 'Email and LinkedIn', h: 'about.html#contact', g: 'Actions' },
+    { t: 'Home', d: 'Featured work and contact', h: '/index.html', g: 'Pages' },
+    { t: 'Projects', d: 'Every dashboard and research project', h: '/projects.html', g: 'Pages' },
+    { t: 'Tools', d: 'Interactive finance calculators', h: '/tools.html', g: 'Pages' },
+    { t: 'Process', d: 'Data model, DAX measures and check figures', h: '/process.html', g: 'Pages' },
+    { t: 'About', d: 'Background, strengths, career goals', h: '/about.html', g: 'Pages' },
+    { t: 'Download CV (PDF)', d: 'One page resume', h: '/Patrik-Vilbergsson-CV.pdf', g: 'Actions' },
+    { t: 'Contact', d: 'Email and LinkedIn', h: '/about.html#contact', g: 'Actions' },
     { t: 'LinkedIn', d: 'Profile', h: 'https://www.linkedin.com/in/patrikvilbergsson/', g: 'Actions' },
     { t: 'Switch light or dark theme', d: 'Theme', run: function () { if (toggle) toggle.click(); }, g: 'Actions' }
   ];
@@ -312,16 +312,18 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
     var host = h.id ? h : h.closest('section[id]');
     if (host && h.textContent.trim()) items.push({ t: h.textContent.trim(), d: '', h: '#' + host.id, g: 'On this page' });
   });
+  // Root relative links, so search also works from the 404 page at any depth.
+  function root(h) { return /^(https?:|mailto:|\/|#)/.test(h) ? h : '/' + h; }
   var loaded = false;
   function load() {
     if (loaded) return; loaded = true;
-    [['projects.html', '.row[data-category]', 'Projects'], ['tools.html', '.row[data-tool]', 'Tools']].forEach(function (src) {
+    [['/projects.html', '.row[data-category]', 'Projects'], ['/tools.html', '.row[data-tool]', 'Tools']].forEach(function (src) {
       fetch(src[0]).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (html) {
         new DOMParser().parseFromString(html, 'text/html').querySelectorAll(src[1]).forEach(function (row) {
           var a = row.querySelector('h3 a'); if (!a) return;
           var tool = row.querySelector('.tool');
           if (tool) tool.querySelectorAll('br').forEach(function (br) { br.replaceWith(', '); });
-          items.push({ t: a.textContent.trim(), d: tool ? tool.textContent.replace(/\s+/g, ' ').trim() : '', k: row.textContent, h: a.getAttribute('href'), g: src[2] });
+          items.push({ t: a.textContent.trim(), d: tool ? tool.textContent.replace(/\s+/g, ' ').trim() : '', k: row.textContent, h: root(a.getAttribute('href')), g: src[2] });
         });
         if (dlg.open) render();
       }).catch(function () {});
