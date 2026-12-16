@@ -1070,3 +1070,26 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
 .rows.collection .row:first-child > div { grid-area: body; }
 @media (max-width: 860px) { .rows.collection .row:first-child { grid-template-areas: "tool" "thumb" "body"; grid-template-rows: auto; } }
 .rows .row .open.more { display: inline-flex; gap: 6px; margin-top: 14px; font-size: 0.92rem; }
+
+/* WHOOP reverse valuation (whoop.html) */
+.wh-big { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 28px; margin: 8px 0 4px; }
+.wh-big > div:not(.wh-big-vs) { display: grid; gap: 2px; }
+.wh-big-n { font: 600 clamp(3rem, 8vw, 5rem)/1 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.wh-big-n.soft { color: var(--ink-soft); font-size: clamp(2rem, 5vw, 3rem); }
+.wh-big-l { font: 0.85rem var(--font-data); color: var(--ink-soft); }
+.wh-big-vs { font: 0.9rem var(--font-data); color: var(--ink-soft); padding-bottom: 22px; }
+.wh-more { margin-top: 12px; }
+.wh-more > summary, .wh-test > summary { cursor: pointer; color: var(--ink-soft); font-size: 0.92rem; }
+.wh-more > summary:hover, .wh-test > summary:hover { color: var(--ink); }
+.wh-more[open] > summary { margin-bottom: 12px; }
+.wh-test { margin-top: 6px; }
+.wh-test p { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.97rem; }
+.wh-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.wh-in label { display: grid; gap: 6px; font-size: 0.9rem; color: var(--ink-soft); }
+.wh-in strong { font: 500 1.05rem var(--font-data); color: var(--ink); }
+.wh-in input[type="range"] { width: 100%; accent-color: var(--accent); }
+.wh-card { margin-top: 36px; padding: 20px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
+.wh-card h3 { margin: 0 0 4px; }
+td.wh-base { background: var(--panel); font-weight: 600; }
+@media (max-width: 860px) { .wh-in { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .wh-in { grid-template-columns: 1fr; } .wh-big-vs { padding-bottom: 0; } }
