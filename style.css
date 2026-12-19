@@ -93,10 +93,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* Header */
 .site-head { border-bottom: 1px solid var(--rule); }
 .site-head .wrap { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; min-height: 68px; padding-block: 10px; }
-.brand { display: flex; align-items: baseline; gap: 10px; color: var(--ink); text-decoration: none; margin-right: auto; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; margin-right: auto; }
 .brand b { font: 600 1.2rem/1.1 var(--font-display); letter-spacing: -0.005em; }
+.brand .mark { width: 32px; height: 32px; flex: none; align-self: center; color: var(--ink); }
+.brand .mark-rule { stroke: var(--accent); }
 .brand span { font-size: 0.8rem; color: var(--ink-soft); }
-@media (max-width: 1020px) { .brand span { display: none; } }
+@media (max-width: 1360px) { .brand span { display: none; } }
 .nav { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; }
 .nav a { color: var(--ink-soft); text-decoration: none; font-size: 0.93rem; padding-block: 4px; }
 .nav a:hover { color: var(--ink); }
@@ -113,7 +115,17 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   /* Phone: name and buttons on one line, all five links visible without sideways scrolling. */
   .site-head .wrap { column-gap: 10px; }
   .brand b { font-size: 1.08rem; }
+  .brand { gap: 7px; }
+  .brand .mark { width: 26px; height: 26px; }
   .head-cta { gap: 6px; }
+  /* Small phones: shrink the name and logo a little so they still share a line with the buttons. */
+  @media (max-width: 420px) {
+    .site-head .wrap { padding-inline: 14px; }
+    .brand { gap: 6px; }
+    .brand b { font-size: 1rem; }
+    .brand .mark { width: 22px; height: 22px; }
+    .head-cta { gap: 4px; }
+  }
   .nav { gap: 12px; justify-content: space-between; }
   .nav a { font-size: 0.88rem; }
 }
