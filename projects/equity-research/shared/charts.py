@@ -68,7 +68,7 @@ def company_charts(t, R, M):
     # 2. football field
     fig, ax = plt.subplots(figsize=(7, 3.4))
     rows = football(ax, t, m, m["price"])
-    ax.set_title(f"{t} fair value ${m['fv_low']:.0f} to ${m['fv_high']:.0f} (base ${m['fair_value']:.0f}); price ${m['price']:.0f}")
+    ax.set_title(f"{t} worth ${m['fv_low']:.0f} to ${m['fv_high']:.0f} (base ${m['fair_value']:.0f}) vs ${m['price']:.0f} price", fontsize=11)
     ax.set_xlabel("Value per share ($), base case")
     save(fig, f"{t.lower()}_football", "Primary methods (dark) weighted 30% DDM, 40% P/E, 30% sum of the parts. Price: close 18 Dec 2026.")
     DATA[f"{t.lower()}_football"] = dict(rows)
