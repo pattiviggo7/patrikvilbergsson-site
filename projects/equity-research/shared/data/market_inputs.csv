@@ -1,0 +1,25 @@
+ticker,item,value,unit,as_of,label,source,retrieved
+NEE,share_price_close,82.24,USD,2026-12-18,Reported (market),https://stockanalysis.com/stocks/NEE ; cross-checked https://pro.stockalarm.io/quote/NEE/historical-prices,2026-12-20
+DUK,share_price_close,125.48,USD,2026-12-18,Reported (market),https://stockanalysis.com/stocks/DUK,2026-12-20
+SO,share_price_close,91.78,USD,2026-12-18,Reported (market),https://stockanalysis.com/stocks/SO,2026-12-20
+AEP,share_price_close,124.00,USD,2026-12-18,Reported (market),https://stockanalysis.com/stocks/AEP,2026-12-20
+D,share_price_close,65.38,USD,2026-12-18,Reported (market),https://stockanalysis.com/stocks/D,2026-12-20
+ETR,share_price_close,103.16,USD,2026-12-18,Reported (market),https://stockanalysis.com/stocks/ETR,2026-12-20
+XEL,share_price_close,77.96,USD,2026-12-18,Reported (market),https://stockanalysis.com/stocks/xel/history/,2026-12-20
+ES,share_price_close,69.81,USD,2026-12-18,Reported (market),https://stockanalysis.com/stocks/ES,2026-12-20
+CEG,share_price_close,273.67,USD,2026-12-18,Reported (market),https://stockanalysis.com/stocks/ceg/history/,2026-12-20
+VST,share_price_close,139.86,USD,2026-12-18,Reported (market),https://stockanalysis.com/stocks/vst/history/,2026-12-20
+CWEN,share_price_close,32.46,USD,2026-12-18,Reported (market),https://stockanalysis.com/stocks/CWEN (Class C shares; market cap 6.66B all classes per same page),2026-12-20
+NEE,shares_outstanding_cover,2097306049,shares,2026-09-30,Reported,Q3 2026 10-Q cover (dei:EntityCommonStockSharesOutstanding) accession 0000753308-26-000081,2026-12-20
+DUK,shares_outstanding_cover,779708297,shares,2026-10-31,Reported,Q3 2026 10-Q cover accession 0001326160-26-000051,2026-12-20
+SO,shares_outstanding_cover,1164261029,shares,2026-09-30,Reported,Q3 2026 10-Q cover accession 0000092122-26-000069,2026-12-20
+AEP,shares_outstanding_cover,544526330,shares,2026-10-28,Reported,Q3 2026 10-Q cover accession 0000004904-26-000072,2026-12-20
+D,shares_outstanding_cover,879566078,shares,2026-10-23,Reported,Q3 2026 10-Q cover accession 0001193125-26-440697,2026-12-20
+ETR,shares_outstanding_cover,477827121,shares,2026-10-30,Reported,Q3 2026 10-Q cover accession 0000065984-26-000325,2026-12-20
+XEL,shares_outstanding_cover,641874448,shares,2026-10-27,Reported,Q3 2026 10-Q cover accession 0000072903-26-000181,2026-12-20
+ES,shares_outstanding_cover,377027555,shares,2026-10-31,Reported,Q3 2026 10-Q cover accession 0001628280-26-071541,2026-12-20
+CEG,shares_outstanding_cover,351608504,shares,2026-10-31,Reported,Q3 2026 10-Q cover accession 0001868275-26-000119,2026-12-20
+VST,shares_outstanding_cover,339394683,shares,2026-11-02,Reported,Q3 2026 10-Q cover accession 0001692819-26-000025,2026-12-20
+ALL,ust_10y,4.98,percent,2026-12-18,Reported (market),US Treasury Daily Par Yield Curve Rates December 2026 https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612,2026-12-20
+ALL,ust_20y,5.41,percent,2026-12-18,Reported (market),same Treasury table,2026-12-20
+ALL,ust_30y,5.37,percent,2026-12-18,Reported (market),same Treasury table,2026-12-20

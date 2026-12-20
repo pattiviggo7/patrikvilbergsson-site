@@ -1,0 +1,31 @@
+# Utility equity research: NextEra Energy (NEE) and Duke Energy (DUK)
+
+Research platform in progress (Stage 2 of 8: historical database). Public data only: SEC EDGAR filings,
+company earnings releases, US Treasury yields and public share price pages. No PitchBook or other
+licensed data. Format: estimated fair value ranges, no ratings or price targets.
+
+## Stage 2: historical database (`shared/`)
+
+| File | What |
+|---|---|
+| `shared/fetch_sec.py` | Downloads the XBRL instance of each 10-K (FY2022 to FY2025) and the Q3 2026 10-Q for 11 companies, plus SEC company facts. Cache in /tmp, never committed. Writes `filings.csv`. |
+| `shared/build_database.py` | Extracts consolidated, segment and subsidiary figures: `data/facts_long.csv`, `data/segments_long.csv`, `data/database.csv`, `data/crosscheck_sec_frames.csv` |
+| `shared/data/company_disclosures.csv` | Adjusted EPS, guidance, backlog, deal status from 13 earnings releases (8-K Ex.99), with accession numbers |
+| `shared/data/market_inputs.csv` | Closing prices 18 Dec 2026, cover page share counts, Treasury 10, 20 and 30 year yields |
+| `shared/build_workbook.py` | Writes `shared/utility_database.xlsx` (reported cells blue, derived lines as formulas, Sources sheet) |
+| `checks.py` | Ties the database to SEC's own company facts, rebuilds EPS, derived lines, dividends and segment totals |
+
+    python3 shared/fetch_sec.py        # network: sec.gov
+    python3 shared/build_database.py
+    python3 shared/build_workbook.py
+    python3 checks.py                  # ends with "N of N checks pass"
+
+Periods: FY2021 to FY2025 (latest restated figure for each year) and 9M 2025, 9M 2026. FY2026 is
+never treated as reported. Definitions: EBITDA = operating income + D&A; total debt = short term
+borrowings + current and long term debt as presented on each balance sheet; net debt = total debt
+minus cash; free cash flow = operating cash flow minus capital expenditure.
+
+Company specific handling (all in `build_database.py`): NEE capex is its "capital expenditures,
+independent power and other investments and nuclear fuel purchases" total; Dominion's net income to
+common is net income less preferred dividends; Entergy's pre 2024 per share figures are adjusted for
+its 2-for-1 split; Constellation has no shares before its 2022 spin off.
