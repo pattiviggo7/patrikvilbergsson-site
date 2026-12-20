@@ -148,6 +148,11 @@ import checks_reports  # noqa: E402
 checks_reports.run(check)
 checks_reports.run_decks(check)
 
+# Stage 6: in-page dashboards (every grid cell recomputed by the engines; the JavaScript run in Node)
+sys.path.insert(0, os.path.join(HERE, "dashboards"))
+import checks_dashboards  # noqa: E402
+checks_dashboards.run(check)
+
 for b in bad[:60]:
     print(b)
 total = ok + len(bad)

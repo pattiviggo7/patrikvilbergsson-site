@@ -1,6 +1,6 @@
 # Utility equity research: NextEra Energy (NEE) and Duke Energy (DUK)
 
-Research platform in progress (Stage 2 of 8: historical database). Public data only: SEC EDGAR filings,
+Research platform in progress (Stage 6 of 8: reports, decks and dashboards). Method and sources: `METHODOLOGY.md`. Public data only: SEC EDGAR filings,
 company earnings releases, US Treasury yields and public share price pages. No PitchBook or other
 licensed data. Format: estimated fair value ranges, no ratings or price targets.
 
@@ -56,3 +56,19 @@ Rebuild: `python3 duke/build_model.py && python3 checks.py`
 * The rate shock is shown twice: as each engine is built, and on one definition (shock x share not recovered in rates x cumulative gross issuance x (1 - tax)), because the Duke engine reprices only new parent debt.
 
 Rebuild: `python3 comparison/build_workbook.py && python3 checks.py`
+
+
+## Stage 6: reports, decks and dashboards
+
+| Output | Built by | File |
+|---|---|---|
+| NextEra report (16 pages), Duke report (15), comparison report (12) | `reports/build_nextera.py`, `build_duke.py`, `build_comparison.py` (HTML printed to PDF by `print_pdf.js`) | `docs/*-research-report.pdf`, `docs/NEE-vs-DUK-comparison-report.pdf` |
+| One page summaries (3) | `reports/build_summaries.py` | `docs/*-one-page-summary.pdf` |
+| Decks: 10, 10 and 11 slides | `reports/build_decks.sh` (`deck_data.py` content, `make_decks.js` pptxgenjs, native charts) | `docs/*-deck.pptx` |
+| Dashboards: company fair value explorer (x2), NEE vs DUK valuation, sector monitor | `dashboards/build_data.py` writes `dash_data.json`; `dashboards/er_dash.js` draws them; `dashboards/preview.html` is the review copy | in page, Stage 7 |
+| Charts (14) | `shared/charts.py` | `charts/*.svg`, `*.png` |
+
+Every number printed in a report, summary or deck goes through the model (`Doc.n()`) or is registered with its source
+(`Doc.s()`, `Doc.st()`); `reports/checks_reports.py` extracts every number from the output and fails on any untraced one.
+The dashboards run no model in the browser: `build_data.py` runs the engines over grids of cost of equity, P/E, allowed
+ROE and debt cost shifts, and `dashboards/checks_dashboards.py` recomputes every cell and runs the JavaScript in Node.
