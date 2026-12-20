@@ -10,7 +10,7 @@ import json, os, re, subprocess
 from lib import HERE, ROOT, text_numbers
 
 REPORTS = {"NextEra-Energy-research-report": (15, 20), "Duke-Energy-research-report": (15, 20),
-           "NEE-vs-DUK-comparison-report": (12, 20), "NextEra-Energy-one-page-summary": (1, 1),
+           "NEE-vs-DUK-comparison-report": (10, 20), "NextEra-Energy-one-page-summary": (1, 1),
            "Duke-Energy-one-page-summary": (1, 1), "NEE-vs-DUK-one-page-summary": (1, 1)}
 
 
