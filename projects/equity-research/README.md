@@ -40,3 +40,7 @@ its 2-for-1 split; Constellation has no shares before its 2022 spin off.
 * FY2026 is a guidance year ($4.02 adjusted EPS), never treated as reported. No consensus estimates are used.
 
 Rebuild: `python3 nextera/build_model.py && python3 checks.py`
+
+## Stage 4: Duke Energy model (`duke/`)
+
+Same structure as NextEra (`data/inputs.csv`, `data/series.csv`, `model.py`, `build_model.py` -> `duke_model.xlsx`, `checks_duke.py`). Duke publishes no multi year forecast, so the path is built from the $103bn 2026 to 2030 capital plan (total = guidance, yearly split = labelled assumption), the six utilities' net PP&E, equity and earned ROE (XBRL), Brookfield's growing stake in Duke Energy Florida (closing schedule from the 10-Q), equity forwards and the August 2026 equity units. Shared openpyxl helpers live in `shared/xlsx_helpers.py`.

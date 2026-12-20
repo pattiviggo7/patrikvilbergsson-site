@@ -132,6 +132,11 @@ sys.path.insert(0, os.path.join(HERE, "nextera"))
 import checks_nextera  # noqa: E402
 checks_nextera.run(check)
 
+# Stage 4: Duke model (same structure)
+sys.path.insert(0, os.path.join(HERE, "duke"))
+import checks_duke  # noqa: E402
+checks_duke.run(check, checks_nextera.recalc, checks_nextera.cell, checks_nextera.close)
+
 for b in bad[:60]:
     print(b)
 total = ok + len(bad)
