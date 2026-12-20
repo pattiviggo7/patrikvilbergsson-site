@@ -1,0 +1,19 @@
+{
+  "company": "Toast, Inc.",
+  "ticker": "TOST",
+  "cik": 1650164,
+  "fiscal_year_end_month": 12,
+  "documents": [
+    {"name": "10-K_FY2024.htm", "kind": "10-K", "title": "Form 10-K, fiscal year 2024", "filed": "2025-02-26", "period_end": "2024-12-31", "cik": 1650164, "accession": "0001650164-25-000072", "file": "tost-20241231.htm"},
+    {"name": "10-Q_Q3-2025.htm", "kind": "10-Q", "title": "Form 10-Q, Q3 2025", "filed": "2025-11-05", "period_end": "2025-09-30", "cik": 1650164, "accession": "0001650164-25-000341", "file": "tost-20250930.htm"},
+    {"name": "ER_Q3-2025.htm", "kind": "earnings_release", "title": "Q3 2025 earnings release (8-K Exhibit 99.1)", "filed": "2025-11-04", "period_end": "2025-09-30", "cik": 1650164, "accession": "0001650164-25-000334", "file": "tost-20250930xexhibit991.htm"},
+    {"name": "ER_Q4-2025.htm", "kind": "earnings_release", "title": "Q4 2025 earnings release (8-K Exhibit 99.1)", "filed": "2026-02-12", "period_end": "2025-12-31", "cik": 1650164, "accession": "0001650164-26-000050", "file": "tost-20251231xexhibit991.htm"},
+    {"name": "10-K_FY2025.htm", "kind": "10-K", "title": "Form 10-K, fiscal year 2025", "filed": "2026-02-18", "period_end": "2025-12-31", "cik": 1650164, "accession": "0001650164-26-000057", "file": "tost-20251231.htm"},
+    {"name": "ER_Q1-2026.htm", "kind": "earnings_release", "title": "Q1 2026 earnings release (8-K Exhibit 99.1)", "filed": "2026-05-07", "period_end": "2026-03-31", "cik": 1650164, "accession": "0001650164-26-000113", "file": "tost-20260331xexhibit991.htm"},
+    {"name": "10-Q_Q1-2026.htm", "kind": "10-Q", "title": "Form 10-Q, Q1 2026", "filed": "2026-05-08", "period_end": "2026-03-31", "cik": 1650164, "accession": "0001650164-26-000114", "file": "tost-20260331.htm"},
+    {"name": "ER_Q2-2026.htm", "kind": "earnings_release", "title": "Q2 2026 earnings release (8-K Exhibit 99.1)", "filed": "2026-08-04", "period_end": "2026-06-30", "cik": 1650164, "accession": "0001650164-26-000162", "file": "tost-20260630xexhibit991.htm"},
+    {"name": "10-Q_Q2-2026.htm", "kind": "10-Q", "title": "Form 10-Q, Q2 2026", "filed": "2026-08-05", "period_end": "2026-06-30", "cik": 1650164, "accession": "0001650164-26-000164", "file": "tost-20260630.htm"},
+    {"name": "ER_Q3-2026.htm", "kind": "earnings_release", "title": "Q3 2026 earnings release (8-K Exhibit 99.1)", "filed": "2026-11-03", "period_end": "2026-09-30", "cik": 1650164, "accession": "0001650164-26-000214", "file": "tost-20260930xexhibit991.htm"},
+    {"name": "10-Q_Q3-2026.htm", "kind": "10-Q", "title": "Form 10-Q, Q3 2026", "filed": "2026-11-04", "period_end": "2026-09-30", "cik": 1650164, "accession": "0001650164-26-000216", "file": "tost-20260930.htm"}
+  ]
+}

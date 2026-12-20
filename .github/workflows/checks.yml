@@ -1,4 +1,4 @@
-# Runs every project's checks.py, the site checks and the Explainer unit tests on each pull
+# Runs every project's checks.py, the site checks, the Explainer and Research Copilot unit tests on each pull
 # request and on every push to main. A failing check marks the pull request red.
 name: Checks
 
@@ -31,11 +31,14 @@ jobs:
 
       - name: Install Python and Node packages
         run: |
-          pip install --quiet pandas numpy openpyxl
+          pip install --quiet pandas numpy openpyxl beautifulsoup4 lxml pdfplumber pytest reportlab
           npm ci
 
       - name: Explainer unit tests
         run: npm test
+
+      - name: Research Copilot unit tests
+        run: python3 -m pytest projects/research-copilot/tests -q
 
       - name: Every project's checks
         run: |

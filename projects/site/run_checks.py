@@ -19,6 +19,7 @@ os.chdir(ROOT)
 # Live projects and tools, in the order the Process page lists them. Hidden (noindex) projects
 # still run, so an old page can never drift, but they are not listed on the page.
 LIVE = [
+    ("research-copilot", "Research Copilot", "research-copilot.html"),
     ("whoop", "WHOOP reverse valuation", "whoop.html"),
     ("hubspot-plan", "HubSpot 2026 budget", "hubspot-plan.html"),
     ("eversource", "Eversource research memo", "eversource.html"),
