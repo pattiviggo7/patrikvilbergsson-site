@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Portfolio Analyzer | Patrik Vilbergsson</title>
-<meta name="description" content="Build a portfolio from 22 public asset class and sector return series since 1990, or upload your own prices, and see return, volatility, Sharpe ratio, beta, drawdowns, correlations and where the risk comes from.">
+<title>Portfolio Analyzer and Optimizer | Patrik Vilbergsson</title>
+<meta name="description" content="Markowitz portfolio optimisation on 22 public return series since 1990: four objectives, the efficient frontier, VaR and CVaR, Monte Carlo, stress tests and a walk forward backtest with trading costs.">
 <link rel="canonical" href="https://patrikvilbergsson.com/portfolio">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,13 +12,13 @@
 <meta name="theme-color" content="#101B2B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Patrik Vilbergsson">
-<meta property="og:title" content="Portfolio Analyzer | Patrik Vilbergsson">
-<meta property="og:description" content="Build a portfolio from 22 public asset class and sector return series since 1990, or upload your own prices, and see return, volatility, Sharpe ratio, beta, drawdowns, correlations and where the risk comes from.">
+<meta property="og:title" content="Portfolio Analyzer and Optimizer | Patrik Vilbergsson">
+<meta property="og:description" content="Markowitz portfolio optimisation on 22 public return series since 1990: four objectives, the efficient frontier, VaR and CVaR, Monte Carlo, stress tests and a walk forward backtest with trading costs.">
 <meta property="og:url" content="https://patrikvilbergsson.com/portfolio">
 <meta property="og:image" content="https://patrikvilbergsson.com/img/social/portfolio.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Portfolio Analyzer, by Patrik Vilbergsson">
+<meta property="og:image:alt" content="Portfolio Analyzer and Optimizer, by Patrik Vilbergsson">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
@@ -48,18 +48,89 @@
 <main id="main">
   <section class="hero navy">
     <div class="wrap stack">
-      <p class="eyebrow"><a href="tools.html">Tools</a> · Interactive analyzer · Plain JavaScript on public data</p>
-      <h1>Portfolio Analyzer</h1>
-      <p class="lede">A 60/40 portfolio puts 40% of its money in Treasury bonds, yet the bonds carry only 6% of its risk: 94% comes from the stocks. Since 1990 it earned 8.9% a year against 11.1% for US stocks, with less than two thirds of the volatility and a worst fall of 28% instead of 50%. Build your own mix from 22 public return series, or upload your own prices.</p>
+      <p class="eyebrow"><a href="tools.html">Tools</a> · Portfolio optimisation and risk · JavaScript, Python, SQL and Excel on public data</p>
+      <h1>Portfolio Analyzer and Optimizer</h1>
+      <div class="stats"><div><b>1.35 → 0.37</b><span>Sharpe ratio the "optimal" portfolio promised each January, and what it delivered, 1996 to 2026</span></div><div><b>13 of 14</b><span>robustness tests where a simple 25% cap per holding beat the unconstrained optimum</span></div><div><b>25%</b><span>more loss in the worst 5% of months than a bell curve predicts (CVaR, eight asset mix)</span></div></div>
+      <p class="lede">On paper, Markowitz's optimal portfolio beats every other mix. Rebuilt each January from the previous five years, it delivered the worst risk adjusted return of six strategies. Holding limits recovered most of the gap; trading costs barely mattered.</p>
+      <div class="downloads">
+        <a class="btn primary" href="projects/portfolio-analyzer/docs/portfolio-optimizer-validation.xlsx" download>Excel validation <small>XLSX</small></a>
+        <a class="btn" href="projects/portfolio-analyzer/docs/methodology-and-validation.pdf" download>Methodology and validation <small>PDF</small></a>
+        <a class="btn" href="projects/portfolio-analyzer/sql/prices.sqlite" download>Price database <small>SQLite</small></a>
+        <a class="jump" href="#optimize">Jump to the optimiser</a>
+      </div>
     </div>
   </section>
 
   <section>
+    <div class="wrap takes">
+      <h2>Key findings</h2>
+      <div class="take"><span class="take-n">1</span><div><h3>The optimiser's promise shrank by three quarters in real time</h3><p>Each January the maximum Sharpe portfolio expected a Sharpe ratio of 1.35 from the past five years. It delivered 0.37, below equal weight (0.60) and a fixed mix (0.62). It chased winners: 51% emerging markets and 44% utilities going into 2008, a 44% fall, then 69% two year Treasuries for the recovery. Promise beat delivery in all 14 robustness tests.</p></div></div>
+      <figure class="chart-fig">
+        <figcaption><strong>Every optimised strategy promised more than it delivered; the unconstrained optimum fell furthest.</strong> Sharpe ratio expected at each January rebalance against the Sharpe ratio realised, eight asset mix, 60 month window, 10 basis point costs, January 1996 to September 2026.</figcaption>
+        <div class="chart-scroll">
+<!-- chart:promise -->
+<svg class="chart fit" viewBox="0 0 440 372" role="img" aria-labelledby="chp-t chp-d">
+<title id="chp-t">Every optimised strategy promised more than it delivered</title>
+<desc id="chp-d">Sharpe ratio promised at each January rebalance and delivered, January 1996 to September 2026. Max Sharpe: promised 1.35, delivered 0.37; Target 10% volatility: promised 1.08, delivered 0.41; Max Sharpe, 25% cap: promised 1.06, delivered 0.57; Lowest volatility: promised 0.64, delivered 0.54; Equal weight: promised 0.65, delivered 0.60; Your fixed mix: promised 0.70, delivered 0.62.</desc>
+<line class="grid" x1="16.0" x2="16.0" y1="26" y2="346"/><text class="tick" x="16.0" y="364" text-anchor="middle">0.0</text>
+<line class="grid" x1="142.7" x2="142.7" y1="26" y2="346"/><text class="tick" x="142.7" y="364" text-anchor="middle">0.5</text>
+<line class="grid" x1="269.3" x2="269.3" y1="26" y2="346"/><text class="tick" x="269.3" y="364" text-anchor="middle">1.0</text>
+<line class="grid" x1="396.0" x2="396.0" y1="26" y2="346"/><text class="tick" x="396.0" y="364" text-anchor="middle">1.5</text>
+<text class="axis-label" x="16" y="14">Sharpe ratio: ○ promised, ● delivered</text>
+<text class="tick" x="16" y="44.0" style="fill:var(--ink);font-weight:600">Max Sharpe</text>
+<line class="axis" x1="110.3" x2="357.2" y1="64.0" y2="64.0"/>
+<circle class="dot short" style="--i:0;--dy:0px" cx="357.2" cy="64.0" r="6"><title>Promised 1.35</title></circle>
+<circle class="dot big" style="--i:6;--dy:0px" cx="110.3" cy="64.0" r="6"><title>Delivered 0.37</title></circle>
+<text class="lbl big" style="--i:8" x="100.3" y="68.0" text-anchor="end">0.37</text>
+<text class="lbl" style="--i:8" x="367.2" y="68.0">1.35</text>
+<text class="tick" x="16" y="96.0">Target 10% volatility</text>
+<line class="axis" x1="119.8" x2="290.5" y1="116.0" y2="116.0"/>
+<circle class="dot short" style="--i:1;--dy:0px" cx="290.5" cy="116.0" r="6"><title>Promised 1.08</title></circle>
+<circle class="dot" style="--i:7;--dy:0px" cx="119.8" cy="116.0" r="6"><title>Delivered 0.41</title></circle>
+<text class="lbl" style="--i:9" x="109.8" y="120.0" text-anchor="end">0.41</text>
+<text class="lbl" style="--i:9" x="300.5" y="120.0">1.08</text>
+<text class="tick" x="16" y="148.0">Max Sharpe, 25% cap</text>
+<line class="axis" x1="161.2" x2="285.6" y1="168.0" y2="168.0"/>
+<circle class="dot short" style="--i:2;--dy:0px" cx="285.6" cy="168.0" r="6"><title>Promised 1.06</title></circle>
+<circle class="dot" style="--i:8;--dy:0px" cx="161.2" cy="168.0" r="6"><title>Delivered 0.57</title></circle>
+<text class="lbl" style="--i:10" x="151.2" y="172.0" text-anchor="end">0.57</text>
+<text class="lbl" style="--i:10" x="295.6" y="172.0">1.06</text>
+<text class="tick" x="16" y="200.0">Lowest volatility</text>
+<line class="axis" x1="152.3" x2="177.5" y1="220.0" y2="220.0"/>
+<circle class="dot short" style="--i:3;--dy:0px" cx="177.5" cy="220.0" r="6"><title>Promised 0.64</title></circle>
+<circle class="dot" style="--i:9;--dy:0px" cx="152.3" cy="220.0" r="6"><title>Delivered 0.54</title></circle>
+<text class="lbl" style="--i:11" x="142.3" y="224.0" text-anchor="end">0.54</text>
+<text class="lbl" style="--i:11" x="187.5" y="224.0">0.64</text>
+<text class="tick" x="16" y="252.0">Equal weight</text>
+<line class="axis" x1="168.6" x2="180.5" y1="272.0" y2="272.0"/>
+<circle class="dot short" style="--i:4;--dy:0px" cx="180.5" cy="272.0" r="6"><title>Promised 0.65</title></circle>
+<circle class="dot" style="--i:10;--dy:0px" cx="168.6" cy="272.0" r="6"><title>Delivered 0.60</title></circle>
+<text class="lbl" style="--i:12" x="158.6" y="276.0" text-anchor="end">0.60</text>
+<text class="lbl" style="--i:12" x="190.5" y="276.0">0.65</text>
+<text class="tick" x="16" y="304.0">Your fixed mix</text>
+<line class="axis" x1="173.6" x2="192.3" y1="324.0" y2="324.0"/>
+<circle class="dot short" style="--i:5;--dy:0px" cx="192.3" cy="324.0" r="6"><title>Promised 0.70</title></circle>
+<circle class="dot" style="--i:11;--dy:0px" cx="173.6" cy="324.0" r="6"><title>Delivered 0.62</title></circle>
+<text class="lbl" style="--i:13" x="163.6" y="328.0" text-anchor="end">0.62</text>
+<text class="lbl" style="--i:13" x="202.3" y="328.0">0.70</text>
+</svg>
+<!-- /chart:promise -->
+        </div>
+      </figure>
+      <div class="take"><span class="take-n">2</span><div><h3>Holding limits are the cheap fix; trading costs are not the problem</h3><p>Capping each holding at 25% lifted the delivered Sharpe ratio from 0.37 to 0.57 (0.65 at a 20% cap), and shrinking expected returns lifted it to 0.60. Even at 50 basis points a trade, costs cut the optimum's return by only 0.3 points a year: estimation error, not trading, is what hurts.</p></div></div>
+      <div class="take"><span class="take-n">3</span><div><h3>Bell curve risk numbers understate the bad months</h3><p>In its worst 5% of months the eight asset mix lost 6.6% on average (historical CVaR), against 5.3% under a normal distribution. The gap is why the optimiser reports both, and why the Monte Carlo resamples real years instead of drawing from a bell curve.</p></div></div>
+    </div>
+  </section>
+
+  <section class="band">
     <div class="wrap">
-      <div class="pa">
+      <h2 class="op-h2">Build a portfolio</h2>
+      <p class="ci-sub">Pick up to ten holdings from 22 public return series since 1990, or upload your own prices.</p>
+<div class="pa">
         <div class="pa-in">
           <div class="ci-scenarios" role="group" aria-label="Example portfolios">
             <span>Examples:</span>
+            <button type="button" class="btn" data-preset="multi">Eight asset mix</button>
             <button type="button" class="btn" data-preset="sixty">60/40</button>
             <button type="button" class="btn" data-preset="global">Global stocks</button>
             <button type="button" class="btn" data-preset="three">Three fund</button>
@@ -102,8 +173,100 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div id="pa-more">
+  <section class="op-sec" id="optimize">
+    <div class="wrap">
+      <h2>Optimise the mix</h2>
+      <p class="ci-sub op-intro">The holdings above are the menu and their weights are your starting point. Pick an objective and see how the optimal portfolio changes.</p>
+      <div class="op-objs" role="group" aria-label="Investment objective">
+        <button type="button" class="op-obj" data-obj="maxSharpe"><b>Maximise risk adjusted return</b><span>Highest Sharpe ratio</span></button>
+        <button type="button" class="op-obj" data-obj="minVol"><b>Minimise volatility</b><span>Lowest risk mix</span></button>
+        <button type="button" class="op-obj" data-obj="target"><b>Hold a target volatility</b><span>Most return at your risk level</span></button>
+        <button type="button" class="op-obj" data-obj="limited"><b>Optimise within holding limits</b><span>Best Sharpe with a cap and floor</span></button>
+      </div>
+      <div class="op-ctl">
+        <label>Target volatility <output id="op-tv-out">10%</output><input type="range" id="op-tv" min="2" max="25" step="1"></label>
+        <label>Most in one holding <output id="op-cap-out">25%</output><input type="range" id="op-cap" min="10" max="100" step="5"></label>
+        <label>Least in each holding <output id="op-floor-out">0%</output><input type="range" id="op-floor" min="0" max="10" step="1"></label>
+        <label>Expected returns<select id="op-shrink"><option value="0">Historical</option><option value="0.5">Shrunk 50%</option></select></label>
+        <label>Portfolio value ($)<input type="number" id="op-value" min="1000" step="1000" inputmode="numeric"></label>
+        <label>Trading cost (basis points)<input type="number" id="op-bps" min="0" max="200" step="1" inputmode="decimal"></label>
+      </div>
+      <p id="op-error" class="pa-msg warn" aria-live="polite"></p>
+      <div id="op-body">
+        <p id="op-head" class="ci-headline" aria-live="polite"></p>
+        <p id="op-note" class="ci-sub"></p>
+        <dl id="op-kpis" class="ci-kpis pa-kpis"></dl>
+
+        <div class="op-tabs" role="tablist" aria-label="Optimiser views">
+          <button type="button" role="tab" id="op-t-frontier" aria-controls="op-p-frontier" data-optab="frontier">Efficient frontier</button>
+          <button type="button" role="tab" id="op-t-allocation" aria-controls="op-p-allocation" data-optab="allocation">Allocation</button>
+          <button type="button" role="tab" id="op-t-risk" aria-controls="op-p-risk" data-optab="risk">VaR, CVaR and stress</button>
+          <button type="button" role="tab" id="op-t-mc" aria-controls="op-p-mc" data-optab="mc">Monte Carlo</button>
+          <button type="button" role="tab" id="op-t-backtest" aria-controls="op-p-backtest" data-optab="backtest">Backtest</button>
+          <button type="button" role="tab" id="op-t-rebalance" aria-controls="op-p-rebalance" data-optab="rebalance">Rebalance</button>
+        </div>
+
+        <div role="tabpanel" id="op-p-frontier" aria-labelledby="op-t-frontier" class="op-panel">
+          <h3 class="be-h2" id="op-frontier-title">Efficient frontier</h3>
+          <div id="op-frontier" class="pa-chart"></div>
+          <div class="ci-legend"><span class="ci-sw op-sw-front"></span>Efficient frontier <span class="ci-sw op-sw-lfront"></span>Frontier within limits <span class="ci-sw op-sw-cml"></span>Capital market line <span class="ci-sw op-sw-cloud"></span>Random mixes <span class="ci-sw op-sw-you"></span>Your portfolio <span class="ci-sw op-sw-asset"></span>Single holdings</div>
+          <p class="be-test">Each point is a mix of the holdings. The frontier is the best expected return for each level of volatility (Markowitz, 1952); nothing above it is possible and anything below it wastes risk.</p>
+        </div>
+        <div role="tabpanel" id="op-p-allocation" aria-labelledby="op-t-allocation" class="op-panel" hidden>
+          <h3 class="be-h2">How the optimal portfolio changes with the objective</h3>
+          <div id="op-weights" class="table-wrap"></div>
+          <h3 class="be-h2">Weights along the frontier, from lowest risk to highest return</h3>
+          <div id="op-map" class="pa-chart"></div>
+          <p class="be-test">The vertical line marks the selected objective. Holdings enter and leave as risk rises: this is why one small change in the target can reshuffle the whole portfolio.</p>
+        </div>
+        <div role="tabpanel" id="op-p-risk" aria-labelledby="op-t-risk" class="op-panel" hidden>
+          <h3 class="be-h2" id="op-risk-title">Tail risk</h3>
+          <div id="op-hist" class="pa-chart"></div>
+          <div class="ci-legend"><span class="ci-sw op-sw-bin"></span>Monthly returns of the selected portfolio <span class="ci-sw op-sw-tail"></span>Worst 5% of months</div>
+          <div id="op-var" class="table-wrap op-gap"></div>
+          <p class="be-test">VaR is the loss that one month in 20 (or one in 100) exceeds. CVaR is the average loss in those months (Rockafellar and Uryasev, 2000). Historical figures use the actual months; normal figures assume a bell curve with the same mean and volatility.</p>
+          <h3 class="be-h2">Stress tests: the same weights through real crises</h3>
+          <div id="op-stress" class="table-wrap"></div>
+          <p class="be-test">Cumulative return over each window, rebalanced monthly, using every month of data whatever period is chosen above.</p>
+        </div>
+        <div role="tabpanel" id="op-p-mc" aria-labelledby="op-t-mc" class="op-panel" hidden>
+          <div class="op-ctl op-ctl-sm">
+            <label>Simulations<select id="op-sims"><option value="1000">1,000</option><option value="5000">5,000</option><option value="10000">10,000</option></select></label>
+            <label>Years<input type="number" id="op-years" min="1" max="30" step="1" inputmode="numeric"></label>
+          </div>
+          <h3 class="be-h2" id="op-mc-title">Monte Carlo</h3>
+          <div id="op-fan" class="pa-chart"></div>
+          <div class="ci-legend"><span class="ci-sw op-sw-fan90"></span>90% of paths <span class="ci-sw op-sw-fan50"></span>50% of paths <span class="ci-sw op-sw-med"></span>Median, selected <span class="ci-sw op-sw-youmed"></span>Median, yours</div>
+          <div id="op-mc-table" class="table-wrap op-gap"></div>
+          <p class="be-test">Each path strings together random 12 month blocks of the actual history (a block bootstrap), so fat tails, crashes and the way the holdings move together are kept. Both portfolios see the same random years. The random seed is fixed, so the numbers are reproducible and are checked in Python.</p>
+        </div>
+        <div role="tabpanel" id="op-p-backtest" aria-labelledby="op-t-backtest" class="op-panel" hidden>
+          <div class="op-ctl op-ctl-sm">
+            <label>Estimation window<select id="op-lookback"><option value="36">3 years</option><option value="60">5 years</option><option value="120">10 years</option></select></label>
+          </div>
+          <h3 class="be-h2" id="op-bt-title">Walk forward backtest</h3>
+          <p id="op-bt-status" class="ci-sub" aria-live="polite"></p>
+          <div id="op-bt-chart" class="pa-chart"></div>
+          <div id="op-bt-table" class="table-wrap op-gap"></div>
+          <p class="be-test">Every January each strategy is reoptimised using only the months before it, then held for the year as the weights drift. Trading costs are charged on the value traded. "Promised" is the Sharpe ratio the optimiser expected each January; "delivered" is what happened. Growth of $10,000 after costs.</p>
+        </div>
+        <div role="tabpanel" id="op-p-rebalance" aria-labelledby="op-t-rebalance" class="op-panel" hidden>
+          <h3 class="be-h2">Trades to move your portfolio to the selected objective</h3>
+          <div id="op-trades" class="table-wrap"></div>
+          <p id="op-trade-sum" class="be-test"></p>
+          <p id="op-trade-warn" class="be-test"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How your portfolio behaved since 1990</h2>
+<div id="pa-more">
         <h2 class="be-h2">Growth of $10,000</h2>
         <div id="pa-growth" class="pa-chart"></div>
         <div class="ci-legend"><span class="ci-sw pa-sw-port"></span>Your portfolio <span class="ci-sw pa-sw-mkt"></span>US stock market <span class="pa-scale">Log scale: equal steps are equal percentage changes.</span></div>
@@ -150,6 +313,18 @@
 
   <section>
     <div class="wrap">
+      <h2>The project in brief</h2>
+<dl class="brief">
+<div><dt>Business question</dt><dd>An investment committee is shown a mean variance optimiser. Which objective should it use, how much of the optimiser's promise survives real time, and what does moving to the optimal mix cost?</dd></div>
+<div><dt>Data</dt><dd>Public: 435 months (July 1990 to September 2026) of total returns for 22 stock, sector, region, bond and cash series from the Kenneth R. French Data Library and FRED, stored as prices in a SQLite database.</dd></div>
+<div><dt>Method</dt><dd>Markowitz (1952) mean variance optimisation with four objectives, a 161 point efficient frontier, historical and normal VaR and CVaR, a block bootstrap Monte Carlo, five crisis stress tests, a walk forward backtest with trading costs and rebalancing trades. 3,371 Python checks and an Excel workbook tie to the page.</dd></div>
+<div><dt>Tools</dt><dd><div class="meta"><span class="chip">JavaScript (optimiser, SVG charts)</span><span class="chip">Python (pandas, NumPy, SciPy, matplotlib)</span><span class="chip">SQL (SQLite, window functions)</span><span class="chip">Excel (MMULT, MINVERSE, COVARIANCE.S, PERCENTILE.INC)</span><span class="chip">GitHub</span><span class="chip">Public data</span></div></dd></div>
+<div><dt>What I would do next</dt><dd>Add a Black and Litterman (1992) style view input so the expected returns start from market weights, and a risk parity objective to compare against the capped optimum.</dd></div>
+</dl>
+<details class="how" id="how">
+<summary><b>How I did it</b><small>Data, the optimiser, risk measures, the backtest, validation, decisions, limits and sources</small></summary>
+<div class="how-body">
+<div class="how-part">
       <div class="grid-2">
         <div class="label">Data</div>
         <div class="body"><ul>
@@ -159,14 +334,54 @@
         </ul></div>
       </div>
       <div class="grid-2">
-        <div class="label">Method</div>
+        <div class="label">Price database</div>
+        <div class="body"><p>The same monthly returns are stored in <code>projects/portfolio-analyzer/sql/prices.sqlite</code> as total return index levels (base 100 in June 1990): an <code>assets</code> table, a <code>prices</code> table (9,592 rows) and the raw FRED yields. Returns are never stored; the <code>monthly_returns</code> view derives them with <code>LAG() OVER (PARTITION BY asset_key ORDER BY month)</code> and <code>annual_returns</code> compounds them with <code>EXP(SUM(LN(1 + r)))</code>. The Python validation reads every number through these views, and a round trip test shows they match the page's data to 3 × 10<sup>−14</sup> percentage points.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">The optimiser</div>
+        <div class="body"><ol>
+          <li><strong>Inputs.</strong> Expected return is each holding's average monthly return times 12; risk is the sample covariance matrix times 12, over the period chosen above. An option shrinks every expected return halfway to the average of the holdings, a simple guard against estimation error (Jorion, 1986). Cash is the risk free asset that the Sharpe ratio is measured against, so it is never bought.</li>
+          <li><strong>Frontier.</strong> For a risk tolerance t, the engine minimises ½ w′Σw − t μ′w with weights that add to 100% and stay inside each holding's limits. Sweeping t over 161 values traces the efficient frontier from the lowest volatility mix to the highest return mix (Markowitz, 1952). Each problem is a quadratic programme solved exactly by a primal active set method (Nocedal &amp; Wright, 2006), warm started from the previous point.</li>
+          <li><strong>Four objectives.</strong> <em>Minimise volatility</em> is the frontier at t = 0. <em>Maximise risk adjusted return</em> finds the tangency portfolio, where a line from the T bill rate touches the frontier (Tobin, 1958): a grid search, a golden section search, then an exact finish, because with the binding limits fixed the weights move in a straight line in t and the Sharpe ratio peaks where t = (αB − βA) / (βB − αC). <em>Target volatility</em> finds the highest expected return whose volatility equals the target, by bisection on t. <em>Holding limits</em> repeats the tangency search with a cap and a floor on every holding.</li>
+          <li><strong>Risk.</strong> Historical VaR is the 5th (or 1st) percentile of monthly returns with linear interpolation, the same rule as Excel's PERCENTILE.INC; CVaR is the average of the months at or below it (Rockafellar &amp; Uryasev, 2000). Normal VaR and CVaR use the same mean and volatility with a bell curve.</li>
+          <li><strong>Monte Carlo.</strong> Each path strings together random 12 month blocks of real history, a block bootstrap that keeps fat tails and the way the holdings move together (Künsch, 1989; Efron &amp; Tibshirani, 1993). All portfolios see the same random blocks, from a fixed seed, so the comparison is fair and the numbers are reproducible.</li>
+          <li><strong>Backtest.</strong> Every January from 1996 each strategy is reoptimised on the previous 60 months only, then held as its weights drift. Trading costs are charged on the value traded. Strategies: your fixed mix, equal weight and the four objectives. The test reports the Sharpe ratio each strategy expected in January next to the one it delivered.</li>
+          <li><strong>Rebalancing.</strong> Trades are target weight minus current weight times portfolio value. Cost is the value traded times the cost in basis points; payback compares it with the extra expected return a year. Trades under two percentage points are marked optional.</li>
+        </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Analyzer method</div>
         <div class="body"><ol>
           <li><strong>Return</strong> is the compound annual growth rate. <strong>Volatility (sigma)</strong> is the standard deviation of monthly returns times the square root of 12.</li>
           <li><strong>Sharpe ratio</strong> is the average monthly return above Treasury bills, divided by the standard deviation of that excess return, annualised (Sharpe, 1994). <strong>Beta</strong> is the covariance of the portfolio with the US market divided by the market's variance.</li>
           <li><strong>Maximum drawdown</strong> is the largest fall from a previous high in month end values. Calendar years count only when all 12 months are in the chosen period.</li>
           <li><strong>Risk contribution.</strong> Each holding's share of portfolio variance is its weight times its covariance with the portfolio, divided by the portfolio's variance; the shares add up to 100% (Maillard et al., 2010).</li>
-          <li><strong>Reconciliation.</strong> <code>projects/portfolio-analyzer/checks.py</code> recomputes every statistic with pandas for each example portfolio, two periods and all three rebalancing rules, and compares it with this page's code: 932 checks, all tie. It also recomputes the bond returns with Swinkels' duration and convexity formula; the two methods differ by 0.01 percentage points a month on average.</li>
+          <li><strong>Reconciliation of the analyzer.</strong> <code>projects/portfolio-analyzer/checks.py</code> recomputes every statistic with pandas for each example portfolio, two periods and all three rebalancing rules, and compares it with this page's code: 1,138 checks, all tie. It also recomputes the bond returns with Swinkels' duration and convexity formula; the two methods differ by 0.01 percentage points a month on average.</li>
         </ol></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Validation</div>
+        <div class="body"><ul>
+          <li><strong>In all, 3,371 checks.</strong> <code>checks.py</code> runs 1,138 checks on the analyzer's statistics and then <code>validate.py</code>, which runs 2,233 on the optimiser. Both run on every pull request.</li>
+          <li><strong>Python (<code>validate.py</code>).</strong> An independent engine reads prices through SQL, estimates inputs with pandas and optimises with SciPy's SLSQP from eight starting points. For 60 cases (10 universes, three periods, two return estimates) the page matches or beats SciPy on every objective: largest weight gap 1 × 10<sup>−7</sup>, largest Sharpe ratio gap 2 × 10<sup>−12</sup>. Sixty more random cases (2 to 10 holdings, random periods, caps and floors) agree to 1 × 10<sup>−10</sup>. Every sampled frontier point sits on SciPy's frontier, and the first order (KKT) conditions hold for every solution to within 1 × 10<sup>−8</sup>.</li>
+          <li><strong>Closed form.</strong> With limits removed the engine's minimum variance portfolio equals Σ<sup>−1</sup>1 / 1′Σ<sup>−1</sup>1 to 1 × 10<sup>−9</sup>.</li>
+          <li><strong>Risk and simulation.</strong> VaR and CVaR tie to NumPy and SciPy to 1 × 10<sup>−12</sup>. A Python replica of the random number generator and bootstrap reproduces the Monte Carlo percentiles exactly, and the simulated median growth is within one point a year of history.</li>
+          <li><strong>Backtest.</strong> Rebuilt in pandas with SciPy weights: return, volatility, Sharpe ratio, drawdown, turnover and cost drag agree with the page for all six strategies.</li>
+          <li><strong>Excel.</strong> The workbook recomputes the covariance matrix with COVARIANCE.S, each portfolio's return, volatility and Sharpe ratio with MMULT, the unconstrained minimum variance portfolio with MINVERSE, VaR with PERCENTILE.INC and CVaR with AVERAGEIF. An optimality sheet shows each holding's marginal risk and excess return per unit of it: equal across the holdings the optimiser buys, lower for the ones it leaves out, which is the tangency condition.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Robustness</div>
+        <div class="body"><p>The headline was attacked 14 ways: 3, 5 and 10 year windows; costs of 0, 10 and 50 basis points; caps of 20%, 25% and 35%; shrunk expected returns; a start in 2007 and an end in 2009; and four other universes (ten assets, regions, styles, sectors). The maximum Sharpe portfolio delivered less than it promised in all 14, and the 25% cap beat it in 13. Two results did not survive and are left off the page: equal weight beat the capped optimum in the base case, so I do not claim limits beat simple mixes; and with a 10 year window the unconstrained optimum did best (0.66), so the damage is mostly short window estimation error. In the 1995 to 2009 cut the minimum volatility portfolio was best, a reminder that the bond rally drives part of any result over this history.</p><p>The pattern matches the literature: optimisers act as error maximisers, leaning hardest on the holdings whose past returns were luckiest (Michaud, 1989); simple mixes are hard to beat out of sample (DeMiguel et al., 2009); and weight limits help because they work like shrinking the covariance estimate (Jagannathan &amp; Ma, 2003).</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Decisions</div>
+        <div class="body"><ul>
+          <li><strong>An exact solver, not a library.</strong> The site is plain JavaScript, so I wrote an active set solver (about 80 lines) instead of loading a numerical library, and proved it against SciPy rather than trusting it.</li>
+          <li><strong>Long only, no leverage.</strong> That is how most portfolios are run, and it is why the tangency portfolio (80% two year Treasuries on full history) is a poor answer for anyone who cannot borrow. The target volatility objective is the realistic one.</li>
+          <li><strong>Block bootstrap over a bell curve.</strong> Finding 3 shows the bell curve understates losses, so the simulation resamples real years.</li>
+          <li><strong>Lead with the backtest.</strong> A frontier chart alone would oversell the optimiser; the promise against delivery comparison is the honest answer an investment committee needs.</li>
+        </ul></div>
       </div>
       <div class="grid-2">
         <div class="label">Reconciled totals</div>
@@ -184,31 +399,56 @@
               </tbody>
             </table>
           </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Eight asset mix, Jul 1990 to Sep 2026</th><th class="num">Page</th><th class="num">Python</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Best risk adjusted mix: expected return, volatility, Sharpe</td><td class="num">4.70%, 2.51%, 0.82</td><td class="num">4.70%, 2.51%, 0.82</td><td class="ok">Ties</td></tr>
+                <tr><td>Target 10% volatility: expected return</td><td class="num">9.82%</td><td class="num">9.82%</td><td class="ok">Ties</td></tr>
+                <tr><td>Best within 25% limits: Sharpe</td><td class="num">0.76</td><td class="num">0.76</td><td class="ok">Ties</td></tr>
+                <tr><td>Your mix: monthly CVaR 95%, historical and normal</td><td class="num">6.60%, 5.27%</td><td class="num">6.60%, 5.27%</td><td class="ok">Ties</td></tr>
+                <tr><td>Backtest, max Sharpe: promised and delivered Sharpe</td><td class="num">1.35, 0.37</td><td class="num">1.35, 0.37</td><td class="ok">Ties</td></tr>
+                <tr><td>Backtest, 25% limits: delivered Sharpe</td><td class="num">0.57</td><td class="num">0.57</td><td class="ok">Ties</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
       <div class="grid-2">
         <div class="label">What it leaves out</div>
         <div class="body"><ul>
           <li>The future. Statistics from 1990 to 2026 describe one history, including a long bond bull market as yields fell from 8% to near zero; they are not forecasts.</li>
-          <li>Fees, taxes, trading costs and currency hedging.</li>
+          <li>Fees, taxes and currency hedging. Trading costs are a flat rate per dollar traded, with no market impact or bid ask spread that widens in a crisis.</li>
+          <li>Estimation error in the covariance matrix as well as the returns: the backtest captures its effect, but the frontier on the page treats the inputs as known.</li>
+          <li>Short selling and leverage. The optimiser is long only.</li>
           <li>Risk that monthly data hides: falls inside a month, and assets that are hard to sell in a crisis.</li>
         </ul></div>
-      </div>
-      <div class="grid-2">
-        <div class="label">Tools</div>
-        <div class="body"><div class="meta" style="margin-top:0"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python (pandas, checks)</span><span class="chip">Public data</span></div></div>
       </div>
       <div class="grid-2">
         <div class="label">References</div>
         <div class="body"><ul class="refs">
           <li>Board of Governors of the Federal Reserve System. (2026a). <em>Market yield on U.S. Treasury securities at 2-year constant maturity, quoted on an investment basis</em> [Data set, GS2]. Federal Reserve Bank of St. Louis, FRED. Retrieved November 4, 2026, from https://fred.stlouisfed.org/series/GS2</li>
           <li>Board of Governors of the Federal Reserve System. (2026b). <em>Market yield on U.S. Treasury securities at 10-year constant maturity, quoted on an investment basis</em> [Data set, GS10]. Federal Reserve Bank of St. Louis, FRED. Retrieved November 4, 2026, from https://fred.stlouisfed.org/series/GS10</li>
+          <li>Black, F., &amp; Litterman, R. (1992). Global portfolio optimization. <em>Financial Analysts Journal, 48</em>(5), 28–43. https://doi.org/10.2469/faj.v48.n5.28</li>
+          <li>DeMiguel, V., Garlappi, L., &amp; Uppal, R. (2009). Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy? <em>The Review of Financial Studies, 22</em>(5), 1915–1953. https://doi.org/10.1093/rfs/hhm075</li>
+          <li>Efron, B., &amp; Tibshirani, R. J. (1993). <em>An introduction to the bootstrap</em>. Chapman &amp; Hall/CRC. https://doi.org/10.1201/9780429246593</li>
           <li>French, K. R. (n.d.). <em>Data library</em> [Data set]. Tuck School of Business at Dartmouth. Retrieved November 4, 2026, from https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html</li>
+          <li>Jagannathan, R., &amp; Ma, T. (2003). Risk reduction in large portfolios: Why imposing the wrong constraints helps. <em>The Journal of Finance, 58</em>(4), 1651–1683. https://doi.org/10.1111/1540-6261.00580</li>
+          <li>Jorion, P. (1986). Bayes-Stein estimation for portfolio analysis. <em>Journal of Financial and Quantitative Analysis, 21</em>(3), 279–292. https://doi.org/10.2307/2331042</li>
+          <li>Künsch, H. R. (1989). The jackknife and the bootstrap for general stationary observations. <em>The Annals of Statistics, 17</em>(3), 1217–1241. https://doi.org/10.1214/aos/1176347265</li>
           <li>Maillard, S., Roncalli, T., &amp; Teïletche, J. (2010). The properties of equally weighted risk contribution portfolios. <em>The Journal of Portfolio Management, 36</em>(4), 60–70. https://doi.org/10.3905/jpm.2010.36.4.060</li>
+          <li>Markowitz, H. (1952). Portfolio selection. <em>The Journal of Finance, 7</em>(1), 77–91. https://doi.org/10.1111/j.1540-6261.1952.tb01525.x</li>
+          <li>Michaud, R. O. (1989). The Markowitz optimization enigma: Is 'optimized' optimal? <em>Financial Analysts Journal, 45</em>(1), 31–42. https://doi.org/10.2469/faj.v45.n1.31</li>
+          <li>Nocedal, J., &amp; Wright, S. J. (2006). <em>Numerical optimization</em> (2nd ed.). Springer. https://doi.org/10.1007/978-0-387-40065-5</li>
+          <li>Rockafellar, R. T., &amp; Uryasev, S. (2000). Optimization of conditional value-at-risk. <em>Journal of Risk, 2</em>(3), 21–41. https://doi.org/10.21314/JOR.2000.038</li>
           <li>Sharpe, W. F. (1994). The Sharpe ratio. <em>The Journal of Portfolio Management, 21</em>(1), 49–58. https://doi.org/10.3905/jpm.1994.409501</li>
           <li>Swinkels, L. (2019). Treasury bond return data starting in 1962. <em>Data, 4</em>(3), Article 91. https://doi.org/10.3390/data4030091</li>
+          <li>Tobin, J. (1958). Liquidity preference as behavior towards risk. <em>The Review of Economic Studies, 25</em>(2), 65–86. https://doi.org/10.2307/2296205</li>
         </ul></div>
       </div>
+</div>
+</div>
+</details>
     </div>
   </section>
 </main>
@@ -230,6 +470,8 @@
 </footer>
 <script src="main.js"></script>
 <script src="projects/portfolio-analyzer/data.js"></script>
+<script src="projects/portfolio-analyzer/optimizer.js"></script>
+<script src="projects/portfolio-analyzer/optimizer-ui.js"></script>
 <script src="projects/portfolio-analyzer/analyzer.js"></script>
 </body>
 </html>

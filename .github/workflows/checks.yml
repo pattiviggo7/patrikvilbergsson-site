@@ -31,7 +31,7 @@ jobs:
 
       - name: Install Python and Node packages
         run: |
-          pip install --quiet pandas numpy openpyxl
+          pip install --quiet pandas numpy openpyxl scipy matplotlib
           npm ci
 
       - name: Explainer unit tests

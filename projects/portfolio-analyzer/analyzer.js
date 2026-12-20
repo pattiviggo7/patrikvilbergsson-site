@@ -11,6 +11,7 @@
   var Y0 = Number(D.first.slice(0, 4)), M0 = Number(D.first.slice(5, 7)) - 1;
 
   var PRESETS = {
+    multi: { label: 'Eight asset mix', h: [['us_large', 30], ['us_small', 10], ['dev_ex_us', 15], ['emerging', 5], ['bonds_10y', 20], ['bonds_2y', 10], ['utilities', 5], ['energy', 5]] },
     sixty: { label: '60/40', h: [['us_market', 60], ['bonds_10y', 40]] },
     global: { label: 'Global stocks', h: [['us_market', 60], ['dev_ex_us', 30], ['emerging', 10]] },
     three: { label: 'Three fund', h: [['us_market', 50], ['dev_ex_us', 20], ['bonds_10y', 30]] },
@@ -139,7 +140,7 @@
     };
   }
 
-  var api = { compute: compute, stats: stats, PRESETS: PRESETS, label: label, indexOf: indexOf };
+  var api = { compute: compute, stats: stats, PRESETS: PRESETS, label: label, indexOf: indexOf, refresh: function () { if (typeof update === 'function') update(); } };
   window.PortfolioAnalyzer = api;
   if (typeof document === 'undefined') return;
 
@@ -154,7 +155,7 @@
   var customAssets = []; // {key, label, group}
   var assets = function () { return D.assets.concat(customAssets); };
   var assetLabel = function (k) { var a = assets().filter(function (x) { return x.key === k; })[0]; return a ? a.label : k; };
-  var state = { holdings: PRESETS.sixty.h.map(function (h) { return { key: h[0], weight: h[1] }; }), start: Y0, end: yearOf(D.n - 1), rebalance: 'm' };
+  var state = { holdings: PRESETS.multi.h.map(function (h) { return { key: h[0], weight: h[1] }; }), start: Y0, end: yearOf(D.n - 1), rebalance: 'm' };
   var last = null;
 
   function assetOptions(sel) {
@@ -236,6 +237,8 @@
     }).join('');
     $('pa-ddnote').textContent = ddText(p, m, 'This portfolio') + ' ' + ddText(b, m, 'The market');
     drawGrowth(res); drawDrawdown(res); drawRisk(res); drawCorr(res); drawYears(res);
+    // The optimiser (optimizer-ui.js) uses these holdings as its menu and their weights as the start.
+    if (window.PAOptimizerUI) window.PAOptimizerUI.update(res, { series: function (k) { return custom[k] || D.r[k]; }, label: assetLabel, monthLabel: label, monthOf: monthOf, indexOf: indexOf });
     writeUrl();
   }
 
@@ -392,7 +395,8 @@
   function writeUrl() {
     if (customAssets.length) return; // uploaded data cannot go in a link
     var q = 'h=' + state.holdings.map(function (h) { return h.key + ':' + h.weight; }).join(',') +
-      '&s=' + state.start + '&e=' + state.end + '&rb=' + state.rebalance;
+      '&s=' + state.start + '&e=' + state.end + '&rb=' + state.rebalance +
+      (window.PAOptimizerUI ? window.PAOptimizerUI.hash() : '');
     history.replaceState(null, '', '#' + q);
   }
   function readUrl() {
@@ -406,6 +410,7 @@
     var yr = function (v, d) { v = Number(v); return isFinite(v) && v >= Y0 && v <= yearOf(D.n - 1) ? v : d; };
     state.start = yr(q.s, state.start); state.end = yr(q.e, state.end);
     if (q.rb && /^[myn]$/.test(q.rb)) state.rebalance = q.rb;
+    if (window.PAOptimizerUI) window.PAOptimizerUI.readHash(q);
   }
 
   function download(name, text) {
@@ -537,7 +542,7 @@
     });
     $('pa-clear').addEventListener('click', function () {
       customAssets = []; custom = {}; $('pa-file').value = ''; $('pa-upload-msg').textContent = '';
-      state.holdings = PRESETS.sixty.h.map(function (h) { return { key: h[0], weight: h[1] }; }); renderHoldings(); update();
+      state.holdings = PRESETS.multi.h.map(function (h) { return { key: h[0], weight: h[1] }; }); renderHoldings(); update();
     });
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (last && !last.error) { drawGrowth(last); drawDrawdown(last); } }, 150); });
     update();

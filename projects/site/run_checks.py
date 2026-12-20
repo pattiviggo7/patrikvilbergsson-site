@@ -26,7 +26,7 @@ LIVE = [
     ("hubspot", "HubSpot deep dive", "hubspot.html"),
     ("explainer", "Financial Statement Explainer", "explainer.html"),
     ("dcf", "DCF valuation tool", "dcf.html"),
-    ("portfolio-analyzer", "Portfolio analyzer", "portfolio.html"),
+    ("portfolio-analyzer", "Portfolio analyzer and optimizer", "portfolio.html"),
     ("break-even", "Break even calculator", "break-even.html"),
     ("compound-interest", "Compound interest calculator", "compound-interest.html"),
     ("site", "The site itself", "index.html"),

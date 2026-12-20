@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-16",
-  "live_total": 2830,
+  "date": "2026-12-20",
+  "live_total": 5289,
   "projects": [
     {
       "slug": "whoop",
       "name": "WHOOP reverse valuation",
       "page": "whoop.html",
-      "checks": 186
+      "checks": 208
     },
     {
       "slug": "hubspot-plan",
@@ -46,9 +46,9 @@
     },
     {
       "slug": "portfolio-analyzer",
-      "name": "Portfolio analyzer",
+      "name": "Portfolio analyzer and optimizer",
       "page": "portfolio.html",
-      "checks": 932
+      "checks": 3371
     },
     {
       "slug": "break-even",
@@ -66,7 +66,7 @@
       "slug": "site",
       "name": "The site itself",
       "page": "index.html",
-      "checks": 742
+      "checks": 740
     }
   ]
 }
