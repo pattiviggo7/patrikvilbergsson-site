@@ -44,3 +44,15 @@ Rebuild: `python3 nextera/build_model.py && python3 checks.py`
 ## Stage 4: Duke Energy model (`duke/`)
 
 Same structure as NextEra (`data/inputs.csv`, `data/series.csv`, `model.py`, `build_model.py` -> `duke_model.xlsx`, `checks_duke.py`). Duke publishes no multi year forecast, so the path is built from the $103bn 2026 to 2030 capital plan (total = guidance, yearly split = labelled assumption), the six utilities' net PP&E, equity and earned ROE (XBRL), Brookfield's growing stake in Duke Energy Florida (closing schedule from the 10-Q), equity forwards and the August 2026 equity units. Shared openpyxl helpers live in `shared/xlsx_helpers.py`.
+
+Rebuild: `python3 duke/build_model.py && python3 checks.py`
+
+## Stage 5: NEE vs DUK comparison (`comparison/`)
+
+* `compare.py`: loads the two approved engines unchanged and compares them on six dimensions (growth, valuation, capital intensity, leverage, financing risk, regulatory exposure) with one definition per metric. Adds a 3 x 3 cross scenario matrix, equal shocks to both engines (debt cost, cost of equity, allowed ROE, capex, exit P/E), break evens (cost of equity, P/E and share price at which the two valuation gaps match) and NEE standalone vs Dominion pro forma (pending, never treated as completed). Writes `data/comparison_metrics.csv`, `data/shocks.csv` and `data/dashboard.json` (input for the Stage 6 and 7 dashboards).
+* `data/regulatory.csv`: allowed ROEs, rate plans, credit ratings and Dominion approval milestones from SEC filings (10-K, 10-Q, 8-K, Rule 425), each with its accession; filings not in the Stage 2 index are listed in `data/filings_extra.csv`.
+* `build_workbook.py`: writes `nee_vs_duk.xlsx` (case selectors on Inputs!C3 and Inputs!F3; every comparison metric, the matrix, the method table and the checks are formulas).
+* `checks_comparison.py`: run by `checks.py`. Ties every traced input to the recalculated company workbook cell in all three cases, compares the workbook with Python for five pairs of cases, reruns every shock and break even, and attacks each finding (other weights, the same cost of equity, every scenario pair, the Dominion deal, price moves).
+* The rate shock is shown twice: as each engine is built, and on one definition (shock x share not recovered in rates x cumulative gross issuance x (1 - tax)), because the Duke engine reprices only new parent debt.
+
+Rebuild: `python3 comparison/build_workbook.py && python3 checks.py`

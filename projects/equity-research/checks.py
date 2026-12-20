@@ -137,6 +137,11 @@ sys.path.insert(0, os.path.join(HERE, "duke"))
 import checks_duke  # noqa: E402
 checks_duke.run(check, checks_nextera.recalc, checks_nextera.cell, checks_nextera.close)
 
+# Stage 5: NEE vs DUK comparison (workbook vs engine, ties to both company workbooks, robustness of findings)
+sys.path.insert(0, os.path.join(HERE, "comparison"))
+import checks_comparison  # noqa: E402
+checks_comparison.run(check, checks_nextera.recalc, checks_nextera.cell, checks_nextera.close)
+
 for b in bad[:60]:
     print(b)
 total = ok + len(bad)
