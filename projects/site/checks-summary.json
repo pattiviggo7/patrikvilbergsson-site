@@ -1,12 +1,18 @@
 {
-  "date": "2026-12-16",
-  "live_total": 2830,
+  "date": "2026-12-20",
+  "live_total": 3094,
   "projects": [
+    {
+      "slug": "research-copilot",
+      "name": "Research Copilot",
+      "page": "research-copilot.html",
+      "checks": 208
+    },
     {
       "slug": "whoop",
       "name": "WHOOP reverse valuation",
       "page": "whoop.html",
-      "checks": 186
+      "checks": 208
     },
     {
       "slug": "hubspot-plan",
@@ -66,7 +72,7 @@
       "slug": "site",
       "name": "The site itself",
       "page": "index.html",
-      "checks": 742
+      "checks": 776
     }
   ]
 }

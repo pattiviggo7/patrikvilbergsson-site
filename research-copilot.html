@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research Copilot: Source Linked Analysis of Toast's Filings | Patrik Vilbergsson</title>
+<meta name="description" content="A Python, SQL and Streamlit research app that reads filings, earnings releases and transcripts, extracts the numbers with a source for each, tracks guidance and checks management commentary against reported results. Demo on eleven public Toast SEC filings.">
+<link rel="canonical" href="https://patrikvilbergsson.com/research-copilot">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#101B2B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patrik Vilbergsson">
+<meta property="og:title" content="Research Copilot: Source Linked Analysis of Toast's Filings | Patrik Vilbergsson">
+<meta property="og:description" content="A Python, SQL and Streamlit research app that reads filings, earnings releases and transcripts, extracts the numbers with a source for each, tracks guidance and checks management commentary against reported results. Demo on eleven public Toast SEC filings.">
+<meta property="og:url" content="https://patrikvilbergsson.com/research-copilot">
+<meta property="og:image" content="https://patrikvilbergsson.com/img/social/research-copilot.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Research Copilot: Every Number Traced to Its Source, by Patrik Vilbergsson">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="4"/><line class="mark-rule" x1="50" y1="24" x2="50" y2="76" stroke-width="2.5"/><path fill="currentColor" d="M20.44 63.0V60.98L25.53 60.72H26.79L32.14 60.98V63.0ZM24.16 63.0Q24.20 61.02 24.20 59.06Q24.20 57.11 24.20 55.13Q24.20 53.15 24.20 51.18V49.32Q24.20 47.34 24.20 45.38Q24.20 43.43 24.20 41.45Q24.20 39.47 24.16 37.54H28.11Q28.11 39.47 28.10 41.43Q28.08 43.39 28.08 45.36Q28.08 47.34 28.08 49.32V51.75Q28.08 53.53 28.08 55.38Q28.08 57.22 28.10 59.12Q28.11 61.02 28.11 63.0ZM26.25 53.04V50.99H30.32Q32.90 50.99 34.46 50.28Q36.02 49.58 36.72 48.27Q37.43 46.96 37.43 45.17Q37.43 42.40 35.81 40.99Q34.2 39.59 30.55 39.59H26.56V37.54H31.04Q34.46 37.54 36.76 38.47Q39.06 39.40 40.24 41.09Q41.42 42.78 41.42 45.10Q41.42 47.34 40.24 49.14Q39.06 50.95 36.59 51.99Q34.12 53.04 30.21 53.04ZM20.44 39.51V37.54H25.72V39.82H25.23ZM65.88 63.19 56.38 37.54H60.53L68.13 59.73H67.97L69.49 54.22L75.19 37.54H77.59L68.62 63.19ZM54.03 39.51V37.54H65.20V39.59L60.30 39.82H58.70ZM70.78 39.59V37.54H80.06V39.51L75.99 39.82H75.00Z"/></svg><b>Patrik Vilbergsson</b><span>Finance and investment research</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="tools.html">Tools</a>
+      <a href="process.html">Process</a>
+      <a href="about.html">About</a>
+      <a href="recruiter.html">Recruiter view</a>
+    </nav>
+    <div class="head-cta">
+      <a class="btn sm" href="about.html#contact">Contact</a>
+      <a class="btn sm primary" href="Patrik-Vilbergsson-CV.pdf">CV</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">Dark</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero navy">
+    <div class="wrap stack">
+      <p class="eyebrow">Project 12 · AI research tool · Python, SQLite, Streamlit and Claude on public SEC filings</p>
+      <h1>Research Copilot: Every Number Traced to Its Source</h1>
+      <div class="stats"><div><b>5,460</b><span>figures read from eleven Toast filings, each linked to its table cell or sentence</span></div><div><b>26% vs 8.3%</b><span>Toast's own "GAAP operating margin" against the standard one, Q3 2026</span></div><div><b>208 of 208</b><span>checks tie to the SEC's own XBRL data</span></div></div>
+      <p class="lede">Toast's results back its story, but its headline margins use its own denominators: the tool flags that in seconds and shows both sides in the filing.</p>
+      <div class="downloads">
+        <a class="btn primary" href="#demo">Watch the demo <small>1 min 50 s, no sound</small></a>
+        <a class="btn" href="projects/research-copilot/data/toast/report.html">Sample research report <small>HTML</small></a>
+        <a class="btn" href="https://github.com/pattiviggo7/patrikvilbergsson-site/tree/main/projects/research-copilot" rel="noopener" target="_blank">Source code <small>GitHub</small></a>
+      </div>
+    </div>
+  </section>
+
+<section class="band">
+<div class="wrap takes">
+<h2>Key findings</h2>
+<div class="take"><span class="take-n">1</span><div><h3>Toast's "26% operating margin" is 8.3% on the standard definition</h3><p>Toast divides GAAP operating income by recurring gross profit, not revenue. The checker found four such statements, including "Adjusted EBITDA margins of 34%" for 2025 (10.3% of revenue), and quotes the company's own definition beside each.</p></div></div>
+<figure class="chart-fig">
+  <figcaption><strong>The checker marks it "Definition differs", not "Contradicted",</strong> and rebuilds the company's figure from reported lines.</figcaption>
+  <img src="img/research-copilot/commentary.webp" alt="Commentary check card: the CEO's statement that GAAP operating income margins expanded to 26%, the standard margin of 8.0%, and the reproduction $152 million divided by $585 million equals 26.0%" loading="lazy" width="1200" height="429" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:8px">
+</figure>
+<div class="take"><span class="take-n">2</span><div><h3>Guidance is deliberately conservative</h3><p>Adjusted EBITDA came in above the top of the guided range in all four quarters and for 2025. The 2026 outlook was raised at every update, from $775m to $795m up to $840m to $850m.</p></div></div>
+<figure class="chart-fig">
+  <figcaption><strong>Adjusted EBITDA beat the top of guidance every quarter.</strong> Gold bar: range guided one quarter earlier. Dot: reported result.</figcaption>
+  <div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 290" role="img" aria-labelledby="gd-t gd-d">
+<title id="gd-t">Adjusted EBITDA beat the top of guidance in every quarter</title>
+<desc id="gd-d">Q4 2025: guided $140m to $150m, reported $163m; Q1 2026: guided $160m to $170m, reported $179m; Q2 2026: guided $185m to $195m, reported $221m; Q3 2026: guided $210m to $220m, reported $240m</desc>
+<line class="grid" x1="60" x2="700" y1="208.6" y2="208.6"/><text class="tick" x="52" y="212.6" text-anchor="end">$140m</text>
+<line class="grid" x1="60" x2="700" y1="145.7" y2="145.7"/><text class="tick" x="52" y="149.7" text-anchor="end">$180m</text>
+<line class="grid" x1="60" x2="700" y1="82.9" y2="82.9"/><text class="tick" x="52" y="86.9" text-anchor="end">$220m</text>
+<line class="grid" x1="60" x2="700" y1="20.0" y2="20.0"/><text class="tick" x="52" y="24.0" text-anchor="end">$260m</text>
+<rect x="106.0" y="192.9" width="68" height="15.7" rx="2" style="fill:var(--accent);opacity:.35"><title>Q4 2025 guided $140m to $150m</title></rect>
+<circle class="dot" style="--i:0" cx="140.0" cy="172.4" r="7"><title>Q4 2025 reported $163m</title></circle>
+<text class="lbl big" x="152.0" y="176.4">$163m</text>
+<text class="tick" x="140.0" y="262" text-anchor="middle">Q4 2025</text>
+<rect x="266.0" y="161.4" width="68" height="15.7" rx="2" style="fill:var(--accent);opacity:.35"><title>Q1 2026 guided $160m to $170m</title></rect>
+<circle class="dot" style="--i:1" cx="300.0" cy="147.3" r="7"><title>Q1 2026 reported $179m</title></circle>
+<text class="lbl big" x="312.0" y="151.3">$179m</text>
+<text class="tick" x="300.0" y="262" text-anchor="middle">Q1 2026</text>
+<rect x="426.0" y="122.1" width="68" height="15.7" rx="2" style="fill:var(--accent);opacity:.35"><title>Q2 2026 guided $185m to $195m</title></rect>
+<circle class="dot" style="--i:2" cx="460.0" cy="81.3" r="7"><title>Q2 2026 reported $221m</title></circle>
+<text class="lbl big" x="472.0" y="85.3">$221m</text>
+<text class="tick" x="460.0" y="262" text-anchor="middle">Q2 2026</text>
+<rect x="586.0" y="82.9" width="68" height="15.7" rx="2" style="fill:var(--accent);opacity:.35"><title>Q3 2026 guided $210m to $220m</title></rect>
+<circle class="dot" style="--i:3" cx="620.0" cy="51.4" r="7"><title>Q3 2026 reported $240m</title></circle>
+<text class="lbl big" x="632.0" y="55.4">$240m</text>
+<text class="tick" x="620.0" y="262" text-anchor="middle">Q3 2026</text>
+</svg>
+
+  </div>
+</figure>
+<div class="take"><span class="take-n">3</span><div><h3>The story holds where it can be tested</h3><p>None of the 63 statements checked says a metric moved the wrong way. 57 of 59 risk factors are unchanged year on year; the AI risk was reworded from a threat into an opportunity.</p></div></div>
+</div>
+</section>
+
+<section id="demo">
+    <div class="wrap">
+      <h2 style="margin:0 0 .5rem">Demo</h2>
+      <p style="max-width:68ch;color:var(--ink-soft)">The app on the Toast workspace, then a PDF upload of the Q3 2026 release. Every number traces back to the filing.</p>
+      <video controls muted playsinline preload="none" poster="img/research-copilot/demo-poster.webp" width="1280" height="800" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#F3F0E9">
+        <source src="img/research-copilot/demo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+<section class="band" id="app">
+    <div class="wrap">
+      <h2 style="margin:0 0 .5rem">Live app</h2>
+      <!-- STREAMLIT LINK: replace this paragraph with the Streamlit Community Cloud link once the app is deployed -->
+      <p class="be-test">The live app link will appear here. It runs on Streamlit Community Cloud; the code is on <a href="https://github.com/pattiviggo7/patrikvilbergsson-site/tree/main/projects/research-copilot" rel="noopener" target="_blank">GitHub</a>.</p>
+      <img src="img/research-copilot/overview.webp" alt="Research Copilot overview tab for Toast: Q3 2026 revenue $1,981m, GAAP operating margin 8.3%, Adjusted EBITDA $240m, and a list of what an analyst should look at first" loading="lazy" width="1200" height="1005" style="width:100%;max-width:900px;height:auto;border:1px solid var(--rule);border-radius:8px;margin-top:12px">
+    </div>
+  </section>
+
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 1rem">The project in brief</h2>
+<dl class="brief">
+<div><dt>Business question</dt><dd>Can an analyst trust a tool that reads a company's filings, if every number it shows can be traced to its source and every claim management makes is tested against the reported results?</dd></div>
+<div><dt>Data</dt><dd>Public: eleven Toast, Inc. filings on SEC EDGAR (two 10-Ks, four 10-Qs, five earnings releases), Q3 2025 to Q3 2026.</dd></div>
+<div><dt>Method</dt><dd>Code computes every number from inline XBRL and parsed tables; Claude only finds and words things, and code checks everything it returns. 208 checks tie to the SEC's XBRL API.</dd></div>
+<div><dt>Tools</dt><dd><div class="meta"><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">Streamlit</span><span class="chip">Claude API</span><span class="chip">Inline XBRL</span><span class="chip">pdfplumber</span><span class="chip">GitHub Actions</span></div></dd></div>
+<div><dt>What I would do next</dt><dd>Read call transcripts at scale and compare what management says on the call with the release the same day.</dd></div>
+</dl>
+<details class="how" id="how">
+<summary><b>How I did it</b><small>The six jobs, the trust rules, the database, how the findings were tested, check figures and sources</small></summary>
+<div class="how-body">
+<div class="how-part">
+<div class="grid-2">
+        <div class="label">Business question</div>
+        <div class="body"><p>Research tools that read filings with AI are everywhere, but an analyst cannot put a number in a model unless they can see where it came from. I built the opposite of a black box: <strong>a workspace where every figure links to its table cell or sentence, and where management's own words are tested against the numbers.</strong> Toast is the demo because its releases lead with company defined margins, which makes the check worth running.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Data</div>
+        <div class="body"><p>Public data only: Toast, Inc. (NYSE: TOST) filings downloaded from SEC EDGAR by a script, plus a snapshot of the SEC's XBRL company facts API used only for checking. Uploads can be PDF, HTML or text: annual and quarterly reports, earnings releases, call transcripts and investor presentations.</p></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Method</div>
+        <div class="body">
+          <p>Six jobs, one SQLite database (documents, passages, figures, metrics, guidance, claims, risks).</p>
+          <details class="wh-more">
+            <summary>The six jobs and the trust rules</summary>
+            <ol>
+              <li><strong>Financial extraction.</strong> Inline XBRL tags first, then parsed tables (HTML, and PDF tables rebuilt from text lines). Q4 is derived as full year minus nine months, and margins show their formula.</li>
+              <li><strong>Period comparison.</strong> A KPI dashboard by quarter and year; select any row to see the highlighted cell in the filing.</li>
+              <li><strong>Guidance tracker.</strong> Every range, its revision (raised, lowered, narrowed, maintained) and the actual result against it.</li>
+              <li><strong>Commentary check.</strong> Statements such as "margins expanded to 26%" get a verdict: Supported, Contradicted, Mixed, Definition differs or Matches filing.</li>
+              <li><strong>Risk identification.</strong> Risk factor headings compared year over year, plus headwinds management raised itself.</li>
+              <li><strong>Draft research report.</strong> Markdown and HTML, each figure with a numbered source.</li>
+            </ol>
+            <p><strong>Trust rules.</strong> Claude (optional) returns structured JSON; an item is dropped if its quote is not word for word in the passage, or if a number it reports is not in that quote. Claude never sets a verdict. A summary Claude writes is rejected if it holds a number not in the computed figures. With no API key, everything runs on rules. A daily call cap, a per visitor limit and a cache keep the cost bounded.</p>
+          </details>
+        </div>
+      </div>
+</div>
+<div class="how-part">
+<div class="grid-2">
+        <div class="label">Key findings</div>
+        <div class="body">
+          <ol class="findings">
+            <li><strong>Toast's headline margins use its own denominators.</strong> Q3 2026 GAAP operating income was $165m on $1,981m of revenue (8.3%); Toast's 26% divides it by about $630m of subscription and fintech gross profit. In 2025, "Adjusted EBITDA margins of 34%" is $633m / $1,887m of recurring gross profit; on revenue it is 10.3%.
+              <details class="wh-test"><summary>How I tested it</summary><p>The checker only calls a statement Contradicted if the direction disagrees on the standard measure. Here the direction is right (8.3% is up from 5.1% a year earlier), so it searches reported lines for the denominator that reproduces the stated figure and quotes Toast's definition. Toast discloses the definition in its footnotes, so this is a framing point, not an error.</p></details></li>
+            <li><strong>Guidance is set low.</strong> Adjusted EBITDA beat the top of the range by $13m to $26m every quarter, and the 2026 outlook was raised three times.
+              <details class="wh-test"><summary>How I tested it</summary><p>A second pattern re-reads all 20 guided ranges from the source sentences. Q2 2026 includes a one time tariff refund of about $10m; without it the result still clears the top of the range. Five quarters is a short record, so this describes how Toast guides now, not a rule.</p></details></li>
+            <li><strong>Stock based pay is the gap between the two profit lines.</strong> Q3 2026 stock based pay of $49m equals 20% of Adjusted EBITDA ($240m), which leaves it out.
+              <details class="wh-test"><summary>How I tested it</summary><p>The quarter's stock based pay is taken from the SEC API as nine months minus six months, independently of the release tables.</p></details></li>
+          </ol>
+        </div>
+      </div>
+</div>
+<div class="how-part">
+<div class="grid-2" id="checks">
+        <div class="label">Check the numbers</div>
+        <div class="body">
+          <p><code>checks.py</code> rebuilds every headline number on its own: 208 of 208 checks pass.</p>
+          <ul>
+            <li>143 reported and 28 derived figures match the SEC XBRL company facts API.</li>
+            <li>The table parser and the XBRL tags agree on all 196 cells they share.</li>
+            <li>20 guidance ranges re-read independently from the source sentences.</li>
+            <li>The Q3 2026 release printed to PDF gives the same six headline figures as the API.</li>
+            <li>20 unit tests, including a fictional call transcript and a fake model that returns a made up quote, which is dropped.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="label">Limitations</div>
+        <div class="body"><ul>
+          <li>Tuned on US GAAP filers with inline XBRL; scanned PDFs are not read.</li>
+          <li>Rules are tuned on Toast; other companies' phrasing needs the Claude reader or more rules.</li>
+          <li>The commentary check tests direction and level for main metrics, not qualitative claims.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">What I would do next</div>
+        <div class="body"><ul>
+          <li>Read call transcripts at scale and compare the call with the release the same day.</li>
+          <li>Run the same workspace on Toast's peers (Shift4, Block) to compare how each defines its margins.</li>
+          <li>Add an evaluation set of hand labelled statements to measure the checker's precision.</li>
+        </ul></div>
+      </div>
+      <div class="grid-2">
+        <div class="label">References</div>
+        <div class="body"><ul class="refs">
+          <li>Toast, Inc. (2025a). <em>Form 10-K for the fiscal year ended December 31, 2024</em>. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1650164/000165016425000072/</li>
+          <li>Toast, Inc. (2025b). <em>Form 10-Q for the quarter ended September 30, 2025</em>. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1650164/000165016425000341/</li>
+          <li>Toast, Inc. (2025c). <em>Toast announces third quarter 2025 financial results</em> (Form 8-K, Exhibit 99.1). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1650164/000165016425000334/</li>
+          <li>Toast, Inc. (2026a). <em>Toast announces fourth quarter and full year 2025 financial results</em> (Form 8-K, Exhibit 99.1). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1650164/000165016426000050/</li>
+          <li>Toast, Inc. (2026b). <em>Form 10-K for the fiscal year ended December 31, 2025</em>. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1650164/000165016426000057/</li>
+          <li>Toast, Inc. (2026c). <em>Toast announces first quarter 2026 financial results</em> (Form 8-K, Exhibit 99.1). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1650164/000165016426000113/</li>
+          <li>Toast, Inc. (2026d). <em>Form 10-Q for the quarter ended March 31, 2026</em>. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1650164/000165016426000114/</li>
+          <li>Toast, Inc. (2026e). <em>Toast announces second quarter 2026 financial results</em> (Form 8-K, Exhibit 99.1). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1650164/000165016426000162/</li>
+          <li>Toast, Inc. (2026f). <em>Form 10-Q for the quarter ended June 30, 2026</em>. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1650164/000165016426000164/</li>
+          <li>Toast, Inc. (2026g). <em>Toast announces third quarter 2026 financial results</em> (Form 8-K, Exhibit 99.1). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1650164/000165016426000214/</li>
+          <li>Toast, Inc. (2026h). <em>Form 10-Q for the quarter ended September 30, 2026</em>. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1650164/000165016426000216/</li>
+          <li>U.S. Securities and Exchange Commission. (2026). <em>XBRL company facts API: Toast, Inc. (CIK 0001650164)</em> [Data set]. Retrieved December 20, 2026, from https://data.sec.gov/api/xbrl/companyfacts/CIK0001650164.json</li>
+        </ul></div>
+      </div>
+</div>
+</div>
+</details>
+</div>
+</section>
+</main>
+
+<footer class="site-foot navy">
+  <div class="wrap foot-grid">
+    <div class="foot-id">
+      <b>Patrik Vilbergsson</b>
+      <p>Master of Finance candidate, Hult International Business School, Boston. Open to analyst roles from 2027.</p>
+    </div>
+    <ul class="foot-links" aria-label="Contact and pages">
+      <li><a href="mailto:pattiviggo7@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="Patrik-Vilbergsson-CV.pdf">CV (PDF)</a></li>
+      <li><a href="recruiter.html">Recruiter view</a></li>
+    </ul>
+    <p class="foot-note">© <span data-year>2026</span> Patrik Vilbergsson. Data on this page: public Toast, Inc. filings on SEC EDGAR. Draft analysis for review, not investment advice. Visits are counted anonymously, without cookies.</p>
+  </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
