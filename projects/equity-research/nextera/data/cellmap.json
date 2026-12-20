@@ -1,0 +1,649 @@
+{
+ "model.uplift": {
+  "2025": "Model!C6",
+  "2026": "Model!D6",
+  "2027": "Model!E6",
+  "2028": "Model!F6",
+  "2029": "Model!G6",
+  "2030": "Model!H6"
+ },
+ "model.fpl_plan": {
+  "2025": "Model!C7",
+  "2026": "Model!D7",
+  "2027": "Model!E7",
+  "2028": "Model!F7",
+  "2029": "Model!G7",
+  "2030": "Model!H7"
+ },
+ "model.fpl_capex": {
+  "2025": "Model!C8",
+  "2026": "Model!D8",
+  "2027": "Model!E8",
+  "2028": "Model!F8",
+  "2029": "Model!G8",
+  "2030": "Model!H8"
+ },
+ "model.fpl_dep": {
+  "2025": "Model!C9",
+  "2026": "Model!D9",
+  "2027": "Model!E9",
+  "2028": "Model!F9",
+  "2029": "Model!G9",
+  "2030": "Model!H9"
+ },
+ "model.fpl_ppe": {
+  "2025": "Model!C10",
+  "2026": "Model!D10",
+  "2027": "Model!E10",
+  "2028": "Model!F10",
+  "2029": "Model!G10",
+  "2030": "Model!H10"
+ },
+ "model.fpl_eq": {
+  "2025": "Model!C11",
+  "2026": "Model!D11",
+  "2027": "Model!E11",
+  "2028": "Model!F11",
+  "2029": "Model!G11",
+  "2030": "Model!H11"
+ },
+ "model.fpl_ni": {
+  "2025": "Model!C12",
+  "2026": "Model!D12",
+  "2027": "Model!E12",
+  "2028": "Model!F12",
+  "2029": "Model!G12",
+  "2030": "Model!H12"
+ },
+ "model.fpl_roe_impl": {
+  "2025": "Model!C13",
+  "2026": "Model!D13",
+  "2027": "Model!E13",
+  "2028": "Model!F13",
+  "2029": "Model!G13",
+  "2030": "Model!H13"
+ },
+ "model.ebitda_ratio": {
+  "2025": "Model!C14",
+  "2026": "Model!D14",
+  "2027": "Model!E14",
+  "2028": "Model!F14",
+  "2029": "Model!G14",
+  "2030": "Model!H14"
+ },
+ "model.fpl_ebitda": {
+  "2025": "Model!C15",
+  "2026": "Model!D15",
+  "2027": "Model!E15",
+  "2028": "Model!F15",
+  "2029": "Model!G15",
+  "2030": "Model!H15"
+ },
+ "model.fpl_mgmt": {
+  "2025": "Model!C16",
+  "2026": "Model!D16",
+  "2027": "Model!E16",
+  "2028": "Model!F16",
+  "2029": "Model!G16",
+  "2030": "Model!H16"
+ },
+ "model.neer_real": {
+  "2025": "Model!C19",
+  "2026": "Model!D19",
+  "2027": "Model!E19",
+  "2028": "Model!F19",
+  "2029": "Model!G19",
+  "2030": "Model!H19"
+ },
+ "model.neer_ni": {
+  "2025": "Model!C20",
+  "2026": "Model!D20",
+  "2027": "Model!E20",
+  "2028": "Model!F20",
+  "2029": "Model!G20",
+  "2030": "Model!H20"
+ },
+ "model.neer_ebitda": {
+  "2025": "Model!C21",
+  "2026": "Model!D21",
+  "2027": "Model!E21",
+  "2028": "Model!F21",
+  "2029": "Model!G21",
+  "2030": "Model!H21"
+ },
+ "model.nee_capex_der": {
+  "2025": "Model!C22",
+  "2026": "Model!D22",
+  "2027": "Model!E22",
+  "2028": "Model!F22",
+  "2029": "Model!G22",
+  "2030": "Model!H22"
+ },
+ "model.fpl_capex_base": {
+  "2025": "Model!C23",
+  "2026": "Model!D23",
+  "2027": "Model!E23",
+  "2028": "Model!F23",
+  "2029": "Model!G23",
+  "2030": "Model!H23"
+ },
+ "model.neer_capex": {
+  "2025": "Model!C24",
+  "2026": "Model!D24",
+  "2027": "Model!E24",
+  "2028": "Model!F24",
+  "2029": "Model!G24",
+  "2030": "Model!H24"
+ },
+ "model.neer_dep": {
+  "2025": "Model!C25",
+  "2026": "Model!D25",
+  "2027": "Model!E25",
+  "2028": "Model!F25",
+  "2029": "Model!G25",
+  "2030": "Model!H25"
+ },
+ "model.u1": {
+  "2025": "Model!C28",
+  "2026": "Model!D28",
+  "2027": "Model!E28",
+  "2028": "Model!F28",
+  "2029": "Model!G28",
+  "2030": "Model!H28"
+ },
+ "model.u2": {
+  "2025": "Model!C29",
+  "2026": "Model!D29",
+  "2027": "Model!E29",
+  "2028": "Model!F29",
+  "2029": "Model!G29",
+  "2030": "Model!H29"
+ },
+ "model.u3": {
+  "2025": "Model!C30",
+  "2026": "Model!D30",
+  "2027": "Model!E30",
+  "2028": "Model!F30",
+  "2029": "Model!G30",
+  "2030": "Model!H30"
+ },
+ "model.units_sh": {
+  "2025": "Model!C31",
+  "2026": "Model!D31",
+  "2027": "Model!E31",
+  "2028": "Model!F31",
+  "2029": "Model!G31",
+  "2030": "Model!H31"
+ },
+ "model.units_cash": {
+  "2025": "Model!C32",
+  "2026": "Model!D32",
+  "2027": "Model!E32",
+  "2028": "Model!F32",
+  "2029": "Model!G32",
+  "2030": "Model!H32"
+ },
+ "model.other_eq": {
+  "2025": "Model!C33",
+  "2026": "Model!D33",
+  "2027": "Model!E33",
+  "2028": "Model!F33",
+  "2029": "Model!G33",
+  "2030": "Model!H33"
+ },
+ "model.eq_cash": {
+  "2025": "Model!C34",
+  "2026": "Model!D34",
+  "2027": "Model!E34",
+  "2028": "Model!F34",
+  "2029": "Model!G34",
+  "2030": "Model!H34"
+ },
+ "model.sh_end": {
+  "2025": "Model!C35",
+  "2026": "Model!D35",
+  "2027": "Model!E35",
+  "2028": "Model!F35",
+  "2029": "Model!G35",
+  "2030": "Model!H35"
+ },
+ "model.avg_dil": {
+  "2025": "Model!C36",
+  "2026": "Model!D36",
+  "2027": "Model!E36",
+  "2028": "Model!F36",
+  "2029": "Model!G36",
+  "2030": "Model!H36"
+ },
+ "model.dps": {
+  "2025": "Model!C37",
+  "2026": "Model!D37",
+  "2027": "Model!E37",
+  "2028": "Model!F37",
+  "2029": "Model!G37",
+  "2030": "Model!H37"
+ },
+ "model.div_paid": {
+  "2025": "Model!C38",
+  "2026": "Model!D38",
+  "2027": "Model!E38",
+  "2028": "Model!F38",
+  "2029": "Model!G38",
+  "2030": "Model!H38"
+ },
+ "model.mgmt_corp": {
+  "2025": "Model!C41",
+  "2026": "Model!D41",
+  "2027": "Model!E41",
+  "2028": "Model!F41",
+  "2029": "Model!G41",
+  "2030": "Model!H41"
+ },
+ "model.new_rate": {
+  "2025": "Model!C42",
+  "2026": "Model!D42",
+  "2027": "Model!E42",
+  "2028": "Model!F42",
+  "2029": "Model!G42",
+  "2030": "Model!H42"
+ },
+ "model.corp": {
+  "2025": "Model!C43",
+  "2026": "Model!D43",
+  "2027": "Model!E43",
+  "2028": "Model!F43",
+  "2029": "Model!G43",
+  "2030": "Model!H43"
+ },
+ "model.ni": {
+  "2025": "Model!C44",
+  "2026": "Model!D44",
+  "2027": "Model!E44",
+  "2028": "Model!F44",
+  "2029": "Model!G44",
+  "2030": "Model!H44"
+ },
+ "model.eps": {
+  "2025": "Model!C45",
+  "2026": "Model!D45",
+  "2027": "Model!E45",
+  "2028": "Model!F45",
+  "2029": "Model!G45",
+  "2030": "Model!H45"
+ },
+ "model.eps_g": {
+  "2025": "Model!C46",
+  "2026": "Model!D46",
+  "2027": "Model!E46",
+  "2028": "Model!F46",
+  "2029": "Model!G46",
+  "2030": "Model!H46"
+ },
+ "model.payout": {
+  "2025": "Model!C47",
+  "2026": "Model!D47",
+  "2027": "Model!E47",
+  "2028": "Model!F47",
+  "2029": "Model!G47",
+  "2030": "Model!H47"
+ },
+ "model.mgmt_ni": {
+  "2025": "Model!C48",
+  "2026": "Model!D48",
+  "2027": "Model!E48",
+  "2028": "Model!F48",
+  "2029": "Model!G48",
+  "2030": "Model!H48"
+ },
+ "model.ni_vs_mgmt": {
+  "2025": "Model!C49",
+  "2026": "Model!D49",
+  "2027": "Model!E49",
+  "2028": "Model!F49",
+  "2029": "Model!G49",
+  "2030": "Model!H49"
+ },
+ "model.da": {
+  "2025": "Model!C52",
+  "2026": "Model!D52",
+  "2027": "Model!E52",
+  "2028": "Model!F52",
+  "2029": "Model!G52",
+  "2030": "Model!H52"
+ },
+ "model.cfo": {
+  "2025": "Model!C53",
+  "2026": "Model!D53",
+  "2027": "Model!E53",
+  "2028": "Model!F53",
+  "2029": "Model!G53",
+  "2030": "Model!H53"
+ },
+ "model.capex": {
+  "2025": "Model!C54",
+  "2026": "Model!D54",
+  "2027": "Model!E54",
+  "2028": "Model!F54",
+  "2029": "Model!G54",
+  "2030": "Model!H54"
+ },
+ "model.recycling": {
+  "2025": "Model!C55",
+  "2026": "Model!D55",
+  "2027": "Model!E55",
+  "2028": "Model!F55",
+  "2029": "Model!G55",
+  "2030": "Model!H55"
+ },
+ "model.nnd": {
+  "2025": "Model!C56",
+  "2026": "Model!D56",
+  "2027": "Model!E56",
+  "2028": "Model!F56",
+  "2029": "Model!G56",
+  "2030": "Model!H56"
+ },
+ "model.sources_uses": {
+  "2025": "Model!C57",
+  "2026": "Model!D57",
+  "2027": "Model!E57",
+  "2028": "Model!F57",
+  "2029": "Model!G57",
+  "2030": "Model!H57"
+ },
+ "model.mat": {
+  "2025": "Model!C60",
+  "2026": "Model!D60",
+  "2027": "Model!E60",
+  "2028": "Model!F60",
+  "2029": "Model!G60",
+  "2030": "Model!H60"
+ },
+ "model.debt": {
+  "2025": "Model!C61",
+  "2026": "Model!D61",
+  "2027": "Model!E61",
+  "2028": "Model!F61",
+  "2029": "Model!G61",
+  "2030": "Model!H61"
+ },
+ "model.gross": {
+  "2025": "Model!C62",
+  "2026": "Model!D62",
+  "2027": "Model!E62",
+  "2028": "Model!F62",
+  "2029": "Model!G62",
+  "2030": "Model!H62"
+ },
+ "model.cum_gross": {
+  "2025": "Model!C63",
+  "2026": "Model!D63",
+  "2027": "Model!E63",
+  "2028": "Model!F63",
+  "2029": "Model!G63",
+  "2030": "Model!H63"
+ },
+ "model.cost": {
+  "2025": "Model!C64",
+  "2026": "Model!D64",
+  "2027": "Model!E64",
+  "2028": "Model!F64",
+  "2029": "Model!G64",
+  "2030": "Model!H64"
+ },
+ "model.interest": {
+  "2025": "Model!C65",
+  "2026": "Model!D65",
+  "2027": "Model!E65",
+  "2028": "Model!F65",
+  "2029": "Model!G65",
+  "2030": "Model!H65"
+ },
+ "model.ebitda": {
+  "2025": "Model!C68",
+  "2026": "Model!D68",
+  "2027": "Model!E68",
+  "2028": "Model!F68",
+  "2029": "Model!G68",
+  "2030": "Model!H68"
+ },
+ "model.debt_ebitda": {
+  "2025": "Model!C69",
+  "2026": "Model!D69",
+  "2027": "Model!E69",
+  "2028": "Model!F69",
+  "2029": "Model!G69",
+  "2030": "Model!H69"
+ },
+ "model.cfo_debt": {
+  "2025": "Model!C70",
+  "2026": "Model!D70",
+  "2027": "Model!E70",
+  "2028": "Model!F70",
+  "2029": "Model!G70",
+  "2030": "Model!H70"
+ },
+ "model.int_cover": {
+  "2025": "Model!C71",
+  "2026": "Model!D71",
+  "2027": "Model!E71",
+  "2028": "Model!F71",
+  "2029": "Model!G71",
+  "2030": "Model!H71"
+ },
+ "model.book": {
+  "2025": "Model!C72",
+  "2026": "Model!D72",
+  "2027": "Model!E72",
+  "2028": "Model!F72",
+  "2029": "Model!G72",
+  "2030": "Model!H72"
+ },
+ "val.coe": "Valuation!B6",
+ "val.ddm_dps_rows": [
+  10,
+  18
+ ],
+ "val.ddm_tv": "Valuation!B19",
+ "val.ddm": "Valuation!B20",
+ "val.ddm_tv_share": "Valuation!B21",
+ "val.eps27": "Valuation!B24",
+ "val.pe_mult": "Valuation!B25",
+ "val.pe_value": "Valuation!B26",
+ "val.sotp_fpl": "Valuation!B29",
+ "val.sotp_neer": "Valuation!B30",
+ "val.sotp_corp": "Valuation!B31",
+ "val.sotp": "Valuation!B32",
+ "val.fair_value": "Valuation!B35",
+ "val.fv_low": "Valuation!B36",
+ "val.fv_high": "Valuation!B37",
+ "val.price": "Valuation!B38",
+ "val.upside": "Valuation!B39",
+ "val.fcfe31": "Valuation!B47",
+ "val.dcf": "Valuation!B48",
+ "val.roe_2027": "Valuation!B51",
+ "val.g_sustain": "Valuation!B52",
+ "val.bvps_2026": "Valuation!B53",
+ "val.pb_justified": "Valuation!B54",
+ "val.pb_value": "Valuation!B55",
+ "val.mcap": "Valuation!B58",
+ "val.ev": "Valuation!B59",
+ "val.ev_ebitda_2027": "Valuation!B60",
+ "val.pe_2026": "Valuation!B61",
+ "val.pe_2027": "Valuation!B62",
+ "val.div_yield": "Valuation!B63",
+ "dom.d_new_shares": "Dominion!C6",
+ "dom.own": "Dominion!C7",
+ "dom.first": "Dominion!C8",
+ "dom.cash_cost": "Dominion!C9",
+ "dom.d_ni": {
+  "2026": "Dominion!D12",
+  "2027": "Dominion!E12",
+  "2028": "Dominion!F12",
+  "2029": "Dominion!G12",
+  "2030": "Dominion!H12"
+ },
+ "dom.pf_ni": {
+  "2026": "Dominion!D13",
+  "2027": "Dominion!E13",
+  "2028": "Dominion!F13",
+  "2029": "Dominion!G13",
+  "2030": "Dominion!H13"
+ },
+ "dom.pf_sh": {
+  "2026": "Dominion!D14",
+  "2027": "Dominion!E14",
+  "2028": "Dominion!F14",
+  "2029": "Dominion!G14",
+  "2030": "Dominion!H14"
+ },
+ "dom.sa_eps": {
+  "2026": "Dominion!D15",
+  "2027": "Dominion!E15",
+  "2028": "Dominion!F15",
+  "2029": "Dominion!G15",
+  "2030": "Dominion!H15"
+ },
+ "dom.pf_eps": {
+  "2026": "Dominion!D16",
+  "2027": "Dominion!E16",
+  "2028": "Dominion!F16",
+  "2029": "Dominion!G16",
+  "2030": "Dominion!H16"
+ },
+ "dom.accr": {
+  "2026": "Dominion!D17",
+  "2027": "Dominion!E17",
+  "2028": "Dominion!F17",
+  "2029": "Dominion!G17",
+  "2030": "Dominion!H17"
+ },
+ "dom.pf_eps_cr": {
+  "2026": "Dominion!D18",
+  "2027": "Dominion!E18",
+  "2028": "Dominion!F18",
+  "2029": "Dominion!G18",
+  "2030": "Dominion!H18"
+ },
+ "dom.one_off": "Dominion!C21",
+ "dom.sa_val": "Dominion!C22",
+ "dom.pf_val": "Dominion!C23",
+ "dom.effect": "Dominion!C24",
+ "dom.fee_ps": "Dominion!C25",
+ "dom.pw_effect": "Dominion!C26",
+ "dom.fv_pw": "Dominion!C27",
+ "dom.d_debt": {
+  "2026": "Dominion!D30",
+  "2027": "Dominion!E30",
+  "2028": "Dominion!F30",
+  "2029": "Dominion!G30",
+  "2030": "Dominion!H30"
+ },
+ "dom.d_ebitda": {
+  "2026": "Dominion!D31",
+  "2027": "Dominion!E31",
+  "2028": "Dominion!F31",
+  "2029": "Dominion!G31",
+  "2030": "Dominion!H31"
+ },
+ "dom.pf_lev": {
+  "2026": "Dominion!D32",
+  "2027": "Dominion!E32",
+  "2028": "Dominion!F32",
+  "2029": "Dominion!G32",
+  "2030": "Dominion!H32"
+ },
+ "dom.sa_lev": {
+  "2026": "Dominion!D33",
+  "2027": "Dominion!E33",
+  "2028": "Dominion!F33",
+  "2029": "Dominion!G33",
+  "2030": "Dominion!H33"
+ },
+ "sens.ddm": {
+  "rows": [
+   6,
+   10
+  ],
+  "cols": [
+   2,
+   6
+  ],
+  "k": [
+   0.075,
+   0.08,
+   0.085,
+   0.09,
+   0.095
+  ],
+  "g": [
+   0.03,
+   0.035,
+   0.04,
+   0.045,
+   0.05
+  ]
+ },
+ "sens.pe": {
+  "rows": [
+   15,
+   19
+  ],
+  "cols": [
+   2,
+   8
+  ],
+  "f": [
+   0.9,
+   0.95,
+   1.0,
+   1.05,
+   1.1
+  ],
+  "m": [
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ]
+ },
+ "sens.deal": {
+  "rows": [
+   24,
+   29
+  ],
+  "cols": [
+   2,
+   6
+  ],
+  "p": [
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0
+  ],
+  "dpe": [
+   15.5,
+   16.5,
+   17.75,
+   19.0,
+   20.0
+  ]
+ },
+ "scen.rows": [
+  5,
+  21
+ ],
+ "peers.median_2026": "Peers!F15",
+ "peers.median_2027": "Peers!I16",
+ "checks.all": "Checks!B20",
+ "checks.rows": [
+  4,
+  18
+ ]
+}

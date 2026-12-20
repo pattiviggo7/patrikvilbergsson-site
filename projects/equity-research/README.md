@@ -29,3 +29,14 @@ Company specific handling (all in `build_database.py`): NEE capex is its "capita
 independent power and other investments and nuclear fuel purchases" total; Dominion's net income to
 common is net income less preferred dividends; Entergy's pre 2024 per share figures are adjusted for
 its 2-for-1 split; Constellation has no shares before its 2022 spin off.
+
+## Stage 3: NextEra Energy model (`nextera/`)
+
+* `data/inputs.csv`: every assumption with bear, base and bull values, a label (Reported, Reported (non-GAAP), Guidance, Market, Management forecast, Assumption) and a source.
+* `data/series.csv`: year by year inputs: NEE, FPL, NEER and Dominion management forecasts disclosed in the Dominion merger proxy (DEFM14A), the FPL capital plan and debt maturities.
+* `model.py`: the forecast and valuation engine in Python (FPL = net PP&E x equity share x ROE; NEER = management forecast x delivery factor; funding plan with debt as the balancing item; three stage DDM, forward P/E and sum of the parts, with FCFE DCF, justified P/B and EV/EBITDA as cross checks; Dominion pro forma kept separate).
+* `build_model.py`: writes `nextera_model.xlsx` with live formulas (scenario selector on Inputs!G2).
+* `checks_nextera.py`: run by `checks.py`. Recalculates the workbook in all three scenarios with LibreOffice and compares it with the engine line by line, recomputes the DDM in closed form, the sensitivity grids, equity unit shares and peer medians, and tests the three findings in every scenario.
+* FY2026 is a guidance year ($4.02 adjusted EPS), never treated as reported. No consensus estimates are used.
+
+Rebuild: `python3 nextera/build_model.py && python3 checks.py`

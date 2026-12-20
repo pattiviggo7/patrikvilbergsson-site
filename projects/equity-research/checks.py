@@ -127,7 +127,12 @@ mk = {(r["ticker"], r["item"]) for r in rows("market_inputs.csv")}
 for t in ["NEE", "DUK", "SO", "AEP", "D", "ETR", "XEL", "ES", "CEG", "VST", "CWEN"]:
     check("price present", (t, "share_price_close") in mk, t)
 
-for b in bad:
+# Stage 3: NextEra model (workbook vs engine, independent recomputation, robustness of findings)
+sys.path.insert(0, os.path.join(HERE, "nextera"))
+import checks_nextera  # noqa: E402
+checks_nextera.run(check)
+
+for b in bad[:60]:
     print(b)
 total = ok + len(bad)
 print(f"{ok} of {total} checks pass")

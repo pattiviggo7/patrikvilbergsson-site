@@ -1,0 +1,88 @@
+key,description,unit,bear,base,bull,label,source
+price,NEE share price (close 18 Dec 2026),$,82.24,82.24,82.24,Market,stockanalysis.com daily history; shared/data/market_inputs.csv
+shares_end2025,NEE shares outstanding 31 Dec 2025,m,2083,2083,2083,Reported,NEE 10-K 2025 statement of equity (0000753308-26-000015)
+shares_end2026,NEE shares outstanding (10-Q cover; no Q4 issuance assumed),m,2097.306,2097.306,2097.306,Reported,NEE 10-Q Q3 2026 cover page
+dil_securities,Dilutive securities added to average shares,m,8,8,8,Assumption,9M 2026 dilutive securities were 9.3m and Q3 8.4m (10-Q Q3 2026 note 10)
+eps_2026,FY2026 adjusted EPS (top of guidance; management targets the high end),$,4.02,4.02,4.02,Guidance,Q3 2026 earnings release (8-K 0000753308-26-000077); matches proxy projection of $4.02
+dps_q_2026,Quarterly dividend per share in 2026,$,0.6232,0.6232,0.6232,Reported,NEE 10-Q Q3 2026 statement of equity
+dps_g_2728,Dividend growth 2027 and 2028 (6% a year policy),%,0.06,0.06,0.06,Guidance,Dominion merger proxy (DEFM14A): 6% annual dividend growth through 2028
+dps_g_2930,Dividend growth 2029 and 2030,%,0.05,0.06,0.07,Assumption,Policy not stated after 2028
+fpl_ppe_2025,FPL net property plant and equipment 31 Dec 2025,$m,81755,81755,81755,Reported,NEE 10-K 2025 XBRL (FPL legal entity)
+fpl_eq_2025,FPL common equity 31 Dec 2025,$m,46986,46986,46986,Reported,NEE 10-K 2025 XBRL (FPL legal entity)
+fpl_oi_2025,FPL operating income FY2025,$m,6820,6820,6820,Reported,NEE 10-K 2025 XBRL (FPL legal entity)
+fpl_da_2025,FPL depreciation and amortization FY2025,$m,3778,3778,3778,Reported,NEE 10-K 2025 XBRL (FPL legal entity)
+fpl_ni_2025,FPL net income FY2025,$m,5012,5012,5012,Reported,NEE 10-K 2025 XBRL (FPL legal entity)
+fpl_capex_9m26,FPL capital expenditure 9M 2026,$m,8322,8322,8322,Reported,NEE 10-Q Q3 2026 XBRL (FPL segment)
+fpl_plan_rem_q3,FPL planned capex remaining Q4 2026 to 2030 (10-Q update),$m,53010,53010,53010,Guidance,NEE 10-Q Q3 2026 XBRL planned capital expenditures
+fpl_dep_rate,FPL depreciation as % of opening net PP&E,%,0.049,0.049,0.049,Assumption,2023 to 2025 average (5.9% 4.0% 5.0%) from 10-K XBRL
+fpl_eq_share,FPL common equity as % of net PP&E,%,0.58,0.58,0.58,Assumption,57.5% at Dec 2025 and 58.8% at Sep 2026 (XBRL); regulatory equity ratio 59.6%
+fpl_roe,FPL return on average common equity 2027 to 2030,%,0.105,0.112,0.117,Assumption,FPL earned 11.1% on average equity in 2025; 2025 rate agreement authorizes 10.95% (range 9.95% to 11.95%) (10-K 2025)
+fpl_capex_real,FPL capex delivered vs plan 2027 to 2030,x,0.95,1.00,1.05,Assumption,Actual 2022 to 2026 capex ran about 7% above the 2022 plan (10-K XBRL)
+neer_real,NEER earnings and EBITDA delivered vs management forecast 2027 to 2030,x,0.85,0.95,1.00,Assumption,Dominion management cut NEE's forecast by up to 2.5% (proxy); tax credit phase out and project execution risk
+neer_life,Average depreciable life of new NEER assets,years,25,25,25,Assumption,Wind solar and storage useful lives 20 to 35 years (10-K 2025 note on property)
+cfo_conv,Operating cash flow as a share of adjusted net income plus D&A,x,0.90,0.95,1.00,Assumption,2023 to 2025 average 0.95 (database.csv; adjusted EPS times diluted shares)
+recycling,Capital recycling a year (differential membership and asset sales net),$m,3500,4500,5500,Assumption,4.4bn in 2025; 3.0bn net in 9M 2026 (10-K 2025; 10-Q Q3 2026 cash flow)
+other_equity,New common equity a year 2027 to 2030 beyond equity units,$m,3000,2000,1500,Assumption,Proxy implies average diluted shares of 2106m (2026) and 2141m (2027): 8466/4.02 and 9400/4.39
+debt_2024,NEE total debt 31 Dec 2024,$m,82333,82333,82333,Reported,shared/data/database.csv
+debt_2025,NEE total debt 31 Dec 2025,$m,95619,95619,95619,Reported,shared/data/database.csv
+interest_paid_2025,NEE cash interest paid FY2025,$m,3501,3501,3501,Reported,NEE 10-K 2025 cash flow supplemental
+new_debt_rate,Cost of new debt (base),%,0.056,0.056,0.056,Assumption,10y Treasury 4.98% (18 Dec 2026) plus spread; 2026 junior subordinated issues at 6.000% to 6.625% (10-Q Q3 2026)
+rate_shock,Change in cost of new debt vs base,%,0.0075,0,-0.0025,Assumption,Scenario lever
+nonfpl_share,Share of new debt raised outside FPL (not recovered in rates),%,0.65,0.65,0.65,Assumption,NEER and NEECH carried about 70% of 2021 to 2025 capex (XBRL segments)
+tax_rate,Tax rate on interest and adjustments,%,0.25,0.25,0.25,Assumption,21% federal plus state
+equity_book_2025,NEE common shareholders' equity 31 Dec 2025,$m,54608,54608,54608,Reported,shared/data/database.csv
+nci_q3,Noncontrolling interests 30 Sep 2026,$m,11367,11367,11367,Reported,NEE 10-Q Q3 2026 balance sheet
+cash_q3,Cash and equivalents 30 Sep 2026,$m,5579,5579,5579,Reported,shared/data/database.csv
+debt_q3,Total debt 30 Sep 2026,$m,113932,113932,113932,Reported,shared/data/database.csv
+u1_notional,Equity units June 2024 (settle 1 Jun 2027),$m,2000,2000,2000,Reported,NEE 10-K 2025 note on equity units
+u1_max,Shares per unit at or below $72.31,sh,0.6934,0.6934,0.6934,Reported,NEE 10-K 2025
+u1_min,Shares per unit at or above $90.38,sh,0.5547,0.5547,0.5547,Reported,NEE 10-K 2025
+u1_ref,Reference price,$,72.31,72.31,72.31,Reported,NEE 10-K 2025
+u1_cap,Threshold appreciation price,$,90.38,90.38,90.38,Reported,NEE 10-K 2025
+u2_notional,Equity units October 2024 (settle 1 Nov 2027),$m,1500,1500,1500,Reported,NEE 10-K 2025 note on equity units
+u2_max,Shares per unit at or below $82.87,sh,0.6050,0.6050,0.6050,Reported,NEE 10-K 2025
+u2_min,Shares per unit at or above $103.58,sh,0.4841,0.4841,0.4841,Reported,NEE 10-K 2025
+u2_ref,Reference price,$,82.87,82.87,82.87,Reported,NEE 10-K 2025
+u2_cap,Threshold appreciation price,$,103.58,103.58,103.58,Reported,NEE 10-K 2025
+u3_notional,Equity units March 2026 (settle 15 Feb 2029),$m,2300,2300,2300,Reported,NEE 10-Q Q3 2026 note on equity units
+u3_max,Shares per unit at or below $91.99,sh,0.5435,0.5435,0.5435,Reported,NEE 10-Q Q3 2026
+u3_min,Shares per unit at or above $115.00,sh,0.4348,0.4348,0.4348,Reported,NEE 10-Q Q3 2026
+u3_ref,Reference price,$,91.99,91.99,91.99,Reported,NEE 10-Q Q3 2026
+u3_cap,Threshold appreciation price,$,115.00,115.00,115.00,Reported,NEE 10-Q Q3 2026
+rf,10 year US Treasury yield (18 Dec 2026),%,0.0498,0.0498,0.0498,Market,US Treasury daily par yield curve
+erp,Implied equity risk premium (1 Dec 2026),%,0.0462,0.0462,0.0462,Market,Damodaran (2026) implied ERP trailing 12 month with adjusted payout
+beta,Beta (Blume adjusted Power industry beta 0.48),x,0.65,0.65,0.65,Assumption,Damodaran (2026) industry betas January 2026: Power 0.48; 0.67 x 0.48 + 0.33
+coe_premium,Company specific premium (NEER development and merchant exposure),%,0.010,0.005,0.0025,Assumption,Judgement; tested in sensitivity
+g2,Dividend growth 2031 to 2035,%,0.05,0.06,0.07,Assumption,Fade from 8% plus EPS growth to the long run
+g_term,Long run growth after 2035 (DDM) and after 2030 (DCF),%,0.035,0.04,0.045,Assumption,Close to long run nominal GDP growth
+roe_long,Long run return on equity for DCF reinvestment,%,0.10,0.11,0.12,Assumption,FPL authorized ROE 10.95% midpoint
+pe_mult,Forward P/E on 2027E EPS,x,17,19,21,Assumption,Regulated peer median 2027E P/E about 17.5x (peers sheet) plus growth premium
+fpl_pe,FPL P/E on 2027E net income,x,18,20,22,Assumption,J.P. Morgan reference range 17.5x to 22.5x 2027E (merger proxy)
+neer_pe,NEER P/E on 2027E adjusted net income,x,12,14,16,Assumption,Contracted renewables and IPP multiples; JPM NEER EV/EBITDA reference 8.5x to 13.5x
+w_ddm,Weight on DDM,%,0.3,0.3,0.3,Assumption,Primary method
+w_pe,Weight on P/E,%,0.4,0.4,0.4,Assumption,Primary method
+w_sotp,Weight on sum of the parts,%,0.3,0.3,0.3,Assumption,Primary method
+d_shares,Dominion shares outstanding,m,880.0,880.0,880.0,Reported,Dominion 10-Q Q3 2026 cover (shared/data/database.csv)
+exch_ratio,NEE shares per Dominion share,x,0.8138,0.8138,0.8138,Reported,Merger agreement (DEFM14A)
+cash_consid,Total cash paid to Dominion holders,$m,360,360,360,Reported,DEFM14A
+d_real,Dominion earnings delivered vs Dominion management forecast,x,0.95,1.00,1.00,Assumption,Forecast adopted by NEE management (DEFM14A)
+d_pe,P/E on Dominion 2028E net income,x,16.5,17.75,19.0,Assumption,J.P. Morgan Dominion regulated P/E reference range 16.5x to 19.0x (DEFM14A)
+bill_credits,Customer bill credits (pre tax; recognized over 24 months),$m,2250,2250,2250,Reported,DEFM14A pro forma notes
+txn_costs,Transaction costs,$m,500,500,500,Reported,DEFM14A pro forma notes (about $500m)
+p_close,Probability the deal closes,%,0.6,0.8,0.9,Assumption,HSR cleared 18 Nov 2026; VA SCC due 11 Jan 2027; SC about 29 Jan 2027; NC hearings 23 Feb 2027; FERC and NRC pending
+fee_nee,Termination fee NEE could owe Dominion,$m,4800,4800,4800,Reported,NEE 10-Q Q3 2026 ($4.8bn or $6.5bn depending on circumstances)
+fee_q,Chance NEE pays the fee if the deal fails,%,0.7,0.5,0.3,Assumption,Regulatory failure paths mostly trigger NEE's fee; some paths trigger Dominion's $2.2bn fee
+close_year,Year end the deal closes (pro forma from the next year),year,2028,2027,2027,Assumption,Management expects close in 2H 2027 (Q3 2026 release)
+d_debt_2025,Dominion total debt 31 Dec 2025,$m,48941,48941,48941,Reported,shared/data/database.csv
+d_dps,Dominion dividend per share (flat),$,2.67,2.67,2.67,Reported,shared/data/database.csv FY2025
+d_int_rate,Dominion average cost of debt,%,0.042,0.042,0.042,Assumption,FY2025 interest paid 1799 over average debt 45346 = 4.0%
+d_ebitda_2025,Dominion EBITDA FY2025 (operating income plus D&A),$m,6801,6801,6801,Reported,shared/data/database.csv
+neer_ramp,Share of the NEER shortfall that shows up in 2027 (full from 2028),x,0.5,0.5,0.5,Assumption,Backlog of 36.7 GW already contracted supports 2027 (Q3 2026 release)
+nee_capex_2025,NEE capital expenditure FY2025,$m,24606,24606,24606,Reported,NEE 10-K 2025 cash flow statement
+fpl_seg_capex_2025,FPL segment capital expenditure FY2025,$m,8935,8935,8935,Reported,NEE 10-K 2025 XBRL segment disclosure
+nee_da_2025,NEE depreciation and amortization FY2025,$m,6580,6580,6580,Reported,shared/data/database.csv
+eps_2025,FY2025 adjusted EPS,$,3.71,3.71,3.71,Reported (non-GAAP),Q4 2025 earnings release (8-K 0000753308-26-000007)
+dil_2025,FY2025 weighted diluted shares,m,2070.6,2070.6,2070.6,Reported,shared/data/database.csv
+book_q3,NEE common shareholders' equity 30 Sep 2026,$m,61498,61498,61498,Reported,NEE 10-Q Q3 2026 balance sheet
+adj_eps_9m26,9M 2026 adjusted EPS (1.09 + 1.15 + 1.24),$,3.48,3.48,3.48,Reported (non-GAAP),NEE Q1 to Q3 2026 earnings releases (8-K Ex.99)
+dil_9m26,9M 2026 weighted diluted shares,m,2094.4,2094.4,2094.4,Reported,NEE 10-Q Q3 2026 note 10

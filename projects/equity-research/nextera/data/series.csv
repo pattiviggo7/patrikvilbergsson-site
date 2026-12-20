@@ -1,0 +1,15 @@
+key,description,2026,2027,2028,2029,2030,label,source
+mgmt_ni,NEE adjusted net income (standalone),8466,9400,10422,11522,12680,Management forecast,DEFM14A NEE forecast provided by NEE management
+mgmt_fpl_ni,FPL net income,5550,6093,6691,7254,7872,Management forecast,DEFM14A
+mgmt_neer_ni,NEER adjusted net income,3970,4603,5125,5996,6930,Management forecast,DEFM14A
+mgmt_neer_ebitda,NEER adjusted EBITDA,12486,14792,16720,19601,22745,Management forecast,DEFM14A
+mgmt_rev,NEE operating revenues,29158,31766,34675,38023,42874,Management forecast,DEFM14A
+mgmt_eps,NEE projected adjusted EPS,4.02,4.39,,,,Management forecast,DEFM14A (Lazard and BofA inputs)
+fpl_capex_plan,FPL planned capital expenditure (10-K 2025),11185,10870,11605,12375,12595,Guidance,NEE 10-K 2025 XBRL planned capital expenditures
+pf_capex,Pro forma NEE plus Dominion capex,48837,46403,51503,61269,62433,Management forecast,DEFM14A pro forma prepared by Dominion management
+d_capex,Dominion capex,11589,11261,12176,15171,14557,Management forecast,DEFM14A
+pf_ufcf,Pro forma unlevered free cash flow,-17406,-12883,-14126,-18891,-13467,Management forecast,DEFM14A
+d_ufcf,Dominion unlevered free cash flow,-2700,-2046,-1903,-3762,-2386,Management forecast,DEFM14A
+d_ni,Dominion adjusted net income,3150,3454,3709,4061,4547,Management forecast,DEFM14A
+d_eps,Dominion projected adjusted EPS,3.57,3.78,,,,Management forecast,DEFM14A
+maturities,NEE minimum long term debt maturities,3499,10343,10588,9916,7270,Reported,NEE 10-K 2025 note on debt
