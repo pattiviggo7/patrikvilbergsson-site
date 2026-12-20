@@ -142,6 +142,12 @@ sys.path.insert(0, os.path.join(HERE, "comparison"))
 import checks_comparison  # noqa: E402
 checks_comparison.run(check, checks_nextera.recalc, checks_nextera.cell, checks_nextera.close)
 
+# Stage 6: reports, one page summaries and decks (every printed number traced to the model or a cited source)
+sys.path.insert(0, os.path.join(HERE, "reports"))
+import checks_reports  # noqa: E402
+checks_reports.run(check)
+checks_reports.run_decks(check)
+
 for b in bad[:60]:
     print(b)
 total = ok + len(bad)

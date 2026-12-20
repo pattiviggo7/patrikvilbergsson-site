@@ -46,3 +46,42 @@ def run(check):
             n = pages(pdf)
             check("page count", lo <= n <= hi, f"{stem} {n} pages")
             check("PDF newer than HTML", os.path.getmtime(pdf) >= os.path.getmtime(hp) - 1, stem)
+
+
+DECKS = {"NextEra-Energy-deck": (10, 12), "Duke-Energy-deck": (10, 12), "NEE-vs-DUK-deck": (10, 12)}
+
+
+def deck_text(path):
+    """All visible text in a deck: text boxes, table cells and chart category names (series values come from the JSON)."""
+    from pptx import Presentation
+    prs = Presentation(path)
+    parts = []
+    for slide in prs.slides:
+        for sh in slide.shapes:
+            if sh.has_text_frame:
+                parts.append(sh.text_frame.text)
+            if getattr(sh, "has_table", False) and sh.has_table:
+                parts += [c.text for r in sh.table.rows for c in r.cells]
+            if getattr(sh, "has_chart", False) and sh.has_chart:
+                parts += [str(c) for c in sh.chart.plots[0].categories]
+    return len(prs.slides), "\n".join(parts)
+
+
+def run_decks(check):
+    import zipfile
+    for stem, (lo, hi) in DECKS.items():
+        path = os.path.join(ROOT, "docs", stem + ".pptx")
+        if not os.path.exists(path):
+            check("deck built", False, stem)
+            continue
+        n, txt = deck_text(path)
+        check("deck slide count", lo <= n <= hi, f"{stem} {n} slides")
+        reg = json.load(open(os.path.join(HERE, "out", stem + ".numbers.json")))
+        known = set()
+        for k in reg:
+            known.update(text_numbers("<p>" + k + "</p>"))
+        esc = txt.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        bad = [t for t in text_numbers("<p>" + esc + "</p>") if t not in known and t.lstrip("+-") not in known and not allowed(t)]
+        check("every number in the deck is traced", not bad, f"{stem}: {sorted(set(bad))[:15]}")
+        names = zipfile.ZipFile(path).namelist()
+        check("deck has no zip folder entries", not any(x.endswith("/") for x in names), stem)
