@@ -96,7 +96,7 @@ def run(check):
         check("dashboard compare same COE = Stage 5 break-even", close(res[1]["nee"]["fv"], b["nee_fv_same_coe_as_duk"]) and
               close(res[1]["neeUpside"], b["nee_upside_same_coe_as_duk"], 1e-4) and close(res[1]["nee"]["coe"], res[1]["duk"]["coe"], 1e-6), str(res[1]["nee"]))
         check("dashboard compare matrix cell = Stage 5", close(res[2]["gap"], -S5["matrix"]["bear"]["bull"], 1e-4), f"{res[2]['gap']}")
-        check("dashboard says Duke is closer at base", res[0]["favours"] == "DUK", res[0]["favours"])
+        check("dashboard says Duke offers more value at base", res[0]["favours"] == "DUK", res[0]["favours"])
     res = node("E.compare(D,'base','base',false,%r)" % S5["breakevens"]["relative_move_at_parity"])
     if res:
         check("dashboard price move at parity closes the gap", abs(res["gap"]) < 1e-3, f"{res['gap']}")

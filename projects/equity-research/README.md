@@ -1,6 +1,6 @@
 # Utility equity research: NextEra Energy (NEE) and Duke Energy (DUK)
 
-Research platform in progress (Stage 6 of 8: reports, decks and dashboards). Method and sources: `METHODOLOGY.md`. Public data only: SEC EDGAR filings,
+Research platform in progress (Stage 7 of 8: site pages). Method and sources: `METHODOLOGY.md`. Public data only: SEC EDGAR filings,
 company earnings releases, US Treasury yields and public share price pages. No PitchBook or other
 licensed data. Format: estimated fair value ranges, no ratings or price targets.
 
@@ -72,3 +72,14 @@ Every number printed in a report, summary or deck goes through the model (`Doc.n
 (`Doc.s()`, `Doc.st()`); `reports/checks_reports.py` extracts every number from the output and fails on any untraced one.
 The dashboards run no model in the browser: `build_data.py` runs the engines over grids of cost of equity, P/E, allowed
 ROE and debt cost shifts, and `dashboards/checks_dashboards.py` recomputes every cell and runs the JavaScript in Node.
+
+## Stage 7: site pages
+
+`site/build_pages.py` writes `equity-research.html` (coverage and sector monitor), `nextera.html`, `duke.html` and
+`nee-vs-duk.html` at the repository root, with inline SVG charts drawn from the engines in the site's chart style.
+Every number on the pages is registered with its source as in the reports; `site/checks_pages.py` fails on any untraced
+figure. The dashboards mount from `dashboards/er_dash.js`. Old paths under `/projects/equity-research/` redirect to the
+flat pages (`vercel.json`).
+
+    python3 site/build_pages.py
+    python3 checks.py

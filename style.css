@@ -1193,3 +1193,8 @@ td.wh-base { background: var(--panel); font-weight: 600; }
 .er-sort { all: unset; cursor: pointer; }
 .er-sort:focus-visible { outline: 2px solid var(--focus); }
 .ci-sw.er-nee { background: var(--ink); } .ci-sw.er-duk { background: var(--accent); }
+.er-dash .ci-chart { overflow-x: auto; }
+@media (max-width: 600px) { .er-dash .ci-chart svg { min-width: 560px; } }
+/* Six nav links (Research added Dec 2026): tighter spacing so the header stays on one line at laptop widths and every link fits on a phone. */
+@media (min-width: 761px) and (max-width: 1100px) { .nav { gap: 12px; } .nav a { font-size: 0.88rem; } .site-head .wrap { column-gap: 16px; } }
+@media (max-width: 420px) { .nav { gap: 6px; } .nav a { font-size: 0.8rem; } }

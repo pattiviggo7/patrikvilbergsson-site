@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-20",
-  "live_total": 3094,
+  "date": "2026-12-21",
+  "live_total": 9121,
   "projects": [
     {
       "slug": "research-copilot",
@@ -19,6 +19,12 @@
       "name": "HubSpot 2026 budget",
       "page": "hubspot-plan.html",
       "checks": 161
+    },
+    {
+      "slug": "equity-research",
+      "name": "NextEra and Duke research",
+      "page": "nee-vs-duk.html",
+      "checks": 5868
     },
     {
       "slug": "eversource",
@@ -72,7 +78,7 @@
       "slug": "site",
       "name": "The site itself",
       "page": "index.html",
-      "checks": 776
+      "checks": 935
     }
   ]
 }

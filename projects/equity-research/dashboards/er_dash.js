@@ -228,7 +228,7 @@
     function draw() {
       var c = compare(D, st.nee, st.duk, st.same, st.move);
       $(root, "#er-move-v").textContent = st.move === 0 ? "none" : spct(st.move);
-      var who = c.favours === "even" ? "The two are level" : (c.favours === "DUK" ? "Duke is closer to fair value" : "NextEra is closer to fair value");
+      var who = c.favours === "even" ? "The two are level" : (c.favours === "DUK" ? "Duke offers more value for its price" : "NextEra offers more value for its price");
       $(root, '[data-o="head"]').textContent = who + ": Duke " + spct(c.dukUpside) + ", NextEra " + spct(c.neeUpside) + ".";
       $(root, '[data-o="sub"]').textContent = "NextEra cost of equity " + pct(c.nee.coe, 2) + ", Duke " + pct(c.duk.coe, 2) +
         ". At the base cases NextEra draws level at about " + usd(D.breakevens.nee_price_at_parity) + " a share, a " + spct(D.breakevens.relative_move_at_parity) + " relative move.";

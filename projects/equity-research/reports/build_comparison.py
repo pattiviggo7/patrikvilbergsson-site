@@ -29,7 +29,7 @@ with a better balance of upside and downside and a funding plan half the size re
 growth and accepts NEER and financing risk. The margin is narrow: a relative price move of {n(abs(be['relative_move_at_parity']), 'pct')} would erase it.</p>
 <div class='stats'>
 <div class='stat'><b>{n(gap * 100, 'd1')} points</b><span>Duke's lead in fair value vs price (base cases)</span></div>
-<div class='stat'><b>{9 - pos} of 9</b><span>Scenario pairs in which Duke's gap is smaller</span></div>
+<div class='stat'><b>{9 - pos} of 9</b><span>Pairs of cases in which Duke offers more value for its price</span></div>
 <div class='stat'><b>{n(d_['up_down_ratio'], 'x1')} vs {n(n_['up_down_ratio'], 'x1')}</b><span>Upside to bull per unit of downside to bear, DUK vs NEE</span></div></div>
 {d.table(['Base case', 'NEE', 'DUK'], [
     ['Price, close 18 Dec 2026', n(n_['price'], 'usd'), n(d_['price'], 'usd')],
@@ -43,7 +43,7 @@ growth and accepts NEER and financing risk. The margin is narrow: a relative pri
 <p>The question: after adjusting for growth, valuation, capital intensity, leverage, financing risk and regulatory exposure, is NextEra (NEE) a more attractive
 investment than Duke (DUK)? Neither company was assumed to be the better one; both were modelled with the same method, the same market inputs and the same
 checks, and every figure here comes from those two models.</p>
-<div class='find'><div class='k'>1</div><div><b>Valuation favours Duke on four of five methods.</b> Duke is closer to fair value under the dividend model, the P/E method,
+<div class='find'><div class='k'>1</div><div><b>Valuation favours Duke on four of five methods.</b> Duke's value is higher relative to its price under the dividend model, the P/E method,
 the sum of the parts and the DCF cross check; only the justified price to book favours NEE. The lead survives giving NEE the same cost of equity as Duke
 (NEE then {n(be['nee_upside_same_coe_as_duk'], 'spct')}) and adding the Dominion deal.</div></div>
 <div class='find'><div class='k'>2</div><div><b>NEE grows faster, but needs far more outside money.</b> Base case EPS growth is {n(n_['eps_cagr_25_30'], 'pct')} a year for NEE

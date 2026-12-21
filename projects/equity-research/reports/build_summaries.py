@@ -85,7 +85,7 @@ def comparison():
                       lede=(f"Duke trades {n(abs(dd['upside']), 'pct')} above its base fair value, NextEra {n(abs(nn['upside']), 'pct')}. Duke suits income and lower risk "
                             f"investors; NextEra suits growth investors who accept NEER and funding risk.")))
     d.add(stat_row(d, [(f"{n((dd['upside'] - nn['upside']) * 100, 'd1')} pts", "Duke's lead in fair value vs price"),
-                       (f"{9 - pos} of 9", "Scenario pairs where Duke's gap is smaller"),
+                       (f"{9 - pos} of 9", "Pairs of cases where Duke offers more value for its price"),
                        (n(abs(be['relative_move_at_parity']), 'pct'), "Relative price move that would erase the lead")]))
     rows = []
     for k, lab, u in (("upside", "Fair value vs price", "spct"), ("eps_cagr_25_30", "EPS growth 2025 to 2030", "pct"), ("div_yield", "Dividend yield 2027E", "pct"),

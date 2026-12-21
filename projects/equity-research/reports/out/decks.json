@@ -561,7 +561,7 @@
      ],
      [
       "6 of 9",
-      "Scenario pairs where Duke's gap is smaller"
+      "Pairs of cases where Duke offers more value for its price"
      ],
      [
       "6.6%",
@@ -572,7 +572,7 @@
    },
    {
     "type": "cbar",
-    "title": "Duke is closer to fair value on every method but price to book",
+    "title": "Duke offers more value for its price on every method but P/B",
     "cats": [
      "DDM",
      "P/E",

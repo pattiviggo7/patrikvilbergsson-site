@@ -137,7 +137,7 @@ def run(check, recalc, cell, close):
     n, dk = M["NEE"]["base"], M["DUK"]["base"]
     # F1 DUK's gap to fair value is smaller under every primary method and the DCF; the justified P/B is the exception
     for k in ("ddm", "pe_value", "sotp", "fair_value", "dcf"):
-        check("F1 DUK closer to fair value by method", dk[k] / dk["price"] > n[k] / n["price"], k)
+        check("F1 DUK more value for its price by method", dk[k] / dk["price"] > n[k] / n["price"], k)
     check("F1 exception recorded: justified P/B favours NEE", n["pb_value"] / n["price"] > dk["pb_value"] / dk["price"])
     eq_w = lambda m: (m["ddm"] + m["pe_value"] + m["sotp"]) / 3 / m["price"]
     check("F1 holds with equal weights", eq_w(dk) > eq_w(n))

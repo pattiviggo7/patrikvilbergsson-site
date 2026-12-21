@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-20T05:17:27.990026</dc:date>
+    <dc:date>2026-12-21T15:27:59.969503</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -43,7 +43,7 @@ L 124.881818 207.208
 L 124.881818 89.605569 
 L 22.336364 89.605569 
 z
-" clip-path="url(#p7959184f0f)" style="fill: #101b2b"/>
+" clip-path="url(#p13fd3d1953)" style="fill: #101b2b"/>
    </g>
    <g id="patch_4">
     <path d="M 150.518182 207.208 
@@ -51,18 +51,18 @@ L 253.063636 207.208
 L 253.063636 115.12415 
 L 150.518182 115.12415 
 z
-" clip-path="url(#p7959184f0f)" style="fill: #c5a46d"/>
+" clip-path="url(#p13fd3d1953)" style="fill: #c5a46d"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
       <defs>
-       <path id="m88d5b3925d" d="M 0 0 
+       <path id="mafe5d32fb3" d="M 0 0 
 L 0 3.5 
 " style="stroke: #263b54; stroke-width: 0.8"/>
       </defs>
       <g>
-       <use xlink:href="#m88d5b3925d" x="73.609091" y="207.208" style="fill: #263b54; stroke: #263b54; stroke-width: 0.8"/>
+       <use xlink:href="#mafe5d32fb3" x="73.609091" y="207.208" style="fill: #263b54; stroke: #263b54; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_1">
@@ -72,7 +72,7 @@ L 0 3.5
     <g id="xtick_2">
      <g id="line2d_2">
       <g>
-       <use xlink:href="#m88d5b3925d" x="201.790909" y="207.208" style="fill: #263b54; stroke: #263b54; stroke-width: 0.8"/>
+       <use xlink:href="#mafe5d32fb3" x="201.790909" y="207.208" style="fill: #263b54; stroke: #263b54; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_2">
@@ -111,7 +111,7 @@ L 389.481818 207.208
 L 389.481818 89.605569 
 L 286.936364 89.605569 
 z
-" clip-path="url(#pb3681120cd)" style="fill: #101b2b"/>
+" clip-path="url(#p14fd60dd48)" style="fill: #101b2b"/>
    </g>
    <g id="patch_8">
     <path d="M 415.118182 207.208 
@@ -119,13 +119,13 @@ L 517.663636 207.208
 L 517.663636 146.484187 
 L 415.118182 146.484187 
 z
-" clip-path="url(#pb3681120cd)" style="fill: #c5a46d"/>
+" clip-path="url(#p14fd60dd48)" style="fill: #c5a46d"/>
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_3">
      <g id="line2d_3">
       <g>
-       <use xlink:href="#m88d5b3925d" x="338.209091" y="207.208" style="fill: #263b54; stroke: #263b54; stroke-width: 0.8"/>
+       <use xlink:href="#mafe5d32fb3" x="338.209091" y="207.208" style="fill: #263b54; stroke: #263b54; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_6">
@@ -135,7 +135,7 @@ z
     <g id="xtick_4">
      <g id="line2d_4">
       <g>
-       <use xlink:href="#m88d5b3925d" x="466.390909" y="207.208" style="fill: #263b54; stroke: #263b54; stroke-width: 0.8"/>
+       <use xlink:href="#mafe5d32fb3" x="466.390909" y="207.208" style="fill: #263b54; stroke: #263b54; stroke-width: 0.8"/>
       </g>
      </g>
      <g id="text_7">
@@ -168,10 +168,10 @@ L 529.2 207.208
   </g>
  </g>
  <defs>
-  <clipPath id="p7959184f0f">
+  <clipPath id="p13fd3d1953">
    <rect x="10.8" y="60.204961" width="253.8" height="147.003039"/>
   </clipPath>
-  <clipPath id="pb3681120cd">
+  <clipPath id="p14fd60dd48">
    <rect x="275.4" y="60.204961" width="253.8" height="147.003039"/>
   </clipPath>
  </defs>

@@ -153,6 +153,11 @@ sys.path.insert(0, os.path.join(HERE, "dashboards"))
 import checks_dashboards  # noqa: E402
 checks_dashboards.run(check)
 
+# Stage 7: the site pages (every number traced; each page mounts its dashboard)
+sys.path.insert(0, os.path.join(HERE, "site"))
+import checks_pages  # noqa: E402
+checks_pages.run(check)
+
 for b in bad[:60]:
     print(b)
 total = ok + len(bad)

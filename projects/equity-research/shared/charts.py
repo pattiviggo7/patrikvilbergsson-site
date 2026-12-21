@@ -123,7 +123,7 @@ def comparison_charts(CC):
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.set_ylabel("Value vs price")
     ax.legend(frameon=False)
-    ax.set_title("DUK sits closer to fair value on every method but price to book")
+    ax.set_title("DUK offers more value for its price on every method but P/B")
     save(fig, "cmp_methods", "Base cases. * cross checks. Prices close 18 Dec 2026.")
     DATA["cmp_methods"] = {k: [n[k] / n["price"] - 1, d[k] / d["price"] - 1] for k, _ in labs}
     # 2. matrix heatmap
