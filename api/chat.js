@@ -6,7 +6,8 @@
 //
 // The reply is newline separated JSON: any number of { type: 'status', text } lines while it
 // works, then one { type: 'answer', text, sources, status, mode }. With no ANTHROPIC_API_KEY,
-// past a limit or when a reply fails its check, the answer is the best matching passage instead.
+// past the site's daily total or when a reply fails its check, the answer is the best matching
+// passage instead. A visitor past their own 10 questions gets a note with Patrik's email.
 // Questions are never logged or stored.
 'use strict';
 const knowledge = require('./_lib/knowledge');
@@ -50,14 +51,15 @@ module.exports = async function handler(req, res) {
 
   const preview = process.env.VERCEL_ENV === 'preview';   // behind Vercel's login, for test runs
   const key = apiKey(process.env.ANTHROPIC_API_KEY);
-  // Test runs on the preview may compare models and effort levels.
+  // Test runs on the preview may compare models and effort levels. They skip the visitor limit
+  // unless they ask for it: limit: true counts by address, limit: 'some name' as that visitor.
   const trial = {}, b = req.method === 'POST' && req.body && typeof req.body === 'object' ? req.body : {};
   if (preview && ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'].includes(b.model)) trial.model = b.model;
   if (preview && ['low', 'medium', 'high'].includes(b.effort)) trial.effort = b.effort;
   let reason = '';
   if (!key || process.env.CHAT_AI === 'off') reason = 'ai_off';
   else {
-    const gate = limits.chat.allow(preview ? `preview-${Date.now()}-${Math.random()}` : limits.clientIp(req));
+    const gate = await limits.chat.allow(!preview || b.limit === true ? limits.clientIp(req) : typeof b.limit === 'string' ? `test-${b.limit}` : `preview-${Date.now()}-${Math.random()}`);
     if (!gate.ok) reason = gate.reason;
   }
 
@@ -76,8 +78,9 @@ module.exports = async function handler(req, res) {
       if (preview) answer = { ...chat.searchAnswer(kb, ask, reason), problems: e.problems || [String(e.message)], rejected: e.rejected, usage: e.usage };
     }
   }
-  if (!answer) answer = chat.searchAnswer(kb, ask, reason);
-  if (starter) res.setHeader('Cache-Control', answer.mode === 'claude' ? 'public, s-maxage=86400, stale-while-revalidate=604800' : 'public, s-maxage=60');
+  if (!answer) answer = reason === 'rate_limited' ? chat.limitAnswer(limits.CHAT_PER_VISITOR) : chat.searchAnswer(kb, ask, reason);
+  // One visitor's limit message must never be cached for the next visitor.
+  if (starter) res.setHeader('Cache-Control', answer.mode === 'limit' ? 'no-store' : answer.mode === 'claude' ? 'public, s-maxage=86400, stale-while-revalidate=604800' : 'public, s-maxage=60');
   if (!preview) { delete answer.usage; delete answer.model; delete answer.retried; delete answer.first; }
   res.end(JSON.stringify({ type: 'answer', ...answer }) + '\n');
 };

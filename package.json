@@ -1,12 +1,15 @@
 {
   "name": "patrikvilbergsson-site",
   "private": true,
-  "description": "Static portfolio site. The only dependency is the Anthropic SDK, used by the serverless functions api/explain.js, api/news.js and api/chat.js.",
-  "engines": { "node": ">=20" },
+  "description": "Static portfolio site. Two dependencies, both for the serverless functions: the Anthropic SDK (api/explain.js, api/news.js, api/chat.js) and @vercel/functions, whose shared cache holds the chat's question counters.",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "node --test projects/explainer/explainer.test.js projects/chat/chat.test.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.19.0"
+    "@anthropic-ai/sdk": "^1.19.0",
+    "@vercel/functions": "^4.0.8"
   }
 }

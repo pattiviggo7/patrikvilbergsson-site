@@ -13,7 +13,11 @@ The "Ask about my work" button on every page. It answers questions from the site
 
 Adding or changing a page needs no step here: the function reads the page itself. Pages marked `noindex` stay unknown to it.
 
-Settings in Vercel, all optional: `CHAT_AI=off` (search only), `CHAT_DAILY_CAP` (default 60 answers a day), `CHAT_MODEL` (default `claude-haiku-5-5`), `CHAT_EFFORT` (default `low`). The daily cap is counted per running copy of the function, so the hard ceiling on cost is the monthly spend limit on the key in the Claude Console.
+Settings in Vercel, all optional: `CHAT_AI=off` (search only), `CHAT_DAILY_CAP` (default 60 answers a day), `CHAT_MODEL` (default `claude-haiku-5-5`), `CHAT_EFFORT` (default `low`). 
+
+Limits: a visitor gets 10 questions, then a note with Patrik's email until 24 hours after the first one. All visitors together get `CHAT_DAILY_CAP` answers a day, then plain search. Both counts sit in Vercel's Runtime Cache, shared by every copy of the function and kept across deployments, with the address stored only as a keyed hash. A visitor is an internet connection, so people in one office share the 10, and someone who switches network gets 10 more, up to the daily total. Tested on the preview: one at a time, exactly 10 pass. Thirty sent at the same instant let through between 10 and 30 once, then the visitor is locked out, because the shared cache needs a moment to agree. A Vercel Firewall rate limit rule on `/api/chat` closes that gap. The cache can also drop entries when it is full, so the hard ceiling on cost is the monthly spend limit on the key in the Claude Console.
+
+To test the limit itself on a preview, send `limit: 'some name'` in the request body to count as that visitor (or `limit: true` to count by address); other preview requests skip it.
 
 Try it locally with `node projects/explainer/dev-server.js`.
 
