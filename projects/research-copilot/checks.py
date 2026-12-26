@@ -165,7 +165,7 @@ print(f"PASS  Q3 2026: Adjusted EBITDA $240m, stock based pay ${sbc/1e6:.0f}m ({
 
 claims = dict(con.execute("SELECT verdict, COUNT(*) FROM claims GROUP BY verdict").fetchall())
 ok(claims.get("Contradicted", 0) == 0 and claims.get("Definition differs", 0) == 8, f"claim verdicts {claims}")
-ok(sum(claims.values()) == 63, f"claims checked {sum(claims.values())}")
+ok(sum(claims.values()) == 68, f"claims checked {sum(claims.values())}")
 print(f"PASS  commentary check: {sum(claims.values())} statements, verdicts {claims}")
 
 rf = dict(con.execute("SELECT status, COUNT(*) FROM risks WHERE source_kind='risk_factor' GROUP BY status").fetchall())

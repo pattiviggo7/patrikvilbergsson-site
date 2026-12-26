@@ -89,11 +89,11 @@ def html_table_grid(table):
 
 def detect_unit(text: str) -> float:
     t = (text or "").lower()
-    if re.search(r"in\s+billions", t):
+    if re.search(r"in\s+(?:us\s*)?\$?\s*billions", t):
         return 1e9
-    if re.search(r"in\s+millions|\(\$?\s*millions\)|\$\s*in\s*millions|dollars in millions", t):
+    if re.search(r"in\s+(?:us\s*)?\$?\s*millions|\(\$?\s*millions\)|\$\s*in\s*millions|dollars in millions", t):
         return 1e6
-    if re.search(r"in\s+thousands|\(\$?\s*000s?\)|\$\s*in\s*thousands|dollars in thousands", t):
+    if re.search(r"in\s+(?:us\s*)?\$?\s*thousands|\(\$?\s*000s?\)|\$\s*in\s*thousands|dollars in thousands", t):
         return 1e3
     return 1.0
 

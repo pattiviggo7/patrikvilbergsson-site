@@ -241,6 +241,17 @@ def build_demo(db_path: str | None = None, use_llm=False) -> dict:
     return stats
 
 
+def build_ticker(ticker: str, con=None):
+    """Any US filer: download its recent releases, 10-Q and 10-Ks from SEC EDGAR and analyse them."""
+    from . import sec
+    company, files = sec.fetch(ticker)
+    con = con or db.connect()
+    for i, (data, meta) in enumerate(files):
+        ingest_file(con, data, f"{meta['kind']}_{meta['filed']}_{i}.htm", **meta)
+    stats = analyze(con, company["fy_end_month"], company=f"{company['name']} ({company['ticker']})")
+    return con, company, stats
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="*")

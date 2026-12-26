@@ -104,6 +104,8 @@ def parse_html(data: bytes | str, name: str, **meta) -> Document:
     body = soup.body or soup
     # footnote markers ("recurring gross profit¹ 33%") would otherwise merge into the text as "profit 1 33%"
     for el in body.find_all(["sup", "font", "span"]):
+        if el.attrs is None or getattr(el, "decomposed", False):
+            continue  # inside a marker removed a moment ago
         style = (el.get("style") or "").replace(" ", "").lower()
         if (el.name == "sup" or "top:-" in style or "vertical-align:super" in style) and \
                 re.fullmatch(r"\(?[0-9*†‡]{1,2}\)?(,[0-9]{1,2})*", el.get_text(strip=True) or "") and \

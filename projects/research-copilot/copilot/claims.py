@@ -63,49 +63,91 @@ def commentary_passages(pas: pd.DataFrame, kind: str) -> pd.DataFrame:
     return t
 
 
-GUIDANCE_WORDS = re.compile(r"in the range of|\bexpects?\b|\boutlook\b|\bguidance\b|\bwill be\b|\banticipate", re.I)
+DEBT_WORDS = re.compile(r"\bSOFR\b|\bLIBOR\b|prime rate|federal funds|applicable margin|credit (facility|agreement)|"
+                        r"interest rate|basis points|senior notes|convertible notes|term loan|revolving", re.I)
+GUIDANCE_WORDS = re.compile(r"in the range of|\bexpects?\b|\boutlook\b|\bguidance\b|\bwill be\b|\banticipate|\btargets?\b|"
+                            r"\braises?\b|trailing twelve months|\bttm\b|last twelve months", re.I)
+# statements about a segment, a region or a plan are not company level results
+NOT_COMPANY = re.compile(r"\bsegments?\b|\b(EMEA|APAC|Latin America|North America|Asia Pacific|Europe|International|"
+                         r"Americas|Greater China|Japan)\b|^generally\b|\b(objective|strategy|strategic|we aim|we seek|"
+                         r"focus(es)? on|prioritiz\w*|improve our|would|could|might|intend|goal)\b|\bimpacted by\b|"
+                         r"\bresult(ed|s)? in an? (decrease|increase|reduction)|"
+                         r"\b(to|path to) (improve|increase|expand|grow|drive|enhance|accelerate)\b", re.I)
 SEGMENT_WORDS = re.compile(r"(services|solutions|subscription|hardware|product|segment|payments?|professional|other)\s+$", re.I)
 
 
+MONTHS = {m: i + 1 for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                          "september", "october", "november", "december"])}
+
+
+def _norm_day(y, m, d):
+    from .metrics import norm_end
+    import calendar
+    return norm_end(f"{y}-{m:02d}-{min(d, calendar.monthrange(y, m)[1]):02d}")
+
+
 def period_hint(s: str, period_end: str, default_months: int, fy_end_month=12):
-    """The period a sentence talks about: an explicit 'Q2 2025', 'nine months ended', 'full year 2025'."""
-    from .metrics import _sub_months
-    m = re.search(r"\bQ\s?([1-4])\s+((?:19|20)\d\d)\b", s)
-    if m:
-        q, y = int(m.group(1)), int(m.group(2))
+    """The period a sentence talks about first: 'Q2 2025', 'second quarter of fiscal 2025', 'nine months ended
+    September 30, 2025', 'fiscal year 2025'. The earliest mention wins, since later ones are usually comparisons."""
+    import calendar
+
+    def month_end(y, m):
+        return f"{y}-{m:02d}-{calendar.monthrange(y, m)[1]:02d}"
+
+    def quarter(q, y):
         end_m = (fy_end_month + 3 * q - 1) % 12 + 1
-        yy = y if end_m <= fy_end_month else y - 1
-        import calendar
-        return f"{yy}-{end_m:02d}-{calendar.monthrange(yy, end_m)[1]:02d}", 3
-    m = re.search(r"\b(three|six|nine|twelve) months ended", s, re.I)
-    if m:
-        return period_end, {"three": 3, "six": 6, "nine": 9, "twelve": 12}[m.group(1).lower()]
-    m = re.search(r"(?:full[- ]year|fiscal(?: year)?)\s+((?:19|20)\d\d)|year ended [A-Z][a-z]+ \d{1,2}, ((?:19|20)\d\d)", s, re.I)
-    if m:
-        y = int(m.group(1) or m.group(2))
-        import calendar
-        return f"{y}-{fy_end_month:02d}-{calendar.monthrange(y, fy_end_month)[1]:02d}", 12
-    m = re.search(r"\b((?:19|20)\d\d) was an? \w+ year\b", s, re.I)
-    if m:
-        y = int(m.group(1))
-        import calendar
-        return f"{y}-{fy_end_month:02d}-{calendar.monthrange(y, fy_end_month)[1]:02d}", 12
-    if re.search(r"\bfull[- ]year\b|\bfor the year\b", s, re.I):
-        return period_end, 12
-    return period_end, default_months
+        return month_end(y if end_m <= fy_end_month else y - 1, end_m), 3
+
+    fy = lambda y: (month_end(y, fy_end_month), 12)
+    n = {"three": 3, "six": 6, "nine": 9, "twelve": 12}
+    yr = lambda t: int(t) if len(t) == 4 else 2000 + int(t)
+    rules = [
+        (r"\bQ([1-4])\s?(?:FY\s?)?'?((?:19|20)?\d\d)\b", lambda m: quarter(int(m.group(1)), yr(m.group(2)))),
+        (r"\bFY\s?'?((?:19|20)?\d\d)\b", lambda m: fy(yr(m.group(1)))),
+        (r"\b(?:first|the) (12|13|24|26|36|39|52|53) weeks\b", lambda m: (period_end, round(int(m.group(1)) * 12 / 52 / 3) * 3)),
+        (r"\b(first|second|third|fourth) (?:fiscal )?quarter of (?:fiscal )?(?:year )?((?:19|20)\d\d)\b",
+         lambda m: quarter(["first", "second", "third", "fourth"].index(m.group(1).lower()) + 1, int(m.group(2)))),
+        (r"\b(three|six|nine|twelve) months ended ([A-Z][a-z]+) (\d{1,2}),? ((?:19|20)\d\d)",
+         lambda m: (_norm_day(int(m.group(4)), MONTHS.get(m.group(2).lower(), fy_end_month), int(m.group(3))), n[m.group(1).lower()])),
+        (r"\b(three|six|nine|twelve) months ended\b", lambda m: (period_end, n[m.group(1).lower()])),
+        (r"(?:full[- ]year|fiscal(?: year)?)\s+((?:19|20)\d\d)", lambda m: fy(int(m.group(1)))),
+        (r"year ended [A-Z][a-z]+ \d{1,2}, ((?:19|20)\d\d)", lambda m: fy(int(m.group(1)))),
+        (r"\b((?:19|20)\d\d) was an? \w+ year\b", lambda m: fy(int(m.group(1)))),
+        (r"\bfull[- ]year\b|\bfor the year\b", lambda m: (period_end, 12)),
+    ]
+    best, base = None, None
+    for pat, fn in rules:
+        for m in re.finditer(pat, s, re.I if "A-Z" not in pat else 0):
+            if re.search(r"\b(from|compared (to|with)|versus|vs\.?)\b[^;]{0,90}$", s[:m.start()]):
+                base = base or fn(m)  # "from $136 million during the six months ended June 30, 2025": the comparison
+                continue
+            if best is None or m.start() < best[0]:
+                best = (m.start(), fn(m))
+            break
+    if best:
+        return best[1]
+    return (period_end, base[1]) if base else (period_end, default_months)
 
 
 def find_claims(pas: pd.DataFrame, kind: str, period_end: str, fy_end_month=12) -> list[dict]:
     out = []
     for p in commentary_passages(pas, kind).itertuples():
         for s in split_sentences(p.text):
-            if BOILER.search(s) or len(s) < 25 or len(s) > 600 or GUIDANCE_WORDS.search(s):
+            if BOILER.search(s) or len(s) < 25 or len(s) > 600 or GUIDANCE_WORDS.search(s) or DEBT_WORDS.search(s) \
+                    or NOT_COMPANY.search(s):
                 continue  # forward looking sentences are guidance, tracked separately
             pe, months = period_hint(s, period_end, 12 if kind == "10-K" else 3, fy_end_month)
             for c in claims_in_sentence(s):
                 c.update({"passage_id": int(p.id), "quote": s, "method": "rules", "months": months, "period_end": pe})
                 out.append(c)
-    return out
+    # one document saying a metric rose and fell for the same period is describing parts of the business
+    groups = {}
+    for c in out:
+        if c["direction"] in ("up", "down") and c.get("stated_value") is None:
+            groups.setdefault((c["metric"], c["period_end"], c["months"]), set()).add(c["direction"])
+    mixed = {k for k, v in groups.items() if len(v) > 1}
+    return [c for c in out if not (c["direction"] in ("up", "down") and c.get("stated_value") is None
+                                   and (c["metric"], c["period_end"], c["months"]) in mixed)]
 
 
 def claims_in_sentence(s: str) -> list[dict]:
@@ -118,24 +160,49 @@ def claims_in_sentence(s: str) -> list[dict]:
             if key == "revenue" and SEGMENT_WORDS.search(low[max(0, m.start() - 30):m.start()]):
                 continue  # segment revenue is not total revenue
             taken.append((m.start(), m.end()))
+            if _qualified(s, m.start()) or (key == "revenue" and _product_revenue(low, m.start())):
+                continue  # "Windows OEM and Devices revenue", "Piedmont's revenues": a part, not the company
             window_after = low[m.end(): m.end() + 70]
             window_before = low[max(0, m.start() - 40): m.start()]
+            if re.match(r"\s+(in|from|of|for|at)\s+(the\s+|our\s+)?[A-Z]", s[m.end():m.end() + 40]):
+                continue  # "Revenue in More Personal Computing", "Revenues of Launched and Acquired Products"
+            if re.match(r"\s*(per (basic |diluted )?share|\(non-gaap\))", window_after):
+                continue
+            if not key.startswith("adj_") and (re.search(r"(non-|non-gaap\s+|comparable\s+|organic\s+|adjusted\s+|core\s+)$", window_before)
+                                               or re.search(r"operationally|constant currency|\bcc\b", low)):
+                continue  # a non-GAAP figure has no reported line to test against
+            if re.search(r"\b(impact|effect|benefit)s? (on|to) (our )?$|percentage of (our )?(total )?$|% of (our )?(total )?$", window_before) \
+                    or re.match(r",?\s*(excluding|before|adjusted for)\b", window_after):
+                continue
+            if re.search(r"(higher|lower|high|low)[- ]$", window_before) and not re.match(r",? which (increas|decreas|grew|rose|fell|declin)", window_after) or re.match(r"[- ]?(businesses|areas|products|mix|categories)\b", window_after):
+                continue  # "higher margin businesses", "lower revenues as a result of": a description, not a result
             # the direction word must belong to this metric: stop the window at the next metric or clause
-            cut = re.search(r"[;]|, (and|while|but)\b|\band\b (?=[a-z ]{0,30}(margin|revenue|income|ebitda|cash))", window_after)
+            cut = re.search(r"[;]|, (and|while|but)\b|\band\b (?=[a-z ]{0,30}(margin|revenue|income|ebitda|cash))|"
+                            r"\b(driven|due to|primarily|as a result|offset|because|attributable|reflect|which(?! (increas|decreas|grew|rose|fell|declin))|to fund)\b|"
+                            r"free cash flow|cash and investments|net income|operating income|gross margin|\bmargins?\b",
+                            window_after)
             wa = window_after[:cut.start()] if cut else window_after
+            first_num = re.search(r"\$|\d", wa)
+            if re.search(r"\b(impact|effect|benefit|headwind|tailwind)\b", wa[:first_num.start()] if first_num else wa):
+                continue  # "an unfavorable impact of 1.1% on gross margin" is a change, not the level
             d = None
-            if re.search(UP, wa) or re.search(r"(" + UP + r")\w*\s+(our\s+)?(gaap\s+)?$", window_before):
+            noun = re.search(r"\b(increases?|decreases?|growth|declines?|expansion|improvement|contraction|reduction)\s+in\s+(our\s+)?(gaap\s+|non-gaap\s+|total\s+|consolidated\s+)?$", window_before)
+            if noun:
+                d = "down" if re.match(r"decrease|decline|contraction|reduction", noun.group(1)) else "up"
+            elif (re.search(UP, wa) or re.search(r"(" + UP + r")\w*\s+(our\s+)?(gaap\s+)?$", window_before)) and \
+                    not (key == "margin" and not re.search(r"expand|improv|increas|grew|rose|higher", wa + window_before[-25:])):
                 d = "up"
-            if re.search(DOWN, wa) or re.search(r"(" + DOWN + r")\w*\s+(our\s+)?$", window_before):
-                d = "down" if d is None else d
+            if d is None and (re.search(DOWN, wa) or re.search(r"(" + DOWN + r")\w*\s+(our\s+)?$", window_before)):
+                d = "down"
             pct = re.search(PCT, wa)
             amt = re.search(AMT, wa)
             stated, unit = None, None
-            if pct and key.endswith("margin"):
+            if pct and key.endswith("margin") and re.search(r"^[\s\w,]{0,40}?\b(was|were|of|to|at|reached)\s*$", wa[:pct.start()]):
                 stated, unit = float(pct.group(1)) / 100, "pct"
-            elif amt and not key.endswith("margin") and key != "margin" and \
+            elif amt and not key.endswith("margin") and key != "margin" and "respectively" not in low and \
                     re.search(r"\b(was|were|of|to|totaled|reached|at)\s*$", wa[:amt.start()]) and \
-                    not re.search(r"benefit|charge|impact|includ|offset|headwind|adjust", wa[:amt.start()]):
+                    not re.search(r"benefit|charge|impact|includ|offset|headwind|adjust", wa[:amt.start()]) and \
+                    not re.match(r"\s*(related to|attributable to|associated with|from)\b", wa[amt.end():]):
                 stated = float(amt.group(1).replace(",", "")) * (1e9 if amt.group(2) == "billion" else 1e6)
                 unit = "USD"
                 # "grew 27% to $642 million" or "was $169 million": only the first amount is the level
@@ -149,6 +216,35 @@ def claims_in_sentence(s: str) -> list[dict]:
             found.append({"metric": key, "direction": d or "level", "stated_value": stated, "stated_unit": unit,
                           "basis": basis, "sequential": bool(re.search(r"sequential|quarter[- ]over[- ]quarter", low))})
     return found
+
+
+FUNCTION_WORDS = {"total", "net", "our", "the", "its", "gaap", "consolidated", "quarterly", "annual", "record", "and", "in", "of",
+                  "that", "with", "as", "which", "while", "where", "strong", "full", "year", "quarter", "company", "on", "to",
+                  "for", "a", "an", "by", "reported", "recurring", "organic", "comparable"}
+
+
+def _product_revenue(low: str, start: int) -> bool:
+    """"windows oem and devices revenue", "search and news advertising revenue": a product line, not total revenue."""
+    words = re.findall(r"[a-z0-9][\w&'-]*", low[max(0, start - 40):start])
+    if not words:
+        return False
+    w = words[-1]
+    return not (w in FUNCTION_WORDS or any(ch.isdigit() for ch in w) or w.endswith("ly"))
+
+
+def _qualified(s: str, start: int) -> bool:
+    """True when the words just before a metric name it as part of the company (a product, a region, a subsidiary)."""
+    before = s[max(0, start - 60):start]
+    if re.search(r"['\u2019]s\s+$", before) and not re.search(r"\b(company|our|its|toast)['\u2019]s\s+$", before, re.I):
+        return True
+    words = re.findall(r"[A-Za-z][\w&.-]*", before)
+    if not words:
+        return False
+    w = words[-1]
+    ok = {"GAAP", "Non-GAAP", "Total", "Net", "Our", "The", "Adjusted", "Consolidated", "Quarterly", "Annual", "Record", "Q1", "Q2",
+          "Q3", "Q4", "Its", "In", "And", "Of", "With", "Strong", "Free"}
+    return w[0].isupper() and w not in ok and not re.match(r"(?:FY|Q[1-4])\d*", w) and start > len(before.rstrip()) - len(before) + 0 and \
+        not re.search(r"(^|[.!?]\s+)\S+\s*$", s[:start])
 
 
 def _prev_q(end):
@@ -185,7 +281,10 @@ def check(claim: dict, met: pd.DataFrame, period_end: str, doc_passages: pd.Data
             e.update({"compare_period": period_label(comp_end, months, fy_end_month), "compare_value": prv.value})
             delta = cur.value - prv.value
             tol = 0.002 if cur.unit == "pct" else abs(prv.value) * 0.005
-            moves.append(0 if abs(delta) <= tol else (1 if delta > 0 else -1))
+            sign = 0 if delta == 0 else (1 if delta > 0 else -1)
+            want = 1 if claim["direction"] == "up" else -1 if claim["direction"] == "down" else 0
+            # a small move in the stated direction supports it; only a clear move the other way contradicts
+            moves.append(sign if sign == want else (0 if abs(delta) <= tol else sign))
         ev.append(e)
     res = {"evidence_json": json.dumps(ev)}
     if not ev:
@@ -198,7 +297,9 @@ def check(claim: dict, met: pd.DataFrame, period_end: str, doc_passages: pd.Data
             claim.get("stated_value") is not None and claim.get("stated_unit") == "USD"):
         sv, cv = claim["stated_value"], main["value"]
         if claim.get("stated_unit") == "USD":
-            ok = abs(sv - cv) <= max(abs(cv) * 0.006, 0.6e6)
+            digits = re.search(r"\$\s?[\d,]+\.(\d+)\s*billion", claim.get("quote", ""))
+            step = (10 ** -len(digits.group(1)) * 1e9 / 2) if digits else 0
+            ok = abs(sv - cv) <= max(abs(cv) * 0.006, 0.6e6, step)
             if claim["direction"] == "level" or ok:
                 expl = f"Stated {fmt(sv, 'USD')}; the statements show {fmt(cv, main['unit'])} for {main['period']}."
                 basis = re.search(r"\((which )?(excludes?|excluding|net of|before)[^)]*\)|\b(excluding|which excludes)\b[^,.;]*",

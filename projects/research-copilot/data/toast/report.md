@@ -1,11 +1,11 @@
 # Toast, Inc. (TOST): research draft, Q3 2026
 
-Generated 2026-12-20 from 11 documents. Draft for analyst review; every figure is cited to its source. Not investment advice.
+Generated 2026-12-26 from 11 documents. Draft for analyst review; every figure is cited to its source. Not investment advice.
 
 
 ## Summary
 
-Revenue was $1,981m in Q3 2026, up 21% on Q3 2025 [1]. GAAP operating margin moved from 5.1% to 8.3% [1,2]. Company defined Adjusted EBITDA was $240m, which adds back stock based pay of $49m [3,4]. Free cash flow was $181m [5,6,7,8]. Reported results came in above the guided range 10 of 10 times. The commentary check tested 63 management statements and flagged 8 for review.
+Revenue was $1,981m in Q3 2026, up 21% on Q3 2025 [1]. GAAP operating margin moved from 5.1% to 8.3% [1,2]. Company defined Adjusted EBITDA was $240m, which adds back stock based pay of $49m [3,4]. Free cash flow was $181m [5,6,7,8]. Reported results came in above the guided range 10 of 10 times. The commentary check tested 68 management statements and flagged 8 for review.
 
 _Summary written by rules._
 
@@ -83,7 +83,7 @@ _Summary written by rules._
   Versus a year earlier: Operating margin (GAAP) 5.1% to 8.3%. The stated 26% does not match the standard Operating margin (GAAP) of 8.3%. The closest reproduction from reported lines: Operating income divided by “Non-GAAP Subscription Services and Financial Technology Solutions Gross Profit” ($165 million / $642 million = 25.7%). The company's definition: “Toast calculates GAAP operating income margin by dividing GAAP operating income by its GAAP subscription services and financial technology solutions gross profit.”
 * **Definition differs**: “The net decrease in cash, cash equivalents and marketable securities in the nine months ended September 30, 2026 was primarily driven by cash used in financing activities of $450 million and cash used in investing activities of $172 million, partially offset by cash provided by operating activities of $469 million (which excludes changes in the balance of restricted cash of $5 million).” [38]  
   Stated $469 million; the statements show $474 million for 9M 2026. The sentence states its own basis: “which excludes changes in the balance of restricted cash of $5 million”, so the gap is a definition, not an error.
-55 further statements were confirmed by the figures (see the app for each one).
+60 further statements were confirmed by the figures (see the app for each one).
 
 
 ## Risks
