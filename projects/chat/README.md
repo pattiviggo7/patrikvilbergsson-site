@@ -17,6 +17,8 @@ Settings in Vercel, all optional: `CHAT_AI=off` (search only), `CHAT_DAILY_CAP` 
 
 Limits: a visitor gets 10 questions, then a note with Patrik's email until 24 hours after the first one. All visitors together get `CHAT_DAILY_CAP` answers a day, then plain search. Both counts sit in Vercel's Runtime Cache, shared by every copy of the function and kept across deployments, with the address stored only as a keyed hash. A visitor is an internet connection, so people in one office share the 10, and someone who switches network gets 10 more, up to the daily total. The cache can drop entries when it is full, so the hard ceiling on cost is the monthly spend limit on the key in the Claude Console.
 
+To test the limit itself on a preview, send `limit: true` in the request body; other preview requests skip it.
+
 Try it locally with `node projects/explainer/dev-server.js`.
 
 ## Live test
