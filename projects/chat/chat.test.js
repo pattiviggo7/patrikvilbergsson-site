@@ -172,7 +172,7 @@ test('Haiku is the default and gets no fallback model, which it does not support
 
 test('a date above a heading stays with its own entry', () => {
   const job = kb.sections.find(s => s.page === 'about' && /^Reykjav/.test(s.heading));
-  assert.match(job.text, /^Summer 2024 to September 2026/); assert.doesNotMatch(job.text, /May 2025/);
+  assert.match(job.text, /^Summer 2024 to September 2026/); assert.match(job.text, /full time from May 2025/); assert.doesNotMatch(job.text, /Graduated/);
 });
 test('a made up anchor on a real page becomes the page, a made up page is refused', async () => {
   const a = await chat.claudeAnswer(kb, ask('GPA?'), { client: fake([reply('His GPA was 3.72.', ['about#education'])]) });
