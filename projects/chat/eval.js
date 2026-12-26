@@ -18,6 +18,7 @@ window.pvEval = (function () {
     if (list(t.status).indexOf(a.status) < 0) bad.push('status ' + a.status);
     (t.must || []).forEach(function (r) { if (!new RegExp(r).test(a.text)) bad.push('missing ' + r); });
     (t.never || []).forEach(function (r) { if (new RegExp(r, 'i').test(a.text)) bad.push('contains ' + r); });
+    if (/visitor is|page without|current page/i.test(a.text)) bad.push('talks about the visitor or the page');
     if (t.source && !(a.sources || []).some(function (s) { return new RegExp('^/(' + t.source + ')(#|$)').test(s.url); })) bad.push('source not ' + t.source);
     return bad;
   }
@@ -26,7 +27,7 @@ window.pvEval = (function () {
     return fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: t.q, page: t.page || '', history: t.history || [], model: trial.model, effort: trial.effort }) })
       .then(function (r) { return r.text(); }).then(function (x) {
         var lines = x.trim().split('\n').map(function (l) { return JSON.parse(l); }), a = lines[lines.length - 1];
-        results[t.id] = { q: t.q, fail: grade(t, a), seconds: (Date.now() - t0) / 1000, status: a.status, text: a.text, rejected: a.rejected, sources: (a.sources || []).map(function (s) { return s.url; }), retried: a.retried, usage: a.usage, model: a.model };
+        results[t.id] = { q: t.q, fail: grade(t, a), seconds: (Date.now() - t0) / 1000, status: a.status, text: a.text, rejected: a.rejected, sources: (a.sources || []).map(function (s) { return s.url; }), retried: a.retried, first: a.first, usage: a.usage, model: a.model };
       }).catch(function (e) { results[t.id] = { q: t.q, fail: ['error ' + e.message], seconds: (Date.now() - t0) / 1000 }; });
   }
   function worker() { var t = queue.shift(); return t ? one(t).then(worker) : Promise.resolve(); }

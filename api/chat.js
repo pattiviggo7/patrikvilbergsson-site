@@ -78,7 +78,7 @@ module.exports = async function handler(req, res) {
   }
   if (!answer) answer = chat.searchAnswer(kb, ask, reason);
   if (starter) res.setHeader('Cache-Control', answer.mode === 'claude' ? 'public, s-maxage=86400, stale-while-revalidate=604800' : 'public, s-maxage=60');
-  if (!preview) { delete answer.usage; delete answer.model; delete answer.retried; }
+  if (!preview) { delete answer.usage; delete answer.model; delete answer.retried; delete answer.first; }
   res.end(JSON.stringify({ type: 'answer', ...answer }) + '\n');
 };
 module.exports.sameSite = sameSite;

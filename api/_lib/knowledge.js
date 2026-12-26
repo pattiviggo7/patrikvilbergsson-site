@@ -117,6 +117,7 @@ function load(dir) {
   const sections = [].concat(...pages.map(p => p.sections));
   const kb = { pages, sections, bySlug: new Map(pages.map(p => [p.slug, p])), ids: new Set([...pages.map(p => p.slug), ...sections.map(s => s.id)]), index: buildIndex(sections) };
   kb.core = coreText(kb);
+  kb.inCore = new Set(CORE);
   if (!dir) cache = kb;
   return kb;
 }
