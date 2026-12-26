@@ -45,8 +45,9 @@ for key, n in (("projects", n_proj), ("tools", n_tool)):
     if fb: check(f"Home {key} count matches its page", int(fb.group(1)) == n, f"{fb.group(1)} vs {n}")
 # The home tools heading names the number of tools in words
 words = {3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven"}
-check("Home tools heading count matches tools.html", f">{words.get(n_tool, n_tool)} tools you can use" in home, f"{n_tool} tools")
-check("Home features four projects", home.count('<article class="report">') == 4)
+n_calc = home.count('<a class="calc"')
+check("Home calculators and the company lookup match tools.html", n_calc + 1 == n_tool and f">{words.get(n_calc)} calculators" in home and 'action="explainer.html"' in home, f"{n_calc} + 1 vs {n_tool}")
+check("Home features four projects", home.count('<article class="piece') == 4)
 
 # 2. Filter button counts match the categories
 cats = re.findall(r'data-category="(\w+)"', projects)
@@ -61,12 +62,10 @@ check("Home links every project and tool", linked <= home_links, ", ".join(sorte
 
 # 4. Every figure in a home row or the featured block appears on the page it links to
 blocks = re.findall(r'<li class="row">.*?</li>', home, re.S)
-blocks += re.findall(r'<article class="report">.*?</article>', home, re.S)
-blocks += re.findall(r'<a class="app[^"]*" href=.*?</a>', home, re.S)
-blocks += re.findall(r'<li><a href="[a-z-]+\.html"><b class="num">.*?</li>', home, re.S)
+blocks += re.findall(r'<article class="piece.*?</article>', home, re.S)
+blocks += re.findall(r'<a class="calc" href=.*?</a>', home, re.S)
+blocks += re.findall(r'<figure class="cover-chart">.*?</figure>', home, re.S)
 blocks += re.findall(r'<div><dt>[^<]*</dt><dd>.*?</dd></div>', home.split('class="ledger"')[1].split('</section>')[0], re.S)
-note = re.search(r'<p class="note-title".*?</figcaption>', home, re.S).group(0)
-blocks.append(note.replace('<a href="hubspot.html">', '<a href="hubspot.html">'))
 num_re = re.compile(r'\$?\d[\d,]*(?:\.\d+)?(?:%|x|B|M)?')
 for b in blocks:
     targets = sorted(set(re.findall(r'href="([a-z-]+\.html)"', b)))
@@ -133,6 +132,10 @@ if live:
 check("Price function exists", os.path.exists("api/es-price.js"))
 
 # 10. Home featured charts: every position comes from the project's own published data
+sys.path.insert(0, os.path.join(ROOT, "projects", "site"))
+import home_charts
+for name, body in home_charts.build().items():
+    check(f"Home {name} line chart matches its data", home_charts.current(home, name) == body, "run projects/site/home_charts.py")
 fp = read("hubspot-plan.html")
 def q3(panel_x):
     """Q3 y value of the worst, base, best and reported lines in one hubspot-plan chart panel."""
@@ -156,7 +159,7 @@ hits = [i + 1 for i, li in enumerate(re.findall(r"<li[^>]*></li>", home.split('c
 ranks = sorted(int(r) for r in re.findall(r"(?:Cadence is|Tractor Supply|Baidu|Rockwell) (\d+)(?:th|st)", cp))
 check("Home client chart highlights ranks 15, 16, 17, 21 of 27", hits == ranks == [15, 16, 17, 21], f"{hits} vs {ranks}")
 check("Home Eversource range width", f"width:{round(evpos(bull) - evpos(bear), 2)}%" in home)
-check("Home client chart bar is 61.1%", "--w:61.1%" in home and "together hold 61.1%" in cp)
+check("Home client share is 61.1%", "61.1%" in home and "together hold 61.1%" in cp)
 
 # 11. Sharing and search: every indexable page has a canonical URL, a favicon and a social card
 #     whose image exists; the sitemap lists exactly the indexable pages; robots.txt and 404 exist.
