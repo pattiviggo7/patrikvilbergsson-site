@@ -1309,7 +1309,7 @@ td.wh-base { background: var(--panel); font-weight: 600; }
 @media (max-width: 420px) { .nav { gap: 6px; } .nav a { font-size: 0.8rem; } }
 
 /* Research Copilot, live in the page */
-.rc-section { border-top: 1px solid var(--rule); }
+.rc-section { border-top: 1px solid var(--rule); padding-top: 28px; }
 .rc-intro { max-width: 68ch; color: var(--ink-soft); margin: 0 0 16px; }
 .rc-form { max-width: 520px; }
 .rc-form input { font: 500 1rem var(--font-data); text-transform: uppercase; }
