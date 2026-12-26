@@ -65,8 +65,9 @@ blocks += re.findall(r'<article class="report">.*?</article>', home, re.S)
 blocks += re.findall(r'<a class="app[^"]*" href=.*?</a>', home, re.S)
 blocks += re.findall(r'<li><a href="[a-z-]+\.html"><b class="num">.*?</li>', home, re.S)
 blocks += re.findall(r'<div><dt>[^<]*</dt><dd>.*?</dd></div>', home.split('class="ledger"')[1].split('</section>')[0], re.S)
-note = re.search(r'<p class="note-title".*?</figcaption>', home, re.S).group(0)
-blocks.append(note.replace('<a href="hubspot.html">', '<a href="hubspot.html">'))
+features = re.findall(r'<article class="feature">.*?</article>', home, re.S)
+check("Home has three featured projects", len(features) == 3)
+blocks += [f + ' href="equity-research.html"' for f in features]  # the hub page rounds the bear and bull values
 num_re = re.compile(r'\$?\d[\d,]*(?:\.\d+)?(?:%|x|B|M)?')
 for b in blocks:
     targets = sorted(set(re.findall(r'href="([a-z-]+\.html)"', b)))
@@ -85,7 +86,7 @@ for p in pages:
     for tag in re.findall(r"<img[^>]*>", read(p)):
         src = re.search(r'src="([^"]+)"', tag).group(1)
         alt = re.search(r'alt="([^"]*)"', tag)
-        check(f"{p}: {src} has alt text", bool(alt and alt.group(1).strip()))
+        check(f"{p}: {src} has alt text", bool(alt and (alt.group(1).strip() or src.startswith("img/photos/"))))  # background photos are decorative
         check(f"{p}: {src} has width and height", "width=" in tag and "height=" in tag)
         if src.startswith("img/"):
             ok = os.path.exists(src) and src.endswith(".webp") and os.path.getsize(src) < 100_000
@@ -131,6 +132,23 @@ if live:
         pct = (v / 72.52 - 1) * 100
         check(f"Eversource fallback {k} wording", f"{abs(pct):.1f}% {'above' if pct >= 0 else 'below'}" in ev)
 check("Price function exists", os.path.exists("api/es-price.js"))
+
+# 9b. The shared header and footer are the same on every page, and every photo names its source
+import shell
+for p in pages:
+    h = read(p)
+    check(f"{p}: shared header and footer", shell.apply(p[:-5], h) == h, "run projects/site/shell.py")
+sources = read("img/photos/SOURCES.md")
+for ph in sorted(os.listdir("img/photos")):
+    if ph.endswith(".webp"):
+        check(f"Photo {ph} has a source", f"`{ph}`" in sources)
+        check(f"Photo {ph} is under 100 KB", os.path.getsize(f"img/photos/{ph}") < 100_000)
+
+# 9c. The fair value bars on the home cards are the ones on the Equity Research page
+hub = read("equity-research.html")
+for name, f in (("NextEra", features[0]), ("Duke", features[1])):
+    for style in re.findall(r'style="(left:[^"]+)"', f):
+        check(f"Home {name} bar {style}", style in hub or style.replace("left:", "--to:") in hub)
 
 # 10. Home featured charts: every position comes from the project's own published data
 fp = read("hubspot-plan.html")

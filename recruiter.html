@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#101B2B">
+<meta name="theme-color" content="#F9F5EC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Patrik Vilbergsson">
 <meta property="og:title" content="Recruiter view | Patrik Vilbergsson">
@@ -20,28 +20,34 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Patrik Vilbergsson, finance portfolio: equity research, FP&amp;A and valuation work built on public filings">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
-<link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="4"/><line class="mark-rule" x1="50" y1="24" x2="50" y2="76" stroke-width="2.5"/><path fill="currentColor" d="M20.44 63.0V60.98L25.53 60.72H26.79L32.14 60.98V63.0ZM24.16 63.0Q24.20 61.02 24.20 59.06Q24.20 57.11 24.20 55.13Q24.20 53.15 24.20 51.18V49.32Q24.20 47.34 24.20 45.38Q24.20 43.43 24.20 41.45Q24.20 39.47 24.16 37.54H28.11Q28.11 39.47 28.10 41.43Q28.08 43.39 28.08 45.36Q28.08 47.34 28.08 49.32V51.75Q28.08 53.53 28.08 55.38Q28.08 57.22 28.10 59.12Q28.11 61.02 28.11 63.0ZM26.25 53.04V50.99H30.32Q32.90 50.99 34.46 50.28Q36.02 49.58 36.72 48.27Q37.43 46.96 37.43 45.17Q37.43 42.40 35.81 40.99Q34.2 39.59 30.55 39.59H26.56V37.54H31.04Q34.46 37.54 36.76 38.47Q39.06 39.40 40.24 41.09Q41.42 42.78 41.42 45.10Q41.42 47.34 40.24 49.14Q39.06 50.95 36.59 51.99Q34.12 53.04 30.21 53.04ZM20.44 39.51V37.54H25.72V39.82H25.23ZM65.88 63.19 56.38 37.54H60.53L68.13 59.73H67.97L69.49 54.22L75.19 37.54H77.59L68.62 63.19ZM54.03 39.51V37.54H65.20V39.59L60.30 39.82H58.70ZM70.78 39.59V37.54H80.06V39.51L75.99 39.82H75.00Z"/></svg><b>Patrik Vilbergsson</b><span>Finance and investment research</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="projects.html">Projects</a>
-      <a href="equity-research.html">Research</a>
-      <a href="tools.html">Tools</a>
-      <a href="process.html">Process</a>
+    <a class="brand" href="index.html" aria-label="Patrik Vilbergsson, home"><svg class="mark" viewBox="0 0 121 76" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 21.1Q50 15.9 47.8 12.4Q45.7 8.8 40.7 6.9Q35.8 5.1 27.3 5.1H15.9L16.1 1.5H35.5Q44.8 1.5 50.4 4Q56.1 6.6 58.7 10.9Q61.3 15.2 61.3 20.5Q61.3 26 58.6 30.6Q55.9 35.2 50.3 37.9Q44.6 40.7 35.5 40.7H16.1L15.9 37H33.1Q37.9 37 41.7 35.2Q45.6 33.4 47.8 29.9Q50 26.3 50 21.1ZM23.3 1.5V68.2L31.8 70.4V72H3.5V70.4L12 68.2V5.3L3.5 3.1V1.5ZM52.3 5.4 44.6 3.1V1.5H73.2V3.1L64.2 5.3L88.4 61.1L86.4 61.3L106.7 5.5L97.6 3.1V1.5H118.1V3.1L110.5 5.6L85.3 72.9H82Z"/></svg><b>Patrik Vilbergsson</b></a>
+    <button class="menu-open" type="button" data-menu aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <details class="nav-group">
+        <summary class="in">Projects</summary>
+        <div class="nav-panel">
+          <a href="projects.html"><b>All projects</b><small>Research and models</small></a>
+          <a href="tools.html"><b>Tools</b><small>Calculators you can use</small></a>
+          <a href="process.html"><b>Process</b><small>How every number is checked</small></a>
+          <a href="recruiter.html" aria-current="page"><b>Recruiter view</b><small>The 60 second version</small></a>
+        </div>
+      </details>
+      <a href="equity-research.html">Equity Research</a>
       <a href="about.html">About</a>
-      <a href="recruiter.html" aria-current="page">Recruiter view</a>
+      <a href="about.html#contact">Contact</a>
     </nav>
     <div class="head-cta">
-      <a class="btn sm" href="about.html#contact">Contact</a>
-      <a class="btn sm primary" href="Patrik-Vilbergsson-CV.pdf">CV</a>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">Dark</button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#theme"/></svg></button>
+      <a class="btn primary" href="Patrik-Vilbergsson-CV.pdf">Download CV <svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg></a>
     </div>
   </div>
 </header>
@@ -101,17 +107,24 @@
   </div>
 </main>
 
-<footer class="site-foot navy">
+<footer class="site-foot forest">
   <div class="wrap foot-grid">
     <div class="foot-id">
       <b>Patrik Vilbergsson</b>
       <p>Master of Finance candidate, Hult International Business School, Boston. Open to analyst roles from 2027.</p>
     </div>
-    <ul class="foot-links" aria-label="Contact and pages">
+    <ul class="foot-links" aria-label="Pages">
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="equity-research.html">Equity research</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="process.html">Process</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="recruiter.html">Recruiter view</a></li>
+    </ul>
+    <ul class="foot-links" aria-label="Contact">
       <li><a href="mailto:pattiviggo7@gmail.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a></li>
       <li><a href="Patrik-Vilbergsson-CV.pdf">CV (PDF)</a></li>
-      <li><a href="recruiter.html">Recruiter view</a></li>
     </ul>
     <p class="foot-note">© <span data-year>2026</span> Patrik Vilbergsson. Every figure on this page appears, with its source, on the project page it links to. Visits are counted anonymously, without cookies.</p>
   </div>

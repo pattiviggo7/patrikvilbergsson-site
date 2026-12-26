@@ -21,8 +21,8 @@ SITE = "https://patrikvilbergsson.com"
 esc = html.escape
 
 # ------------------------------------------------------------------ page shell (header and footer as on every page)
-SRC = open(os.path.join(REPO, "eversource.html"), encoding="utf-8").read()
-BRAND = re.search(r'<a class="brand".*?</a>', SRC, re.S).group(0)
+sys.path.insert(0, os.path.join(REPO, "projects", "site"))
+import shell  # noqa: E402
 
 
 def head(title, desc, slug, img):
@@ -38,7 +38,7 @@ def head(title, desc, slug, img):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#101B2B">
+<meta name="theme-color" content="#F9F5EC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Patrik Vilbergsson">
 <meta property="og:title" content="{esc(title)}">
@@ -49,31 +49,14 @@ def head(title, desc, slug, img):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(title.split(' | ')[0])}, by Patrik Vilbergsson">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");try{{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}}catch(e){{}}</script>
-<link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-head">
-  <div class="wrap">
-    {BRAND}
-    <nav class="nav" aria-label="Main">
-      <a href="projects.html">Projects</a>
-      <a href="equity-research.html" aria-current="page">Research</a>
-      <a href="tools.html">Tools</a>
-      <a href="process.html">Process</a>
-      <a href="about.html">About</a>
-      <a href="recruiter.html">Recruiter view</a>
-    </nav>
-    <div class="head-cta">
-      <a class="btn sm" href="about.html#contact">Contact</a>
-      <a class="btn sm primary" href="Patrik-Vilbergsson-CV.pdf">CV</a>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">Dark</button>
-    </div>
-  </div>
-</header>
+{shell.header(slug)}
 
 <main id="main">
 """
@@ -82,21 +65,7 @@ def head(title, desc, slug, img):
 def foot(note, dash=True):
     return f"""</main>
 
-<footer class="site-foot navy">
-  <div class="wrap foot-grid">
-    <div class="foot-id">
-      <b>Patrik Vilbergsson</b>
-      <p>Master of Finance candidate, Hult International Business School, Boston. Open to analyst roles from 2027.</p>
-    </div>
-    <ul class="foot-links" aria-label="Contact and pages">
-      <li><a href="mailto:pattiviggo7@gmail.com">Email</a></li>
-      <li><a href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a></li>
-      <li><a href="Patrik-Vilbergsson-CV.pdf">CV (PDF)</a></li>
-      <li><a href="recruiter.html">Recruiter view</a></li>
-    </ul>
-    <p class="foot-note">© <span data-year>2026</span> Patrik Vilbergsson. {note} Visits are counted anonymously, without cookies.</p>
-  </div>
-</footer>
+{shell.footer("equity-research", f"© <span data-year>2026</span> Patrik Vilbergsson. {note} Visits are counted anonymously, without cookies.")}
 <script src="main.js"></script>
 {'<script src="projects/equity-research/dashboards/er_dash.js" defer></script>' if dash else ''}
 </body>
@@ -360,7 +329,7 @@ def company(t, CC):
                  + dl(d, "One page summary", f"{DOCS}{file}-one-page-summary.pdf") + dl(d, "Excel model", model, download=True)
                  + dl(d, "Slides (PowerPoint)", f"{DOCS}{file}-deck.pptx", download=True)
                  + '<a class="jump" href="#dashboard">Jump to the fair value explorer</a></div>')
-    hero = (f'<section class="hero navy">\n<div class="wrap stack">\n<p class="eyebrow">Equity research · NYSE: {t} · data to 19 Dec 2026</p>\n'
+    hero = (f'<section class="hero">\n<div class="wrap stack">\n<p class="eyebrow">Equity research · NYSE: {t} · data to 19 Dec 2026</p>\n'
             f'<h1>{esc(title)}</h1>\n{stats_html}\n<p class="lede">{lede}</p>\n{NEUTRAL}\n{downloads}\n'
             f'<p class="note">Part of a two company study: <a href="nee-vs-duk.html">NextEra or Duke, which pays better for the risk?</a></p>\n</div>\n</section>\n')
 
@@ -449,7 +418,7 @@ def comparison(CC):
                  + dl(d, "Excel comparison", "projects/equity-research/comparison/nee_vs_duk.xlsx", download=True)
                  + dl(d, "Slides (PowerPoint)", f"{DOCS}NEE-vs-DUK-deck.pptx", download=True)
                  + '<a class="jump" href="#dashboard">Jump to the comparison dashboard</a></div>')
-    hero = (f'<section class="hero navy">\n<div class="wrap stack">\n<p class="eyebrow">Equity research · NEE vs DUK · data to 19 Dec 2026</p>\n'
+    hero = (f'<section class="hero">\n<div class="wrap stack">\n<p class="eyebrow">Equity research · NEE vs DUK · data to 19 Dec 2026</p>\n'
             f'<h1>{esc(title)}</h1>\n{stats_html}\n<p class="lede">{lede}</p>\n{NEUTRAL}\n{downloads}\n'
             f'<p class="note">Company pages: <a href="nextera.html">NextEra Energy</a> and <a href="duke.html">Duke Energy</a>. '
             f'All coverage: <a href="equity-research.html">Equity research</a>.</p>\n</div>\n</section>\n')
@@ -543,31 +512,31 @@ def hub(CC):
 <h3><a href="nee-vs-duk.html">NextEra or Duke: Which Utility Pays Better for the Risk?</a></h3>
 <p class="report-insight">The evidence favours Duke, by a narrow margin: {n(dd['upside'], 'spct')} against fair value versus {n(nn['upside'], 'spct')} for NextEra.</p>
 <figure class="viz" aria-label="Duke's lead over NextEra in fair value against price"><p class="viz-head"><b class="num">{n((dd['upside'] - nn['upside']) * 100, 'd1')} pts</b><span>Duke's lead in fair value against price; NextEra grows faster ({n(nn['eps_cagr_25_30'], 'pct')} against {n(dd['eps_cagr_25_30'], 'pct')} a year)</span></p></figure>
-<footer class="report-foot"><span class="tech">Excel · Python · JavaScript · SEC filings</span><a class="more" href="nee-vs-duk.html">Explore the comparison <span class="arr" aria-hidden="true">→</span></a></footer>
+<footer class="report-foot"><span class="tech">Excel · Python · JavaScript · SEC filings</span><a class="more" href="nee-vs-duk.html">Explore the comparison<span class="arr" aria-hidden="true">→</span></a></footer>
 </article>
 <article class="report">
 <header class="report-meta"><span>Company report · Utilities</span><span class="num">NEE</span></header>
 <h3><a href="nextera.html">NextEra Energy: A Great Utility Priced for a Growth Engine It Has to Fund</a></h3>
 <p class="report-insight">Base fair value {n(nn['fair_value'], 'usd')} against {n(nn['price'], 'usd')}; growth needs capex of {n(nn['capex_to_cfo'], 'xx')} operating cash flow.</p>
 <figure class="viz viz-ev" aria-label="NextEra fair value range, bear to bull, against the price">{bar('NEE', 50, 100)}<p class="vnote">Fair value, bear to bull case</p></figure>
-<footer class="report-foot"><span class="tech">Excel · Python · SEC filings</span><a class="more" href="nextera.html">Explore the report <span class="arr" aria-hidden="true">→</span></a></footer>
+<footer class="report-foot"><span class="tech">Excel · Python · SEC filings</span><a class="more" href="nextera.html">Explore the report<span class="arr" aria-hidden="true">→</span></a></footer>
 </article>
 <article class="report">
 <header class="report-meta"><span>Company report · Utilities</span><span class="num">DUK</span></header>
 <h3><a href="duke.html">Duke Energy: Steady Rate Base Growth, Priced Close to What It Is Worth</a></h3>
 <p class="report-insight">Base fair value {n(dd['fair_value'], 'usd')} against {n(dd['price'], 'usd')}; EPS grows {n(dd['eps_cagr_25_30'], 'pct')} a year, all of it regulated.</p>
 <figure class="viz viz-ev" aria-label="Duke fair value range, bear to bull, against the price">{bar('DUK', 90, 160)}<p class="vnote">Fair value, bear to bull case</p></figure>
-<footer class="report-foot"><span class="tech">Excel · Python · SEC filings</span><a class="more" href="duke.html">Explore the report <span class="arr" aria-hidden="true">→</span></a></footer>
+<footer class="report-foot"><span class="tech">Excel · Python · SEC filings</span><a class="more" href="duke.html">Explore the report<span class="arr" aria-hidden="true">→</span></a></footer>
 </article>
 <article class="report">
 <header class="report-meta"><span>Thesis memo · Utilities</span><span class="num">ES</span></header>
 <h3><a href="eversource.html">Eversource: Is the Discount to Peers a Bargain or a Growth Gap?</a></h3>
 <p class="report-insight">The discount to peers is explained by slower growth; an earlier memo, priced on {d.s('3 Dec 2026', 'Eversource memo')}.</p>
 <figure class="viz" aria-label="Eversource base fair value against the price"><p class="viz-head"><b class="num">{d.s('$66', 'Eversource memo')}</b><span>base case fair value, against a {d.s('$72.52', 'Eversource memo')} price</span></p></figure>
-<footer class="report-foot"><span class="tech">Excel · Python · SEC filings</span><a class="more" href="eversource.html">Explore the memo <span class="arr" aria-hidden="true">→</span></a></footer>
+<footer class="report-foot"><span class="tech">Excel · Python · SEC filings</span><a class="more" href="eversource.html">Explore the memo<span class="arr" aria-hidden="true">→</span></a></footer>
 </article>
 </div>"""
-    hero = (f'<section class="hero navy">\n<div class="wrap stack">\n<p class="eyebrow">Equity research · US utilities · public filings</p>\n'
+    hero = (f'<section class="hero">\n<div class="wrap stack">\n<p class="eyebrow">Equity research · US utilities · public filings</p>\n'
             f'<h1>{esc(title)}</h1>\n<p class="lede">Company reports and a head to head comparison, each with an Excel model, a PDF report, '
             f'slides and an interactive dashboard. Fair value ranges, never ratings or price targets.</p>\n{NEUTRAL}\n</div>\n</section>\n')
     labels = table(["Label", "What it means"], [
