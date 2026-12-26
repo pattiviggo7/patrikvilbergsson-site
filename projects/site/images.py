@@ -8,6 +8,8 @@ for f in glob.glob(os.path.join(src, "*.png")):
     name, im = os.path.basename(f), Image.open(f)
     if name.startswith("thumb-"):
         im.convert("RGB").save(os.path.join(root, "img/thumbs", name[6:-4] + ".webp"), quality=88)
+    elif name.startswith("feature-"):
+        im.convert("RGB").save(os.path.join(root, "img/photos", name[8:-4] + ".webp"), quality=90)
     elif name.startswith("social-") and name != "social-card.png":
         im.convert("RGB").quantize(256).save(os.path.join(root, "img/social", name[7:]), optimize=True)
     elif name == "favicon-48.png":

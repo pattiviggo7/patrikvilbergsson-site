@@ -916,6 +916,7 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .feature { position: relative; display: grid; grid-template-columns: 45% minmax(0, 1fr); background: var(--card); border: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); border-radius: var(--radius); overflow: hidden; }
 .feature > img { width: 100%; height: 100%; min-height: 232px; object-fit: cover; }
+.feature > img.shot { object-fit: contain; background: #0F211A; }
 .feature-body { display: flex; flex-direction: column; align-items: flex-start; padding: 22px 20px 20px; }
 .feature h3 { font-size: 1.62rem; line-height: 1.08; margin: 10px 0 8px; }
 .feature h3 a, .report h3 a { text-decoration: none; }
@@ -942,7 +943,7 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
 @media (max-width: 1180px) { .features { grid-template-columns: 1fr; } .feature { grid-template-columns: 38% minmax(0, 1fr); } .reports { grid-template-columns: 1fr; } }
 
 /* Tools: five short columns divided by hairlines. */
-.app-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.app-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .app { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 4px 22px; border-left: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
 .app:first-child { padding-left: 0; border-left: 0; }
 .app-name { font: 500 1.22rem/1.15 var(--font-display); letter-spacing: -0.005em; text-wrap: balance; }
@@ -1403,7 +1404,7 @@ td.wh-base { background: var(--panel); font-weight: 600; }
 .hero.photo { position: relative; }
 .cover-photo { display: flex; gap: 3px; overflow: hidden; }
 .cover-photo img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; }
-:root[data-theme="dark"] .cover-photo img, :root[data-theme="dark"] .feature > img { filter: brightness(0.82); }
+:root[data-theme="dark"] .cover-photo img, :root[data-theme="dark"] .feature > img:not(.shot) { filter: brightness(0.82); }
 @media (min-width: 1021px) {
   .cover-photo { position: absolute; inset: 0 0 0 auto; width: 35%; }
   .hero.photo { min-height: 480px; }

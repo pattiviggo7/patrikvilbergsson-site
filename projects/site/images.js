@@ -55,6 +55,23 @@ const PAGES = { dcf: ['dcf.html', '#dcf-headline'], explainer: ['explainer.html?
     await p.close();
   }
 
+  // Home page picture of the Explainer: its headline and the "every $100" chart, as a phone shows them, dark theme.
+  {
+    const p = await b.newPage({ viewport: { width: 300, height: 1400 }, deviceScaleFactor: 3, reducedMotion: 'reduce' });
+    await p.addInitScript(() => localStorage.setItem('theme', 'dark'));
+    await p.goto(BASE + '/explainer.html?t=AAPL'); await p.waitForTimeout(9000);
+    const clip = await p.evaluate(() => {
+      const head = document.querySelector('#fx-out .ci-headline, #fx-headline'), cardEl = document.querySelector('#fx-out .fx-card');
+      if (!head || !cardEl || !cardEl.offsetHeight) return null;
+      document.querySelectorAll('body *').forEach(e => { if (/fixed|sticky/.test(getComputedStyle(e).position)) e.style.display = 'none'; });
+      for (let e = head.nextElementSibling; e && !e.contains(cardEl); e = e.nextElementSibling) e.style.display = 'none';
+      const top = head.getBoundingClientRect().top + scrollY, end = cardEl.getBoundingClientRect().bottom + scrollY;
+      return { x: 0, y: top - 14, width: 300, height: end - top + 28 };
+    });
+    if (clip) await p.screenshot({ path: path.join(OUT, 'feature-explainer.png'), clip, fullPage: true }); else console.log('not shown: feature explainer');
+    await p.close();
+  }
+
   const card = ([title, line, photo]) => {
     document.body.className = '';
     document.body.innerHTML = '<div style="position:relative;width:1200px;height:630px;background:var(--paper);overflow:hidden">' +

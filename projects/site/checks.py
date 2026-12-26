@@ -43,9 +43,10 @@ n_tool = len(re.findall(r'class="row" data-tool=', tools))
 for key, n in (("projects", n_proj), ("tools", n_tool)):
     fb = re.search(r'data-count="%s">(\d+)<' % key, home)
     if fb: check(f"Home {key} count matches its page", int(fb.group(1)) == n, f"{fb.group(1)} vs {n}")
-# The home tools heading names the number of tools in words
-words = {3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven"}
-check("Home tools heading count matches tools.html", f">{words.get(n_tool, n_tool)} tools you can use" in home, f"{n_tool} tools")
+# Every tool has exactly one card on Home, either featured or in the tools row
+tool_pages = sorted(re.findall(r'href="([a-z-]+\.html)"', "".join(re.findall(r'class="row" data-tool=.*?</h3>', tools, re.S))))
+home_cards = re.findall(r'<a class="app" href="([a-z-]+\.html)"', home) + re.findall(r'<h3><a href="([a-z-]+\.html)"', "".join(re.findall(r'<article class="feature">.*?</article>', home, re.S)))
+check("Home shows each tool once", len(set(tool_pages)) == n_tool and all(home_cards.count(t) == 1 for t in set(tool_pages)), ", ".join(tool_pages))
 check("Home features four projects", home.count('<article class="report">') == 4)
 
 # 2. Filter button counts match the categories
