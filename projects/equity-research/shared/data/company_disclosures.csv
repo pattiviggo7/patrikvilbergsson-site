@@ -1,0 +1,35 @@
+ticker,period,metric,value,unit,label,source,accession
+NEE,FY2021,adjusted_eps,2.55,USD,Reported (non-GAAP),Q4 2021 earnings release (8-K Ex.99),0000753308-22-000007
+NEE,FY2022,adjusted_eps,2.90,USD,Reported (non-GAAP),Q4 2022 earnings release (8-K Ex.99),0000753308-23-000009
+NEE,FY2023,adjusted_eps,3.17,USD,Reported (non-GAAP),Q4 2023 earnings release (8-K Ex.99),0000753308-24-000002
+NEE,FY2024,adjusted_eps,3.43,USD,Reported (non-GAAP),Q4 2024 earnings release (8-K Ex.99),0000753308-25-000003
+NEE,FY2025,adjusted_eps,3.71,USD,Reported (non-GAAP),Q4 2025 earnings release (8-K Ex.99),0000753308-26-000007
+NEE,Q1 2025,adjusted_eps,0.99,USD,Reported (non-GAAP),Q1 2025 earnings release,0000753308-25-000021
+NEE,Q2 2025,adjusted_eps,1.05,USD,Reported (non-GAAP),Q2 2025 earnings release,0000753308-25-000039
+NEE,Q3 2025,adjusted_eps,1.13,USD,Reported (non-GAAP),Q3 2025 earnings release,0000753308-25-000055
+NEE,Q1 2026,adjusted_eps,1.09,USD,Reported (non-GAAP),Q1 2026 earnings release,0000753308-26-000028
+NEE,Q2 2026,adjusted_eps,1.15,USD,Reported (non-GAAP),Q2 2026 earnings release,0000753308-26-000058
+NEE,Q3 2026,adjusted_eps,1.24,USD,Reported (non-GAAP),Q3 2026 earnings release,0000753308-26-000077
+NEE,FY2026,adjusted_eps_guidance_low,3.92,USD,Guidance,"Q3 2026 release: range $3.92 to $4.02, targeting the high end",0000753308-26-000077
+NEE,FY2026,adjusted_eps_guidance_high,4.02,USD,Guidance,Q3 2026 release,0000753308-26-000077
+NEE,2025-2032,adjusted_eps_cagr_standalone,8%+,percent,Guidance,"Q3 2026 release: 8%+ CAGR through 2032 off 2025 base of $3.71, same targeted 2032 to 2035",0000753308-26-000077
+NEE,2025-2032,adjusted_eps_cagr_with_dominion,9%+,percent,Guidance,"Q3 2026 release: combined company 9%+ through 2032, 9%+ target through 2035, off 2025 base; ~11% annual growth in regulatory capital employed",0000753308-26-000077
+NEE,2024-2026,dps_growth,~10%,percent,Guidance,"Q3 2026 release: ~10% a year through 2026 off 2024 base, then 6% a year from year-end 2026 through 2028",0000753308-26-000077
+NEE,2026-09-30,neer_backlog_gw,36.7,GW,Reported,Q3 2026 release (after 1.8 GW placed in service since Q2 call; 3.7 GW added in Q3),0000753308-26-000077
+NEE,FY2026,fpl_capex_expected,12,USD bn,Guidance,"Q3 2026 release: FPL full-year capital investments expected approximately $12 billion",0000753308-26-000077
+NEE,2026-09,dominion_shareholder_approval,approved September 2026,text,Reported,Q3 2026 release: shareholders of both companies approved the transaction in September,0000753308-26-000077
+NEE,2027 H2,dominion_expected_close,second half of 2027,text,Guidance,Q3 2026 release,0000753308-26-000077
+DUK,FY2021,adjusted_eps,4.99,USD,Reported (non-GAAP),"Q4 2022 release, restated (excludes Commercial Renewables, later discontinued); originally $5.24 in Q4 2021 release 0001326160-22-000007",0001326160-23-000031
+DUK,FY2022,adjusted_eps,5.27,USD,Reported (non-GAAP),Q4 2022 earnings release,0001326160-23-000031
+DUK,FY2023,adjusted_eps,5.56,USD,Reported (non-GAAP),Q4 2023 earnings release,0001326160-24-000031
+DUK,FY2024,adjusted_eps,5.90,USD,Reported (non-GAAP),Q4 2024 earnings release,0001326160-25-000040
+DUK,FY2025,adjusted_eps,6.31,USD,Reported (non-GAAP),Q4 2025 earnings release (no difference to GAAP in 2025),0001326160-26-000007
+DUK,9M2025,adjusted_eps,4.81,USD,Reported (non-GAAP),Q3 2026 release YTD variance table,0001326160-26-000048
+DUK,9M2026,adjusted_eps,5.35,USD,Reported (non-GAAP),Q3 2026 release YTD variance table (reported 5.34),0001326160-26-000048
+DUK,Q3 2026,adjusted_eps,1.99,USD,Reported (non-GAAP),Q3 2026 earnings release,0001326160-26-000048
+DUK,FY2026,adjusted_eps_guidance_low,6.70,USD,Guidance,"Q3 2026 release: narrowed to $6.70 to $6.80, results near the top end",0001326160-26-000048
+DUK,FY2026,adjusted_eps_guidance_high,6.80,USD,Guidance,Q3 2026 release,0001326160-26-000048
+DUK,2025-2030,adjusted_eps_cagr,5% to 7%,percent,Guidance,"Q4 2025 release: 5% to 7% through 2030, confidence to earn in the top half",0001326160-26-000007
+DUK,2026-2030,capital_plan,103,USD bn,Guidance,Q4 2025 release: $103 billion five-year capital plan,0001326160-26-000007
+DUK,2025-2030,earnings_base_growth,9.6%,percent,Guidance,Q4 2025 release: 9.6% earnings base growth through 2030,0001326160-26-000007
+DUK,through 2031,generation_build_gw,16,GW,Guidance,Q3 2026 release: add 16 gigawatts of capacity by 2031,0001326160-26-000048

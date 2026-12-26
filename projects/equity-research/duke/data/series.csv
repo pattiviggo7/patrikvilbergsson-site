@@ -1,0 +1,6 @@
+key,description,2026,2027,2028,2029,2030,label,source
+capex_plan,DUK capital expenditure (total $103bn 2026 to 2030; yearly profile assumed),17000,19500,21000,22500,23000,Assumption,Total: Q4 2025 release ($103bn five year plan); 2026 from 9M actual 12566 x 4/3; later years ramp evenly (no yearly split published in the filings)
+brookfield_cash,Brookfield investments in Florida Progress,3000,2000,1000,0,0,Reported,DUK 10-Q Q3 2026 note 2 (2.8bn Mar 2026; 0.2bn by Dec 2026; 0.5bn by Jun 2027; 1.5bn by Dec 2027; 1.0bn by Jun 2028)
+asset_sales,Other disposals (Piedmont Tennessee),2501,0,0,0,0,Reported,DUK 10-Q Q3 2026 cash flow statement
+maturities,DUK long term debt maturities,7123,3639,4079,4554,4433,Reported,DUK 10-K 2025 note 7
+nci_avg,Brookfield average stake in Florida Progress during the year,0.0766,0.1067,0.1806,0.197,0.197,Assumption,Derived from the closing schedule: stake = cumulative investment / 6000 x 19.7%; mid year timing

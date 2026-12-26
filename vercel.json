@@ -44,5 +44,27 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/projects/equity-research",
+      "destination": "/equity-research",
+      "permanent": false
+    },
+    {
+      "source": "/projects/equity-research/nextera",
+      "destination": "/nextera",
+      "permanent": false
+    },
+    {
+      "source": "/projects/equity-research/duke",
+      "destination": "/duke",
+      "permanent": false
+    },
+    {
+      "source": "/projects/equity-research/comparison",
+      "destination": "/nee-vs-duk",
+      "permanent": false
+    }
   ]
 }
