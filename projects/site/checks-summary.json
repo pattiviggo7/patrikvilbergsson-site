@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "live_total": 11856,
+  "live_total": 11943,
   "projects": [
     {
       "slug": "research-copilot",
@@ -78,7 +78,7 @@
       "slug": "site",
       "name": "The site itself",
       "page": "index.html",
-      "checks": 1231
+      "checks": 1318
     }
   ]
 }

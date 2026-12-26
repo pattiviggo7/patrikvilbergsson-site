@@ -82,6 +82,14 @@ for b in blocks:
             ok = any(int(float(v) + 0.5) == float(bare) for v in re.findall(r"(\d+\.\d+)%", body))
         check(f"Home figure {n} found on {', '.join(targets)}", ok)
 
+# Company logos: each has a source line, and a page that shows one says there is no affiliation
+logo_sources = open(os.path.join(ROOT, "img/logos/SOURCES.md"), encoding="utf-8").read()
+for f in sorted(os.listdir(os.path.join(ROOT, "img/logos"))):
+    if f != "SOURCES.md": check(f"img/logos/{f} has a source", f"`{f}`" in logo_sources)
+for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
+    page_html = open(path, encoding="utf-8").read()
+    if "img/logos/" in page_html: check(f"{os.path.basename(path)}: says the companies are not affiliated", "do not endorse it" in page_html)
+
 # 5. Thumbnails: exist, WebP, under 100 KB, alt text, size attributes
 for p in pages:
     for tag in re.findall(r"<img[^>]*>", read(p)):
@@ -90,8 +98,8 @@ for p in pages:
         check(f"{p}: {src} has alt text", bool(alt and (alt.group(1).strip() or src.startswith("img/photos/"))))  # background photos are decorative
         check(f"{p}: {src} has width and height", "width=" in tag and "height=" in tag)
         if src.startswith("img/"):
-            ok = os.path.exists(src) and src.endswith(".webp") and os.path.getsize(src) < 100_000
-            check(f"{p}: {src} is WebP under 100 KB", ok, f"{os.path.getsize(src) if os.path.exists(src) else 'missing'} bytes")
+            ok = os.path.exists(src) and src.endswith((".webp", ".svg")) and os.path.getsize(src) < 100_000
+            check(f"{p}: {src} is WebP or SVG under 100 KB", ok, f"{os.path.getsize(src) if os.path.exists(src) else 'missing'} bytes")
 
 # 6. Every page: no dashes as punctuation, no Google Fonts, theme toggle present
 for p in pages:

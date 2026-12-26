@@ -1538,3 +1538,23 @@ pre, code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospac
 :root[data-theme="dark"] { --accent: #A9C9B6; --mark: #A9C9B6; --focus: #A9C9B6; --blue: #C8A96E; }
 :root[data-theme="dark"] :is(.btn.gold, .btn.primary, .btn[aria-pressed="true"]),
 :root[data-theme="dark"] :is(.ci-scenarios .btn, .op-obj, .er-dash button)[aria-pressed="true"] { background: #F4EEE2; border-color: #F4EEE2; color: #12291F; }
+
+/* Company logos (img/logos/SOURCES.md): the marks are never recoloured, so dark mode gives them an ivory tile. */
+.co { display: inline-flex; gap: 10px; }
+.co img { width: 40px; height: 40px; object-fit: contain; flex: none; }
+.hero .co { margin-bottom: 18px; }
+.hero .co img { width: 52px; height: 52px; }
+.feature-body, .report-body { position: relative; }
+:is(.feature-body, .report-body) > .co { position: absolute; top: 16px; right: 16px; }
+:is(.feature-body, .report-body) > .co img { width: 36px; height: 36px; }
+:is(.feature-body, .report-body) > .eyebrow { min-height: 30px; display: flex; align-items: center; }
+:is(.feature-body, .report-body) > .co + .eyebrow { padding-right: 48px; }
+.row .tool .co { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+.foot-marks { margin-top: 0; padding-top: 6px; border-top: 0; }
+:root[data-theme="dark"] .co img { background: #F9F5EC; border-radius: var(--radius); padding: 5px; }
+@media (max-width: 1020px) { .row .tool .co { justify-content: flex-start; margin-bottom: 10px; } }
+@media (max-width: 620px) {
+  .rows:not(.collection) .row:has(.co) .thumb { order: -2; }
+  .rows:not(.collection) .row:has(.co) .tool { order: -1; padding-block: 18px 0; }
+  .rows:not(.collection) .row:has(.co) > div { padding-block: 10px 20px; }
+}

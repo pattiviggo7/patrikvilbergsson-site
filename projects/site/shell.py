@@ -56,6 +56,17 @@ def header(slug):
 </header>"""
 
 
+LOGOS = {"nextera": ("NextEra Energy", "webp"), "duke": ("Duke Energy", "webp"), "eversource": ("Eversource", "webp"),
+         "hubspot": ("HubSpot", "webp"), "whoop": ("WHOOP", "svg")}
+NOT_AFFILIATED = "Company names and logos belong to their owners, who have no link to this site and do not endorse it."
+
+
+def logos(*names):
+    """The logo of each company a project is about (sources in img/logos/SOURCES.md)."""
+    return '<span class="co">' + "".join(
+        f'<img src="img/logos/{n}.{LOGOS[n][1]}" alt="{LOGOS[n][0]} logo" width="128" height="128">' for n in names) + "</span>"
+
+
 def footer(slug, note):
     base = "/" if slug == "404" else ""
     return f"""<footer class="site-foot forest">
@@ -78,6 +89,7 @@ def footer(slug, note):
       <li><a href="{base}Patrik-Vilbergsson-CV.pdf">CV (PDF)</a></li>
     </ul>
     <p class="foot-note">{note}</p>
+    <p class="foot-note foot-marks">{NOT_AFFILIATED}</p>
   </div>
 </footer>"""
 
