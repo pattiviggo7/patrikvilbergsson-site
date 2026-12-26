@@ -9,7 +9,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#101B2B">
+<meta name="theme-color" content="#F9F5EC">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Patrik Vilbergsson">
 <meta property="og:title" content="Patrik Vilbergsson | Financial analysis and investment research">
@@ -20,112 +20,115 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Patrik Vilbergsson, finance portfolio: equity research, FP&amp;A and valuation work built on public filings">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-current="page"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="4"/><line class="mark-rule" x1="50" y1="24" x2="50" y2="76" stroke-width="2.5"/><path fill="currentColor" d="M20.44 63.0V60.98L25.53 60.72H26.79L32.14 60.98V63.0ZM24.16 63.0Q24.20 61.02 24.20 59.06Q24.20 57.11 24.20 55.13Q24.20 53.15 24.20 51.18V49.32Q24.20 47.34 24.20 45.38Q24.20 43.43 24.20 41.45Q24.20 39.47 24.16 37.54H28.11Q28.11 39.47 28.10 41.43Q28.08 43.39 28.08 45.36Q28.08 47.34 28.08 49.32V51.75Q28.08 53.53 28.08 55.38Q28.08 57.22 28.10 59.12Q28.11 61.02 28.11 63.0ZM26.25 53.04V50.99H30.32Q32.90 50.99 34.46 50.28Q36.02 49.58 36.72 48.27Q37.43 46.96 37.43 45.17Q37.43 42.40 35.81 40.99Q34.2 39.59 30.55 39.59H26.56V37.54H31.04Q34.46 37.54 36.76 38.47Q39.06 39.40 40.24 41.09Q41.42 42.78 41.42 45.10Q41.42 47.34 40.24 49.14Q39.06 50.95 36.59 51.99Q34.12 53.04 30.21 53.04ZM20.44 39.51V37.54H25.72V39.82H25.23ZM65.88 63.19 56.38 37.54H60.53L68.13 59.73H67.97L69.49 54.22L75.19 37.54H77.59L68.62 63.19ZM54.03 39.51V37.54H65.20V39.59L60.30 39.82H58.70ZM70.78 39.59V37.54H80.06V39.51L75.99 39.82H75.00Z"/></svg><b>Patrik Vilbergsson</b><span>Finance and investment research</span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="projects.html">Projects</a>
-      <a href="equity-research.html">Research</a>
-      <a href="tools.html">Tools</a>
-      <a href="process.html">Process</a>
+    <a class="brand" href="index.html" aria-label="Patrik Vilbergsson, home"><svg class="mark" viewBox="0 0 121 76" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 21.1Q50 15.9 47.8 12.4Q45.7 8.8 40.7 6.9Q35.8 5.1 27.3 5.1H15.9L16.1 1.5H35.5Q44.8 1.5 50.4 4Q56.1 6.6 58.7 10.9Q61.3 15.2 61.3 20.5Q61.3 26 58.6 30.6Q55.9 35.2 50.3 37.9Q44.6 40.7 35.5 40.7H16.1L15.9 37H33.1Q37.9 37 41.7 35.2Q45.6 33.4 47.8 29.9Q50 26.3 50 21.1ZM23.3 1.5V68.2L31.8 70.4V72H3.5V70.4L12 68.2V5.3L3.5 3.1V1.5ZM52.3 5.4 44.6 3.1V1.5H73.2V3.1L64.2 5.3L88.4 61.1L86.4 61.3L106.7 5.5L97.6 3.1V1.5H118.1V3.1L110.5 5.6L85.3 72.9H82Z"/></svg><b>Patrik Vilbergsson</b></a>
+    <button class="menu-open" type="button" data-menu aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <details class="nav-group">
+        <summary>Projects</summary>
+        <div class="nav-panel">
+          <a href="projects.html"><b>All projects</b><small>Research and models</small></a>
+          <a href="tools.html"><b>Tools</b><small>Calculators you can use</small></a>
+          <a href="process.html"><b>Process</b><small>How every number is checked</small></a>
+          <a href="recruiter.html"><b>Recruiter view</b><small>The 60 second version</small></a>
+        </div>
+      </details>
+      <a href="equity-research.html">Equity Research</a>
       <a href="about.html">About</a>
-      <a href="recruiter.html">Recruiter view</a>
+      <a href="about.html#contact">Contact</a>
     </nav>
     <div class="head-cta">
-      <a class="btn sm" href="about.html#contact">Contact</a>
-      <a class="btn sm primary" href="Patrik-Vilbergsson-CV.pdf">CV</a>
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode">Dark</button>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#theme"/></svg></button>
+      <a class="btn primary" href="Patrik-Vilbergsson-CV.pdf">Download CV <svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg></a>
     </div>
   </div>
 </header>
 
 <main id="main">
-  <section class="navy home-hero" aria-labelledby="hero-title">
-    <div class="wrap hero-grid">
-      <div class="hero-copy reveal">
-        <p class="hero-status"><span class="dot" aria-hidden="true"></span>Open to analyst roles starting in 2027</p>
-        <h1 id="hero-title"><span>Financial Analysis.</span> <span>Investment Research.</span> <span>Data&#8209;Driven Decisions.</span></h1>
-        <p class="hero-sub">I build financial models, analyze companies, and turn complex financial data into actionable insights. Combining corporate accounting experience with technical expertise in Excel, Python, SQL, and Tableau.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#work">Explore my work <span class="arr" aria-hidden="true">→</span></a>
-          <a class="btn" href="Patrik-Vilbergsson-CV.pdf">Download my CV <small>PDF</small></a>
-          <a class="btn ghost" href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a>
-        </div>
-        <dl class="hero-facts">
-          <div><dt>Based in</dt><dd>Boston, MA</dd></div>
-          <div><dt>Studying</dt><dd>Master of Finance, Hult (Aug 2027)</dd></div>
-          <div><dt>Experience</dt><dd>Corporate accounting, Reykjavík Energy</dd></div>
-          <div><dt>Targeting</dt><dd>Investment banking, asset management, private markets</dd></div>
-        </dl>
+  <section class="home-hero" aria-labelledby="hero-title">
+    <picture class="hero-photo"><source media="(max-width: 760px)" srcset="img/photos/tower-900.webp" width="1000" height="600"><img src="img/photos/tower-1800.webp" alt="" width="1500" height="1020" fetchpriority="high"></picture>
+    <div class="wrap">
+      <p class="eyebrow">Finance <i>·</i> <span>Investment research</span> <i>·</i> Analytics</p>
+      <h1 id="hero-title"><span>Investment analysis.</span> <span>Financial insight.</span> <em>Better decisions.</em></h1>
+      <p class="hero-sub">Master of Finance candidate with a focus on investment analysis, financial modelling and data&#8209;driven research.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#work">Explore my work<span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn" href="Patrik-Vilbergsson-CV.pdf">Download CV <svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg></a>
       </div>
-
-      <figure class="note-card reveal" aria-labelledby="note-title">
-        <div class="note-top">
-          <span>Company research</span>
-          <span class="num">HUBS · 10&#8209;K data</span>
-        </div>
-        <p class="note-title" id="note-title">HubSpot: customers up 72% since 2022, revenue per customer up 2%</p>
-        <svg class="note-chart" viewBox="0 0 520 250" role="img" aria-label="Line chart, index 2022 equals 100. HubSpot customers rise from 43.9 in 2019 to 172.5 in 2025, while average subscription revenue per customer moves from 88.9 to 102.2.">
-          <g class="nc-grid">
-            <line x1="44" x2="470" y1="214" y2="214"/><line x1="44" x2="470" y1="159.7" y2="159.7"/><line x1="44" x2="470" y1="105.4" y2="105.4"/><line x1="44" x2="470" y1="51.1" y2="51.1"/>
-          </g>
-          <line class="nc-base" x1="44" x2="470" y1="132.6" y2="132.6"/>
-          <g class="nc-tick">
-            <text x="36" y="218" text-anchor="end">40</text><text x="36" y="163.7" text-anchor="end">80</text><text x="36" y="136.6" text-anchor="end">100</text><text x="36" y="109.4" text-anchor="end">120</text><text x="36" y="55.1" text-anchor="end">160</text>
-            <text x="44" y="240" text-anchor="middle">2019</text><text x="252" y="240" text-anchor="middle">2022</text><text x="460" y="240" text-anchor="middle">2025</text>
-          </g>
-          <polyline class="nc-line nc-arpc" pathLength="1" points="44.0,147.7 113.3,151.8 182.7,140.8 252.0,132.6 321.3,129.9 390.7,130.4 460.0,129.5"/>
-          <polyline class="nc-line nc-cust" pathLength="1" points="44.0,208.7 113.3,184.0 182.7,158.5 252.0,132.6 321.3,102.0 390.7,67.3 460.0,34.2"/>
-          <circle class="nc-dot" cx="252" cy="132.6" r="4"/>
-          <circle class="nc-end nc-end-c" cx="460" cy="34.2" r="5"/>
-          <circle class="nc-end nc-end-a" cx="460" cy="129.5" r="5"/>
-          <text class="nc-lbl c" x="452" y="20" text-anchor="end">Customers +72%</text>
-          <text class="nc-lbl a" x="452" y="118" text-anchor="end">Revenue per customer +2%</text>
-        </svg>
-        <figcaption>Index, 2022 = 100. Source: HubSpot Form 10&#8209;K filings, 2019 to 2025. <a href="hubspot.html">Read the analysis</a></figcaption>
-        <ul class="note-tape" aria-label="Headline findings from three more projects">
-          <li><a href="hubspot-plan.html"><b class="num">0.35%</b><span>2026 budget miss on revenue</span></a></li>
-          <li><a href="eversource.html"><b class="num">$66</b><span>Eversource base fair value</span></a></li>
-          <li><a href="client-portfolio.html"><b class="num">61.1%</b><span>of a client portfolio in four stocks</span></a></li>
-        </ul>
-      </figure>
     </div>
   </section>
 
   <section id="work" class="work" aria-labelledby="featured-title">
     <div class="wrap">
-      <div class="sec-head split-head">
-        <div>
-          <p class="eyebrow">Selected research</p>
-          <h2 id="featured-title">Four questions an investor would ask, answered from public data</h2>
-        </div>
-        <p>Every headline number is recomputed in Python before it goes on the page. <a href="projects.html">All projects</a></p>
+      <div class="ruled"><h2 id="featured-title">Featured Projects</h2><a href="projects.html">View all projects<span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="features">
+        <article class="feature">
+          <img src="img/photos/wind.webp" alt="Wind turbines at dusk" width="900" height="1000">
+          <div class="feature-body">
+            <p class="eyebrow">Equity research</p>
+            <h3><a href="nextera.html">NextEra Energy</a></h3>
+            <p>Base fair value of $75.00 a share, against a price of $82.24.</p>
+            <figure class="range" aria-label="NextEra fair value runs from $61 in the bear case to $89 in the bull case; the dot marks the $82.24 price">
+              <div class="evbar"><i class="evrange" style="left:21.66%;width:55.82%"></i><i class="evbase" style="left:50.01%"></i><b class="vdot" style="left:64.48%"></b></div>
+              <figcaption><span>$61 bear</span><span class="key">Price</span><span>$89 bull</span></figcaption>
+            </figure>
+            <a class="more" href="nextera.html" aria-label="View project: NextEra Energy">View project<span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="feature">
+          <img src="img/photos/pylons.webp" alt="Electricity pylons at dusk" width="800" height="1000">
+          <div class="feature-body">
+            <p class="eyebrow">Equity research</p>
+            <h3><a href="duke.html">Duke Energy</a></h3>
+            <p>Base fair value of $122.49 a share, against a price of $125.48.</p>
+            <figure class="range" aria-label="Duke fair value runs from $102 in the bear case to $146 in the bull case; the dot marks the $125.48 price">
+              <div class="evbar"><i class="evrange" style="left:17.4%;width:62.68%"></i><i class="evbase" style="left:46.42%"></i><b class="vdot" style="left:50.69%"></b></div>
+              <figcaption><span>$102 bear</span><span class="key">Price</span><span>$146 bull</span></figcaption>
+            </figure>
+            <a class="more" href="duke.html" aria-label="View project: Duke Energy">View project<span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="feature">
+          <img src="img/photos/frontier.webp" alt="The efficient frontier drawn by the Portfolio Analyzer, with the simulated portfolios below it" width="900" height="1000">
+          <div class="feature-body">
+            <p class="eyebrow">Portfolio analysis</p>
+            <h3><a href="portfolio.html">Portfolio Analyzer</a></h3>
+            <p>The "optimal" portfolio promised a Sharpe ratio of 1.35 and delivered 0.37.</p>
+            <a class="more" href="portfolio.html" aria-label="View project: Portfolio Analyzer">View project<span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        </article>
       </div>
+    </div>
+  </section>
 
+  <section aria-labelledby="research-title">
+    <div class="wrap">
+      <div class="ruled"><h2 id="research-title">More Research</h2><a href="equity-research.html">Equity research<span class="arr" aria-hidden="true">→</span></a></div>
       <div class="reports" id="featured">
         <article class="report">
-          <header class="report-meta"><span>Reverse valuation · Private company</span><span class="num">WHOOP</span></header>
-          <h3><a href="whoop.html">What Has to Be True for WHOOP to Be Worth $10.1 Billion?</a></h3>
-          <p class="report-insight">The price needs WHOOP to grow 1.8x faster than it does now.</p>
           <figure class="viz viz-cp" aria-label="Today's pace reaches 10.4M members by 2030, 61% of the 17.0M the price needs">
             <p class="viz-head"><b class="num">17.0M</b><span>members needed by 2030, against 10.4M at today's pace</span></p>
             <div class="cpbar"><i style="--w:60.9%"></i></div>
             <p class="vnote">Bar: today's pace held to 2030 as a share of the members needed</p>
           </figure>
-          <footer class="report-foot"><span class="tech">Excel · JavaScript · Python · Tableau</span><a class="more" href="whoop.html">Explore the project <span class="arr" aria-hidden="true">→</span></a></footer>
+          <div class="report-body">
+            <p class="eyebrow">Reverse valuation</p>
+            <h3><a href="whoop.html">What Has to Be True for WHOOP to Be Worth $10.1 Billion?</a></h3>
+            <p class="report-insight">The price needs WHOOP to grow 1.8x faster than it does now.</p>
+            <p class="tech">Excel, JavaScript, Python, Tableau</p>
+            <a class="more" href="whoop.html">View project<span class="arr" aria-hidden="true">→</span></a>
+          </div>
         </article>
 
         <article class="report">
-          <header class="report-meta"><span>FP&amp;A · Budget and variance</span><span class="num">HUBS</span></header>
-          <h3><a href="hubspot-plan.html">HubSpot 2026 Budget: Right on Revenue, Wrong on Why</a></h3>
-          <p class="report-insight">Right on revenue only because two misses cancelled out. Operating income missed by $72.1M.</p>
           <figure class="viz viz-range" aria-label="Where HubSpot's third quarter of 2026 landed between the worst and best case of the budget">
             <p class="viz-head"><b class="num">0.35%</b><span>revenue miss, for the wrong reason</span></p>
             <div class="vrow">
@@ -140,13 +143,16 @@
             </div>
             <div class="vscale"><span>Worst case</span><span>Tick: the plan</span><span>Best case</span></div>
           </figure>
-          <footer class="report-foot"><span class="tech">Excel · JavaScript · Python</span><a class="more" href="hubspot-plan.html">Explore the project <span class="arr" aria-hidden="true">→</span></a></footer>
+          <div class="report-body">
+            <p class="eyebrow">Budget and variance</p>
+            <h3><a href="hubspot-plan.html">HubSpot 2026 Budget: Right on Revenue, Wrong on Why</a></h3>
+            <p class="report-insight">Right on revenue only because two misses cancelled out. Operating income missed by $72.1M.</p>
+            <p class="tech">Excel, JavaScript, Python</p>
+            <a class="more" href="hubspot-plan.html">View project<span class="arr" aria-hidden="true">→</span></a>
+          </div>
         </article>
 
         <article class="report">
-          <header class="report-meta"><span>Equity research · Utilities</span><span class="num">ES</span></header>
-          <h3><a href="eversource.html">Eversource: Is the Discount to Peers a Bargain or a Growth Gap?</a></h3>
-          <p class="report-insight">The discount to peers is explained by slower growth, and the fair value range leans below the price.</p>
           <figure class="viz viz-ev" aria-label="Eversource 12 month fair value range of $52 to $84 around a $66 base case, against a price of $72.52">
             <p class="viz-head"><b class="num">$66</b><span>base case fair value, against a $72.52 price</span></p>
             <div class="evbar">
@@ -159,13 +165,16 @@
             </div>
             <p class="vnote">12 month fair value range, bear to bull case</p>
           </figure>
-          <footer class="report-foot"><span class="tech">Excel · Python · SEC filings</span><a class="more" href="eversource.html">Explore the project <span class="arr" aria-hidden="true">→</span></a></footer>
+          <div class="report-body">
+            <p class="eyebrow">Equity research</p>
+            <h3><a href="eversource.html">Eversource: Is the Discount to Peers a Bargain or a Growth Gap?</a></h3>
+            <p class="report-insight">The discount to peers is explained by slower growth, and the fair value range leans below the price.</p>
+            <p class="tech">Excel, Python, SEC filings</p>
+            <a class="more" href="eversource.html">View project<span class="arr" aria-hidden="true">→</span></a>
+          </div>
         </article>
 
         <article class="report">
-          <header class="report-meta"><span>Portfolio review · Wealth management</span><span class="num">27 holdings</span></header>
-          <h3><a href="client-portfolio.html">One Client, Four Stocks: A Portfolio Review</a></h3>
-          <p class="report-insight">Four stocks hold most of the money and earned the least for their risk.</p>
           <figure class="viz viz-cp" aria-label="Four stocks hold 61.1% of the portfolio and rank 15th, 16th, 17th and 21st of 27 holdings on return per unit of risk">
             <p class="viz-head"><b class="num">61.1%</b><span>of the money in four stocks</span></p>
             <div class="cpbar"><i style="--w:61.1%"></i></div>
@@ -173,75 +182,72 @@
             <p class="vnote cpaxis"><span>Best return for risk</span><span>Worst</span></p>
             <p class="vnote">The same four ranked 15th to 21st of 27 holdings</p>
           </figure>
-          <footer class="report-foot"><span class="tech">MySQL · Excel · Tableau</span><a class="more" href="client-portfolio.html">Explore the project <span class="arr" aria-hidden="true">→</span></a></footer>
+          <div class="report-body">
+            <p class="eyebrow">Portfolio review</p>
+            <h3><a href="client-portfolio.html">One Client, Four Stocks: A Portfolio Review</a></h3>
+            <p class="report-insight">Four stocks hold most of the money and earned the least for their risk.</p>
+            <p class="tech">MySQL, Excel, Tableau</p>
+            <a class="more" href="client-portfolio.html">View project<span class="arr" aria-hidden="true">→</span></a>
+          </div>
         </article>
-
-
       </div>
     </div>
   </section>
 
-  <section class="navy apps" aria-labelledby="tools-title">
+  <section class="apps" aria-labelledby="tools-title">
     <div class="wrap">
-      <div class="sec-head split-head">
-        <div>
-          <p class="eyebrow">Finance applications</p>
-          <h2 id="tools-title">Five tools you can use right now</h2>
-        </div>
-        <p>Each one checked in Python. <a href="tools.html">All tools</a></p>
-      </div>
+      <div class="ruled"><h2 id="tools-title">Five tools you can use</h2><a href="tools.html">All tools<span class="arr" aria-hidden="true">→</span></a></div>
       <div class="app-grid">
-        <a class="app app-lead" href="explainer.html">
-          <span class="app-thumb"><img src="img/thumbs/explainer.webp" alt="Financial statement explainer: Apple's latest annual report read in plain English, with revenue, margin, free cash flow and net debt figures" loading="lazy" width="1200" height="750"></span>
-          <span class="app-body">
-            <span class="app-kind">Live SEC data · any US listed company</span>
-            <span class="app-name">Financial Statement Explainer</span>
-            <span class="app-desc">Type a company and get its latest annual report in plain English: margins, cash and debt, with every figure computed from the 10&#8209;K and checked before it is shown.</span>
-            <span class="more">Open the tool <span class="arr" aria-hidden="true">→</span></span>
-          </span>
-        </a>
-        <a class="app" href="dcf.html">
-          <span class="app-kind">Valuation</span>
-          <span class="app-name">DCF Valuation Tool</span>
-          <span class="app-desc">Opens on HubSpot's 2025 10&#8209;K. 84% of the value comes after 2030.</span>
-          <span class="more">Open the tool <span class="arr" aria-hidden="true">→</span></span>
+        <a class="app" href="explainer.html">
+          <span class="app-name">Financial Statement Explainer</span>
+          <span class="app-desc">Any US company's latest annual report in plain English, every figure computed from the 10&#8209;K.</span>
+          <span class="more">Open the tool<span class="arr" aria-hidden="true">→</span></span>
         </a>
         <a class="app" href="portfolio.html">
-          <span class="app-kind">Optimisation and risk</span>
           <span class="app-name">Portfolio Optimizer</span>
           <span class="app-desc">The "optimal" portfolio promised a Sharpe ratio of 1.35 and delivered 0.37.</span>
-          <span class="more">Open the tool <span class="arr" aria-hidden="true">→</span></span>
+          <span class="more">Open the tool<span class="arr" aria-hidden="true">→</span></span>
+        </a>
+        <a class="app" href="dcf.html">
+          <span class="app-name">DCF Valuation Tool</span>
+          <span class="app-desc">Opens on HubSpot's 2025 10&#8209;K. 84% of the value comes after 2030.</span>
+          <span class="more">Open the tool<span class="arr" aria-hidden="true">→</span></span>
         </a>
         <a class="app" href="break-even.html">
-          <span class="app-kind">Corporate finance</span>
           <span class="app-name">Break Even and Leverage Calculator</span>
           <span class="app-desc">A 10% change in sales moves a café's profit by 35%.</span>
-          <span class="more">Open the tool <span class="arr" aria-hidden="true">→</span></span>
+          <span class="more">Open the tool<span class="arr" aria-hidden="true">→</span></span>
         </a>
         <a class="app" href="compound-interest.html">
-          <span class="app-kind">Personal finance</span>
           <span class="app-name">Compound Interest Calculator</span>
           <span class="app-desc">A 1.5% fee takes 37% of 30 years of growth.</span>
-          <span class="more">Open the tool <span class="arr" aria-hidden="true">→</span></span>
+          <span class="more">Open the tool<span class="arr" aria-hidden="true">→</span></span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="skills-title">
+  <section aria-labelledby="skills-title">
     <div class="wrap">
-      <div class="sec-head split-head">
-        <div>
-          <p class="eyebrow">Capabilities</p>
-          <h2 id="skills-title">Skills, with the work that proves them</h2>
-        </div>
-        <p>Each skill links to where you can see it used.</p>
-      </div>
+      <div class="ruled"><h2 id="skills-title">Technical Skills</h2></div>
+      <ul class="skill-row">
+        <li><a href="hubspot-plan.html"><svg aria-hidden="true" focusable="false"><use href="img/icons.svg#excel"/></svg>Excel</a></li>
+        <li><a href="process.html"><svg aria-hidden="true" focusable="false"><use href="img/icons.svg#python"/></svg>Python</a></li>
+        <li><a href="client-portfolio.html"><svg aria-hidden="true" focusable="false"><use href="img/icons.svg#sql"/></svg>SQL</a></li>
+        <li><a href="process.html"><svg aria-hidden="true" focusable="false"><use href="img/icons.svg#powerbi"/></svg>Power BI</a></li>
+        <li><a href="hubspot.html"><svg aria-hidden="true" focusable="false"><use href="img/icons.svg#tableau"/></svg>Tableau</a></li>
+        <li><a href="https://github.com/pattiviggo7" rel="noopener" target="_blank"><svg aria-hidden="true" focusable="false"><use href="img/icons.svg#github"/></svg>GitHub</a></li>
+        <li><a href="hubspot-plan.html"><svg aria-hidden="true" focusable="false"><use href="img/icons.svg#model"/></svg>Financial Modelling</a></li>
+        <li><a href="whoop.html"><svg aria-hidden="true" focusable="false"><use href="img/icons.svg#valuation"/></svg>Valuation</a></li>
+        <li><a href="portfolio.html"><svg aria-hidden="true" focusable="false"><use href="img/icons.svg#analytics"/></svg>Data Analytics</a></li>
+      </ul>
+      <details class="proof">
+        <summary>See the work behind each skill</summary>
       <div class="ledger">
         <div class="ledger-col">
           <h3>Finance</h3>
           <dl>
-            <div><dt>Financial modeling</dt><dd><a href="hubspot-plan.html">HubSpot driver based budget</a>, <a href="eversource.html">Eversource rate base to EPS model</a></dd></div>
+            <div><dt>Financial modelling</dt><dd><a href="hubspot-plan.html">HubSpot driver based budget</a>, <a href="eversource.html">Eversource rate base to EPS model</a></dd></div>
             <div><dt>Equity research</dt><dd><a href="nee-vs-duk.html">NextEra vs Duke comparison</a>, <a href="eversource.html">Eversource thesis memo</a>, <a href="hubspot.html">HubSpot deep dive</a></dd></div>
             <div><dt>Company valuation</dt><dd><a href="dcf.html">DCF valuation tool</a>, <a href="eversource.html">peer P/E and dividend discount model</a></dd></div>
             <div><dt>FP&amp;A</dt><dd><a href="hubspot-plan.html">Scenarios, sensitivity, variance and rolling forecast</a></dd></div>
@@ -260,58 +266,51 @@
           </dl>
         </div>
       </div>
+      </details>
     </div>
   </section>
 
   <section class="about-teaser" aria-labelledby="about-title">
-    <div class="wrap about-grid">
-      <div>
-        <p class="eyebrow">About</p>
-        <h2 id="about-title">Icelandic and Hungarian, trained in the books, now in Boston</h2>
-        <p class="about-lead">Two years in corporate accounting at Reykjavík Energy, now a Master of Finance at Hult in Boston. I build analysis the way I closed the books: every number ties back to its source.</p>
-        <a class="more" href="about.html">More about me <span class="arr" aria-hidden="true">→</span></a>
+    <div class="wrap">
+      <div class="ruled"><h2 id="about-title">About</h2><a href="about.html">More about me<span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="about-grid">
+        <p class="about-lead">I am Icelandic and Hungarian, and came to finance through corporate accounting at Reykjavík Energy. I am now studying for a Master of Finance at Hult in Boston. I build analysis the way I closed the books: every number ties back to its source.</p>
+        <p>At the University of Evansville I captained the NCAA Division I swim team. I was a two time All Conference swimmer and swam for the Icelandic National Swimming Team.</p>
       </div>
-      <aside class="beyond" aria-labelledby="beyond-title">
-        <p class="eyebrow">Beyond finance</p>
-        <h3 id="beyond-title">Captain of an NCAA Division I swim team</h3>
-        <ul class="beyond-list">
-          <li><b>Captain</b><span>University of Evansville, NCAA Division I</span></li>
-          <li><b>Two time</b><span>All Conference swimmer</span></li>
-          <li><b>National team</b><span>Icelandic National Swimming Team</span></li>
-        </ul>
-        <p>Competitive swimming built the discipline to prepare, the teamwork to lead a squad as captain, and the commitment to keep improving by small margins.</p>
-      </aside>
     </div>
   </section>
 
-  <section class="navy contact-cta" id="contact" aria-labelledby="contact-title">
+  <section class="forest contact-cta" id="contact" aria-labelledby="contact-title">
+    <picture class="cta-photo"><source media="(max-width: 760px)" srcset="img/photos/mountains-900.webp" width="900" height="640"><img src="img/photos/mountains-1800.webp" alt="" width="1800" height="700" loading="lazy"></picture>
     <div class="wrap cta-grid">
-      <div>
-        <p class="eyebrow">Contact</p>
-        <h2 id="contact-title">Hiring analysts for 2027? I would be glad to walk you through any of this work.</h2>
-        <p class="cta-sub">Short on time? The <a href="recruiter.html">60 second recruiter view</a> has the pitch, three projects and the CV on one screen.</p>
+      <div class="cta-text">
+        <h2 id="contact-title">Open to analyst roles from 2027</h2>
+        <p>Investment banking, asset management and private markets. I would be glad to walk you through any of this work.</p>
+        <p class="cta-links"><a href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a> <a href="recruiter.html">60 second recruiter view</a> <span class="cta-mail"><span>pattiviggo7@gmail.com</span> <button class="copy" type="button" data-copy="pattiviggo7@gmail.com">Copy</button></span></p>
       </div>
-      <div class="cta-actions">
-        <a class="btn primary" href="mailto:pattiviggo7@gmail.com">Email me <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn" href="Patrik-Vilbergsson-CV.pdf">Download CV <small>PDF</small></a>
-        <a class="btn" href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a>
-        <p class="cta-mail"><span class="num">pattiviggo7@gmail.com</span> <button class="copy" type="button" data-copy="pattiviggo7@gmail.com">Copy</button></p>
-      </div>
+      <a class="btn gold" href="mailto:pattiviggo7@gmail.com">Get in touch<span class="arr" aria-hidden="true">→</span></a>
     </div>
   </section>
 </main>
 
-<footer class="site-foot navy">
+<footer class="site-foot forest">
   <div class="wrap foot-grid">
     <div class="foot-id">
       <b>Patrik Vilbergsson</b>
       <p>Master of Finance candidate, Hult International Business School, Boston. Open to analyst roles from 2027.</p>
     </div>
-    <ul class="foot-links" aria-label="Contact and pages">
+    <ul class="foot-links" aria-label="Pages">
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="equity-research.html">Equity research</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="process.html">Process</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="recruiter.html">Recruiter view</a></li>
+    </ul>
+    <ul class="foot-links" aria-label="Contact">
       <li><a href="mailto:pattiviggo7@gmail.com">Email</a></li>
       <li><a href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a></li>
       <li><a href="Patrik-Vilbergsson-CV.pdf">CV (PDF)</a></li>
-      <li><a href="recruiter.html">Recruiter view</a></li>
     </ul>
     <p class="foot-note">© <span data-year>2026</span> Patrik Vilbergsson. Each project page says where its data comes from and whether it is public or a teaching dataset. Visits are counted anonymously, without cookies.</p>
   </div>

@@ -136,7 +136,34 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   apply(location.hash.slice(1) || 'all');
 })();
 
-// Theme: light by default. The header button switches to dark (navy) and the choice is
+// Header: the Projects menu closes on Escape, on a click elsewhere and when focus leaves it.
+// On phones a Menu button opens the links as one plain list.
+(function () {
+  var head = document.querySelector('.site-head');
+  var btn = head && head.querySelector('[data-menu]');
+  var group = head && head.querySelector('.nav-group');
+  if (!btn || !group) return;
+  var small = window.matchMedia('(max-width: 1020px)');
+  function set(open) {
+    head.classList.toggle('menu-is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Close' : 'Menu';
+  }
+  function layout() { set(false); group.open = small.matches; }
+  btn.addEventListener('click', function () { set(!head.classList.contains('menu-is-open')); });
+  document.addEventListener('click', function (e) { if (!small.matches && !group.contains(e.target)) group.open = false; });
+  group.addEventListener('focusout', function (e) { if (!small.matches && e.relatedTarget && !group.contains(e.relatedTarget)) group.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (small.matches) { if (head.classList.contains('menu-is-open')) { set(false); btn.focus(); } }
+    else if (group.open) { group.open = false; group.querySelector('summary').focus(); }
+  });
+  head.querySelector('.nav').addEventListener('click', function (e) { if (small.matches && e.target.closest('a')) set(false); });
+  small.addEventListener('change', layout);
+  layout();
+})();
+
+// Theme: light by default. The header button switches to dark (forest) and the choice is
 // remembered in localStorage. A small script in each page's <head> applies it before paint.
 (function () {
   var btn = document.querySelector('[data-theme-toggle]');
@@ -144,7 +171,7 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   var root = document.documentElement;
   function label() {
     var dark = root.getAttribute('data-theme') === 'dark';
-    btn.textContent = dark ? 'Light' : 'Dark';
+    btn.title = dark ? 'Light mode' : 'Dark mode';
     btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   }
   btn.addEventListener('click', function () {
@@ -292,7 +319,8 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   var open = document.createElement('button');
   open.type = 'button'; open.className = 'search-open';
-  open.innerHTML = 'Search <kbd>' + (mac ? '⌘K' : 'Ctrl K') + '</kbd>';
+  open.title = 'Search (' + (mac ? '⌘K' : 'Ctrl K') + ')';
+  open.innerHTML = '<svg class="ic" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"/></svg>';
   open.setAttribute('aria-label', 'Search the site (' + (mac ? 'Command' : 'Control') + ' K)');
   if (toggle && toggle.parentNode) toggle.parentNode.insertBefore(open, toggle); else head.appendChild(open);
 

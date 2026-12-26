@@ -355,9 +355,9 @@
   }
 
   function corrColor(c) {
-    // Blue for positive, gold for negative, faded toward zero.
+    // Green for positive, ochre for negative, faded toward zero.
     var a = Math.min(1, Math.abs(c));
-    return c >= 0 ? 'rgba(63,108,155,' + (0.12 + 0.78 * a).toFixed(2) + ')' : 'rgba(201,162,39,' + (0.12 + 0.78 * a).toFixed(2) + ')';
+    return c >= 0 ? 'rgba(47,107,80,' + (0.12 + 0.78 * a).toFixed(2) + ')' : 'rgba(196,150,60,' + (0.12 + 0.78 * a).toFixed(2) + ')';
   }
   function drawCorr(res) {
     var k = res.holdings.length, h = res.holdings;
