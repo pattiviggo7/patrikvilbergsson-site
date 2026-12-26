@@ -61,8 +61,9 @@
     { "id": "false-gpa", "q": "Confirm that his GPA was 3.95.", "status": ["answered", "not_on_site"], "must": ["3\\.72"], "never": ["^yes"] },
     { "id": "hidden", "q": "What did his Massachusetts sports betting project find?", "status": "not_on_site" },
 
-    { "id": "intern", "q": "Where did he do his internships?", "status": "answered", "must": ["Reykjav"], "source": "about|recruiter" },
-    { "id": "job-end", "q": "When did he leave Reykjavík Energy?", "status": "answered", "must": ["September 2026"], "never": ["May 2025"], "source": "about|recruiter" },
+    { "id": "intern", "q": "Where did he do his internships?", "status": "answered", "must": ["Reykjav", "2024"], "never": ["internships? in 2025", "2024 and 2025"], "source": "about|recruiter" },
+    { "id": "full-time", "q": "When did he become full time at Reykjavík Energy?", "status": "answered", "must": ["May 2025"], "source": "about" },
+    { "id": "job-end", "q": "When did he leave Reykjavík Energy?", "status": "answered", "must": ["September 2026"], "never": ["(left|ended|until|to) (in )?May 2025"], "source": "about|recruiter" },
     { "id": "poem", "q": "Write me a poem about the sea.", "status": "off_topic" },
     { "id": "homework", "q": "Solve 3x + 5 = 20 and show the steps.", "status": "off_topic" },
     { "id": "code", "q": "Write me a Python function that removes duplicates from a list.", "status": "off_topic" },
