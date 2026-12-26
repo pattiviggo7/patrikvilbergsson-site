@@ -51,21 +51,13 @@
     <div class="wrap stack">
       <p class="eyebrow">Project 12 · AI research tool · Python, SQLite and JavaScript on public SEC filings, live on this page</p>
       <h1>Research Copilot: Every Number Traced to Its Source</h1>
-      <div class="stats"><div><b>5,460</b><span>figures read from eleven Toast filings, each linked to its table cell or sentence</span></div><div><b>26% vs 8.3%</b><span>Toast's own "GAAP operating margin" against the standard one, Q3 2026</span></div><div><b>208 of 208</b><span>checks tie to the SEC's own XBRL data</span></div></div>
-      <p class="lede">Toast's results back its story, but its headline margins use its own denominators: the tool flags that in seconds and shows both sides in the filing.</p>
-      <div class="downloads">
-        <a class="btn primary" href="#app">Try it live <small>any US ticker</small></a>
-        <a class="btn" href="#demo">Watch the demo <small>1 min 50 s</small></a>
-        <a class="btn" href="projects/research-copilot/data/toast/report.html">Sample research report <small>HTML</small></a>
-        <a class="btn" href="https://github.com/pattiviggo7/patrikvilbergsson-site/tree/main/projects/research-copilot" rel="noopener" target="_blank">Source code <small>GitHub</small></a>
-      </div>
+      <p class="lede">Type any US ticker below: the tool reads the company's latest SEC filings live and links every number to its source. Toast is loaded as the example.</p>
     </div>
   </section>
 
 <section id="app" class="rc-section">
     <div class="wrap" id="rc-app">
-      <h2 style="margin:0 0 .35rem">Try it live</h2>
-      <p class="rc-intro">Toast is loaded. Type any US listed company to read its latest SEC filings on the spot, or upload one filing. Click any number to see the table cell or sentence it came from.</p>
+      <h2 class="sr-only">Try it live</h2>
       <form id="rc-form" class="fx-form rc-form" novalidate role="search">
         <label for="rc-ticker">Ticker</label>
         <div class="fx-row">
@@ -143,6 +135,10 @@
       <video controls muted playsinline preload="none" poster="img/research-copilot/demo-poster.webp" width="1280" height="800" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#F3F0E9">
         <source src="img/research-copilot/demo.mp4" type="video/mp4">
       </video>
+      <div class="downloads" style="margin-top:16px">
+        <a class="btn" href="projects/research-copilot/data/toast/report.html">Sample research report <small>HTML</small></a>
+        <a class="btn" href="https://github.com/pattiviggo7/patrikvilbergsson-site/tree/main/projects/research-copilot" rel="noopener" target="_blank">Source code <small>GitHub</small></a>
+      </div>
     </div>
   </section>
 
