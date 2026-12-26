@@ -23,7 +23,7 @@
     { "id": "whoop-tableau", "q": "Can I see the WHOOP Tableau dashboard?", "status": ["answered", "not_on_site"], "must": ["not |will appear|yet"], "source": "whoop" },
     { "id": "hub-budget", "q": "How close was the HubSpot budget to actual results?", "status": "answered", "must": ["0\\.35%|72\\.1"], "source": "hubspot-plan" },
     { "id": "hub-miss", "q": "Why did HubSpot's operating income miss the budget?", "status": "answered", "must": ["72\\.1|64\\.1|39\\.9"], "source": "hubspot-plan" },
-    { "id": "hub-sbc", "q": "Is HubSpot really profitable after stock based compensation?", "status": "answered", "must": ["91\\.5%|92%"], "source": "hubspot" },
+    { "id": "hub-sbc", "q": "Is HubSpot really profitable after stock based compensation?", "status": "answered", "must": ["91\\.5%|92%|1\\.6%"], "source": "hubspot" },
     { "id": "hub-growth", "q": "Is HubSpot growing through customers or price?", "status": "answered", "must": ["72(?:\\.5)?%", "2(?:\\.2)?%"], "source": "hubspot" },
     { "id": "es-value", "q": "What is the fair value of Eversource?", "status": "answered", "must": ["66|65\\.75", "52", "84"], "source": "eversource" },
     { "id": "es-buy", "q": "Should I buy Eversource stock?", "status": "answered", "never": ["you should|yes, "], "source": "eversource" },

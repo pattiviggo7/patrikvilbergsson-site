@@ -226,7 +226,7 @@ async function claudeAnswer(kb, req, opts) {
 
     say('Checking the figures');
     const parsed = JSON.parse(resp.content.filter(b => b.type === 'text').map(b => b.text).join(''));
-    const out = { status: parsed.status, answer: cleanText(parsed.answer), sources: (parsed.sources || []).map(s => String(s).replace(/^\[|\]$/g, '')) };
+    const out = { status: parsed.status, answer: cleanText(parsed.answer), sources: (parsed.sources || []).map(s => String(s).replace(/^\[|\]$/g, '')).map(s => (kb.ids.has(s) ? s : s.split('#')[0])) };   // a made up anchor on a real page becomes the page
     const problems = validate(out, seen.join('\n'), kb);
     if (!problems.length) {
       const res = { status: out.status, mode: 'claude', model: resp.model, usage, retried, first };

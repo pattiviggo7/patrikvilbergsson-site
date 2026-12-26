@@ -67,8 +67,11 @@ function parsePage(slug, html) {
       if (isHeading && heading) {
         const anchor = heading.id || ([...ids].reverse().find(x => x.id && x.id !== 'main') || {}).id || '';
         // A few words above a heading (its eyebrow) belong with it, not in a section of their own.
-        const lead = cur.text.trim().length < 60 ? cur.text : '';
-        if (!lead) push();
+        // The same goes for a date or label that opens a list item or card, as on the About timeline.
+        const from = cur.text.trim().length < 60 ? 0 : (cur.item || cur.text.length);
+        const lead = cur.text.slice(from).trim().length < 60 ? cur.text.slice(from) : '';
+        if (lead) cur.text = cur.text.slice(0, from);
+        push();
         cur = { heading: heading.text.replace(/\s+/g, ' ').trim() || title, anchor, text: lead + '\n' };
         heading = null;
       } else if (tag === 'td' || tag === 'th') cur.text += ' | ';
@@ -80,6 +83,7 @@ function parsePage(slug, html) {
     const id = (attrs.match(/\sid="([^"]+)"/) || [])[1] || '';
     if (closed) { if (heading) heading.text += ' '; else cur.text += ' '; closed = false; }
     if (tag === 'section') { push(); cur = { heading: title, anchor: id, text: '' }; }
+    if (tag === 'li' || tag === 'article') cur.item = cur.text.length;
     if (isHeading) heading = { text: '', id };
     else if (BLOCK.has(tag)) { if (heading) heading.text += ' '; else cur.text += '\n'; }
     if (!VOID.has(tag)) ids.push({ tag, id });
