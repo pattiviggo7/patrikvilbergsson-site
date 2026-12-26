@@ -132,3 +132,33 @@ def test_api_rate_limit():
     mod = _api()
     assert not any(mod.limited("9.9.9.9") for _ in range(mod.LIMIT))
     assert mod.limited("9.9.9.9")
+
+
+def _toast():
+    with open(os.path.join(os.path.dirname(HERE), "web", "toast.json")) as f:
+        return json.load(f)
+
+
+def test_typed_statement_uses_the_filing_checker():
+    from copilot import livecheck
+    d = _toast()
+    seq = livecheck.test("Operating margin improved compared to last quarter", "2026-09-30", d["metrics"], d["fy"])["results"][0]
+    assert seq["verdict"] == "Supported" and "prior quarter" in seq["why"]
+    assert livecheck.test("Net income declined", "2026-09-30", d["metrics"], d["fy"])["results"][0]["verdict"] == "Contradicted"
+    assert livecheck.test("GAAP operating margin of 26%", "2026-09-30", d["metrics"], d["fy"])["results"][0]["verdict"] == "Definition differs"
+    assert livecheck.test("hello there", "2026-09-30", d["metrics"], d["fy"])["results"] == []
+    assert livecheck.test("Revenue grew", "not a date", d["metrics"], d["fy"])["results"] == []
+
+
+def test_typed_statement_ignores_malformed_metrics():
+    from copilot import livecheck
+    bad = [{"k": "revenue", "end": "x"}, {"k": "revenue", "end": "2026-09-30", "mo": 3, "v": "abc"}, "junk", {}]
+    assert livecheck.frame([m for m in bad if isinstance(m, dict)]).empty
+
+
+def test_document_export_keeps_every_passage_within_budget():
+    con = db.connect(os.path.join(os.path.dirname(HERE), "data", "toast", "demo.db"))
+    full = webexport.export_docs(con)
+    assert full["cut"] == [] and len(full["passages"]) == 11
+    small = webexport.export_docs(con, budget=200_000)
+    assert small["cut"] and len(json.dumps(small)) < 400_000

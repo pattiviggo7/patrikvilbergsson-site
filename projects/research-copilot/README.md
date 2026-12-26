@@ -24,7 +24,8 @@ The tool runs on the project page itself (https://patrikvilbergsson.com/research
 and nothing to wake up:
 
 * **Toast** loads from `web/toast.json`, a static export of `demo.db` (`python3 -m copilot.webexport
-  data/toast/demo.db web/toast.json`).
+  data/toast/demo.db web/toast.json`, which also writes `web/toast-docs.json`, the full text for the
+  Documents tab).
 * **Any US ticker**: `api/research.py` (a Vercel Python function) fetches the last four earnings releases
   (8-K exhibit 99.1), three 10-Qs and two 10-Ks from SEC EDGAR (`copilot/sec.py`), runs the same pipeline in
   memory and returns the page JSON (`copilot/webexport.py`). 5 to 15 seconds; answers are cached by the CDN
@@ -32,6 +33,14 @@ and nothing to wake up:
 * **Upload**: one PDF or HTML filing up to 4 MB, analysed in memory and never stored.
 * Rules only, no API key; a per visitor limit (12 runs in 10 minutes) keeps the site inside the SEC's fair
   access rule. `web/app.js` renders it in plain JavaScript and computes no numbers.
+* **Same views as the Streamlit version**: trend chart with a metric picker and a period comparison
+  (Numbers), guided range against result and the full year outlook over time (Guidance), verdict filters
+  (Commentary check), headwind themes and a searchable list of every risk factor (Risks), and every filing
+  readable and searchable in the page (Documents, loaded only when opened: `?ticker=X&part=docs`). Charts are
+  small inline SVGs, no library.
+* **Test a statement**: a visitor types what management said and picks a quarter; the page posts the sentence
+  with the figures it already holds, and `copilot/livecheck.py` runs the same `claims_in_sentence` and
+  `check` the filings get ("than last quarter" compares with the prior quarter). Nothing is stored.
 
 Tested on 15 companies (HUBS, AAPL, MSFT, NVDA, SHOP, COST, KO, JPM, DUK, WMT, CRM, AMZN, TSLA, DKNG, PFE):
 the commentary check was tightened until it raised no false contradiction on them (statements about a

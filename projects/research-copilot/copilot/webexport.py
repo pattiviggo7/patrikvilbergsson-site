@@ -212,9 +212,49 @@ def export(con, max_passage_chars=2400) -> dict:
         "tiles": tiles, "insights": insights, "labels": labels, "table": TABLE, "metrics": rows,
         "guidance": guid, "claims": cl,
         "risks": {"changes": changes, "headwinds": headwinds, "counts": rf_counts, "all": all_rf},
-        "figures": figures, "passages": passages, "report": rep["html"],
+        "figures": figures, "passages": passages, "report": rep["html"], "report_md": rep["markdown"],
     }
 
+
+def export_docs(con, budget: int = 2_600_000) -> dict:
+    """Every passage of every document, for the Documents tab (open a filing, search inside it).
+    Sent separately and only when asked for, so the main answer stays small. Short documents keep
+    everything; what they leave of the budget is shared among the long ones, and a document that
+    still runs over is cut at a passage boundary and listed in "cut"."""
+    docs = db.df(con, "SELECT id FROM documents ORDER BY filed, id")
+    pas = db.df(con, "SELECT id, doc_id, kind, section, page, text, rows_json FROM passages ORDER BY doc_id, ord")
+    built = {}
+    for d in docs["id"]:
+        items = []
+        for r in pas[pas["doc_id"] == d].itertuples():
+            item = {"id": int(r.id), "s": (r.section or "").split(" > ")[-1][:90], "pg": int(r.page) if pd.notna(r.page) else None}
+            if r.kind == "table" and r.rows_json:
+                item["rows"] = [[c[:60] for c in row[:9]] for row in json.loads(r.rows_json)[:60]]
+                size = sum(len(c) + 3 for row in item["rows"] for c in row) + 40
+            else:
+                item["t"] = r.text
+                size = len(r.text) + 40
+            items.append((size, item))
+        built[int(d)] = items
+    need = {d: sum(s for s, _ in items) for d, items in built.items()}
+    left, open_ = budget, sorted(need, key=need.get)
+    cap = {}
+    while open_:  # water filling: the smallest documents first, each up to an equal share of what is left
+        share = left // len(open_)
+        d = open_.pop(0)
+        cap[d] = min(need[d], share)
+        left -= cap[d]
+    out, cut = {}, []
+    for d, items in built.items():
+        keep, used = [], 0
+        for size, item in items:
+            if used + size > cap[d]:
+                cut.append(d)
+                break
+            used += size
+            keep.append(item)
+        out[d] = keep
+    return {"passages": out, "cut": cut}
 
 def _short(con, label: str) -> str:
     if len(label) <= 40:
@@ -228,8 +268,12 @@ def _short(con, label: str) -> str:
 
 if __name__ == "__main__":  # python -m copilot.webexport data/toast/demo.db web/toast.json
     import sys
-    out = export(db.connect(sys.argv[1]))
+    con = db.connect(sys.argv[1])
+    out = export(con)
     out["ticker"] = "TOST"
     with open(sys.argv[2], "w") as f:
         json.dump(out, f, separators=(",", ":"))
-    print(sys.argv[2], len(json.dumps(out)) // 1024, "KB")
+    docs_path = sys.argv[2].replace(".json", "-docs.json")
+    with open(docs_path, "w") as f:
+        json.dump(export_docs(con), f, separators=(",", ":"))
+    print(sys.argv[2], len(json.dumps(out)) // 1024, "KB;", docs_path)
