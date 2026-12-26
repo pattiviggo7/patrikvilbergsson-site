@@ -638,6 +638,18 @@ html { scroll-padding-top: 76px; }
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 .to-top:hover { color: var(--accent); border-color: var(--accent); }
 
+/* Chat button (the panel itself is in chat.css). The Top button moves up to make room. */
+.chat-open {
+  position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 41;
+  font: 500 0.93rem var(--font-body); color: #F3F0E9; background: #101B2B;
+  border: 1px solid #C5A46D; border-radius: 4px; padding: 11px 16px; cursor: pointer; transition: background-color 0.2s;
+}
+.chat-open:hover { background: #263B54; }
+.chat-open[aria-busy="true"] { opacity: 0.7; }
+.chat-open[hidden] { display: none; }
+@media (max-width: 560px) { .chat-open span { display: none; } }
+.has-chat .to-top { bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 56px); }
+
 @media (prefers-reduced-motion: reduce) {
   .js .sr { opacity: 1; transform: none; transition: none; }
   .feature .thumb, .site-head, .site-head .wrap, .to-top { transition: none; }
@@ -720,7 +732,7 @@ kbd { font: 500 0.75rem var(--font-data); border: 1px solid var(--rule); border-
 @media (max-width: 860px) { .rv { grid-template-columns: 1fr; grid-template-areas: "intro" "side" "work"; gap: 28px; } .rv-work { margin-top: 0; } }
 @media (max-width: 480px) { .rv-work li { grid-template-columns: 1fr; gap: 4px; } }
 @media print {
-  .site-head, .site-foot, .to-top, .search-open { display: none !important; }
+  .site-head, .site-foot, .to-top, .search-open, .chat-open, .chat { display: none !important; }
   .rv { padding-block: 0; }
 }
 /* Variance report (hubspot-plan.html): favourable and unfavourable readings, exception flag */
