@@ -60,7 +60,7 @@ window.pvChat = (function () {
     send = el('button', 'btn primary', 'Send'); send.type = 'submit';
     form.appendChild(label); form.appendChild(input); form.appendChild(send);
 
-    var note = el('p', 'chat-note', 'An AI assistant that answers from this site only, and can be wrong. Questions are processed by Claude (Anthropic); please leave out personal details.');
+    var note = el('p', 'chat-note', 'An AI assistant that answers from this site only, and can be wrong. Up to 10 questions a day. Questions are processed by Claude (Anthropic); please leave out personal details.');
     panel.appendChild(head); panel.appendChild(log); panel.appendChild(form); panel.appendChild(note);
     document.body.appendChild(panel);
 

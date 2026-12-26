@@ -206,14 +206,58 @@ test('endpoint: rejects other sites, other methods and unknown ready made questi
   assert.equal((await call({ method: 'GET', query: { starter: 'page', page: 'nope' } })).code, 400);
   assert.equal((await call({ method: 'GET', query: { starter: 'background', page: 'whoop' } })).code, 400, 'one address per ready made question');
 });
-test('limits: 10 questions per visitor in 10 minutes, and a daily cap', () => {
-  limits.chat._reset();
-  for (let i = 0; i < 10; i++) assert.ok(limits.chat.allow('a').ok);
-  assert.equal(limits.chat.allow('a').reason, 'rate_limited');
-  assert.ok(limits.chat.allow('b').ok);
+// A stand in for Vercel's shared cache.
+const store = () => { const m = new Map(); return { m, get: async k => m.get(k) || null, set: async (k, v) => { m.set(k, v); } }; };
+test('limits: 10 questions a day per visitor, and a daily cap for everyone', async () => {
+  limits.chat._reset(); limits.chat._useCache(store());
+  for (let i = 0; i < 10; i++) assert.ok((await limits.chat.allow('1.1.1.1')).ok);
+  assert.equal((await limits.chat.allow('1.1.1.1')).reason, 'rate_limited');
+  assert.ok((await limits.chat.allow('2.2.2.2')).ok);
   process.env.CHAT_DAILY_CAP = '11';
-  assert.equal(limits.chat.allow('c').reason, 'daily_cap');
+  assert.equal((await limits.chat.allow('3.3.3.3')).reason, 'daily_cap');
   delete process.env.CHAT_DAILY_CAP; limits.chat._reset();
+});
+test('limits: a restart, a burst or a broken shared cache does not refill them', async () => {
+  const c = store();
+  limits.chat._reset(); limits.chat._useCache(c);
+  for (let i = 0; i < 10; i++) { limits.chat._reset(); assert.ok((await limits.chat.allow('1.1.1.1')).ok); }
+  limits.chat._reset();
+  assert.equal((await limits.chat.allow('1.1.1.1')).ok, false, 'a new copy of the function reads the shared count');
+  assert.ok(![...c.m.keys()].some(k => k.includes('1.1.1.1')), 'no plain address is stored');
+  const burst = await Promise.all(Array.from({ length: 40 }, () => limits.chat.allow('4.4.4.4')));
+  assert.equal(burst.filter(r => r.ok).length, 10, 'forty at once');
+  const down = async () => { throw new Error('down'); }, warn = console.warn; console.warn = () => {};
+  limits.chat._reset(); limits.chat._useCache({ get: down, set: down });
+  for (let i = 0; i < 10; i++) assert.ok((await limits.chat.allow('5.5.5.5')).ok);
+  assert.equal((await limits.chat.allow('5.5.5.5')).ok, false);
+  console.warn = warn; limits.chat._reset(); limits.chat._useCache(store());
+});
+test('limits: the 10 come back 24 hours after the first question, not before', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 26, 23, 0) });
+  limits.chat._reset(); limits.chat._useCache(store());
+  for (let i = 0; i < 10; i++) await limits.chat.allow('6.6.6.6');
+  t.mock.timers.tick(23 * 3600e3);
+  assert.equal((await limits.chat.allow('6.6.6.6')).ok, false, 'midnight does not refill it');
+  t.mock.timers.tick(3600e3 + 1);
+  assert.ok((await limits.chat.allow('6.6.6.6')).ok);
+  limits.chat._reset(); limits.chat._useCache(null);
+});
+test('limits: one IPv6 connection is one visitor', () => {
+  assert.equal(limits.network('2001:db8:1:2:aaaa::1'), limits.network('2001:0db8:0001:0002:bbbb:cccc:dddd:eeee'));
+  assert.notEqual(limits.network('2001:db8:1:2::1'), limits.network('2001:db8:1:3::1'));
+  assert.equal(limits.network('::ffff:1.2.3.4'), '1.2.3.4');
+});
+test('the limit message gives the email and is never cached', async () => {
+  const a = chat.limitAnswer(10);
+  assert.match(a.text, /10 a day/); assert.match(a.sources[0].url, /^mailto:/); assert.ok(a.text.includes(a.sources[0].url.slice(7)));
+  const key = process.env.ANTHROPIC_API_KEY; process.env.ANTHROPIC_API_KEY = 'sk-ant-test';
+  limits.chat._reset(); limits.chat._useCache(store());
+  for (let i = 0; i < 10; i++) await limits.chat.allow('7.7.7.7');
+  const r = await call({ method: 'GET', query: { starter: 'background' }, headers: { 'x-forwarded-for': '7.7.7.7' } });
+  if (key === undefined) delete process.env.ANTHROPIC_API_KEY; else process.env.ANTHROPIC_API_KEY = key;
+  limits.chat._reset(); limits.chat._useCache(null);
+  assert.equal(r.headers['Cache-Control'] || r.headers['cache-control'], 'no-store');
+  assert.match(JSON.stringify(r), /limit/);
 });
 test('the deployed function carries the pages it reads', () => {
   assert.equal(JSON.parse(read('vercel.json')).functions['api/chat.js'].includeFiles, '*.html');

@@ -137,6 +137,12 @@ const emailLink = { title: 'Email Patrik', section: '', url: `mailto:${EMAIL}` }
 // ---------------------------------------------------------------------------------
 // Without the model: the best passages, as links
 // ---------------------------------------------------------------------------------
+// The visitor has used up today's questions.
+function limitAnswer(n) {
+  return { status: 'answered', mode: 'limit', reason: 'rate_limited', sources: [emailLink],
+    text: `Thanks for all the questions! The chat answers ${n} a day for each visitor, and you have reached that. It opens again tomorrow. Until then, Patrik is happy to answer you himself at ${EMAIL}.` };
+}
+
 // Ready made questions without the model: the page that answers each one.
 const STARTER_PAGE = { background: 'about', first: 'recruiter', skills: 'tools', checks: 'process' };
 
@@ -257,4 +263,4 @@ function runTool(kb, block, req, say) {
   return { error: true, text: 'Unknown tool or page.' };
 }
 
-module.exports = { claudeAnswer, searchAnswer, readRequest, validate, cleanText, numbers, links, STARTERS, OFF_TOPIC, NOT_FOUND, MAX_QUESTION, SYSTEM, MODEL };
+module.exports = { limitAnswer, claudeAnswer, searchAnswer, readRequest, validate, cleanText, numbers, links, STARTERS, OFF_TOPIC, NOT_FOUND, MAX_QUESTION, SYSTEM, MODEL };
