@@ -8,11 +8,27 @@ When both readers find the same metric and period, metrics.py counts the agreeme
 from __future__ import annotations
 
 import json
+import re
 
 from . import metrics as M
 from . import tables as T
 
 UNIT_MAP = {"usd": "USD", "shares": "shares", "usdpershare": "USD/share", "usd/share": "USD/share", "pure": "pct"}
+
+
+def unit_of(ref: str) -> str:
+    """unitRef is a filer chosen id ("usd", "U_USD", "iso4217_USD", "usdPerShare", "U_iso4217USD_xbrlishares")."""
+    u = re.sub(r"[^a-z]", "", (ref or "").lower().replace("iso4217", "").replace("xbrli", ""))
+    u = re.sub(r"^(unit|u)(?=usd|shares|pure)", "", u)
+    if u in ("usd", "usdollars"):
+        return "USD"
+    if u.startswith("usd") and ("share" in u or u.endswith("shr")):
+        return "USD/share"
+    if u in ("shares", "share", "shr"):
+        return "shares"
+    if u == "pure":
+        return "pct"
+    return UNIT_MAP.get((ref or "").lower(), ref)
 
 
 def from_xbrl(doc, doc_id, order_to_id):
@@ -34,7 +50,7 @@ def from_xbrl(doc, doc_id, order_to_id):
             continue  # untagged-in-table text facts that map to no metric: skip to keep the DB small
         out.append({"doc_id": doc_id, "passage_id": pid, "method": "xbrl", "concept": local, "concept_rank": rank,
                     "metric": metric, "label": label, "period_start": f["start"], "period_end": f["end"],
-                    "months": f["months"], "value": f["value"], "unit": UNIT_MAP.get(f["unit"].lower(), f["unit"]),
+                    "months": f["months"], "value": f["value"], "unit": unit_of(f["unit"]),
                     "row_idx": ri, "col_idx": ci, "anchor": f["id"]})
     return out
 

@@ -47,18 +47,56 @@ def norm_label(s: str) -> str:
     return ("non-gaap " if nongaap and not s.startswith("adjusted") else "") + s
 
 
+HEAD_Q = re.compile(r"^(?:for the )?(first|second|third|fourth) (?:fiscal )?quarter(?: of)?(?: fiscal)? ((?:19|20)\d\d)\s*:?$", re.I)
+HEAD_Y = re.compile(r"^(?:for the )?(?:full|fiscal|full fiscal) year(?: of)?(?: fiscal)? ((?:19|20)\d\d)\s*:?$|^fiscal ((?:19|20)\d\d)\s*:?$", re.I)
+HEAD_S = re.compile(r"^(Q[1-4]|FY)\s?'?((?:19|20)?\d\d)(?: guidance| outlook)?\s*:?$", re.I)
+
+
+def _fiscal_end(q: int | None, y: int, fy_end_month: int):
+    """Month end of fiscal quarter q (None for the full year) of fiscal year y."""
+    import calendar
+    if q is None:
+        return date(y, fy_end_month, calendar.monthrange(y, fy_end_month)[1]).isoformat(), 12
+    end_m = (fy_end_month + 3 * q - 1) % 12 + 1
+    yy = y if end_m <= fy_end_month else y - 1
+    return date(yy, end_m, calendar.monthrange(yy, end_m)[1]).isoformat(), 3
+
+
+def _heading_target(t: str, fy_end_month: int):
+    """Short outlook headings such as "Second Quarter 2026:", "Full Year 2026:" or "Q4 FY26"."""
+    if len(t) > 40:
+        return None
+    m = HEAD_Q.match(t)
+    if m:
+        return _fiscal_end(ORD[m.group(1).lower()], int(m.group(2)), fy_end_month)
+    m = HEAD_Y.match(t)
+    if m:
+        return _fiscal_end(None, int(m.group(1) or m.group(2)), fy_end_month)
+    m = HEAD_S.match(t)
+    if m:
+        y = int(m.group(2)) if len(m.group(2)) == 4 else 2000 + int(m.group(2))
+        return _fiscal_end(None if m.group(1).upper() == "FY" else int(m.group(1)[1]), y, fy_end_month)
+    return None
+
+
 def parse_doc(passages: pd.DataFrame, fy_end_month=12):
     """passages: rows of one document (id, kind, text, section). Returns guidance rows."""
-    out, target, since = [], None, 0
-    for p in passages.itertuples():
+    out, target, since, outlook_at = [], None, 0, -99
+    for i, p in enumerate(passages.itertuples()):
         if p.kind != "text":
             continue
         t = p.text.strip(" •·")
         mq, my = TARGET_Q.search(t), TARGET_Y.search(t)
         expect = re.search(r"\b(expects?|expected|anticipates?|outlook|guidance|forecasts?|projects?)\b", t, re.I)
+        if expect and re.search(r"\b(outlook|guidance)\b", t, re.I):
+            outlook_at = i
+        head = _heading_target(t, fy_end_month) if i - outlook_at <= 12 else None
         if (mq or my) and expect:
             target = (_date(mq.group(2)), 3) if mq else (_date(my.group(1)), 12)
             since = 0
+        elif head:
+            target, since = head, 0
+            continue
         since += 1
         if target is None or since > 8:
             target = None
@@ -73,7 +111,8 @@ def parse_doc(passages: pd.DataFrame, fy_end_month=12):
             continue
         metric = TARGET_Y.sub("", TARGET_Q.sub("", t[:m.start()])).strip(" :,-–•")
         metric = re.sub(r"^.*?\b(?:expects? to report|expects?|we see|guidance for|outlook for)[:\s]+", "", metric, flags=re.I).strip(" :,-–•·")
-        if not metric or len(metric) > 140:
+        metric = re.sub(r"\s+(?:is|are)\s+(?:expected|projected|forecast|anticipated)\b.*$", "", metric, flags=re.I).strip(" :,-–•·")
+        if not metric or len(metric) > 140 or re.search(r"per (?:common |diluted |basic )?share|\beps\b", metric, re.I):
             continue
         lo = _amt(m.group(1), m.group(2), m.group(4))
         hi = _amt(m.group(3), m.group(4), m.group(2))

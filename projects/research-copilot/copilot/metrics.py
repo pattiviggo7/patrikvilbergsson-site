@@ -42,6 +42,7 @@ METRICS = {
     "fcf_company": ("Free cash flow (company)", [], [r"^free cash flow$"], "flow", False),
 }
 FLOW = {k for k, v in METRICS.items() if v[3] == "flow"}
+PER_SHARE = {"eps_diluted", "shares_diluted"}
 DOC_RANK = {"10-K": 3, "10-Q": 3, "earnings_release": 2, "presentation": 1, "transcript": 0, "other": 0}
 
 # derived metrics: label, formula over metric keys, unit
@@ -127,9 +128,49 @@ def build(fig: pd.DataFrame, docs: pd.DataFrame, fy_end_month: int = 12) -> pd.D
     A release table can define a line differently from the filing (Toast's Adjusted EBITDA
     reconciliation shows a different depreciation figure than its cash flow statement), so a
     parsed table never overrides a value the tagged filing provides or implies."""
+    fig = _clean(fig)
     have = _layer(fig[fig["method"] == "xbrl"], fig, docs, {}, fy_end_month)
     have = _layer(fig, fig, docs, have, fy_end_month)
     return _ratios(have, fy_end_month)
+
+
+def norm_end(end: str) -> str:
+    """52/53 week filers end periods on a weekday ("2026-10-25"); file each period under its month end so
+    quarters line up across years. A period ending in the first week of a month belongs to the month before."""
+    import calendar
+    d = date.fromisoformat(end)
+    y, m = d.year, d.month
+    if d.day <= 7:
+        y, m = (y, m - 1) if m > 1 else (y - 1, 12)
+    return date(y, m, calendar.monthrange(y, m)[1]).isoformat()
+
+
+def _clean(fig: pd.DataFrame) -> pd.DataFrame:
+    """Normalise period ends, and keep a parsed table value only where the tagged filings know the period
+    and the size is plausible: release tables from other layouts can carry a wrong period or a missing
+    "(in millions)" note, and a wrong number is worse than a gap."""
+    if fig.empty:
+        return fig
+    fig = fig.copy()
+    fig["period_end"] = [norm_end(e) if isinstance(e, str) and len(e) == 10 else e for e in fig["period_end"]]
+    x = fig[fig["method"] == "xbrl"]
+    if x.empty:
+        return fig
+    known = set(x["period_end"])
+    med = x[x["unit"] == "USD"].groupby("metric")["value"].apply(lambda v: v.abs().median()).to_dict()
+    floor = x[x["unit"] == "USD"]["value"].abs().median()
+
+    def ok(r):
+        if r.method == "xbrl":
+            return True
+        if r.period_end not in known:
+            return False
+        if r.unit == "USD" and r.metric not in PER_SHARE:
+            ref = med.get(r.metric) or floor
+            if ref and r.value and not (1e-3 < abs(r.value) / ref < 1e3):
+                return False
+        return True
+    return fig[[ok(r) for r in fig.itertuples()]]
 
 
 def _layer(sub, fig, docs, have, fy_end_month):
