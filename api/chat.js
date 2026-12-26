@@ -52,14 +52,14 @@ module.exports = async function handler(req, res) {
   const preview = process.env.VERCEL_ENV === 'preview';   // behind Vercel's login, for test runs
   const key = apiKey(process.env.ANTHROPIC_API_KEY);
   // Test runs on the preview may compare models and effort levels. They skip the visitor limit
-  // unless they ask for it with limit: true.
+  // unless they ask for it: limit: true counts by address, limit: 'some name' as that visitor.
   const trial = {}, b = req.method === 'POST' && req.body && typeof req.body === 'object' ? req.body : {};
   if (preview && ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'].includes(b.model)) trial.model = b.model;
   if (preview && ['low', 'medium', 'high'].includes(b.effort)) trial.effort = b.effort;
   let reason = '';
   if (!key || process.env.CHAT_AI === 'off') reason = 'ai_off';
   else {
-    const gate = await limits.chat.allow(preview && b.limit !== true ? `preview-${Date.now()}-${Math.random()}` : limits.clientIp(req));
+    const gate = await limits.chat.allow(!preview || b.limit === true ? limits.clientIp(req) : typeof b.limit === 'string' ? `test-${b.limit}` : `preview-${Date.now()}-${Math.random()}`);
     if (!gate.ok) reason = gate.reason;
   }
 

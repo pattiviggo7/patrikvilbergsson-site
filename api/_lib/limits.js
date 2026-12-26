@@ -38,8 +38,8 @@ const news = limiter('NEWS_DAILY_CAP', 100, 6);
 // visitors together get CHAT_DAILY_CAP answers a day (default 60, 500 on previews for the test
 // run), which is what stops someone who keeps changing address.
 // The counts sit in Vercel's Runtime Cache, which every copy of the function shares and which
-// survives a new deployment. Each copy also remembers its own counts, so questions sent at the
-// same moment, or a cache that is slow or down, do not open the door.
+// survives a new deployment. Each copy also remembers its own counts, so a cache that is
+// slow or down does not open the door.
 // An address is stored only as a keyed hash, for at most 24 hours.
 const DAY = 24 * 3600e3, CHAT_PER_VISITOR = 10;
 let shared = null;
@@ -59,33 +59,47 @@ function network(ip) {
   return full.slice(0, 4).map(x => x.replace(/^0+(?=.)/, '')).join(':');
 }
 
+// The cache cannot add one to a number in a single step, so two copies that count at the same
+// moment would both write "7". Instead each of a visitor's 10 questions is a numbered place: a
+// question writes its own ticket on a free place, waits a moment, and has the place only if its
+// ticket is still there. Of many written at once, one is left.
+const SETTLE = 150;
 function dailyLimiter(capEnv, defaultCap, perVisitor) {
-  const mine = new Map();      // key -> { n, until }
-  const live = (r, now) => (r && r.n > 0 && r.until > now ? r : null);
+  const mine = new Map();      // this copy's own view: key -> { id or n, until }
+  let settle = SETTLE;
+  const live = r => (r && r.until > Date.now() ? r : null);
   async function read(key) {
-    try { return await within(sharedCache().get(key), 800); }
+    try { return live(await within(sharedCache().get(key), 800)); }
     catch (e) { console.warn('chat limit: shared count not read:', e.message); return null; }
   }
-  // The higher of the shared count and this copy's own.
-  const count = (key, seen, now) => [live(seen, now), live(mine.get(key), now)].filter(Boolean).sort((a, b) => b.n - a.n)[0];
+  async function write(key, r) {
+    mine.delete(key); mine.set(key, r);
+    try { await within(sharedCache().set(key, r, { ttl: Math.max(1, Math.ceil((r.until - Date.now()) / 1000)) }), 800); }
+    catch (e) { console.warn('chat limit: shared count not saved:', e.message); }
+  }
   async function allow(ip) {
     const who = 'v:' + crypto.createHmac('sha256', process.env.ANTHROPIC_API_KEY || 'local').update(network(ip)).digest('hex').slice(0, 32);
-    const all = 'all:' + new Date().toISOString().slice(0, 10);
-    const [a, b] = await Promise.all([read(who), read(all)]);
-    // From here to the end of the two mine.set calls nothing waits, so two questions
-    // in the same copy cannot both take the last place.
-    const now = Date.now();
-    const v = count(who, a, now) || { n: 0, until: now + DAY }, t = count(all, b, now) || { n: 0, until: now + DAY };
-    if (v.n >= perVisitor) return { ok: false, reason: 'rate_limited' };
-    if (t.n >= Number(process.env[capEnv] || defaultCap)) return { ok: false, reason: 'daily_cap' };
-    const next = [[who, { n: v.n + 1, until: v.until }], [all, { n: t.n + 1, until: t.until }]];
-    if (mine.size > 5000) for (const [k, r] of mine) if (r.until <= now || mine.size > 5000) mine.delete(k);
-    for (const [k, r] of next) { mine.delete(k); mine.set(k, r); }
-    try { await within(Promise.all(next.map(([k, r]) => sharedCache().set(k, r, { ttl: Math.ceil((r.until - now) / 1000) }))), 800); }
-    catch (e) { console.warn('chat limit: shared count not saved:', e.message); }
-    return { ok: true };
+    const all = 'all:' + new Date().toISOString().slice(0, 10), id = crypto.randomUUID();
+    const places = Array.from({ length: perVisitor }, (_, i) => `${who}:${i}`);
+    const total = async () => Math.max((await read(all) || { n: 0 }).n, (live(mine.get(all)) || { n: 0 }).n);
+    const [n, ...seen] = await Promise.all([total(), ...places.map(read)]);
+    // A visitor's places all open again together, 24 hours after the first question.
+    const taken = i => live(mine.get(places[i])) || seen[i];
+    const until = Math.min(...places.map((_, i) => (taken(i) || { until: Infinity }).until), Date.now() + DAY);
+    if (mine.size > 20000) for (const [k, r] of mine) if (r.until <= Date.now() || mine.size > 20000) mine.delete(k);
+    for (let i = 0; i < perVisitor; i++) {
+      if (taken(i)) continue;
+      if (n >= Number(process.env[capEnv] || defaultCap)) return { ok: false, reason: 'daily_cap' };
+      await write(places[i], { id, until });
+      await new Promise(r => setTimeout(r, settle));
+      const now = await read(places[i]);
+      if (now && now.id !== id) { mine.set(places[i], now); continue; }
+      await write(all, { n: await total() + 1, until: Date.now() + DAY });
+      return { ok: true };
+    }
+    return { ok: false, reason: 'rate_limited' };
   }
-  return { allow, _reset: () => mine.clear(), _useCache: c => { shared = c; } };
+  return { allow, _reset: () => mine.clear(), _useCache: (c, wait = 1) => { shared = c; settle = c ? wait : SETTLE; } };
 }
 const chat = dailyLimiter('CHAT_DAILY_CAP', process.env.VERCEL_ENV === 'preview' ? 500 : 60, CHAT_PER_VISITOR);
 

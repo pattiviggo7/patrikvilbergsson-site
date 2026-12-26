@@ -226,6 +226,11 @@ test('limits: a restart, a burst or a broken shared cache does not refill them',
   assert.ok(![...c.m.keys()].some(k => k.includes('1.1.1.1')), 'no plain address is stored');
   const burst = await Promise.all(Array.from({ length: 40 }, () => limits.chat.allow('4.4.4.4')));
   assert.equal(burst.filter(r => r.ok).length, 10, 'forty at once');
+  // Thirty copies of the function, each with its own memory, asked at once by one visitor.
+  const file = require.resolve('../../api/_lib/limits'), slow = { get: async k => { await new Promise(r => setTimeout(r, Math.random() * 4)); return c.get(k); }, set: async (k, v) => { await new Promise(r => setTimeout(r, Math.random() * 4)); return c.set(k, v); } };
+  const copies = Array.from({ length: 30 }, () => { delete require.cache[file]; const l = require(file).chat; l._useCache(slow, 25); return l; });
+  const across = await Promise.all(copies.map(l => l.allow('8.8.8.8')));
+  assert.equal(across.filter(r => r.ok).length, 10, 'thirty copies at once');
   const down = async () => { throw new Error('down'); }, warn = console.warn; console.warn = () => {};
   limits.chat._reset(); limits.chat._useCache({ get: down, set: down });
   for (let i = 0; i < 10; i++) assert.ok((await limits.chat.allow('5.5.5.5')).ok);
