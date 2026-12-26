@@ -4,7 +4,7 @@
 //  2. Per visitor: at most 6 new explanations per 10 minutes per IP address.
 //  3. Per instance: at most EXPLAINER_DAILY_CAP model calls a day (default 150), and
 //     NEWS_DAILY_CAP headline searches a day (default 100) for api/news.js, and CHAT_DAILY_CAP
-//     answers a day (default 60, 200 on previews for the test run) for api/chat.js.
+//     answers a day (default 60, 500 on previews for the test run) for api/chat.js.
 // Past a limit the visitor still gets the figures and the rule-based read, never an error.
 // The hard ceiling is the monthly spend limit set on the API key in the Claude Console.
 'use strict';
@@ -32,7 +32,7 @@ function limiter(capEnv, defaultCap, perIp) {
 
 const explain = limiter('EXPLAINER_DAILY_CAP', 150, 6);
 const news = limiter('NEWS_DAILY_CAP', 100, 6);
-const chat = limiter('CHAT_DAILY_CAP', process.env.VERCEL_ENV === 'preview' ? 200 : 60, 10);
+const chat = limiter('CHAT_DAILY_CAP', process.env.VERCEL_ENV === 'preview' ? 500 : 60, 10);
 
 function clientIp(req) {
   const f = req.headers['x-forwarded-for'];

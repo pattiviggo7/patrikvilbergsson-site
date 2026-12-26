@@ -50,6 +50,10 @@ module.exports = async function handler(req, res) {
 
   const preview = process.env.VERCEL_ENV === 'preview';   // behind Vercel's login, for test runs
   const key = apiKey(process.env.ANTHROPIC_API_KEY);
+  // Test runs on the preview may compare models and effort levels.
+  const trial = {}, b = req.method === 'POST' && req.body && typeof req.body === 'object' ? req.body : {};
+  if (preview && ['claude-haiku-5-5', 'claude-sonnet-5-6', 'claude-opus-5-6'].includes(b.model)) trial.model = b.model;
+  if (preview && ['low', 'medium', 'high'].includes(b.effort)) trial.effort = b.effort;
   let reason = '';
   if (!key || process.env.CHAT_AI === 'off') reason = 'ai_off';
   else {
@@ -64,7 +68,7 @@ module.exports = async function handler(req, res) {
   const line = o => res.write(JSON.stringify(o) + '\n');
   if (!starter) { res.setHeader('Cache-Control', 'no-store'); if (!reason) line({ type: 'status', text: 'Searching the site' }); }
   if (!reason) {
-    try { answer = await chat.claudeAnswer(kb, ask, { apiKey: key, onStatus: starter ? null : text => line({ type: 'status', text }) }); }
+    try { answer = await chat.claudeAnswer(kb, ask, { apiKey: key, ...trial, onStatus: starter ? null : text => line({ type: 'status', text }) }); }
     catch (e) {
       reason = e.problems ? 'check_failed' : 'model_error';
       // The question itself is never logged.
@@ -74,7 +78,7 @@ module.exports = async function handler(req, res) {
   }
   if (!answer) answer = chat.searchAnswer(kb, ask, reason);
   if (starter) res.setHeader('Cache-Control', answer.mode === 'claude' ? 'public, s-maxage=86400, stale-while-revalidate=604800' : 'public, s-maxage=60');
-  if (!preview) { delete answer.usage; delete answer.model; delete answer.retried; }
+  if (!preview) { delete answer.usage; delete answer.model; delete answer.retried; delete answer.first; }
   res.end(JSON.stringify({ type: 'answer', ...answer }) + '\n');
 };
 module.exports.sameSite = sameSite;

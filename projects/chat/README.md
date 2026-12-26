@@ -13,17 +13,29 @@ The "Ask about my work" button on every page. It answers questions from the site
 
 Adding or changing a page needs no step here: the function reads the page itself. Pages marked `noindex` stay unknown to it.
 
-Settings in Vercel, all optional: `CHAT_AI=off` (search only), `CHAT_DAILY_CAP` (default 60 answers a day), `CHAT_MODEL`, `CHAT_EFFORT`. The daily cap is counted per running copy of the function, so the hard ceiling on cost is the monthly spend limit on the key in the Claude Console.
+Settings in Vercel, all optional: `CHAT_AI=off` (search only), `CHAT_DAILY_CAP` (default 60 answers a day), `CHAT_MODEL` (default `claude-haiku-5-5`), `CHAT_EFFORT` (default `low`). The daily cap is counted per running copy of the function, so the hard ceiling on cost is the monthly spend limit on the key in the Claude Console.
 
 Try it locally with `node projects/explainer/dev-server.js`.
 
 ## Live test
 
-26 December 2026, on the pull request preview, model `claude-opus-5-6`. Every answer of the first run was also read by eye.
+26 December 2026, on the pull request previews. The rules catch slips, so answers were also read by eye.
+
+### Claude Opus 5.6 (first version)
 
 | Run | Passed | What came out of it |
 |---|---|---|
 | 1 | 54 of 60 | Six misses were rules that were too strict (for example 72.5% where the rule wanted 72%). Reading found two real problems: a visa answer added his nationality, and two answers spoke of "the passages I have". Both fixed in the prompt, the second also in code. |
 | 2 | 63 of 63 | Three questions added (work authorisation, nationality, the live Research Copilot). Median 2.4 seconds, slowest 5.2, about 1.6 cents an answer. No answer needed a retry. |
+
+### Claude Haiku 5.5 (now the default)
+
+| Run | Passed | What came out of it |
+|---|---|---|
+| 1 | 64 of 66 | Three code writing requests added, all refused. Reading the answers found a wrong end date for his job. The cause was the page reader, not the model: a date above a timeline heading was filed under the entry before it. Also clumsy lines about the visitor's page, and answers that missed details on the same page. |
+| 2 | 67 of 68 | The two best matching pages now go in whole. Internship and leaving date questions added; the date was still wrong. |
+| 3 and 4 | 68 of 68, twice | Page reader fixed. Median 1.3 to 1.4 seconds, about 0.1 cents an answer, no retries. |
+
+Compared with Opus 5.6: about 15 times cheaper and a second faster. Haiku is wordier and now and then loose with the wording around a correct figure (one answer said "a year earlier" where the page says "a year"). Higher effort was slower and no better.
 
 To run it again: open the preview, load `/projects/chat/eval.js`, then `pvEval.run()` and `pvEval.report()` in the console.

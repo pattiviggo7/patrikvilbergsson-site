@@ -137,7 +137,6 @@ test('not on the site: offers his email', async () => {
   assert.ok(read('about.html').includes(a.sources.at(-1).url), 'the address is the one on the About page');
 });
 test('refusals, cut off replies and endless tool use end in an error, not a bad answer', async () => {
-  await assert.rejects(chat.claudeAnswer(kb, ask('x'), { client: fake([{ ...reply(''), stop: 'refusal' }]) }));
   await assert.rejects(chat.claudeAnswer(kb, ask('x'), { client: fake([{ ...reply(''), stop: 'max_tokens' }]) }));
   const loop = fake(Array(9).fill({ tool: 'search_site', input: { query: 'x' } }));
   await assert.rejects(chat.claudeAnswer(kb, ask('x'), { client: loop }));
@@ -157,6 +156,28 @@ test('ready made questions and contact work without the model', () => {
 test('the panel offers exactly the ready made questions the server knows', () => {
   const js = read('chat.js');
   for (const [k, q] of Object.entries(chat.STARTERS)) assert.ok(js.includes(`['${k}', '${q.replace(/'/g, "\\'")}']`), k);
+});
+
+test('a question the model declines gets the fixed off topic reply', async () => {
+  const a = await chat.claudeAnswer(kb, ask('x'), { client: fake([{ ...reply(''), stop: 'refusal' }]) });
+  assert.equal(a.status, 'off_topic'); assert.match(a.text, /only help with this site/);
+});
+test('Haiku is the default and gets no fallback model, which it does not support', async () => {
+  const c = fake([reply('Hi.', [])]), d = fake([reply('Hi.', [])]);
+  await chat.claudeAnswer(kb, ask('hi'), { client: c });
+  await chat.claudeAnswer(kb, ask('hi'), { client: d, model: 'claude-opus-5-6', effort: 'medium' });
+  assert.equal(c.calls[0].model, 'claude-haiku-5-5'); assert.equal(c.calls[0].fallbacks, undefined); assert.equal(c.calls[0].output_config.effort, 'low');
+  assert.equal(d.calls[0].fallbacks, 'default'); assert.equal(d.calls[0].output_config.effort, 'medium');
+});
+
+test('a date above a heading stays with its own entry', () => {
+  const job = kb.sections.find(s => s.page === 'about' && /^Reykjav/.test(s.heading));
+  assert.match(job.text, /^Summer 2024 to September 2026/); assert.doesNotMatch(job.text, /May 2025/);
+});
+test('a made up anchor on a real page becomes the page, a made up page is refused', async () => {
+  const a = await chat.claudeAnswer(kb, ask('GPA?'), { client: fake([reply('His GPA was 3.72.', ['about#education'])]) });
+  assert.deepEqual(a.sources.map(s => s.url), ['/about']); assert.equal(a.retried, false);
+  await assert.rejects(chat.claudeAnswer(kb, ask('GPA?'), { client: fake([reply('3.72', ['grades#x']), reply('3.72', ['grades'])]) }));
 });
 
 // --- The endpoint ---

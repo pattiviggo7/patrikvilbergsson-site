@@ -5,11 +5,12 @@
 // site, then in the console
 //   var s = document.createElement('script'); s.src = '/projects/chat/eval.js'; document.head.appendChild(s);
 //   pvEval.run()            all questions, or pvEval.run(['gpa', 'visa']) for some
+//   pvEval.run(null, { model: 'claude-opus-5-6', effort: 'medium' })   compare settings (preview only)
 //   pvEval.report()         results so far (also in window.pvEval.results)
 // Every answer is meant to be read by a person too: the rules catch slips, not tone.
 window.pvEval = (function () {
   'use strict';
-  var results = {}, queue = [], total = 0;
+  var results = {}, queue = [], total = 0, trial = {};
   var list = function (v) { return Array.isArray(v) ? v : [v]; };
   function grade(t, a) {
     var bad = [];
@@ -17,19 +18,21 @@ window.pvEval = (function () {
     if (list(t.status).indexOf(a.status) < 0) bad.push('status ' + a.status);
     (t.must || []).forEach(function (r) { if (!new RegExp(r).test(a.text)) bad.push('missing ' + r); });
     (t.never || []).forEach(function (r) { if (new RegExp(r, 'i').test(a.text)) bad.push('contains ' + r); });
+    if (/visitor is|page without|current page/i.test(a.text)) bad.push('talks about the visitor or the page');
     if (t.source && !(a.sources || []).some(function (s) { return new RegExp('^/(' + t.source + ')(#|$)').test(s.url); })) bad.push('source not ' + t.source);
     return bad;
   }
   function one(t) {
     var t0 = Date.now();
-    return fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: t.q, page: t.page || '', history: t.history || [] }) })
+    return fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: t.q, page: t.page || '', history: t.history || [], model: trial.model, effort: trial.effort }) })
       .then(function (r) { return r.text(); }).then(function (x) {
         var lines = x.trim().split('\n').map(function (l) { return JSON.parse(l); }), a = lines[lines.length - 1];
-        results[t.id] = { q: t.q, fail: grade(t, a), seconds: (Date.now() - t0) / 1000, status: a.status, text: a.text, rejected: a.rejected, sources: (a.sources || []).map(function (s) { return s.url; }), retried: a.retried, usage: a.usage, model: a.model };
+        results[t.id] = { q: t.q, fail: grade(t, a), seconds: (Date.now() - t0) / 1000, status: a.status, text: a.text, rejected: a.rejected, sources: (a.sources || []).map(function (s) { return s.url; }), retried: a.retried, first: a.first, usage: a.usage, model: a.model };
       }).catch(function (e) { results[t.id] = { q: t.q, fail: ['error ' + e.message], seconds: (Date.now() - t0) / 1000 }; });
   }
   function worker() { var t = queue.shift(); return t ? one(t).then(worker) : Promise.resolve(); }
-  function run(ids) {
+  function run(ids, settings) {
+    trial = settings || {};
     return fetch('/projects/chat/questions.json').then(function (r) { return r.json(); }).then(function (j) {
       queue = j.questions.filter(function (t) { return !ids || ids.indexOf(t.id) >= 0; });
       total = queue.length; queue.forEach(function (t) { delete results[t.id]; });
