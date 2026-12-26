@@ -1,0 +1,89 @@
+// Redraws the site's own images in the current design: thumbnails that show our own charts, the
+// sharing cards in img/social, and the icons. Tableau screenshots are kept. Needs Playwright and Pillow.
+// The Explainer thumbnail needs a local server that also runs /api (vercel dev); without it that one is skipped.
+//   python3 -m http.server 8123 &
+//   node projects/site/images.js http://localhost:8123 /tmp/site-images
+//   python3 projects/site/images.py /tmp/site-images
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const [, , BASE, OUT] = process.argv;
+const ROOT = path.join(__dirname, '..', '..');
+
+// Thumbnail name: the chart on that page it shows.
+const CHARTS = {
+  'nee-vs-duk': '.chart', whoop: '.chart', 'hubspot-plan': '.chart', eversource: '.chart',
+  portfolio: '#op-p-frontier svg', 'break-even': '.ci-chart svg', 'compound-interest': '.ci-chart svg'
+};
+
+// Tools shown as the working page itself: the element that opens the picture.
+const PAGES = { dcf: ['dcf.html', '#dcf-headline'], explainer: ['explainer.html?t=AAPL', '#fx-out'], 'research-copilot': ['research-copilot.html', '#rc-out'] };
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const b = await chromium.launch();
+  const shot = async (w, h, url, fn, arg, file, transparent) => {
+    const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+    await p.goto(BASE + '/' + url); await p.waitForTimeout(900);
+    const ok = await p.evaluate(fn, arg); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(250);
+    if (ok === false) console.log('no chart on', url);
+    else await p.screenshot({ path: path.join(OUT, file), omitBackground: !!transparent, clip: { x: 0, y: 0, width: w, height: h } });
+    await p.close();
+  };
+
+  for (const [name, sel] of Object.entries(CHARTS)) {
+    await shot(1200, 750, name + '.html', (sel) => {
+      const svg = [...document.querySelectorAll(sel)].find(e => e.querySelectorAll('*').length > 5);
+      if (!svg) return false;
+      const box = document.createElement('div'), wrap = document.createElement('div'), clone = svg.cloneNode(true);
+      box.style.cssText = 'position:fixed;inset:0;z-index:999;background:var(--band);display:grid;place-items:center';
+      clone.classList.add('on'); clone.style.cssText = 'width:1080px;height:640px;max-width:none;min-width:0';
+      wrap.className = svg.parentElement.className; wrap.style.cssText = 'border:0;background:none;margin:0;max-width:none;overflow:visible';
+      wrap.appendChild(clone); box.appendChild(wrap); document.body.appendChild(box);
+    }, sel, `thumb-${name}.png`);
+  }
+
+  for (const [name, [url, sel]] of Object.entries(PAGES)) {
+    const p = await b.newPage({ viewport: { width: 1200, height: 750 }, reducedMotion: 'reduce' });
+    await p.goto(BASE + '/' + url); await p.waitForTimeout(name === 'explainer' ? 9000 : 2500);
+    const ok = await p.evaluate(sel => {
+      const el = document.querySelector(sel); if (!el || !el.offsetHeight) return false;
+      document.documentElement.style.scrollBehavior = 'auto';
+      document.querySelectorAll('.site-head, .chat-open, .to-top').forEach(e => { e.style.display = 'none'; });
+      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 28); return true;
+    }, sel);
+    if (ok) await p.screenshot({ path: path.join(OUT, `thumb-${name}.png`) }); else console.log('not shown:', name);
+    await p.close();
+  }
+
+  const card = ([title, line, photo]) => {
+    document.body.className = '';
+    document.body.innerHTML = '<div style="position:relative;width:1200px;height:630px;background:var(--paper);overflow:hidden">' +
+      '<div style="position:absolute;inset:0 0 0 auto;width:400px"><img src="/img/photos/' + photo + '.webp" style="width:100%;height:100%;object-fit:cover"></div>' +
+      '<div style="position:absolute;left:70px;top:64px;width:680px;height:502px;display:flex;flex-direction:column">' +
+      '<div class="brand"><svg style="width:76px;height:48px" viewBox="0 0 121 76"></svg></div>' +
+      '<h1 style="margin-top:auto;font-size:62px;line-height:1.04;max-width:none"></h1>' +
+      '<p style="margin-top:26px;padding-top:22px;border-top:1px solid var(--ink);font-size:27px;max-width:none"></p></div></div>';
+    return fetch('/index.html').then(r => r.text()).then(t => {
+      document.querySelector('.brand svg').innerHTML = new DOMParser().parseFromString(t, 'text/html').querySelector('.mark').innerHTML;
+      const h = document.querySelector('h1'); h.textContent = title; document.querySelector('p').textContent = line;
+      for (let s = 62; h.offsetHeight > 330 && s > 40; s -= 2) h.style.fontSize = s + 'px';
+      return Promise.all([...document.images].map(i => i.decode()));
+    }).then(() => true);
+  };
+  const PHOTO = { nextera: 'wind', duke: 'pylons', 'nee-vs-duk': 'wind', portfolio: 'frontier' };
+  await shot(1200, 630, 'about.html', card, ['Patrik Vilbergsson', 'Investment analysis and financial research', 'tower-1800'], 'social-card.png');
+  for (const f of fs.readdirSync(path.join(ROOT, 'img', 'social'))) {
+    const slug = f.replace('.png', ''), html = fs.readFileSync(path.join(ROOT, slug + '.html'), 'utf8');
+    const title = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#8209;/g, '-').trim();
+    await shot(1200, 630, 'about.html', card, [title, 'Patrik Vilbergsson', PHOTO[slug] || 'tower-1800'], `social-${f}`);
+  }
+
+  const icon = fs.readFileSync(path.join(ROOT, 'favicon.svg'), 'utf8');
+  for (const [size, file, square] of [[180, 'apple-touch-icon.png', true], [48, 'favicon-48.png', false]]) {
+    await shot(size, size, '404.html', ([svg, square]) => {
+      document.documentElement.style.background = document.body.style.background = square ? '#12291F' : 'transparent';
+      document.body.innerHTML = svg; document.querySelector('svg').style.cssText = 'display:block;width:100vw;height:100vh';
+    }, [icon, square], file, !square);
+  }
+  await b.close();
+})();

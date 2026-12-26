@@ -62,6 +62,16 @@ def head(title, desc, slug, img):
 """
 
 
+PHOTOS = {"NEE": ["wind-wide"], "DUK": ["pylons-wide"], "both": ["wind", "pylons"], "hub": ["tower-1800"]}
+SIZES = {"wind-wide": (1500, 1130), "pylons-wide": (1500, 1130), "wind": (900, 1000), "pylons": (800, 1000), "tower-1800": (1500, 1020)}
+
+
+def cover(key):
+    """The opening of a report: a photo on the right (sources in img/photos/SOURCES.md), the text on the left."""
+    imgs = "".join(f'<img src="img/photos/{p}.webp" alt="" width="{SIZES[p][0]}" height="{SIZES[p][1]}">' for p in PHOTOS[key])
+    return f'<section class="hero photo">\n<div class="cover-photo">{imgs}</div>\n'
+
+
 def foot(note, dash=True):
     return f"""</main>
 
@@ -176,7 +186,7 @@ def range_chart(d, cid, title, desc, rows, price, lo, hi, step):
 
 
 def pair_bars(d, cid, title, desc, rows, lo, hi, step, names=("NextEra", "Duke")):
-    """rows: [(label, a, b)] percentages; NextEra in the blue bar, Duke in the accent bar."""
+    """rows: [(label, a, b)] percentages; NextEra in the upper bar, Duke in the lower."""
     W, L, R, T = 720, 290, 650, 16
     B = T + len(rows) * 52 + 4
     X = lambda v: L + (v - lo) / (hi - lo) * (R - L)  # noqa: E731
@@ -222,11 +232,11 @@ def brief(rows):
             "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>\n" for a, b in rows) + "</dl>\n")
 
 
-def table(head_, rows):
+def table(head_, rows, num=True):
     h = '<div class="table-wrap"><table><thead><tr>' + "".join(
-        f'<th{" class=\"num\"" if i else ""}>{esc(x)}</th>' for i, x in enumerate(head_)) + "</tr></thead><tbody>"
+        f'<th{" class=\"num\"" if i and num else ""}>{esc(x)}</th>' for i, x in enumerate(head_)) + "</tr></thead><tbody>"
     for r in rows:
-        h += "<tr>" + "".join(f'<td{" class=\"num\"" if i else ""}>{x}</td>' for i, x in enumerate(r)) + "</tr>"
+        h += "<tr>" + "".join(f'<td{" class=\"num\"" if i and num else ""}>{x}</td>' for i, x in enumerate(r)) + "</tr>"
     return h + "</tbody></table></div>"
 
 
@@ -329,12 +339,12 @@ def company(t, CC):
                  + dl(d, "One page summary", f"{DOCS}{file}-one-page-summary.pdf") + dl(d, "Excel model", model, download=True)
                  + dl(d, "Slides (PowerPoint)", f"{DOCS}{file}-deck.pptx", download=True)
                  + '<a class="jump" href="#dashboard">Jump to the fair value explorer</a></div>')
-    hero = (f'<section class="hero">\n<div class="wrap stack">\n<p class="eyebrow">Equity research · NYSE: {t} · data to 19 Dec 2026</p>\n'
-            f'<h1>{esc(title)}</h1>\n{stats_html}\n<p class="lede">{lede}</p>\n{NEUTRAL}\n{downloads}\n'
+    hero = (f'{cover(t)}<div class="wrap stack">\n<p class="eyebrow">Equity research · NYSE: {t} · data to 19 Dec 2026</p>\n'
+            f'<h1>{esc(title)}</h1>\n<p class="lede">{lede}</p>\n{stats_html}\n{NEUTRAL}\n{downloads}\n'
             f'<p class="note">Part of a two company study: <a href="nee-vs-duk.html">NextEra or Duke, which pays better for the risk?</a></p>\n</div>\n</section>\n')
 
     finds = take(1, t1[0], t1[1]) + fig(t1[0] + ".", "Adjusted EPS by case, 2026E to 2030E. The solid line is the base case.", c1)
-    finds += take(2, t2[0], t2[1]) + fig(t2[0] + ".", "Capital expenditure (accent) against operating cash flow, $ billions, base case. The gap is funded with debt and equity.", c2)
+    finds += take(2, t2[0], t2[1]) + fig(t2[0] + ".", "Capital expenditure (left bar) against operating cash flow, $ billions, base case. The gap is funded with debt and equity.", c2)
     finds += take(3, t3[0], t3[1]) + fig("The price sits " + ("at the top of" if m["upside"] < -0.05 else "inside") + " the value range.",
                                          "Value per share under each weighted method, the fair value range with the base case tick, and the bear to bull spread.", c3)
     if t == "NEE":
@@ -418,8 +428,8 @@ def comparison(CC):
                  + dl(d, "Excel comparison", "projects/equity-research/comparison/nee_vs_duk.xlsx", download=True)
                  + dl(d, "Slides (PowerPoint)", f"{DOCS}NEE-vs-DUK-deck.pptx", download=True)
                  + '<a class="jump" href="#dashboard">Jump to the comparison dashboard</a></div>')
-    hero = (f'<section class="hero">\n<div class="wrap stack">\n<p class="eyebrow">Equity research · NEE vs DUK · data to 19 Dec 2026</p>\n'
-            f'<h1>{esc(title)}</h1>\n{stats_html}\n<p class="lede">{lede}</p>\n{NEUTRAL}\n{downloads}\n'
+    hero = (f'{cover("both")}<div class="wrap stack">\n<p class="eyebrow">Equity research · NEE vs DUK · data to 19 Dec 2026</p>\n'
+            f'<h1>{esc(title)}</h1>\n<p class="lede">{lede}</p>\n{stats_html}\n{NEUTRAL}\n{downloads}\n'
             f'<p class="note">Company pages: <a href="nextera.html">NextEra Energy</a> and <a href="duke.html">Duke Energy</a>. '
             f'All coverage: <a href="equity-research.html">Equity research</a>.</p>\n</div>\n</section>\n')
 
@@ -447,7 +457,7 @@ def comparison(CC):
     t4 = (f"The lead is narrow: NextEra draws level at {n(be['nee_price_at_parity'], 'usd')}",
           f"A {n(be['relative_move_at_parity'], 'spct')} move in NextEra's price relative to Duke's, or a market P/E of {n(be['nee_pe_at_parity'], 'x1')} "
           f"on NextEra's 2027E EPS, erases the gap. NextEra leads only when its case is better than Duke's.")
-    legend = "NextEra is the blue bar, Duke the accent bar."
+    legend = "In each pair NextEra is the upper bar, Duke the lower."
     finds = (take(1, t1[0], t1[1]) + fig(t1[0] + ".", "Value under each method against the share price, base cases. " + legend, c1)
              + take(2, t2[0], t2[1]) + fig(t2[0] + ".", legend, c2)
              + take(3, t3[0], t3[1]) + fig(t3[0] + ".", "The same shock to both base cases; the debt cost shock uses one definition for both. " + legend, c3)
@@ -508,42 +518,54 @@ def hub(CC):
     nn, dd = M["NEE"]["base"], M["DUK"]["base"]
     cards = f"""<div class="reports">
 <article class="report">
-<header class="report-meta"><span>Comparison · Utilities</span><span class="num">NEE vs DUK</span></header>
+<figure class="viz" aria-label="Duke's lead over NextEra in fair value against price"><p class="viz-head"><b class="num">{n((dd['upside'] - nn['upside']) * 100, 'd1')} pts</b><span>Duke's lead in fair value against price; NextEra grows faster ({n(nn['eps_cagr_25_30'], 'pct')} against {n(dd['eps_cagr_25_30'], 'pct')} a year)</span></p></figure>
+<div class="report-body">
+<p class="eyebrow">Comparison</p>
 <h3><a href="nee-vs-duk.html">NextEra or Duke: Which Utility Pays Better for the Risk?</a></h3>
 <p class="report-insight">The evidence favours Duke, by a narrow margin: {n(dd['upside'], 'spct')} against fair value versus {n(nn['upside'], 'spct')} for NextEra.</p>
-<figure class="viz" aria-label="Duke's lead over NextEra in fair value against price"><p class="viz-head"><b class="num">{n((dd['upside'] - nn['upside']) * 100, 'd1')} pts</b><span>Duke's lead in fair value against price; NextEra grows faster ({n(nn['eps_cagr_25_30'], 'pct')} against {n(dd['eps_cagr_25_30'], 'pct')} a year)</span></p></figure>
-<footer class="report-foot"><span class="tech">Excel · Python · JavaScript · SEC filings</span><a class="more" href="nee-vs-duk.html">Explore the comparison<span class="arr" aria-hidden="true">→</span></a></footer>
+<p class="tech">Excel, Python, JavaScript, SEC filings</p>
+<a class="more" href="nee-vs-duk.html">Explore the comparison<span class="arr" aria-hidden="true">→</span></a>
+</div>
 </article>
 <article class="report">
-<header class="report-meta"><span>Company report · Utilities</span><span class="num">NEE</span></header>
+<figure class="viz viz-ev" aria-label="NextEra fair value range, bear to bull, against the price">{bar('NEE', 50, 100)}<p class="vnote">Fair value, bear to bull case</p></figure>
+<div class="report-body">
+<p class="eyebrow">Company report</p>
 <h3><a href="nextera.html">NextEra Energy: A Great Utility Priced for a Growth Engine It Has to Fund</a></h3>
 <p class="report-insight">Base fair value {n(nn['fair_value'], 'usd')} against {n(nn['price'], 'usd')}; growth needs capex of {n(nn['capex_to_cfo'], 'xx')} operating cash flow.</p>
-<figure class="viz viz-ev" aria-label="NextEra fair value range, bear to bull, against the price">{bar('NEE', 50, 100)}<p class="vnote">Fair value, bear to bull case</p></figure>
-<footer class="report-foot"><span class="tech">Excel · Python · SEC filings</span><a class="more" href="nextera.html">Explore the report<span class="arr" aria-hidden="true">→</span></a></footer>
+<p class="tech">Excel, Python, SEC filings</p>
+<a class="more" href="nextera.html">Explore the report<span class="arr" aria-hidden="true">→</span></a>
+</div>
 </article>
 <article class="report">
-<header class="report-meta"><span>Company report · Utilities</span><span class="num">DUK</span></header>
+<figure class="viz viz-ev" aria-label="Duke fair value range, bear to bull, against the price">{bar('DUK', 90, 160)}<p class="vnote">Fair value, bear to bull case</p></figure>
+<div class="report-body">
+<p class="eyebrow">Company report</p>
 <h3><a href="duke.html">Duke Energy: Steady Rate Base Growth, Priced Close to What It Is Worth</a></h3>
 <p class="report-insight">Base fair value {n(dd['fair_value'], 'usd')} against {n(dd['price'], 'usd')}; EPS grows {n(dd['eps_cagr_25_30'], 'pct')} a year, all of it regulated.</p>
-<figure class="viz viz-ev" aria-label="Duke fair value range, bear to bull, against the price">{bar('DUK', 90, 160)}<p class="vnote">Fair value, bear to bull case</p></figure>
-<footer class="report-foot"><span class="tech">Excel · Python · SEC filings</span><a class="more" href="duke.html">Explore the report<span class="arr" aria-hidden="true">→</span></a></footer>
+<p class="tech">Excel, Python, SEC filings</p>
+<a class="more" href="duke.html">Explore the report<span class="arr" aria-hidden="true">→</span></a>
+</div>
 </article>
 <article class="report">
-<header class="report-meta"><span>Thesis memo · Utilities</span><span class="num">ES</span></header>
+<figure class="viz" aria-label="Eversource base fair value against the price"><p class="viz-head"><b class="num">{d.s('$66', 'Eversource memo')}</b><span>base case fair value, against a {d.s('$72.52', 'Eversource memo')} price</span></p></figure>
+<div class="report-body">
+<p class="eyebrow">Thesis memo</p>
 <h3><a href="eversource.html">Eversource: Is the Discount to Peers a Bargain or a Growth Gap?</a></h3>
 <p class="report-insight">The discount to peers is explained by slower growth; an earlier memo, priced on {d.s('3 Dec 2026', 'Eversource memo')}.</p>
-<figure class="viz" aria-label="Eversource base fair value against the price"><p class="viz-head"><b class="num">{d.s('$66', 'Eversource memo')}</b><span>base case fair value, against a {d.s('$72.52', 'Eversource memo')} price</span></p></figure>
-<footer class="report-foot"><span class="tech">Excel · Python · SEC filings</span><a class="more" href="eversource.html">Explore the memo<span class="arr" aria-hidden="true">→</span></a></footer>
+<p class="tech">Excel, Python, SEC filings</p>
+<a class="more" href="eversource.html">Explore the memo<span class="arr" aria-hidden="true">→</span></a>
+</div>
 </article>
 </div>"""
-    hero = (f'<section class="hero">\n<div class="wrap stack">\n<p class="eyebrow">Equity research · US utilities · public filings</p>\n'
+    hero = (f'{cover("hub")}<div class="wrap stack">\n<p class="eyebrow">Equity research · US utilities · public filings</p>\n'
             f'<h1>{esc(title)}</h1>\n<p class="lede">Company reports and a head to head comparison, each with an Excel model, a PDF report, '
             f'slides and an interactive dashboard. Fair value ranges, never ratings or price targets.</p>\n{NEUTRAL}\n</div>\n</section>\n')
     labels = table(["Label", "What it means"], [
         ["Reported", "From a filing, a rate order or a market data page, as published"],
         ["Guidance", "Stated by management as a target or range"],
         ["Consensus", "Not used: no public consensus feed, so peers are valued on their own guidance"],
-        ["Assumption", "My judgement, with a reason and a bear, base and bull value"]])
+        ["Assumption", "My judgement, with a reason and a bear, base and bull value"]], num=False)
     body = (head(title + " | Patrik Vilbergsson", desc, "equity-research", "equity-research") + hero
             + section('<h2 style="margin:0 0 1rem">Coverage</h2>\n' + cards)
             + section('<h2 style="margin:0 0 .5rem">Sector monitor</h2>\n<p style="max-width:68ch;color:var(--ink-soft)">Nine listed utilities and '

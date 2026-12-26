@@ -2,13 +2,13 @@
   <title id="t">Star schema for the Form D model</title>
   <desc id="d">fact_offerings in the centre, related one to many to dim_issuer by cik, dim_industry by industry and dim_date by first filed date.</desc>
   <style>
-    .box{fill:#f4f6f9;stroke:#3f6c9b;stroke-width:1.5}
-    .fact{fill:#e3ecf6}
-    .h{font-weight:700;font-size:14px;fill:#1b2a3a}
-    .f{font-size:11.5px;fill:#3c4b5a;font-family:JetBrains Mono, monospace}
-    .k{fill:#3f6c9b;font-weight:600}
-    .l{stroke:#8a99a8;stroke-width:1.5;fill:none}
-    .c{font-size:11px;fill:#5c6b7a}
+    .box{fill:#F9F5EC;stroke:#1F4D39;stroke-width:1.5}
+    .fact{fill:#DFE6DB}
+    .h{font-weight:700;font-size:14px;fill:#111714}
+    .f{font-size:11.5px;fill:#4C544E;font-family:JetBrains Mono, monospace}
+    .k{fill:#1F4D39;font-weight:600}
+    .l{stroke:#8A9189;stroke-width:1.5;fill:none}
+    .c{font-size:11px;fill:#4C544E}
   </style>
   <rect class="box fact" x="220" y="80" width="200" height="190" rx="8"/>
   <text class="h" x="236" y="104">fact_offerings</text>
