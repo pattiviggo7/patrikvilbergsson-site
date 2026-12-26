@@ -2,8 +2,11 @@
 
 GET  /api/research?ticker=HUBS  fetches the last four earnings releases, three 10-Qs and two 10-Ks from
      SEC EDGAR, runs the rules pipeline in projects/research-copilot/copilot and returns the page JSON.
+GET  /api/research?ticker=HUBS&part=docs  every passage of those filings, for the Documents tab.
 POST /api/research              (body: one PDF or HTML filing, at most 4 MB; header X-Filename) analyses
      that single document.
+POST /api/research              (JSON: {"statement", "period", "metrics", "fy"}) tests one sentence typed on
+     the page against the figures the page already holds, with the same checker the filings get.
 
 No API key and no AI: every number comes from the filings by code. Answers for a ticker are cached by
 the CDN for a day and in memory for the life of the instance. Uploads are analysed in memory only and
@@ -26,6 +29,7 @@ sys.path.insert(0, os.path.join(ROOT, "projects", "research-copilot"))
 TICKER = re.compile(r"^[A-Z][A-Z0-9.\-]{0,9}$")
 MAX_UPLOAD = 4 * 1024 * 1024
 CACHE: dict[str, tuple[float, bytes]] = {}
+DOCS: dict[str, bytes] = {}
 CACHE_TTL = 6 * 3600
 HITS: dict[str, list[float]] = {}
 LIMIT, WINDOW = int(os.environ.get("RC_RATE_LIMIT", "12")), 600
@@ -49,6 +53,9 @@ def run_ticker(ticker: str) -> dict:
     con, company, _ = pipeline.build_ticker(ticker)
     out = webexport.export(con)
     out["ticker"], out["seconds"] = company["ticker"], round(time.time() - t0, 1)
+    DOCS[ticker] = json.dumps(webexport.export_docs(con), separators=(",", ":")).encode()
+    if len(DOCS) > 12:
+        DOCS.pop(next(iter(DOCS)))
     return out
 
 
@@ -59,6 +66,7 @@ def run_upload(data: bytes, name: str) -> dict:
     pipeline.ingest_file(con, data, name, source_url="")
     pipeline.analyze(con, 12, company=os.path.splitext(name)[0][:60])
     out = webexport.export(con)
+    out["docs_full"] = webexport.export_docs(con, budget=1_500_000)
     out["upload"], out["seconds"] = True, round(time.time() - t0, 1)
     return out
 
@@ -83,6 +91,8 @@ class handler(BaseHTTPRequestHandler):
         ticker = (q.get("ticker", [""])[0] or "").strip().upper()
         if not TICKER.match(ticker):
             return self._err(400, "Type a US stock ticker, for example HUBS or AAPL.")
+        if q.get("part", [""])[0] == "docs":
+            return self._docs(ticker)
         hit = CACHE.get(ticker)
         if hit and time.time() - hit[0] < CACHE_TTL:
             return self._send(200, hit[1], "public, s-maxage=86400, stale-while-revalidate=604800")
@@ -100,8 +110,40 @@ class handler(BaseHTTPRequestHandler):
             CACHE.pop(next(iter(CACHE)))
         self._send(200, body, "public, s-maxage=86400, stale-while-revalidate=604800")
 
+    def _docs(self, ticker: str):
+        body = DOCS.get(ticker)
+        if body is None:  # a different instance answered the main request: read the filings again
+            if limited(self._ip()):
+                return self._err(429, "That is a lot of companies in a few minutes. Please try again in ten minutes.")
+            try:
+                run_ticker(ticker)
+            except LookupError as e:
+                return self._err(404, str(e) or f"No SEC filer found for {ticker}.")
+            except Exception:
+                traceback.print_exc()
+                return self._err(502, f"The filings for {ticker} could not be read just now.")
+            body = DOCS.get(ticker, b'{"passages":{},"cut":[]}')
+        self._send(200, body, "public, s-maxage=86400, stale-while-revalidate=604800")
+
+    def _statement(self, n: int):
+        if n > 600_000:
+            return self._err(413, "Too much data for one statement.")
+        if limited(self._ip()):
+            return self._err(429, "That is a lot of checks in a few minutes. Please try again in ten minutes.")
+        try:
+            req = json.loads(self.rfile.read(n) or b"{}")
+            from copilot import livecheck
+            res = livecheck.test(str(req.get("statement") or ""), str(req.get("period") or ""), list(req.get("metrics") or []),
+                                 int(req.get("fy") or 12))
+        except Exception:
+            traceback.print_exc()
+            return self._err(422, "That statement could not be checked.")
+        self._send(200, json.dumps(res).encode())
+
     def do_POST(self):
         n = int(self.headers.get("content-length") or 0)
+        if (self.headers.get("content-type") or "").startswith("application/json"):
+            return self._statement(n)
         if n <= 0:
             return self._err(400, "Choose a PDF or HTML filing to upload.")
         if n > MAX_UPLOAD:

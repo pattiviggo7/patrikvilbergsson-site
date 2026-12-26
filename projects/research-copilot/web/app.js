@@ -11,7 +11,9 @@
   var $ = function (id) { return document.getElementById(id); };
   var form = $("rc-form"), input = $("rc-ticker"), status = $("rc-status"), out = $("rc-out");
   var dlg = $("rc-source"), file = $("rc-file");
-  var D = null, tab = "overview", freq = 3, verdictFilter = "flagged";
+  var D = null, tab = "overview", freq = 3;
+  var pick = null, cmpEnd = null, gMetric = null, verdicts = null, riskQ = "", docSel = null, docQ = "", testText = "";
+  var DOCS = { key: null, data: null };
 
   function el(tag, attrs) {
     var n = document.createElement(tag);
@@ -59,7 +61,7 @@
         .then(function (j) { if (!r.ok && !j.error) j.error = "Something went wrong (" + r.status + ")."; return j; });
     }).then(function (j) {
       if (j.error) throw new Error(j.error);
-      D = j; tab = "overview";
+      D = j; tab = "overview"; pick = cmpEnd = gMetric = verdicts = docSel = null; riskQ = docQ = testText = "";
       render();
       say(label === "Toast" ? "" : "Done in " + (j.seconds || Math.round((Date.now() - t0) / 100) / 10) + " s. Every number below links to its source.");
       track("copilot_run", { ticker: j.ticker || (j.upload ? "upload" : label) });
@@ -91,7 +93,9 @@
 
   /* ---------- rendering ---------- */
   var TABS = [["overview", "Overview"], ["numbers", "Numbers"], ["guidance", "Guidance"], ["claims", "Commentary check"],
-              ["risks", "Risks"], ["sources", "Sources"], ["report", "Report"]];
+              ["risks", "Risks"], ["docs", "Documents"], ["report", "Report"]];
+  var FLAG = ["Contradicted", "Mixed", "Differs from filing", "Definition differs"];
+  var VERDICTS = ["Contradicted", "Mixed", "Differs from filing", "Definition differs", "Supported", "Matches filing", "Not checkable"];
   function render() {
     out.hidden = false;
     out.textContent = "";
@@ -110,14 +114,117 @@
     });
     out.appendChild(bar);
     var panel = el("div", { id: "rc-panel", role: "tabpanel", "aria-labelledby": "rc-tab-" + tab, cls: "rc-panel" });
-    ({ overview: overview, numbers: numbers, guidance: guidance, claims: claims, risks: risks, sources: sources, report: report })[tab](panel);
+    ({ overview: overview, numbers: numbers, guidance: guidance, claims: claims, risks: risks, docs: documents, report: report })[tab](panel);
     out.appendChild(panel);
   }
 
   function srcBtn(label, fn) {
     return el("button", { type: "button", cls: "rc-src", on: { click: fn } }, label);
   }
+  function chip(label, on, fn, extra) {
+    return el("button", { type: "button", cls: "rc-chip" + (extra ? " " + extra : ""), "aria-pressed": String(!!on), on: { click: fn } }, label);
+  }
+  function pct(v) { return (v >= 0 ? "+" : "") + (v * 100).toFixed(1) + "%"; }
 
+  /* ---------- small SVG charts (no library) ---------- */
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function svg(tag, attrs, kids) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function stext(x, y, s, attrs) {
+    var t = svg("text", Object.assign({ x: x, y: y }, attrs || {}));
+    t.textContent = s;
+    return t;
+  }
+  function chartW() { return Math.max(300, Math.min(1200, (out.clientWidth || 680) - 42)); }
+  function ticks(lo, hi, n) {
+    var span = hi - lo || Math.abs(hi) || 1, step = Math.pow(10, Math.floor(Math.log10(span / n)));
+    [1, 2, 2.5, 5, 10].some(function (m) { if (span / (step * m) <= n) { step *= m; return true; } return false; });
+    var out = [], v = Math.floor(lo / step + 1e-9) * step, top = Math.ceil(hi / step - 1e-9) * step;
+    for (; v <= top + step * 1e-6; v += step) out.push(+v.toFixed(10));
+    return out;
+  }
+  function axisFmt(v, unit) {
+    if (unit === "pct") return (v * 100).toFixed(Math.abs(v) < 0.1 && v !== 0 ? 1 : 0) + "%";
+    if (unit === "USD/share") return "$" + v.toFixed(2);
+    var m = v / 1e6;
+    return Math.abs(m) >= 1000 ? "$" + (m / 1000).toFixed(1).replace(/\.0$/, "") + "bn" : "$" + Math.round(m).toLocaleString("en-US") + "m";
+  }
+  /* Lines over ordered periods. series: [{name, cls, pts: [{x, y}]}]; xs: ordered period labels. */
+  function lineChart(series, xs, unit, title) {
+    var W = chartW(), H = 260, L = 56, R = 12, T = 14, B = 30;
+    var ys = [];
+    series.forEach(function (s) { s.pts.forEach(function (p) { ys.push(p.y); }); });
+    if (!ys.length) return null;
+    var lo = Math.min.apply(null, ys), hi = Math.max.apply(null, ys);
+    if (unit === "pct" || lo > 0) lo = Math.min(0, lo);
+    var tk = ticks(lo, hi, 5); lo = tk[0]; hi = tk[tk.length - 1];
+    var X = function (i) { return L + (xs.length < 2 ? (W - L - R) / 2 : i * (W - L - R) / (xs.length - 1)); };
+    var Y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo || 1); };
+    var g = [];
+    tk.forEach(function (v) {
+      g.push(svg("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), "class": v === 0 ? "rc-ax0" : "rc-grid" }));
+      g.push(stext(L - 6, Y(v) + 4, axisFmt(v, unit), { "text-anchor": "end", "class": "rc-tick" }));
+    });
+    var every = Math.ceil(xs.length / Math.max(3, Math.floor((W - L) / 70)));
+    xs.forEach(function (x, i) { if (i % every === 0 || i === xs.length - 1) g.push(stext(X(i), H - 8, x, { "text-anchor": "middle", "class": "rc-tick" })); });
+    series.forEach(function (s) {
+      var d = "", pts = [];
+      s.pts.forEach(function (p) {
+        var i = xs.indexOf(p.x); if (i < 0) return;
+        d += (d ? "L" : "M") + X(i).toFixed(1) + "," + Y(p.y).toFixed(1);
+        var c = svg("circle", { cx: X(i), cy: Y(p.y), r: 3.5, "class": "rc-dot " + s.cls });
+        c.appendChild(svg("title", {}, [])).textContent = s.name + ", " + p.x + ": " + fmt(p.y, unit);
+        pts.push(c);
+      });
+      g.push(svg("path", { d: d, "class": "rc-line " + s.cls }));
+      g = g.concat(pts);
+    });
+    var box = el("figure", { cls: "rc-chart" });
+    var root = svg("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": title }, g);
+    box.appendChild(root);
+    if (series.length > 1 || series[0].name) box.appendChild(el("figcaption", { cls: "rc-legend" }, series.map(function (s) {
+      return el("span", null, el("i", { cls: "rc-sw " + s.cls }), s.name);
+    })));
+    return box;
+  }
+  /* Guided ranges as bars, results as dots. items: [{x, lo, hi, act, mid}] */
+  function rangeChart(items, title, midLine) {
+    var W = chartW(), H = 240, L = 56, R = 12, T = 14, B = 30;
+    var ys = [];
+    items.forEach(function (it) { ys.push(it.lo, it.hi); if (it.act !== null && it.act !== undefined) ys.push(it.act); });
+    if (!ys.length) return null;
+    var tk = ticks(Math.min.apply(null, ys), Math.max.apply(null, ys), 4), lo = tk[0], hi = tk[tk.length - 1];
+    if (hi === lo) { hi = lo + 1; }
+    var bw = Math.min(34, (W - L - R) / items.length * 0.5);
+    var X = function (i) { return L + (i + 0.5) * (W - L - R) / items.length; };
+    var Y = function (v) { return T + (hi - v) * (H - T - B) / (hi - lo); };
+    var g = [];
+    tk.forEach(function (v) {
+      g.push(svg("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), "class": "rc-grid" }));
+      g.push(stext(L - 6, Y(v) + 4, axisFmt(v, "USD"), { "text-anchor": "end", "class": "rc-tick" }));
+    });
+    var mid = "";
+    items.forEach(function (it, i) {
+      var r = svg("rect", { x: X(i) - bw / 2, y: Y(it.hi), width: bw, height: Math.max(2, Y(it.lo) - Y(it.hi)), "class": "rc-band" });
+      r.appendChild(svg("title", {}, [])).textContent = it.x + ": guided " + fmt(it.lo, "USD") + " to " + fmt(it.hi, "USD");
+      g.push(r);
+      if (i % Math.ceil(items.length / Math.max(3, Math.floor((W - L) / 62))) === 0 || i === items.length - 1) g.push(stext(X(i), H - 8, it.x, { "text-anchor": "middle", "class": "rc-tick" }));
+      if (midLine) mid += (mid ? "L" : "M") + X(i).toFixed(1) + "," + Y((it.lo + it.hi) / 2).toFixed(1);
+      if (it.act !== null && it.act !== undefined) {
+        var c = svg("circle", { cx: X(i), cy: Y(it.act), r: 5, "class": "rc-act" });
+        c.appendChild(svg("title", {}, [])).textContent = it.x + ": actual " + fmt(it.act, "USD");
+        g.push(c);
+      }
+    });
+    if (mid) g.push(svg("path", { d: mid, "class": "rc-line s0" }));
+    return el("figure", { cls: "rc-chart" }, svg("svg", { viewBox: "0 0 " + W + " " + H, role: "img", "aria-label": title }, g));
+  }
+
+  /* ---------- Overview ---------- */
   function overview(p) {
     var kpis = el("dl", { cls: "ci-kpis rc-kpis" });
     D.tiles.forEach(function (t) {
@@ -135,89 +242,250 @@
     p.appendChild(el("p", { cls: "rc-note", text: "Read by code from the filings: XBRL tags first, then the tables, checked against each other. Not investment advice." }));
   }
 
+  /* ---------- Numbers: trend chart, period table, period comparison ---------- */
+  var CHART_SKIP = { shares_diluted: 1, cash: 1, cap_software: 1, eps_diluted: 1 };
   function numbers(p) {
     var seg = el("div", { cls: "rc-seg", role: "group", "aria-label": "Period" });
     [[3, "Quarterly"], [12, "Annual"]].forEach(function (o) {
-      seg.appendChild(el("button", { type: "button", "aria-pressed": String(freq === o[0]), on: { click: function () { freq = o[0]; render(); } } }, o[1]));
+      seg.appendChild(el("button", { type: "button", "aria-pressed": String(freq === o[0]), on: { click: function () { freq = o[0]; cmpEnd = null; render(); } } }, o[1]));
     });
     p.appendChild(seg);
     var rows = D.metrics.filter(function (m) { return m.mo === freq; });
-    var ends = Array.from(new Set(rows.filter(function (m) { return m.k === "revenue"; }).map(function (m) { return m.end; }))).sort();
-    if (!ends.length) ends = Array.from(new Set(rows.map(function (m) { return m.end; }))).sort();
-    ends = ends.slice(freq === 3 ? -6 : -4);
-    if (!ends.length) { p.appendChild(el("p", { cls: "rc-note", text: "No " + (freq === 3 ? "quarterly" : "annual") + " figures in these documents." })); return; }
     var by = {};
     rows.forEach(function (m) { by[m.k + "|" + m.end] = m; });
-    var head = el("tr", null, el("th", { text: "Metric" }), ends.map(function (e) {
-      var any = rows.filter(function (m) { return m.end === e; })[0];
-      return el("th", { cls: "num", text: any ? any.p : e });
-    }));
+    var allEnds = Array.from(new Set(rows.filter(function (m) { return m.k === "revenue"; }).map(function (m) { return m.end; }))).sort();
+    if (!allEnds.length) allEnds = Array.from(new Set(rows.map(function (m) { return m.end; }))).sort();
+    if (!allEnds.length) { p.appendChild(el("p", { cls: "rc-note", text: "No " + (freq === 3 ? "quarterly" : "annual") + " figures in these documents." })); return; }
+    var label = function (e) { var a = rows.filter(function (m) { return m.end === e; })[0]; return a ? a.p : e; };
+
+    // trend chart
+    var avail = D.table.filter(function (k) { return !CHART_SKIP[k] && rows.some(function (m) { return m.k === k; }); });
+    if (!pick) {
+      pick = ["operating_margin", "adj_ebitda_margin", "sbc_pct_revenue"].filter(function (k) { return avail.indexOf(k) >= 0; });
+      if (!pick.length) pick = avail.slice(0, 1);
+    }
+    var shown = pick.filter(function (k) { return avail.indexOf(k) >= 0; });
+    var unitOf = function (k) { var m = rows.filter(function (x) { return x.k === k; })[0]; return m && m.u; };
+    var unit = shown.length ? unitOf(shown[0]) : null;
+    var plotted = shown.filter(function (k) { return unitOf(k) === unit; });
+    p.appendChild(el("h4", { cls: "rc-h", text: "Trend" }));
+    var picker = el("div", { cls: "rc-chips", role: "group", "aria-label": "Metrics on the chart" });
+    avail.forEach(function (k) {
+      picker.appendChild(chip(D.labels[k] || k, shown.indexOf(k) >= 0, function () {
+        var i = pick.indexOf(k);
+        if (i >= 0) pick.splice(i, 1); else pick.push(k);
+        render();
+      }));
+    });
+    var chartEnds = allEnds.slice(freq === 3 ? -12 : -6);
+    var ch = plotted.length ? lineChart(plotted.map(function (k, i) {
+      return { name: D.labels[k] || k, cls: "s" + (i % 5), pts: chartEnds.filter(function (e) { return by[k + "|" + e]; }).map(function (e) { return { x: label(e), y: by[k + "|" + e].v }; }) };
+    }), chartEnds.map(label), unit, "Trend of the chosen metrics") : null;
+    if (ch) p.appendChild(ch); else p.appendChild(el("p", { cls: "rc-note", text: "Pick a metric to chart it." }));
+    if (plotted.length < shown.length) p.appendChild(el("p", { cls: "rc-note", text: "The chart shows one kind of number at a time: " +
+      (unit === "pct" ? "percentages" : "dollar amounts") + ". Untick those to chart the others." }));
+    p.appendChild(el("details", { cls: "rc-more" }, el("summary", { text: "Choose metrics (" + shown.length + " shown)" }), picker));
+
+    // period table
+    var ends = allEnds.slice(freq === 3 ? -6 : -4);
+    p.appendChild(el("h4", { cls: "rc-h", text: "Every figure, by period" }));
+    var head = el("tr", null, el("th", { text: "Metric" }), ends.map(function (e) { return el("th", { cls: "num", text: label(e) }); }));
     var body = el("tbody");
     D.table.forEach(function (k) {
       if (!ends.some(function (e) { return by[k + "|" + e]; })) return;
       body.appendChild(el("tr", null, el("td", { text: D.labels[k] || k }), ends.map(function (e) {
         var m = by[k + "|" + e];
         if (!m) return el("td", { cls: "num rc-na", text: "\u2013" });
-        return el("td", { cls: "num" + (m.v < 0 ? " neg" : "") }, el("button", { type: "button", cls: "rc-num rc-" + m.how,
-          title: m.how === "computed" ? "Computed: " + m.f : m.how === "derived" ? "Derived: " + m.f : "Reported in the filings",
-          on: { click: function () { showMetric(m); } } }, fmt(m.v, m.u)));
+        return el("td", { cls: "num" + (m.v < 0 ? " neg" : "") }, numBtn(m));
       })));
     });
     p.appendChild(el("div", { cls: "table-wrap rc-table" }, el("table", null, el("thead", null, head), body)));
     p.appendChild(el("p", { cls: "rc-note" }, "Click any number to see where it came from. ",
       el("span", { cls: "rc-key rc-computed", text: "Underlined" }), " numbers are computed from reported lines (margins, free cash flow, Q4 as full year less nine months)."));
+
+    // period comparison
+    if (!cmpEnd || allEnds.indexOf(cmpEnd) < 0) cmpEnd = allEnds[allEnds.length - 1];
+    var before = function (e, lo, hi) {  // the latest period ending lo to hi days earlier (52/53 week years drift)
+      var t = new Date(e).getTime();
+      return allEnds.filter(function (x) { var d = (t - new Date(x).getTime()) / 864e5; return d >= lo && d <= hi; }).pop() || null;
+    };
+    var pq = freq === 3 ? before(cmpEnd, 70, 125) : null, ya = before(cmpEnd, 340, 390);
+    var sel = el("select", { id: "rc-cmp-end", on: { change: function () { cmpEnd = sel.value; render(); } } },
+      allEnds.slice().reverse().map(function (e) { var o = el("option", { value: e, text: label(e) }); if (e === cmpEnd) o.selected = true; return o; }));
+    var cmpCols = (freq === 3 ? [["the prior quarter", pq]] : []).concat([[freq === 3 ? "a year earlier" : "the year before", ya]]).filter(function (c) { return c[1]; });
+    p.appendChild(el("h4", { cls: "rc-h" }, "Compare ", el("label", { "for": "rc-cmp-end", cls: "sr-only", text: "Period" }), sel,
+      cmpCols.length ? " with " + cmpCols.map(function (c) { return c[0]; }).join(" and ") : ""));
+    var cb = el("tbody");
+    D.table.forEach(function (k) {
+      var a = by[k + "|" + cmpEnd];
+      if (!a) return;
+      var tds = [el("td", { text: D.labels[k] || k }), el("td", { cls: "num" }, numBtn(a))];
+      cmpCols.forEach(function (c) {
+        var b = by[k + "|" + c[1]];
+        if (!b) { tds.push(el("td", { cls: "num rc-na", text: "\u2013" }), el("td", { cls: "num rc-na", text: "" })); return; }
+        var ch = a.u === "pct" ? ((Math.round(a.v * 1000) - Math.round(b.v * 1000)) / 10).toFixed(1) + " pts" :
+          b.v > 0 ? Math.round((a.v / b.v - 1) * 100) + "%" : "";
+        if (ch && ch.charAt(0) !== "-" && ch.indexOf("0.0 ") !== 0 && ch !== "0%") ch = "+" + ch;
+        tds.push(el("td", { cls: "num" }, numBtn(b)), el("td", { cls: "num" + (ch.charAt(0) === "-" ? " neg" : ""), text: ch }));
+      });
+      tds.push(el("td", { cls: "rc-how", text: a.how === "reported" ? (a.agree > 1 ? a.agree + " sources agree" : "reported") : a.how === "derived" ? "derived" : "computed" }));
+      cb.appendChild(el("tr", null, tds));
+    });
+    var ch2 = [el("th", { text: "Metric" }), el("th", { cls: "num", text: label(cmpEnd) })];
+    cmpCols.forEach(function (c) { ch2.push(el("th", { cls: "num", text: label(c[1]) }), el("th", { cls: "num", text: "Change" })); });
+    ch2.push(el("th", { text: "How" }));
+    p.appendChild(el("div", { cls: "table-wrap rc-table" }, el("table", null, el("thead", null, el("tr", null, ch2)), cb)));
+    p.appendChild(el("p", { cls: "rc-note", text: "\u201cSources agree\u201d counts the independent reads (inline XBRL tags and parsed tables, across filings) that give the same value." }));
+  }
+  function numBtn(m) {
+    return el("button", { type: "button", cls: "rc-num rc-" + m.how,
+      title: m.how === "computed" ? "Computed: " + m.f : m.how === "derived" ? "Derived: " + m.f : "Reported in the filings",
+      on: { click: function () { showMetric(m); } } }, fmt(m.v, m.u));
   }
 
+  /* ---------- Guidance ---------- */
   function guidance(p) {
-    var latest = D.guidance.filter(function (g) { return g.latest && g.outcome !== "Pending"; });
-    if (latest.length) {
-      var above = latest.filter(function (g) { return g.outcome === "Above range"; }).length;
-      p.appendChild(el("p", { cls: "rc-lead", text: "Results landed above the guided range " + above + " of " + latest.length + " times." }));
+    var names = Array.from(new Set(D.guidance.map(function (g) { return g.short; })));
+    if (!gMetric || names.indexOf(gMetric) < 0) gMetric = names[0];
+    if (names.length > 1) {
+      var sel = el("select", { id: "rc-g-metric", on: { change: function () { gMetric = sel.value; render(); } } },
+        names.map(function (n) { var o = el("option", { value: n, text: n }); if (n === gMetric) o.selected = true; return o; }));
+      p.appendChild(el("p", { cls: "rc-pick" }, el("label", { "for": "rc-g-metric", text: "Metric " }), sel));
     }
+    var G = D.guidance.filter(function (g) { return g.short === gMetric; });
+    var latestAll = D.guidance.filter(function (g) { return g.latest && /range$/.test(g.outcome); });
+    if (latestAll.length) {
+      var above = latestAll.filter(function (g) { return g.outcome === "Above range"; }).length;
+      var below = latestAll.filter(function (g) { return g.outcome === "Below range"; }).length;
+      p.appendChild(el("p", { cls: "rc-lead", text: "Across all guided metrics, results landed above the range " + above + " of " + latestAll.length +
+        " times" + (below ? " and below it " + below + " times." : ", and never below it.") }));
+    }
+    // quarterly guides: the final range for each quarter against the result
+    var q = G.filter(function (g) { return g.tmo === 3 && g.latest; }).sort(function (a, b) { return a.tend < b.tend ? -1 : 1; });
+    if (q.length) {
+      var judged = q.filter(function (g) { return g.actual !== null; });
+      var ab = judged.filter(function (g) { return g.outcome === "Above range"; }).length;
+      p.appendChild(el("h4", { cls: "rc-h", text: judged.length ? gMetric + ": above the guided range in " + ab + " of " + judged.length + " quarters" : gMetric + " guidance by quarter" }));
+      var c1 = rangeChart(q.map(function (g) { return { x: g.target, lo: g.lo, hi: g.hi, act: g.actual }; }), gMetric + " guidance against results");
+      if (c1) p.appendChild(c1);
+      p.appendChild(el("p", { cls: "rc-legend" }, el("span", null, el("i", { cls: "rc-sw rc-band" }), "Range guided a quarter earlier"),
+        el("span", null, el("i", { cls: "rc-sw rc-act" }), "Reported result")));
+    }
+    // the newest full year outlook and how it moved
+    var fy = G.filter(function (g) { return g.tmo === 12; });
+    if (fy.length) {
+      var tgt = fy.map(function (g) { return g.tend; }).sort().pop();
+      var seq = fy.filter(function (g) { return g.tend === tgt; }).sort(function (a, b) { return a.filed < b.filed ? -1 : 1; });
+      var raised = seq.filter(function (g) { return g.status === "Raised"; }).length, cut = seq.filter(function (g) { return g.status === "Lowered"; }).length;
+      p.appendChild(el("h4", { cls: "rc-h", text: seq[0].target + " outlook" + (seq.length > 1 ? ": raised at " + raised + " of " + (seq.length - 1) + " updates" + (cut ? ", lowered at " + cut : "") : "") }));
+      var c2 = rangeChart(seq.map(function (g) { return { x: shortDate(g.filed), lo: g.lo, hi: g.hi, act: seq[seq.length - 1] === g && g.actual !== null ? g.actual : null }; }), seq[0].target + " outlook by date given", true);
+      if (c2) p.appendChild(c2);
+      p.appendChild(el("p", { cls: "rc-note", text: "Each bar is the range given on that date; the line joins the midpoints." }));
+    }
+    // every statement
+    p.appendChild(el("h4", { cls: "rc-h", text: "Every guidance statement" }));
     var body = el("tbody");
-    D.guidance.slice().sort(function (a, b) { return a.filed < b.filed ? 1 : a.filed > b.filed ? -1 : 0; }).forEach(function (g) {
+    G.slice().sort(function (a, b) { return a.filed < b.filed ? 1 : a.filed > b.filed ? -1 : 0; }).forEach(function (g) {
       body.appendChild(el("tr", null,
-        el("td", { text: g.short }), el("td", { text: g.target }), el("td", { cls: "num", text: g.filed }),
+        el("td", { text: g.target }), el("td", { cls: "num", text: g.filed }),
         el("td", { cls: "num" }, el("button", { type: "button", cls: "rc-num", title: "Show the sentence", on: { click: function () { showPassage(g.pid, g.quote, g.doc); } } },
           g.lo === g.hi ? fmt(g.lo, "USD") : fmt(g.lo, "USD") + " to " + fmt(g.hi, "USD"))),
         el("td", { text: g.status }),
         el("td", { cls: "num" }, g.actual !== null ? el("button", { type: "button", cls: "rc-num", on: { click: function () { showFigure(g.afig); } } }, fmt(g.actual, "USD")) : "\u2013"),
+        el("td", { cls: "num", text: g.latest && g.vs_mid !== null && g.vs_mid !== undefined ? pct(g.vs_mid) : "" }),
         el("td", { cls: "rc-out-" + g.outcome.split(" ")[0].toLowerCase(), text: g.latest ? g.outcome : g.outcome === "Pending" ? "Pending" : "Superseded" })));
     });
     p.appendChild(el("div", { cls: "table-wrap rc-table" }, el("table", null,
-      el("thead", null, el("tr", null, ["Metric", "For", "Guided on", "Range", "Change", "Actual", "Outcome"].map(function (h, i) {
-        return el("th", { cls: i === 2 || i === 3 || i === 5 ? "num" : null, text: h });
+      el("thead", null, el("tr", null, ["For", "Guided on", "Range", "Change", "Actual", "vs midpoint", "Outcome"].map(function (h, i) {
+        return el("th", { cls: i === 1 || i === 2 || i === 4 || i === 5 ? "num" : null, text: h });
       }))), body)));
     p.appendChild(el("p", { cls: "rc-note", text: "Each guide is compared with the previous one for the same period, and the newest one with the result reported later." }));
   }
+  function shortDate(d) {
+    var M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return M[+d.slice(5, 7) - 1] + " " + d.slice(2, 4);
+  }
 
+  /* ---------- Commentary check ---------- */
   var VERDICT_CLS = { "Contradicted": "bad", "Differs from filing": "bad", "Mixed": "warn", "Definition differs": "warn",
                       "Supported": "good", "Matches filing": "good", "Not checkable": "" };
   function claims(p) {
-    var seg = el("div", { cls: "rc-seg", role: "group", "aria-label": "Which statements" });
-    [["flagged", "Flagged (" + D.counts.flagged + ")"], ["all", "All " + D.claims.length]].forEach(function (o) {
-      seg.appendChild(el("button", { type: "button", "aria-pressed": String(verdictFilter === o[0]), on: { click: function () { verdictFilter = o[0]; render(); } } }, o[1]));
+    var counts = {};
+    D.claims.forEach(function (c) { counts[c.verdict] = (counts[c.verdict] || 0) + 1; });
+    var present = VERDICTS.filter(function (v) { return counts[v]; });
+    if (!verdicts) { verdicts = FLAG.filter(function (v) { return counts[v]; }); if (!verdicts.length) verdicts = present.slice(); }
+    p.appendChild(el("p", { cls: "rc-lead", text: D.claims.length ? D.claims.length + " statements management made about its results, each tested against the reported figures." : "No checkable statements in these documents." }));
+    var bar = el("div", { cls: "rc-chips", role: "group", "aria-label": "Filter by verdict" });
+    present.forEach(function (v) {
+      bar.appendChild(chip(v + " " + counts[v], verdicts.indexOf(v) >= 0, function () {
+        var i = verdicts.indexOf(v); if (i >= 0) verdicts.splice(i, 1); else verdicts.push(v); render();
+      }, "rc-v-" + (VERDICT_CLS[v] || "none")));
     });
-    p.appendChild(seg);
-    var flag = ["Contradicted", "Mixed", "Differs from filing", "Definition differs"];
-    var list = D.claims.filter(function (c) { return verdictFilter === "all" || flag.indexOf(c.verdict) >= 0; });
-    if (!list.length) p.appendChild(el("p", { cls: "rc-lead", text: "No statement disagrees with the reported figures." }));
-    list.slice().reverse().forEach(function (c) {
-      var ev = c.ev.map(function (e) {
-        return el("li", null, e.label + ", " + e.p + ": ",
-          el("button", { type: "button", cls: "rc-num", on: { click: function () { showFigure(e.ids[0]); } } }, fmt(e.v, e.u)),
-          e.cp && e.cv !== null ? " vs " + e.cp + ": " + fmt(e.cv, e.u) : "");
-      });
+    if (present.length) p.appendChild(bar);
+    p.appendChild(testBox());
+    var list = D.claims.filter(function (c) { return verdicts.indexOf(c.verdict) >= 0; })
+      .sort(function (a, b) { return VERDICTS.indexOf(a.verdict) - VERDICTS.indexOf(b.verdict) || (a.filed < b.filed ? 1 : -1); });
+    if (!list.length && D.claims.length) p.appendChild(el("p", { cls: "rc-note", text: "Pick a verdict above to list its statements." }));
+    list.forEach(function (c) {
       p.appendChild(el("article", { cls: "rc-claim" },
         el("p", { cls: "rc-claim-top" }, el("span", { cls: "rc-verdict " + (VERDICT_CLS[c.verdict] || ""), text: c.verdict }), " " + c.metric + " \u00b7 " + c.doc),
-        el("blockquote", { text: "\u201c" + c.quote + "\u201d" }),
+        el("blockquote", { text: "\u201c" + c.quote.replace(/^[\u201c"]+|[\u201d"]+$/g, "") + "\u201d" }),
         el("p", { cls: "rc-why", text: c.why }),
-        ev.length ? el("ul", { cls: "rc-ev" }, ev) : null,
+        evList(c.ev),
         el("p", null, srcBtn("Show in the filing", function () { showPassage(c.pid, c.quote, c.doc); }),
           c.def ? srcBtn("Company's definition", function () { showPassage(c.def, null, "Definition"); }) : null)));
     });
   }
+  function evList(evs) {
+    if (!evs || !evs.length) return null;
+    return el("ul", { cls: "rc-ev" }, evs.map(function (e) {
+      return el("li", null, e.label + ", " + e.p + ": ",
+        e.ids && e.ids.length && D.figures[e.ids[0]] ? el("button", { type: "button", cls: "rc-num", on: { click: function () { showFigure(e.ids[0]); } } }, fmt(e.v, e.u)) : fmt(e.v, e.u),
+        e.cp && e.cv !== null && e.cv !== undefined ? " vs " + e.cp + ": " + fmt(e.cv, e.u) : "");
+    }));
+  }
+  /* Test a statement: the same checker, on a sentence the visitor types. Needs the live function. */
+  function testBox() {
+    var quarters = Array.from(new Set(D.metrics.filter(function (m) { return m.mo === 3 && m.k === "revenue"; }).map(function (m) { return m.end; }))).sort().reverse();
+    var box = el("form", { cls: "rc-test", novalidate: "" });
+    if (!quarters.length) return el("span");
+    var inp = el("input", { type: "text", id: "rc-test-s", maxlength: "400", autocomplete: "off", placeholder: "e.g. Operating margin improved compared to last quarter" });
+    inp.value = testText;
+    var sel = el("select", { id: "rc-test-q", "aria-label": "Quarter" }, quarters.map(function (e) {
+      var m = D.metrics.filter(function (x) { return x.end === e && x.mo === 3; })[0];
+      return el("option", { value: e, text: m ? m.p : e });
+    }));
+    var res = el("div", { cls: "rc-test-out", "aria-live": "polite" });
+    box.appendChild(el("h4", { cls: "rc-h", text: "Test a statement" }));
+    box.appendChild(el("p", { cls: "rc-note rc-tight", text: "Type something management said, pick the quarter, and the checker tests it the same way it tests the filings. Useful on a live earnings call." }));
+    box.appendChild(el("label", { "for": "rc-test-s", cls: "sr-only", text: "Statement" }));
+    box.appendChild(el("div", { cls: "fx-row rc-test-row" }, inp, sel, el("button", { type: "submit", cls: "btn primary", text: "Check" })));
+    box.appendChild(res);
+    box.addEventListener("submit", function (e) {
+      e.preventDefault();
+      testText = inp.value;
+      if (!inp.value.trim()) { res.textContent = "Type a sentence first."; return; }
+      res.textContent = "Checking\u2026";
+      fetch("/api/research", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ statement: inp.value, period: sel.value, fy: D.fy, metrics: D.metrics }) })
+        .then(function (r) { return r.json().catch(function () { return { error: "The check did not answer." }; }); })
+        .then(function (j) {
+          res.textContent = "";
+          if (j.error) { res.appendChild(el("p", { cls: "rc-bad", text: j.error })); return; }
+          if (!j.results.length) { res.appendChild(el("p", { cls: "rc-note", text: j.note })); return; }
+          j.results.forEach(function (c) {
+            res.appendChild(el("div", { cls: "rc-claim" },
+              el("p", { cls: "rc-claim-top" }, el("span", { cls: "rc-verdict " + (VERDICT_CLS[c.verdict] || ""), text: c.verdict }), " " + c.metric),
+              el("p", { cls: "rc-why", text: c.why }), evList(c.ev)));
+          });
+          track("copilot_test", { verdict: j.results[0].verdict });
+        })
+        .catch(function () { res.textContent = "The checker could not be reached. It runs on the live site only."; });
+    });
+    return box;
+  }
 
+  /* ---------- Risks ---------- */
   function risks(p) {
     var R = D.risks, n = R.counts || {};
     if (R.all.length) p.appendChild(el("p", { cls: "rc-lead", text: (n.Unchanged || 0) + " of " + R.all.length + " risk factors in the latest annual report are unchanged from the year before." }));
@@ -231,28 +499,116 @@
       });
     }
     if (R.headwinds.length) {
-      p.appendChild(el("h4", { cls: "rc-h", text: "Headwinds management named" }));
-      p.appendChild(el("ul", { cls: "rc-insights" }, R.headwinds.slice(-12).reverse().map(function (r) {
+      var cats = {};
+      R.headwinds.forEach(function (r) { cats[r.cat] = (cats[r.cat] || 0) + 1; });
+      var order = Object.keys(cats).sort(function (a, b) { return cats[b] - cats[a]; }), max = cats[order[0]];
+      p.appendChild(el("h4", { cls: "rc-h", text: "Headwinds management raised itself" }));
+      p.appendChild(el("div", { cls: "rc-bars", role: "list" }, order.map(function (c) {
+        return el("div", { cls: "rc-bar", role: "listitem" }, el("span", { cls: "rc-bar-l", text: c }),
+          el("span", { cls: "rc-bar-t" }, el("i", { style: "width:" + Math.max(4, cats[c] / max * 100) + "%" })), el("span", { cls: "num", text: String(cats[c]) }));
+      })));
+      p.appendChild(el("ul", { cls: "rc-insights rc-gap" }, R.headwinds.slice(-12).reverse().map(function (r) {
         return el("li", null, el("strong", { text: r.cat + ": " }), r.h + " ",
           srcBtn("Source", function () { showPassage(r.pid, r.h, r.doc); }));
       })));
     }
-    if (!R.changes.length && !R.headwinds.length) p.appendChild(el("p", { cls: "rc-note", text: "No risk factor section in these documents." }));
+    if (R.all.length) {
+      var more = el("details", { cls: "rc-more rc-gap" }, el("summary", { text: "Search all " + R.all.length + " risk factors in the latest annual report" }));
+      if (riskQ) more.open = true;
+      p.appendChild(more);
+      p = more;
+      var q = el("input", { type: "search", id: "rc-risk-q", placeholder: "Search, e.g. AI, interest, supplier", autocomplete: "off" });
+      q.value = riskQ;
+      var list = el("div");
+      var draw = function () {
+        list.textContent = "";
+        var t = riskQ.toLowerCase(), hits = R.all.filter(function (r) { return !t || (r.heading + " " + r.category).toLowerCase().indexOf(t) >= 0; });
+        list.appendChild(el("p", { cls: "rc-note rc-tight", text: hits.length + " of " + R.all.length }));
+        var last = null, ul = null;
+        hits.forEach(function (r) {
+          if (r.category !== last) { last = r.category; list.appendChild(el("p", { cls: "rc-cat", text: r.category })); ul = el("ul", { cls: "rc-rlist" }); list.appendChild(ul); }
+          ul.appendChild(el("li", null, r.status !== "Unchanged" ? el("span", { cls: "rc-verdict warn", text: r.status }) : null, r.status !== "Unchanged" ? " " : "", hl(r.heading, riskQ)));
+        });
+      };
+      q.addEventListener("input", function () { riskQ = q.value; draw(); });
+      p.appendChild(el("p", { cls: "rc-pick" }, el("label", { "for": "rc-risk-q", cls: "sr-only", text: "Search risk factors" }), q));
+      p.appendChild(list);
+      draw();
+    }
+    if (!R.changes.length && !R.headwinds.length && !R.all.length) p.appendChild(el("p", { cls: "rc-note", text: "No risk factor section in these documents." }));
+  }
+  function hl(text, q) {
+    var s = el("span");
+    var i = q ? text.toLowerCase().indexOf(q.toLowerCase()) : -1;
+    if (i < 0) { s.textContent = text; return s; }
+    s.appendChild(document.createTextNode(text.slice(0, i)));
+    s.appendChild(el("mark", { text: text.substr(i, q.length) }));
+    s.appendChild(document.createTextNode(text.slice(i + q.length)));
+    return s;
   }
 
-  function sources(p) {
-    p.appendChild(el("ul", { cls: "rc-docs" }, D.docs.slice().reverse().map(function (d) {
-      return el("li", null, el("span", { cls: "num", text: d.filed || "" }), " ",
-        d.url && /^https:\/\/www\.sec\.gov\//.test(d.url) ? el("a", { href: d.url, rel: "noopener", target: "_blank", text: d.t }) : el("span", { text: d.t }));
-    })));
-    p.appendChild(el("p", { cls: "rc-note", text: "Public filings from SEC EDGAR, fetched live; each link opens the original document." }));
+  /* ---------- Documents: open a filing and search inside it ---------- */
+  function documents(p) {
+    if (!docSel || !D.docs.some(function (d) { return d.id === docSel; })) docSel = D.docs[D.docs.length - 1].id;
+    var sel = el("select", { id: "rc-doc", on: { change: function () { docSel = +sel.value; render(); } } },
+      D.docs.slice().reverse().map(function (d) { var o = el("option", { value: String(d.id), text: (d.filed ? d.filed + " \u00b7 " : "") + d.t }); if (d.id === docSel) o.selected = true; return o; }));
+    var q = el("input", { type: "search", id: "rc-doc-q", placeholder: "Find in this document", autocomplete: "off" });
+    q.value = docQ;
+    var d = D.docs.filter(function (x) { return x.id === docSel; })[0];
+    p.appendChild(el("div", { cls: "rc-docbar" }, el("label", { "for": "rc-doc", cls: "sr-only", text: "Document" }), sel,
+      el("label", { "for": "rc-doc-q", cls: "sr-only", text: "Find in this document" }), q));
+    p.appendChild(el("p", { cls: "rc-note rc-tight" }, d && d.url && /^https:\/\/www\.sec\.gov\//.test(d.url) ? el("a", { href: d.url, rel: "noopener", target: "_blank", text: "Open the original on SEC EDGAR" }) : "Your upload, held in memory only"));
+    var list = el("div", { cls: "rc-doclist" });
+    p.appendChild(list);
+    var LIMIT = 80;
+    var draw = function () {
+      list.textContent = "";
+      var all = (DOCS.data.passages || {})[docSel] || [];
+      var t = docQ.trim().toLowerCase();
+      var hits = all.filter(function (x) {
+        if (!t) return true;
+        return x.t ? x.t.toLowerCase().indexOf(t) >= 0 : x.rows.some(function (r) { return r.join(" ").toLowerCase().indexOf(t) >= 0; });
+      });
+      list.appendChild(el("p", { cls: "rc-note rc-tight", text: t ? hits.length + " passages mention \u201c" + docQ.trim() + "\u201d" + (hits.length > LIMIT ? ", first " + LIMIT + " shown" : "") :
+        all.length + " passages" + (all.length > LIMIT ? ", first " + LIMIT + " shown: search to find the rest" : "") + ((DOCS.data.cut || []).indexOf(docSel) >= 0 ? ". Long document: the end is not included here" : "") }));
+      var page = el("div", { cls: "rc-docpage" }), lastHead = null;
+      hits.slice(0, LIMIT).forEach(function (x) {
+        var head = [x.s, x.pg ? "page " + x.pg : ""].filter(Boolean).join(" \u00b7 ");
+        if (head && (head !== lastHead || t)) page.appendChild(el("p", { cls: "rc-srcdoc", text: head }));
+        lastHead = head;
+        if (x.rows) page.appendChild(el("div", { cls: "table-wrap rc-srctable" }, el("table", null, x.rows.map(function (r) {
+          return el("tr", null, r.map(function (c, j) { return el("td", { cls: j > 0 ? "num" : "" }, t ? hl(c, docQ.trim()) : c); }));
+        }))));
+        else page.appendChild(el("p", { cls: t ? "rc-hitp" : null }, t ? hl(snip(x.t, t), docQ.trim()) : x.t));
+      });
+      list.appendChild(page);
+    };
+    q.addEventListener("input", function () { docQ = q.value; clearTimeout(q._t); q._t = setTimeout(draw, 150); });
+    var key = D.upload ? "upload" : D.ticker;
+    if (DOCS.key === key && DOCS.data) return draw();
+    if (D.upload && D.docs_full) { DOCS = { key: key, data: D.docs_full }; return draw(); }
+    list.appendChild(el("p", { cls: "rc-note", text: "Loading the full text of the filings\u2026" }));
+    var url = D.ticker === "TOST" ? "projects/research-copilot/web/toast-docs.json" : "/api/research?ticker=" + encodeURIComponent(D.ticker) + "&part=docs";
+    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.error) throw new Error(j.error);
+      DOCS = { key: key, data: j };
+      if (tab === "docs" && (D.upload ? "upload" : D.ticker) === key) draw();
+    }).catch(function (e) { list.textContent = ""; list.appendChild(el("p", { cls: "rc-bad", text: (e && e.message) || "The full text could not be loaded. The links above open each filing on SEC EDGAR." })); });
+  }
+  function snip(text, t) {
+    if (text.length < 700) return text;
+    var i = text.toLowerCase().indexOf(t);
+    var a = Math.max(0, i - 280), b = Math.min(text.length, i + t.length + 380);
+    return (a > 0 ? "\u2026" : "") + text.slice(a, b) + (b < text.length ? "\u2026" : "");
   }
 
+  /* ---------- Report ---------- */
   function report(p) {
-    var blob = new Blob([D.report], { type: "text/html" });
-    var url = URL.createObjectURL(blob);
-    var name = (D.ticker || "research").toLowerCase() + "-research-draft.html";
-    p.appendChild(el("p", null, el("a", { cls: "btn", href: url, download: name, text: "Download the draft report (HTML)" })));
+    var name = (D.ticker || "research").toLowerCase() + "-research-draft";
+    var url = URL.createObjectURL(new Blob([D.report], { type: "text/html" }));
+    var row = el("p", { cls: "rc-dl" }, el("a", { cls: "btn", href: url, download: name + ".html", text: "Download the report (HTML)" }));
+    if (D.report_md) row.appendChild(el("a", { cls: "btn", href: URL.createObjectURL(new Blob([D.report_md], { type: "text/markdown" })), download: name + ".md", text: "Markdown" }));
+    p.appendChild(row);
     var f = el("iframe", { cls: "rc-report", title: "Draft research report", sandbox: "", loading: "lazy" });
     f.srcdoc = D.report;
     p.appendChild(f);
