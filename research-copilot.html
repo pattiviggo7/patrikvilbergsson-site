@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Research Copilot: Source Linked Analysis of Toast's Filings | Patrik Vilbergsson</title>
-<meta name="description" content="A Python, SQL and Streamlit research app that reads filings, earnings releases and transcripts, extracts the numbers with a source for each, tracks guidance and checks management commentary against reported results. Demo on eleven public Toast SEC filings.">
+<meta name="description" content="A Python and SQL research tool, live on this page, that reads SEC filings, earnings releases and transcripts, extracts the numbers with a source for each, tracks guidance and checks management commentary against reported results. Demo on eleven public Toast SEC filings.">
 <link rel="canonical" href="https://patrikvilbergsson.com/research-copilot">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Patrik Vilbergsson">
 <meta property="og:title" content="Research Copilot: Source Linked Analysis of Toast's Filings | Patrik Vilbergsson">
-<meta property="og:description" content="A Python, SQL and Streamlit research app that reads filings, earnings releases and transcripts, extracts the numbers with a source for each, tracks guidance and checks management commentary against reported results. Demo on eleven public Toast SEC filings.">
+<meta property="og:description" content="A Python and SQL research tool, live on this page, that reads SEC filings, earnings releases and transcripts, extracts the numbers with a source for each, tracks guidance and checks management commentary against reported results. Demo on eleven public Toast SEC filings.">
 <meta property="og:url" content="https://patrikvilbergsson.com/research-copilot">
 <meta property="og:image" content="https://patrikvilbergsson.com/img/social/research-copilot.png">
 <meta property="og:image:width" content="1200">
@@ -49,17 +49,49 @@
 <main id="main">
 <section class="hero navy">
     <div class="wrap stack">
-      <p class="eyebrow">Project 12 · AI research tool · Python, SQLite, Streamlit and Claude on public SEC filings</p>
+      <p class="eyebrow">Project 12 · AI research tool · Python, SQLite and JavaScript on public SEC filings, live on this page</p>
       <h1>Research Copilot: Every Number Traced to Its Source</h1>
       <div class="stats"><div><b>5,460</b><span>figures read from eleven Toast filings, each linked to its table cell or sentence</span></div><div><b>26% vs 8.3%</b><span>Toast's own "GAAP operating margin" against the standard one, Q3 2026</span></div><div><b>208 of 208</b><span>checks tie to the SEC's own XBRL data</span></div></div>
       <p class="lede">Toast's results back its story, but its headline margins use its own denominators: the tool flags that in seconds and shows both sides in the filing.</p>
       <div class="downloads">
-        <a class="btn primary" href="#demo">Watch the demo <small>1 min 50 s, no sound</small></a>
+        <a class="btn primary" href="#app">Try it live <small>any US ticker</small></a>
+        <a class="btn" href="#demo">Watch the demo <small>1 min 50 s</small></a>
         <a class="btn" href="projects/research-copilot/data/toast/report.html">Sample research report <small>HTML</small></a>
         <a class="btn" href="https://github.com/pattiviggo7/patrikvilbergsson-site/tree/main/projects/research-copilot" rel="noopener" target="_blank">Source code <small>GitHub</small></a>
       </div>
     </div>
   </section>
+
+<section id="app" class="rc-section">
+    <div class="wrap" id="rc-app">
+      <h2 style="margin:0 0 .35rem">Try it live</h2>
+      <p class="rc-intro">Toast is loaded. Type any US listed company to read its latest SEC filings on the spot, or upload one filing. Click any number to see the table cell or sentence it came from.</p>
+      <form id="rc-form" class="fx-form rc-form" novalidate role="search">
+        <label for="rc-ticker">Ticker</label>
+        <div class="fx-row">
+          <input id="rc-ticker" name="ticker" type="text" autocomplete="off" spellcheck="false" maxlength="10" placeholder="e.g. HUBS, AAPL, NVDA" autocapitalize="characters">
+          <button class="btn primary" type="submit">Analyse</button>
+        </div>
+      </form>
+      <div class="rc-picks" aria-label="Examples">
+        <button type="button" class="fx-sector" data-ticker="TOST">Toast (example)</button>
+        <button type="button" class="fx-sector" data-ticker="HUBS">HubSpot</button>
+        <button type="button" class="fx-sector" data-ticker="AAPL">Apple</button>
+        <button type="button" class="fx-sector" data-ticker="NVDA">NVIDIA</button>
+        <button type="button" class="fx-sector" data-ticker="SHOP">Shopify</button>
+        <button type="button" class="fx-sector" data-ticker="COST">Costco</button>
+        <label class="fx-sector rc-upload">Upload a filing<input id="rc-file" type="file" accept=".pdf,.htm,.html,application/pdf,text/html"></label>
+      </div>
+      <p id="rc-status" class="fx-status" role="status" aria-live="polite"></p>
+      <div id="rc-out" class="rc-out" hidden></div>
+      <noscript><p class="be-test">The live tool needs JavaScript. The <a href="projects/research-copilot/data/toast/report.html">sample report</a> shows the same analysis.</p></noscript>
+      <dialog id="rc-source" class="rc-dialog" aria-labelledby="rc-source-title">
+        <div class="rc-dialog-head"><h3 id="rc-source-title">Source</h3><button type="button" class="btn sm" id="rc-source-close">Close</button></div>
+        <div id="rc-source-body"></div>
+      </dialog>
+    </div>
+  </section>
+
 
 <section class="band">
 <div class="wrap takes">
@@ -100,28 +132,20 @@
 
   </div>
 </figure>
-<div class="take"><span class="take-n">3</span><div><h3>The story holds where it can be tested</h3><p>None of the 63 statements checked says a metric moved the wrong way. 57 of 59 risk factors are unchanged year on year; the AI risk was reworded from a threat into an opportunity.</p></div></div>
+<div class="take"><span class="take-n">3</span><div><h3>The story holds where it can be tested</h3><p>None of the 68 statements checked says a metric moved the wrong way. 57 of 59 risk factors are unchanged year on year; the AI risk was reworded from a threat into an opportunity.</p></div></div>
 </div>
 </section>
 
 <section id="demo">
     <div class="wrap">
       <h2 style="margin:0 0 .5rem">Demo</h2>
-      <p style="max-width:68ch;color:var(--ink-soft)">The app on the Toast workspace, then a PDF upload of the Q3 2026 release. Every number traces back to the filing.</p>
+      <p style="max-width:68ch;color:var(--ink-soft)">The longer Streamlit version on the Toast workspace, with the optional Claude reader, then a PDF upload of the Q3 2026 release.</p>
       <video controls muted playsinline preload="none" poster="img/research-copilot/demo-poster.webp" width="1280" height="800" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#F3F0E9">
         <source src="img/research-copilot/demo.mp4" type="video/mp4">
       </video>
     </div>
   </section>
 
-<section class="band" id="app">
-    <div class="wrap">
-      <h2 style="margin:0 0 .5rem">Live app</h2>
-      <!-- STREAMLIT LINK: replace this paragraph with the Streamlit Community Cloud link once the app is deployed -->
-      <p class="be-test">The live app link will appear here. It runs on Streamlit Community Cloud; the code is on <a href="https://github.com/pattiviggo7/patrikvilbergsson-site/tree/main/projects/research-copilot" rel="noopener" target="_blank">GitHub</a>.</p>
-      <img src="img/research-copilot/overview.webp" alt="Research Copilot overview tab for Toast: Q3 2026 revenue $1,981m, GAAP operating margin 8.3%, Adjusted EBITDA $240m, and a list of what an analyst should look at first" loading="lazy" width="1200" height="1005" style="width:100%;max-width:900px;height:auto;border:1px solid var(--rule);border-radius:8px;margin-top:12px">
-    </div>
-  </section>
 
 <section>
 <div class="wrap">
@@ -130,7 +154,7 @@
 <div><dt>Business question</dt><dd>Can an analyst trust a tool that reads a company's filings, if every number it shows can be traced to its source and every claim management makes is tested against the reported results?</dd></div>
 <div><dt>Data</dt><dd>Public: eleven Toast, Inc. filings on SEC EDGAR (two 10-Ks, four 10-Qs, five earnings releases), Q3 2025 to Q3 2026.</dd></div>
 <div><dt>Method</dt><dd>Code computes every number from inline XBRL and parsed tables; Claude only finds and words things, and code checks everything it returns. 208 checks tie to the SEC's XBRL API.</dd></div>
-<div><dt>Tools</dt><dd><div class="meta"><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">Streamlit</span><span class="chip">Claude API</span><span class="chip">Inline XBRL</span><span class="chip">pdfplumber</span><span class="chip">GitHub Actions</span></div></dd></div>
+<div><dt>Tools</dt><dd><div class="meta"><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">Vercel Python function</span><span class="chip">JavaScript</span><span class="chip">Streamlit</span><span class="chip">Claude API (optional)</span><span class="chip">Inline XBRL</span><span class="chip">pdfplumber</span><span class="chip">GitHub Actions</span></div></dd></div>
 <div><dt>What I would do next</dt><dd>Read call transcripts at scale and compare what management says on the call with the release the same day.</dd></div>
 </dl>
 <details class="how" id="how">
@@ -197,7 +221,8 @@
         <div class="label">Limitations</div>
         <div class="body"><ul>
           <li>Tuned on US GAAP filers with inline XBRL; scanned PDFs are not read.</li>
-          <li>Rules are tuned on Toast; other companies' phrasing needs the Claude reader or more rules.</li>
+          <li>Rules are tuned on Toast. On other companies the numbers, comparison table and risks work well, but guidance written in tables or unusual phrasing is often missed (the Claude reader in the Streamlit version catches more).</li>
+          <li>The live tool reads the latest four earnings releases, three 10-Qs and two 10-Ks; foreign filers (20-F) are not covered yet.</li>
           <li>The commentary check tests direction and level for main metrics, not qualitative claims.</li>
         </ul></div>
       </div>
@@ -249,5 +274,6 @@
   </div>
 </footer>
 <script src="main.js"></script>
+<script src="projects/research-copilot/web/app.js" defer></script>
 </body>
 </html>

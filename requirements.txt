@@ -1,0 +1,5 @@
+# Python packages for api/research.py (the live Research Copilot). The site itself has no build step.
+pandas>=2.2,<4
+beautifulsoup4>=4.12
+lxml>=5
+pdfplumber>=0.11

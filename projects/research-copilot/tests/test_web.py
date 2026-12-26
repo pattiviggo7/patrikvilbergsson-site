@@ -1,0 +1,134 @@
+"""Tests for the live version on patrikvilbergsson.com: the rules that keep other companies' filings
+from producing false flags, the export the page reads, and the input checks of api/research.py.
+Sentences are made up ("Example Co"), shaped like real filing language.
+
+    python3 -m pytest projects/research-copilot/tests -q
+"""
+import importlib.util
+import io
+import json
+import os
+import sys
+
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+
+from copilot import claims as C, db, extract as E, guidance as G, metrics as M, sec, webexport  # noqa: E402
+
+
+def test_unit_ids_are_normalised():
+    for ref, want in [("usd", "USD"), ("U_USD", "USD"), ("iso4217_USD", "USD"), ("usdPerShare", "USD/share"),
+                      ("U_iso4217USD_xbrlishares", "USD/share"), ("shares", "shares"), ("pure", "pct")]:
+        assert E.unit_of(ref) == want, ref
+
+
+def test_52_week_period_ends_file_under_the_month():
+    assert M.norm_end("2026-10-25") == "2026-10-31"
+    assert M.norm_end("2026-07-03") == "2026-06-30"   # a quarter ending in the first days of July is June's
+    assert M.norm_end("2026-09-30") == "2026-09-30"
+
+
+def test_release_quarter_from_filing_date():
+    assert sec.last_quarter_end("2026-02-25", 1) == "2026-01-31"
+    assert sec.last_quarter_end("2026-11-05", 12) == "2026-09-30"
+
+
+def test_period_hints():
+    assert C.period_hint("FY26 GAAP operating margin of 20.1%", "2026-04-30", 3, 1) == ("2026-01-31", 12)
+    assert C.period_hint("Revenue in the second quarter of fiscal year 2025 rose", "2026-03-31", 3, 6) == ("2024-12-31", 3)
+    assert C.period_hint("Net income for the first 24 weeks was $4.0 billion", "2026-02-28", 3, 8) == ("2026-02-28", 6)
+    # the earliest period wins, except one introduced by "from" or "compared to" (the comparison)
+    s = "Net income increased from $136 million during the six months ended June 30, 2025, to $280 million."
+    assert C.period_hint(s, "2026-06-30", 3) == ("2026-06-30", 6)
+
+
+def test_statements_about_parts_of_the_business_are_skipped():
+    for s in ["Revenue in More Personal Computing was $14.3 billion and decreased 3%.",
+              "Windows OEM and devices revenue decreased 22%.",
+              "The EMEA operating segment reported operating income of $4,125 million.",
+              "Non-GAAP operating income was $156.8 million, compared to $100.3 million.",
+              "GAAP diluted net income per share of $2.47, up 13%.",
+              "The net effect on our gross margin was an unfavorable impact of 1.1%.",
+              "We focus on higher margin businesses, such as advertising."]:
+        pas = pd.DataFrame([{"id": 1, "kind": "text", "section": "Item 7. MD&A", "ord": 1, "text": s}])
+        assert C.find_claims(pas, "10-K", "2025-12-31") == [], s
+
+
+def test_company_level_statements_are_still_found():
+    c = C.claims_in_sentence("Total revenue increased 21% to $1,981 million.")
+    assert c and c[0]["metric"] == "revenue" and c[0]["direction"] == "up"
+    c = C.claims_in_sentence("The decrease in operating income was primarily driven by higher commodity costs.")
+    assert c and c[0]["direction"] == "down"   # the subject decides, not "higher" later in the sentence
+
+
+def test_conflicting_directions_in_one_document_are_dropped():
+    pas = pd.DataFrame([{"id": 1, "kind": "text", "section": "Item 7. MD&A", "ord": 1,
+                         "text": "The increase in operating income was driven by volume. The decrease in operating income was driven by costs."}])
+    assert C.find_claims(pas, "10-K", "2025-12-31") == []
+
+
+def test_outlook_headings_set_the_target_period():
+    pas = pd.DataFrame([
+        {"id": 1, "kind": "text", "section": "", "text": "Business Outlook Example Co is issuing guidance for the second quarter and full year of 2026."},
+        {"id": 2, "kind": "text", "section": "", "text": "Second Quarter 2026:"},
+        {"id": 3, "kind": "text", "section": "", "text": "Total revenue is expected to be in the range of $897.0 million to $898.0 million."},
+        {"id": 4, "kind": "text", "section": "", "text": "Non-GAAP net income per common share is expected to be in the range of $3.00 to $3.02."},
+        {"id": 5, "kind": "text", "section": "", "text": "Full Year 2026:"},
+        {"id": 6, "kind": "text", "section": "", "text": "Total revenue is expected to be in the range of $3,700 million to $3,708 million."},
+    ])
+    g = G.parse_doc(pas, 12)
+    assert [(x["metric_label"], x["target_period"], x["low"]) for x in g] == [
+        ("Total revenue", "Q2 2026", 897e6), ("Total revenue", "FY 2026", 3700e6)]   # per share guidance is left out
+
+
+def test_toast_export_has_what_the_page_needs():
+    con = db.connect(os.path.join(os.path.dirname(HERE), "data", "toast", "demo.db"))
+    d = webexport.export(con)
+    for k in ("company", "counts", "docs", "tiles", "insights", "metrics", "guidance", "claims", "risks", "figures", "passages", "report"):
+        assert k in d
+    assert d["counts"]["figures"] == 5460
+    # every clickable number resolves to a figure, and every figure to its passage
+    for m in d["metrics"]:
+        for i in m["ids"]:
+            assert str(i) in d["figures"] or i in d["figures"]
+    for f in d["figures"].values():
+        assert f["pid"] in d["passages"]
+    json.dumps(d)
+
+
+def _api():
+    spec = importlib.util.spec_from_file_location("research", os.path.join(HERE, "..", "..", "..", "api", "research.py"))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+class _Fake:
+    """Drive the handler without a socket."""
+    def __init__(self, mod, path, method="GET", body=b"", headers=None):
+        h = mod.handler.__new__(mod.handler)
+        h.path, h.headers, h.client_address = path, {"content-length": str(len(body)), **(headers or {})}, ("1.2.3.4", 0)
+        h.rfile, h.wfile = io.BytesIO(body), io.BytesIO()
+        h.status = None
+        h.send_response = lambda code: setattr(h, "status", code)
+        h.send_header = lambda *a: None
+        h.end_headers = lambda: None
+        (h.do_GET if method == "GET" else h.do_POST)()
+        self.status, self.body = h.status, json.loads(h.wfile.getvalue() or b"{}")
+
+
+def test_api_rejects_bad_input_without_calling_the_sec():
+    mod = _api()
+    assert _Fake(mod, "/api/research?ticker=<script>").status == 400
+    assert _Fake(mod, "/api/research").status == 400
+    assert _Fake(mod, "/api/research", "POST", b"x" * 10, {"x-filename": "evil.exe"}).status == 400
+    big = _Fake(mod, "/api/research", "POST", b"", {"content-length": str(5 * 1024 * 1024), "x-filename": "a.pdf"})
+    assert big.status == 413
+
+
+def test_api_rate_limit():
+    mod = _api()
+    assert not any(mod.limited("9.9.9.9") for _ in range(mod.LIMIT))
+    assert mod.limited("9.9.9.9")

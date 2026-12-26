@@ -18,6 +18,25 @@ It does six jobs:
 The demo workspace is Toast, Inc. (NYSE: TOST): eleven public SEC filings from the FY2024 10-K to the
 Q3 2026 10-Q.
 
+## Live on the site
+
+The tool runs on the project page itself (https://patrikvilbergsson.com/research-copilot), with no sign in
+and nothing to wake up:
+
+* **Toast** loads from `web/toast.json`, a static export of `demo.db` (`python3 -m copilot.webexport
+  data/toast/demo.db web/toast.json`).
+* **Any US ticker**: `api/research.py` (a Vercel Python function) fetches the last four earnings releases
+  (8-K exhibit 99.1), three 10-Qs and two 10-Ks from SEC EDGAR (`copilot/sec.py`), runs the same pipeline in
+  memory and returns the page JSON (`copilot/webexport.py`). 5 to 15 seconds; answers are cached by the CDN
+  for a day.
+* **Upload**: one PDF or HTML filing up to 4 MB, analysed in memory and never stored.
+* Rules only, no API key; a per visitor limit (12 runs in 10 minutes) keeps the site inside the SEC's fair
+  access rule. `web/app.js` renders it in plain JavaScript and computes no numbers.
+
+Tested on 15 companies (HUBS, AAPL, MSFT, NVDA, SHOP, COST, KO, JPM, DUK, WMT, CRM, AMZN, TSLA, DKNG, PFE):
+the commentary check was tightened until it raised no false contradiction on them (statements about a
+segment, a product line, a non-GAAP figure, an effect size or a comparison period are skipped).
+
 ## Trust rules
 
 The design follows one rule: **code computes the numbers, the language model only finds and words things,
@@ -135,8 +154,10 @@ Public data only: Toast, Inc. filings on SEC EDGAR. The raw filings are not comm
 * Transcripts and decks carry no XBRL, so their numbers are matched to filings rather than trusted alone.
 * The commentary check covers direction and level claims for the main metrics; it does not judge
   qualitative statements.
-* Rule based extraction is tuned on Toast and checked on a fictional transcript; other companies will
-  need more phrasing rules or the Claude reader.
+* Rule based extraction is tuned on Toast and checked on 15 other companies: numbers, the comparison table
+  and risks work broadly; guidance written in tables or unusual phrasing is often missed, and the commentary
+  check skips rather than guesses, so it tests fewer statements on other companies.
+* The live tool does not read foreign filers (20-F) or banks' segment style statements yet.
 
 ## Sources
 

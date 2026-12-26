@@ -10,6 +10,11 @@
     },
     "api/financials.js": {
       "maxDuration": 20
+    },
+    "api/research.py": {
+      "maxDuration": 60,
+      "includeFiles": "projects/research-copilot/copilot/**",
+      "excludeFiles": "{img/**,fonts/**,node_modules/**,projects/*/data/**,projects/research-copilot/web/**,projects/research-copilot/tests/**,**/*.xlsx,**/*.pdf,**/*.mp4}"
     }
   },
   "headers": [
