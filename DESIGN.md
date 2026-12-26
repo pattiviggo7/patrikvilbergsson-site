@@ -44,7 +44,7 @@ Class `forest` and `data-theme="dark"` redefine the same tokens, so components w
 
 ## Components
 
-* **Home**: photo hero, three featured projects as horizontal cards, four more pieces of research, five tools, one row of technical skills with the evidence folded below, About, and the forest contact band with a landscape photo.
+* **Home**: photo hero, three featured pieces as horizontal cards (NextEra, Duke and the Financial Statement Explainer), four more pieces of research, the other tools, one row of technical skills with the evidence folded below, About, and the forest contact band with a landscape photo.
 * **Contact band** (`.contact-cta`): shared by Home and About.
 * **Work rows** (`.rows` / `.row`): thumbnail, question as the title, one line finding, tool and data type on the right. Used on Home, Projects and Tools.
 * **Thumbnails**: real screenshots only, 16:10, WebP under 100 KB, `width` and `height` set, `loading="lazy"` below the fold, alt text that says what the chart shows.

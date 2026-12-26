@@ -14,3 +14,7 @@ Duke site. Each was cropped, slightly desaturated and warmed to match the site.
 
 `frontier.webp` is not a photo. It is a screenshot of the efficient frontier chart on
 `portfolio.html` (dark theme), drawn from the site's own public return data.
+
+`explainer.webp` is not a photo either. It is the Financial Statement Explainer's own read of Apple's
+latest annual report (dark theme, phone width, headline and chart only), computed from public SEC data.
+Redraw it with `projects/site/images.js`.
