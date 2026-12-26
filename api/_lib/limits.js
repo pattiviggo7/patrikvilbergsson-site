@@ -62,7 +62,8 @@ function network(ip) {
 // The cache cannot add one to a number in a single step, so two copies that count at the same
 // moment would both write "7". Instead each of a visitor's 10 questions is a numbered place: a
 // question writes its own ticket on a free place, waits a moment, and has the place only if its
-// ticket is still there. Of many written at once, one is left.
+// ticket is still there. Of many written at once, one is
+// left. The cache can lag a moment, so a large burst can still let some extra through, once.
 const SETTLE = 150;
 function dailyLimiter(capEnv, defaultCap, perVisitor) {
   const mine = new Map();      // this copy's own view: key -> { id or n, until }
