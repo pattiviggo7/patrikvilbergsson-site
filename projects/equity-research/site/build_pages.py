@@ -38,7 +38,7 @@ def head(title, desc, slug, img):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#101B2B">
+<meta name="theme-color" content="#02529C">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Patrik Vilbergsson">
 <meta property="og:title" content="{esc(title)}">
@@ -49,9 +49,8 @@ def head(title, desc, slug, img):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(title.split(' | ')[0])}, by Patrik Vilbergsson">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js");try{{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}}catch(e){{}}</script>
-<link rel="preload" href="fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -207,7 +206,7 @@ def range_chart(d, cid, title, desc, rows, price, lo, hi, step):
 
 
 def pair_bars(d, cid, title, desc, rows, lo, hi, step, names=("NextEra", "Duke")):
-    """rows: [(label, a, b)] percentages; NextEra in the blue bar, Duke in the accent bar."""
+    """rows: [(label, a, b)] percentages; NextEra in the grey bar, Duke in the blue bar."""
     W, L, R, T = 720, 290, 650, 16
     B = T + len(rows) * 52 + 4
     X = lambda v: L + (v - lo) / (hi - lo) * (R - L)  # noqa: E731
@@ -478,7 +477,7 @@ def comparison(CC):
     t4 = (f"The lead is narrow: NextEra draws level at {n(be['nee_price_at_parity'], 'usd')}",
           f"A {n(be['relative_move_at_parity'], 'spct')} move in NextEra's price relative to Duke's, or a market P/E of {n(be['nee_pe_at_parity'], 'x1')} "
           f"on NextEra's 2027E EPS, erases the gap. NextEra leads only when its case is better than Duke's.")
-    legend = "NextEra is the blue bar, Duke the accent bar."
+    legend = "NextEra is the grey bar, Duke the blue bar."
     finds = (take(1, t1[0], t1[1]) + fig(t1[0] + ".", "Value under each method against the share price, base cases. " + legend, c1)
              + take(2, t2[0], t2[1]) + fig(t2[0] + ".", legend, c2)
              + take(3, t3[0], t3[1]) + fig(t3[0] + ".", "The same shock to both base cases; the debt cost shock uses one definition for both. " + legend, c3)
