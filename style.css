@@ -1437,7 +1437,7 @@ input[type="range"], input[type="radio"], input[type="checkbox"] { accent-color:
 :root[data-theme="dark"] .op-obj[aria-pressed="true"] span { color: #12291F; }
 
 .hero.photo .stats b { font-size: clamp(1.7rem, 2.6vw, 2.25rem); }
-.chart rect[class="dot"] { fill: #A67F33; }
+.chart rect[class="dot"] { fill: #94702B; }
 :root[data-theme="dark"] .chart rect[class="dot"] { fill: var(--blue); }
 .hero .wh-big { margin: 34px 0 6px; padding: 18px 0; border-block: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); }
 .hero .live { margin-top: 32px; }
@@ -1474,3 +1474,6 @@ input[type="range"], input[type="radio"], input[type="checkbox"] { accent-color:
 /* Tableau screenshots have a white page: let the card colour show through it. */
 .thumb img:is([src$="/client-portfolio.webp"], [src$="/hubspot.webp"]) { mix-blend-mode: multiply; }
 :root[data-theme="dark"] :is(.rows:not(.collection), .rows.collection) .row .thumb { background: #F4EEE2; }
+pre, code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em; }
+@media (max-width: 620px) { main > section > .wrap > h2::after { min-width: 0; max-width: 40%; } }
+@media (max-width: 480px) { .fx-co-btn { font-size: 0.86rem; gap: 6px; padding-inline: 8px; } }

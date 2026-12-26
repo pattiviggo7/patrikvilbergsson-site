@@ -4,7 +4,7 @@
   <style>
     .box{fill:#F9F5EC;stroke:#1F4D39;stroke-width:1.5}
     .fact{fill:#DFE6DB}
-    .free{fill:#F4EEE2;stroke:#A67F33;stroke-dasharray:5 4}
+    .free{fill:#F4EEE2;stroke:#94702B;stroke-dasharray:5 4}
     .h{font-weight:700;font-size:14px;fill:#111714}
     .f{font-size:11.5px;fill:#4C544E;font-family:IBM Plex Mono, monospace}
     .k{fill:#1F4D39;font-weight:600}
