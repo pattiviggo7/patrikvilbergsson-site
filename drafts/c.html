@@ -1,0 +1,167 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Draft C | Patrik Vilbergsson</title>
+<style>@font-face{font-family:F;src:url(archivo.woff2) format("woff2");font-weight:400 900;font-stretch:62% 125%}
+.key{display:flex;gap:22px;margin-bottom:14px;font-size:.95rem;color:var(--soft)}.key span:before{content:"";display:inline-block;width:12px;height:12px;background:var(--blue);margin-right:8px}.key .d:before{background:var(--accent)}.nb>div{display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center}.nb>div>span{font-size:.95rem;line-height:1.3}.t{padding:7px 0;background:linear-gradient(var(--soft),var(--soft)) 72% 0/1px 100% no-repeat}.t i{display:block;position:relative;height:17px;font-style:normal}.t b{position:absolute;top:1px;height:15px;background:var(--blue)}.t .d b{background:var(--accent)}.t em{position:absolute;font-style:normal;font-size:.8rem;line-height:17px;color:var(--soft)}.t .d em{color:var(--ink);font-weight:600}@media(max-width:860px){.nb>div{grid-template-columns:104px 1fr;gap:10px}.nb>div>span{font-size:.85rem}}
+.bars>div{display:grid;grid-template-columns:128px 1fr 48px;gap:14px;align-items:center;padding:7px 0}.bars small{display:block;color:var(--soft);font-size:.8rem;line-height:1.3}.bars span{line-height:1.25}.bars i{display:block}.bars b{display:block;height:34px;background:var(--blue)}.bars .on b{background:var(--accent)}.bars em{font-style:normal;color:var(--soft)}.bars .on em,.bars .on span{color:var(--ink);font-weight:600}.bars .on small{font-weight:400}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--f);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}h1,h2{text-wrap:balance}ul{list-style:none}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--line)}a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.chart{display:block;width:100%;height:auto;font-family:var(--f);overflow:visible}.chart .grid{stroke:var(--rule)}.chart .axis{stroke:var(--soft)}.chart .tick,.chart .axis-label,.chart .lbl{fill:var(--soft);font-size:13px}.chart .lbl.big{fill:var(--ink);font-weight:600}.chart .dot{fill:var(--blue)}.chart .dot.big,.chart .mark{fill:var(--accent)}.chart .dot.short{fill:var(--paper);stroke:var(--blue);stroke-width:1.5}.chart .line{fill:none;stroke-width:2.5}.chart .line.actual{stroke:var(--accent)}.chart .line.naive{stroke:var(--soft);stroke-width:1.5}
+:root{--f:F,Arial,sans-serif;--paper:#FFFFFF;--ink:#14233A;--soft:#56637A;--rule:#DDE2E9;--line:#9BA7B8;--accent:#A98D58;--blue:#B4BECC;--ink-soft:#56637A;--panel:#FFFFFF}
+.w{max-width:1240px;margin:0 auto;padding:0 40px}header{display:flex;gap:28px;padding:28px 0;align-items:baseline}header b{margin-right:auto;font-size:1.15rem;font-weight:600}header a{text-decoration:none}header a:hover{text-decoration:underline}
+.intro{padding:28px 0 48px;max-width:720px}h1{font-size:1.3rem;line-height:1.5;font-weight:400;text-wrap:pretty}
+.q{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:0 72px}.q button{all:unset;cursor:pointer;display:block;width:100%;padding:20px 0;font-size:2.35rem;line-height:1.06;letter-spacing:-.018em;font-weight:650;font-stretch:84%;color:#77849A;text-wrap:balance;transition:color .15s}.q button:hover{color:var(--ink)}.q button:focus-visible{outline:2px solid var(--accent)}.q button[aria-expanded=true]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:4px;text-underline-offset:7px}
+.pane{padding:18px 0 0}.pane[hidden]{display:none}.pane p{font-size:1.12rem;max-width:52ch}.pane figure{margin-top:26px}.pane figcaption{font-size:.92rem;color:var(--soft);margin-bottom:14px}.pane .go{margin-top:22px;font-size:1rem}.pane .go a{font-weight:600}
+.end{display:grid;grid-template-columns:1fr 1fr;gap:64px;border-top:1px solid var(--rule);margin-top:64px;padding:48px 0 80px}h2{font-size:1.3rem;font-weight:600}.end li{padding:7px 0}.end li span{display:block;color:var(--soft)}.end p{margin-top:12px;max-width:52ch}
+@media(max-width:860px){.w{padding:0 20px}header{flex-wrap:wrap;gap:6px 18px}header b{width:100%}.intro{padding:16px 0 32px}h1{font-size:1.25rem}.q,.end{grid-template-columns:minmax(0,1fr)}.q button{font-size:1.75rem;line-height:1.2;padding:12px 0}.q button[aria-expanded=true]{text-decoration-thickness:2px;text-underline-offset:5px}.pane{padding:4px 0 26px}.pane figure{overflow-x:auto}.chart{min-width:540px}.end{gap:36px}}</style></head><body>
+<div class="w"><header><b>Patrik Vilbergsson</b><a href="/projects">Projects</a><a href="/tools">Tools</a><a href="/about">About</a><a href="/Patrik-Vilbergsson-CV.pdf">CV</a></header><div class="intro"><h1>I’m a Master of Finance student at Hult in Boston, after two years in accounting at Reykjavík Energy. I take a question about a company, find the answer in its filings and show the working. I’m looking for an analyst role from 2027.</h1></div><main class="q"><ul><li><button type="button" aria-expanded="true" aria-controls="p0">What has to be true for WHOOP to be worth $10.1 billion?</button></li><li><button type="button" aria-expanded="false" aria-controls="p1">NextEra or Duke: which utility pays better for the risk?</button></li><li><button type="button" aria-expanded="false" aria-controls="p2">HubSpot’s 2026 budget got revenue right. Was it for the right reasons?</button></li><li><button type="button" aria-expanded="false" aria-controls="p3">Eversource trades at a discount to its peers. Is that a bargain?</button></li><li><button type="button" aria-expanded="false" aria-controls="p4">One client had 61.1% of their money in four stocks. Were they the right four?</button></li></ul><div id="panes"><div class="pane" id="p0"><p>It has to add members 1.8x faster than it does now, every year until 2030. The price is closer to Oura than to any hardware maker.</p><figure><figcaption>Equity value to latest yearly sales</figcaption><div class="bars"><div><span>Oura<small>private, Oct 2025</small></span><i><b style="width:100.0%"></b></i><em>11.0x</em></div><div class=on><span>WHOOP<small>private, Mar 2026</small></span><i><b style="width:83.6%"></b></i><em>9.2x</em></div><div><span>Garmin<small>listed</small></span><i><b style="width:55.5%"></b></i><em>6.1x</em></div><div><span>Peloton<small>listed</small></span><i><b style="width:7.3%"></b></i><em>0.8x</em></div></div></figure><p class="go"><a href="/whoop">Read the full answer</a></p></div><div class="pane" id="p1" hidden><p>Duke, on four of five methods, but the lead is thin. A 6.6% relative price move erases it.</p><figure><figcaption>Value under each method, above or below the share price</figcaption><div class="nb"><p class="key"><span>NextEra</span><span class="d">Duke</span></p><div><span>Dividend discount</span><div class="t"><i class="n"><b style="width:51.7%;left:20.3%"></b><em style="right:81.2%">-18.6%</em></i><i class="d"><b style="width:37.8%;left:34.2%"></b><em style="right:67.3%">-13.6%</em></i></div></div><div><span>P/E on 2027E</span><div class="t"><i class="n"><b style="width:1.7%;left:70.3%"></b><em style="right:31.2%">-0.6%</em></i><i class="d"><b style="width:3.9%;left:72.0%"></b><em style="left:77.4%">+1.4%</em></i></div></div><div><span>Sum of the parts</span><div class="t"><i class="n"><b style="width:27.8%;left:44.2%"></b><em style="right:57.3%">-10.0%</em></i><i class="d"><b style="width:10.6%;left:72.0%"></b><em style="left:84.1%">+3.8%</em></i></div></div><div><span>DCF (check)</span><div class="t"><i class="n"><b style="width:57.8%;left:14.2%"></b><em style="right:87.3%">-20.8%</em></i><i class="d"><b style="width:32.5%;left:39.5%"></b><em style="right:62.0%">-11.7%</em></i></div></div><div><span>Price to book (check)</span><div class="t"><i class="n"><b style="width:3.9%;left:68.1%"></b><em style="right:33.4%">-1.4%</em></i><i class="d"><b style="width:44.7%;left:27.3%"></b><em style="right:74.2%">-16.1%</em></i></div></div><div><span>Weighted fair value</span><div class="t"><i class="n"><b style="width:24.4%;left:47.6%"></b><em style="right:53.9%">-8.8%</em></i><i class="d"><b style="width:6.7%;left:65.3%"></b><em style="right:36.2%">-2.4%</em></i></div></div></div></figure><p class="go"><a href="/nee-vs-duk">Read the full answer</a></p></div><div class="pane" id="p2" hidden><p>No. Customers ran at the worst case and price at the best case, and operating income missed by $72.1M.</p><figure><figcaption>2026 actuals against the three budget scenarios</figcaption><svg class="chart" viewBox="0 0 720 330" role="img" aria-labelledby="ch1-t ch1-d">
+<title id="ch1-t">Customers tracked the worst case, revenue per customer the best case</title>
+<desc id="ch1-d">Two line charts, end of 2025 to end of 2026. Left: customers. The base case adds 10,192 a quarter; HubSpot reported 311,704 customers at the end of Q3 2026, close to the worst case path of 311,206. Right: average subscription revenue per customer. HubSpot reported $12,038 in Q3 2026, level with the best case path of $12,037.</desc>
+<text class="axis-label" x="10" y="18">Customers</text>
+<line class="axis" x1="70" x2="310" y1="290.0" y2="290.0"/>
+<text class="tick" x="62" y="294.0" text-anchor="end">280K</text>
+<line class="grid" x1="70" x2="310" y1="248.3" y2="248.3"/>
+<text class="tick" x="62" y="252.3" text-anchor="end">290K</text>
+<line class="grid" x1="70" x2="310" y1="206.7" y2="206.7"/>
+<text class="tick" x="62" y="210.7" text-anchor="end">300K</text>
+<line class="grid" x1="70" x2="310" y1="165.0" y2="165.0"/>
+<text class="tick" x="62" y="169.0" text-anchor="end">310K</text>
+<line class="grid" x1="70" x2="310" y1="123.3" y2="123.3"/>
+<text class="tick" x="62" y="127.3" text-anchor="end">320K</text>
+<line class="grid" x1="70" x2="310" y1="81.7" y2="81.7"/>
+<text class="tick" x="62" y="85.7" text-anchor="end">330K</text>
+<line class="grid" x1="70" x2="310" y1="40.0" y2="40.0"/>
+<text class="tick" x="62" y="44.0" text-anchor="end">340K</text>
+<text class="tick" x="70.0" y="308" text-anchor="middle">Q4 25</text>
+<text class="tick" x="130.0" y="308" text-anchor="middle">Q1 26</text>
+<text class="tick" x="190.0" y="308" text-anchor="middle">Q2 26</text>
+<text class="tick" x="250.0" y="308" text-anchor="middle">Q3 26</text>
+<text class="tick" x="310.0" y="308" text-anchor="middle">Q4 26</text>
+<polyline class="line" style="stroke:var(--ink-soft);stroke-dasharray:4 4;stroke-width:1.8" points="70.0,253.7 130.0,222.5 190.0,191.2 250.0,160.0 310.0,128.7"><title>Worst case</title></polyline>
+<text class="lbl" x="316.0" y="132.7">Worst</text>
+<polyline class="line" style="stroke:var(--blue);stroke-width:1.8" points="70.0,253.7 130.0,211.3 190.0,168.8 250.0,126.3 310.0,83.9"><title>Base case</title></polyline>
+<text class="lbl" x="316.0" y="87.9">Base</text>
+<polyline class="line" style="stroke:var(--ink-soft);stroke-width:1.8" points="70.0,253.7 130.0,205.8 190.0,157.9 250.0,110.0 310.0,62.1"><title>Best case</title></polyline>
+<text class="lbl" x="316.0" y="66.1">Best</text>
+<polyline class="line actual" pathLength="1" points="70.0,253.7 130.0,208.9 190.0,179.8 250.0,157.9"/>
+<circle class="mark" cx="130.0" cy="208.9" r="5"><title>Q1 2026 reported: 299,458</title></circle>
+<circle class="mark" cx="190.0" cy="179.8" r="5"><title>Q2 2026 reported: 306,446</title></circle>
+<circle class="mark" cx="250.0" cy="157.9" r="5"><title>Q3 2026 reported: 311,704</title></circle>
+<text class="lbl big" x="258.0" y="179.9">311,704</text>
+<text class="axis-label" x="370" y="18">Revenue per customer (USD, annualised)</text>
+<line class="axis" x1="430" x2="670" y1="290.0" y2="290.0"/>
+<text class="tick" x="422" y="294.0" text-anchor="end">$11,500</text>
+<line class="grid" x1="430" x2="670" y1="227.5" y2="227.5"/>
+<text class="tick" x="422" y="231.5" text-anchor="end">$11,700</text>
+<line class="grid" x1="430" x2="670" y1="165.0" y2="165.0"/>
+<text class="tick" x="422" y="169.0" text-anchor="end">$11,900</text>
+<line class="grid" x1="430" x2="670" y1="102.5" y2="102.5"/>
+<text class="tick" x="422" y="106.5" text-anchor="end">$12,100</text>
+<line class="grid" x1="430" x2="670" y1="40.0" y2="40.0"/>
+<text class="tick" x="422" y="44.0" text-anchor="end">$12,300</text>
+<text class="tick" x="430.0" y="308" text-anchor="middle">Q4 25</text>
+<text class="tick" x="490.0" y="308" text-anchor="middle">Q1 26</text>
+<text class="tick" x="550.0" y="308" text-anchor="middle">Q2 26</text>
+<text class="tick" x="610.0" y="308" text-anchor="middle">Q3 26</text>
+<text class="tick" x="670.0" y="308" text-anchor="middle">Q4 26</text>
+<polyline class="line" style="stroke:var(--ink-soft);stroke-dasharray:4 4;stroke-width:1.8" points="430.0,232.8 490.0,232.8 550.0,232.8 610.0,232.8 670.0,232.8"><title>Worst case</title></polyline>
+<text class="lbl" x="676.0" y="236.8">Worst</text>
+<polyline class="line" style="stroke:var(--blue);stroke-width:1.8" points="430.0,232.8 490.0,214.6 550.0,196.2 610.0,177.8 670.0,159.2"><title>Base case</title></polyline>
+<text class="lbl" x="676.0" y="163.2">Base</text>
+<polyline class="line" style="stroke:var(--ink-soft);stroke-width:1.8" points="430.0,232.8 490.0,196.3 550.0,159.4 610.0,122.2 670.0,84.6"><title>Best case</title></polyline>
+<text class="lbl" x="676.0" y="88.6">Best</text>
+<polyline class="line actual" pathLength="1" points="430.0,232.8 490.0,220.6 550.0,196.2 610.0,121.9"/>
+<circle class="mark" cx="490.0" cy="220.6" r="5"><title>Q1 2026 reported: $11,722</title></circle>
+<circle class="mark" cx="550.0" cy="196.2" r="5"><title>Q2 2026 reported: $11,800</title></circle>
+<circle class="mark" cx="610.0" cy="121.9" r="5"><title>Q3 2026 reported: $12,038</title></circle>
+<text class="lbl big" x="610.0" y="109.9" text-anchor="middle">$12,038</text>
+</svg></figure><p class="go"><a href="/hubspot-plan">Read the full answer</a></p></div><div class="pane" id="p3" hidden><p>Slower growth explains the discount. My fair value range is $52 to $84, against a price of $72.52.</p><figure><figcaption>From rate base growth to earnings growth, % a year</figcaption><svg class="chart" viewBox="0 0 720 340" role="img" aria-labelledby="ch1-t ch1-d">
+<title id="ch1-t">Rate base grows 7.7% a year, but EPS keeps 6.5% of it at best</title>
+<desc id="ch1-d">Waterfall. Rate base grows 7.7% a year from USD 34.0B (2025) to USD 49.3B (2030). Planned equity and DRIP shares add 1.1% a year to the share count, leaving 6.5% EPS growth if every utility keeps earning the same return. Management guides to 6% at the midpoint, so 0.5% a year leaks to parent company interest and regulatory lag. 7% would need returns to rise.</desc>
+<line class="axis" x1="60" x2="710" y1="280.0" y2="280.0"/>
+<text class="tick" x="52" y="284.0" text-anchor="end">0%</text>
+<line class="grid" x1="60" x2="710" y1="224.4" y2="224.4"/>
+<text class="tick" x="52" y="228.4" text-anchor="end">2%</text>
+<line class="grid" x1="60" x2="710" y1="168.9" y2="168.9"/>
+<text class="tick" x="52" y="172.9" text-anchor="end">4%</text>
+<line class="grid" x1="60" x2="710" y1="113.3" y2="113.3"/>
+<text class="tick" x="52" y="117.3" text-anchor="end">6%</text>
+<line class="grid" x1="60" x2="710" y1="57.8" y2="57.8"/>
+<text class="tick" x="52" y="61.8" text-anchor="end">8%</text>
+<line class="line naive" x1="60" x2="710" y1="85.6" y2="85.6" pathLength="1"/>
+<rect class="dot" style="--i:0;--dy:0px" x="84" y="65.7" width="88" height="214.3" rx="2"><title>Rate base: 7.7%</title></rect>
+<text class="lbl" style="--i:0;fill:var(--paper);font-weight:600" x="128.0" y="85.7" text-anchor="middle">7.7%</text>
+<text class="tick" x="128.0" y="300" text-anchor="middle">Rate base</text>
+<rect class="dot short" style="--i:1;--dy:0px" x="212" y="65.7" width="88" height="33.8" rx="2"><title>New shares: -1.1%</title></rect>
+<text class="lbl" style="--i:1" x="256.0" y="117.6" text-anchor="middle">-1.1%</text>
+<text class="tick" x="256.0" y="300" text-anchor="middle">New shares</text>
+<rect class="dot big" style="--i:2;--dy:0px" x="340" y="99.6" width="88" height="180.4" rx="2"><title>EPS, flat returns: 6.5%</title></rect>
+<text class="lbl" style="--i:2;fill:var(--paper);font-weight:600" x="384.0" y="119.6" text-anchor="middle">6.5%</text>
+<text class="tick" x="384.0" y="300" text-anchor="middle">EPS, flat returns</text>
+<rect class="dot short" style="--i:3;--dy:0px" x="468" y="99.6" width="88" height="13.8" rx="2"><title>Leak: -0.5%</title></rect>
+<text class="lbl" style="--i:3" x="512.0" y="131.3" text-anchor="middle">-0.5%</text>
+<text class="tick" x="512.0" y="300" text-anchor="middle">Leak</text>
+<rect class="dot" style="--i:4;--dy:0px" x="596" y="113.3" width="88" height="166.7" rx="2"><title>Guided midpoint: 6.0%</title></rect>
+<text class="lbl" style="--i:4;fill:var(--paper);font-weight:600" x="640.0" y="133.3" text-anchor="middle">6.0%</text>
+<text class="tick" x="640.0" y="300" text-anchor="middle">Guided midpoint</text>
+<text class="lbl" style="--i:6" x="708" y="77.6" text-anchor="end">7%: top of the range</text>
+<text class="axis-label" x="60" y="16">Growth a year, 2025 to 2030</text>
+</svg></figure><p class="go"><a href="/eversource">Read the full answer</a></p></div><div class="pane" id="p4" hidden><p>No. All four rank in the lower half of 27 holdings on return for the risk taken.</p><figure><figcaption>Weight and return for risk of each holding</figcaption><svg class="chart" viewBox="0 0 720 400" role="img" aria-labelledby="ch1-t ch1-d">
+<title id="ch1-t">The four biggest positions earned the least for their risk</title>
+<desc id="ch1-d">Scatter of the 27 holdings. Horizontal: share of the portfolio. Vertical: average daily return divided by daily standard deviation over the last 12 months. Rockwell, Tractor Supply, Cadence and Baidu hold 13% to 21% each and rank 15th to 21st of 27. The best ranked holdings each hold under 4%.</desc>
+<line class="grid" x1="58.0" x2="58.0" y1="20" y2="348"/>
+<text class="tick" x="58.0" y="368" text-anchor="middle">0%</text>
+<line class="grid" x1="203.9" x2="203.9" y1="20" y2="348"/>
+<text class="tick" x="203.9" y="368" text-anchor="middle">5%</text>
+<line class="grid" x1="349.8" x2="349.8" y1="20" y2="348"/>
+<text class="tick" x="349.8" y="368" text-anchor="middle">10%</text>
+<line class="grid" x1="495.7" x2="495.7" y1="20" y2="348"/>
+<text class="tick" x="495.7" y="368" text-anchor="middle">15%</text>
+<line class="grid" x1="641.6" x2="641.6" y1="20" y2="348"/>
+<text class="tick" x="641.6" y="368" text-anchor="middle">20%</text>
+<line class="grid" x1="58" x2="700" y1="298.3" y2="298.3"/>
+<text class="tick" x="50" y="302.3" text-anchor="end">-0.1</text>
+<line class="grid" x1="58" x2="700" y1="99.5" y2="99.5"/>
+<text class="tick" x="50" y="103.5" text-anchor="end">0.1</text>
+<line class="axis" x1="58" x2="700" y1="198.9" y2="198.9"/>
+<text class="tick" x="50" y="202.9" text-anchor="end">0</text>
+<text class="axis-label" x="700" y="392" text-anchor="end">Share of the portfolio, 9 Sep 2022</text>
+<text class="axis-label" x="58" y="14" >Return per unit of risk (mu ÷ sigma, daily, last 12 months)</text>
+<circle class="dot" style="--i:0;--dy:47.9px" cx="63.5" cy="151.1" r="4.5"><title>DBA: 0.2% of the money, rank 10 of 27</title></circle>
+<circle class="dot" style="--i:1;--dy:42.9px" cx="68.2" cy="156.0" r="4.5"><title>MARB: 0.4% of the money, rank 13 of 27</title></circle>
+<circle class="dot" style="--i:2;--dy:-54.4px" cx="73.2" cy="253.3" r="4.5"><title>MSVX: 0.5% of the money, rank 24 of 27</title></circle>
+<circle class="dot" style="--i:3;--dy:-15.1px" cx="74.3" cy="214.0" r="4.5"><title>SGOL: 0.6% of the money, rank 20 of 27</title></circle>
+<circle class="dot" style="--i:4;--dy:60.5px" cx="80.1" cy="138.4" r="4.5"><title>BCI: 0.8% of the money, rank 8 of 27</title></circle>
+<circle class="dot" style="--i:5;--dy:24.0px" cx="80.2" cy="174.9" r="4.5"><title>FLSP: 0.8% of the money, rank 14 of 27</title></circle>
+<circle class="dot" style="--i:6;--dy:-15.1px" cx="84.8" cy="214.0" r="4.5"><title>GLDM: 0.9% of the money, rank 19 of 27</title></circle>
+<circle class="dot" style="--i:7;--dy:46.4px" cx="85.2" cy="152.5" r="4.5"><title>RINF: 0.9% of the money, rank 12 of 27</title></circle>
+<circle class="dot" style="--i:8;--dy:52.0px" cx="88.1" cy="146.9" r="4.5"><title>RLY: 1.0% of the money, rank 9 of 27</title></circle>
+<circle class="dot short" style="--i:9;--dy:156.6px" cx="88.4" cy="42.3" r="4.5"><title>CEG: 1.0% of the money, rank 1 of 27</title></circle>
+<circle class="dot short" style="--i:10;--dy:117.4px" cx="88.6" cy="81.5" r="4.5"><title>CTA: 1.0% of the money, rank 3 of 27</title></circle>
+<circle class="dot" style="--i:11;--dy:-121.5px" cx="91.4" cy="320.4" r="4.5"><title>GIGB: 1.1% of the money, rank 26 of 27</title></circle>
+<circle class="dot" style="--i:12;--dy:47.5px" cx="93.1" cy="151.4" r="4.5"><title>ARB: 1.2% of the money, rank 11 of 27</title></circle>
+<circle class="dot" style="--i:13;--dy:63.7px" cx="93.4" cy="135.2" r="4.5"><title>DJP: 1.2% of the money, rank 6 of 27</title></circle>
+<circle class="dot" style="--i:14;--dy:-15.1px" cx="97.9" cy="214.0" r="4.5"><title>IAUM: 1.4% of the money, rank 18 of 27</title></circle>
+<circle class="dot" style="--i:15;--dy:94.3px" cx="112.1" cy="104.6" r="4.5"><title>LBAY: 1.9% of the money, rank 4 of 27</title></circle>
+<circle class="dot" style="--i:16;--dy:63.6px" cx="113.0" cy="135.3" r="4.5"><title>UNG: 1.9% of the money, rank 7 of 27</title></circle>
+<circle class="dot" style="--i:17;--dy:74.2px" cx="117.4" cy="124.7" r="4.5"><title>DBC: 2.0% of the money, rank 5 of 27</title></circle>
+<circle class="dot" style="--i:18;--dy:-134.9px" cx="154.4" cy="333.8" r="4.5"><title>BNDX: 3.3% of the money, rank 27 of 27</title></circle>
+<circle class="dot" style="--i:19;--dy:-33.9px" cx="166.3" cy="232.8" r="4.5"><title>GOOGL: 3.7% of the money, rank 22 of 27</title></circle>
+<circle class="dot" style="--i:20;--dy:128.5px" cx="172.3" cy="70.4" r="4.5"><title>BIL: 3.9% of the money, rank 2 of 27</title></circle>
+<circle class="dot" style="--i:21;--dy:-84.0px" cx="180.3" cy="282.9" r="4.5"><title>DIS: 4.2% of the money, rank 25 of 27</title></circle>
+<circle class="dot" style="--i:22;--dy:-39.1px" cx="202.7" cy="238.0" r="4.5"><title>OTIS: 5.0% of the money, rank 23 of 27</title></circle>
+<circle class="dot big" style="--i:23;--dy:3.9px" cx="445.6" cy="195.1" r="7"><title>BIDU: 13.3% of the money, rank 17 of 27</title></circle>
+<circle class="dot big" style="--i:24;--dy:19.7px" cx="448.5" cy="179.2" r="7"><title>CDNS: 13.4% of the money, rank 15 of 27</title></circle>
+<circle class="dot big" style="--i:25;--dy:10.0px" cx="463.1" cy="188.9" r="7"><title>TSCO: 13.9% of the money, rank 16 of 27</title></circle>
+<circle class="dot big" style="--i:26;--dy:-24.9px" cx="658.1" cy="223.8" r="7"><title>ROK: 20.6% of the money, rank 21 of 27</title></circle>
+<text class="lbl big" style="--i:27" x="658.1" y="245.8" text-anchor="middle">ROK #21</text>
+<text class="lbl big" style="--i:27" x="475.1" y="192.9" text-anchor="start">TSCO #16</text>
+<text class="lbl big" style="--i:27" x="433.6" y="177.2" text-anchor="end">CDNS #15</text>
+<text class="lbl big" style="--i:27" x="433.6" y="207.1" text-anchor="end">BIDU #17</text>
+<text class="lbl" style="--i:27" x="124.1" y="44.8">CEG, CTA, LBAY: best ratios after the</text>
+<text class="lbl" style="--i:27" x="124.1" y="60.8">Treasury bill fund, 3.95% of the money</text>
+</svg></figure><p class="go"><a href="/client-portfolio">Read the full answer</a></p></div></div></main><section class="end"><div><h2>Tools you can use</h2><ul><li><a href="/explainer">Financial Statement Explainer</a><span>Any US listed company’s annual report in plain English.</span></li><li><a href="/dcf">DCF valuation</a><span>84% of HubSpot’s value comes after 2030.</span></li><li><a href="/portfolio">Portfolio analyzer</a><span>Bonds are 40% of a 60/40 portfolio but 6% of its risk.</span></li><li><a href="/break-even">Break even</a><span>A 10% change in sales moves a café’s profit by 35%.</span></li><li><a href="/compound-interest">Compound interest</a><span>A 1.5% fee takes 37% of 30 years of growth.</span></li></ul></div><div><h2>Outside finance</h2><p>I swam for Iceland, won 34 national titles and captained an NCAA Division I team at the University of Evansville.</p><p><a href="mailto:pattiviggo7@gmail.com">pattiviggo7@gmail.com</a><br><a href="https://www.linkedin.com/in/patrikvilbergsson/">LinkedIn</a></p></div></section></div>
+<script>(function(){var b=[].slice.call(document.querySelectorAll('.q button')),h=document.getElementById('panes'),small=matchMedia('(max-width:860px)');
+function open(i){b.forEach(function(x,j){x.setAttribute('aria-expanded',i===j);document.getElementById('p'+j).hidden=i!==j})}
+function place(){b.forEach(function(x,j){(small.matches?x.parentNode:h).appendChild(document.getElementById('p'+j))})}
+b.forEach(function(x,i){x.addEventListener('click',function(){open(i)});if(matchMedia('(hover:hover)').matches)x.addEventListener('mouseenter',function(){if(!small.matches)open(i)})});
+small.addEventListener('change',place);place()})();</script></body></html>
