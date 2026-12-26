@@ -2,6 +2,10 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
+    "api/chat.js": {
+      "maxDuration": 60,
+      "includeFiles": "*.html"
+    },
     "api/explain.js": {
       "maxDuration": 60
     },

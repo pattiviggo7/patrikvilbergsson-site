@@ -94,16 +94,32 @@ All checks tie.</code></pre>
       <h2>Nothing reaches the site without passing</h2>
       <ol class="timeline">
         <li><span class="when">Step 1</span><div><h3>A branch and a pull request</h3><p>Every change, from a new project to one word, is made on its own branch.</p></div></li>
-        <li><span class="when">Step 2</span><div><h3>All checks run on GitHub</h3><p>A GitHub Actions workflow runs every script above, plus the Explainer's unit tests. One failure marks the pull request red.</p></div></li>
+        <li><span class="when">Step 2</span><div><h3>All checks run on GitHub</h3><p>A GitHub Actions workflow runs every script above, plus unit tests for the Explainer and the chat assistant. One failure marks the pull request red.</p></div></li>
         <li><span class="when">Step 3</span><div><h3>A preview link</h3><p>Vercel builds the change at its own link, so I can read it on a phone and a laptop before anyone else sees it.</p></div></li>
         <li><span class="when">Step 4</span><div><h3>Review and merge</h3><p>Only then does it go live. The site is plain HTML, CSS and JavaScript with no framework and no build step, so what I review is exactly what is served.</p></div></li>
       </ol>
     </div>
   </section>
 
-  <section id="model">
+  <section id="assistant">
     <div class="wrap stack">
-      <p class="eyebrow">03 Power BI data model</p>
+      <p class="eyebrow">03 The chat assistant</p>
+      <h2>An AI that has to show its sources</h2>
+      <p>The "Ask about my work" button on every page opens an assistant I built with the Claude API. It answers from this site's own pages and says so when they do not cover a question.</p>
+      <details class="how" id="assistant-how"><summary><b>How it works</b><small>Search, two tools, a check on every figure, and what happens when a check fails</small></summary>
+        <div class="how-body"><ol class="timeline">
+          <li><span class="when">Search</span><div><h3>Code finds the passages</h3><p>The function reads the same pages you see, splits them by heading and ranks them against the question, so it is never behind the site.</p></div></li>
+          <li><span class="when">Read</span><div><h3>Claude looks further if it needs to</h3><p>It has two read only tools: search again, or read one page in full. It cannot change anything or reach other websites.</p></div></li>
+          <li><span class="when">Check</span><div><h3>Every figure is matched to the page text</h3><p>Before an answer appears, code confirms that each figure is in the text Claude was given and that each source is a real page. A failed answer gets one retry.</p></div></li>
+          <li><span class="when">Fallback</span><div><h3>Plain search when in doubt</h3><p>If the retry fails, a usage limit is reached or the model is down, you get the best matching passage and its link instead. Questions are not stored by this site.</p></div></li>
+        </ol></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="model" class="band">
+    <div class="wrap stack">
+      <p class="eyebrow">04 Power BI data model</p>
       <h2>A star schema with one fact table</h2>
       <p>Built on my Boston venture practice dataset: 60 fictional companies, 30 investors and 197 deals, made to practise modelling in Power BI and Tableau. Each deal is one row in the fact table and points to the company that raised the money and the investor that led the round. Both relationships are one to many, so filters flow from the dimensions into the deals and every measure aggregates correctly.</p>
       <div class="diagram" role="img" aria-label="Star schema: Companies and Investors dimension tables each relate one to many to the Deals fact table.">

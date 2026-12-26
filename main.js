@@ -1,5 +1,6 @@
 // Small helpers: current year, copy to clipboard, filters, theme, counts, charts, interactions,
-// the Eversource live price check, the Cmd+K command palette and anonymous visitor analytics.
+// the Eversource live price check, the Cmd+K command palette, the chat button and anonymous
+// visitor analytics.
 document.querySelectorAll('[data-year]').forEach(function (el) {
   el.textContent = new Date().getFullYear();
 });
@@ -490,4 +491,36 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   }
   window.addEventListener("hashchange", openTarget);
   if (location.hash) openTarget();
+})();
+
+// Chat assistant: this only adds the button. The panel itself (chat.js, chat.css) loads on the
+// first click, or straight away if a conversation was open on the previous page.
+(function () {
+  if (!window.fetch || !window.TextDecoder || !window.Promise) return;
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'chat-open'; btn.innerHTML = 'Ask<span> about my work</span>';
+  btn.setAttribute('aria-label', 'Ask about my work');
+  btn.setAttribute('aria-haspopup', 'dialog');
+  btn.setAttribute('aria-expanded', 'false');
+  document.body.appendChild(btn);
+  document.body.classList.add('has-chat');
+  var loading = false;
+  function start(focus) {
+    if (window.pvChat) { window.pvChat.open(focus); return; }
+    if (loading) return;
+    loading = true;
+    btn.setAttribute('aria-busy', 'true');
+    var css = document.createElement('link');
+    css.rel = 'stylesheet'; css.href = '/chat.css';
+    var js = document.createElement('script');
+    js.src = '/chat.js';
+    var ready = 0;
+    function done() { if (++ready === 2) { btn.removeAttribute('aria-busy'); window.pvChat.init(btn); window.pvChat.open(focus); } }
+    function failed() { loading = false; btn.removeAttribute('aria-busy'); css.remove(); js.remove(); }
+    css.onload = js.onload = done;
+    css.onerror = js.onerror = failed;
+    document.head.appendChild(css); document.head.appendChild(js);
+  }
+  btn.addEventListener('click', function () { start(true); });
+  try { if (JSON.parse(sessionStorage.getItem('pv-chat') || '{}').open) start(false); } catch (e) {}
 })();
