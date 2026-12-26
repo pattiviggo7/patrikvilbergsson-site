@@ -339,7 +339,7 @@ def company(t, CC):
                  + dl(d, "One page summary", f"{DOCS}{file}-one-page-summary.pdf") + dl(d, "Excel model", model, download=True)
                  + dl(d, "Slides (PowerPoint)", f"{DOCS}{file}-deck.pptx", download=True)
                  + '<a class="jump" href="#dashboard">Jump to the fair value explorer</a></div>')
-    hero = (f'{cover(t)}<div class="wrap stack">\n<p class="eyebrow">Equity research · NYSE: {t} · data to 19 Dec 2026</p>\n'
+    hero = (f'{cover(t)}<div class="wrap stack">\n{shell.logos({"NEE": "nextera", "DUK": "duke"}[t])}\n<p class="eyebrow">Equity research · NYSE: {t} · data to 19 Dec 2026</p>\n'
             f'<h1>{esc(title)}</h1>\n<p class="lede">{lede}</p>\n{stats_html}\n{NEUTRAL}\n{downloads}\n'
             f'<p class="note">Part of a two company study: <a href="nee-vs-duk.html">NextEra or Duke, which pays better for the risk?</a></p>\n</div>\n</section>\n')
 
@@ -428,7 +428,7 @@ def comparison(CC):
                  + dl(d, "Excel comparison", "projects/equity-research/comparison/nee_vs_duk.xlsx", download=True)
                  + dl(d, "Slides (PowerPoint)", f"{DOCS}NEE-vs-DUK-deck.pptx", download=True)
                  + '<a class="jump" href="#dashboard">Jump to the comparison dashboard</a></div>')
-    hero = (f'{cover("both")}<div class="wrap stack">\n<p class="eyebrow">Equity research · NEE vs DUK · data to 19 Dec 2026</p>\n'
+    hero = (f'{cover("both")}<div class="wrap stack">\n{shell.logos("nextera", "duke")}\n<p class="eyebrow">Equity research · NEE vs DUK · data to 19 Dec 2026</p>\n'
             f'<h1>{esc(title)}</h1>\n<p class="lede">{lede}</p>\n{stats_html}\n{NEUTRAL}\n{downloads}\n'
             f'<p class="note">Company pages: <a href="nextera.html">NextEra Energy</a> and <a href="duke.html">Duke Energy</a>. '
             f'All coverage: <a href="equity-research.html">Equity research</a>.</p>\n</div>\n</section>\n')
@@ -520,6 +520,7 @@ def hub(CC):
 <article class="report">
 <figure class="viz" aria-label="Duke's lead over NextEra in fair value against price"><p class="viz-head"><b class="num">{n((dd['upside'] - nn['upside']) * 100, 'd1')} pts</b><span>Duke's lead in fair value against price; NextEra grows faster ({n(nn['eps_cagr_25_30'], 'pct')} against {n(dd['eps_cagr_25_30'], 'pct')} a year)</span></p></figure>
 <div class="report-body">
+{shell.logos("nextera", "duke")}
 <p class="eyebrow">Comparison</p>
 <h3><a href="nee-vs-duk.html">NextEra or Duke: Which Utility Pays Better for the Risk?</a></h3>
 <p class="report-insight">The evidence favours Duke, by a narrow margin: {n(dd['upside'], 'spct')} against fair value versus {n(nn['upside'], 'spct')} for NextEra.</p>
@@ -530,6 +531,7 @@ def hub(CC):
 <article class="report">
 <figure class="viz viz-ev" aria-label="NextEra fair value range, bear to bull, against the price">{bar('NEE', 50, 100)}<p class="vnote">Fair value, bear to bull case</p></figure>
 <div class="report-body">
+{shell.logos("nextera")}
 <p class="eyebrow">Company report</p>
 <h3><a href="nextera.html">NextEra Energy: A Great Utility Priced for a Growth Engine It Has to Fund</a></h3>
 <p class="report-insight">Base fair value {n(nn['fair_value'], 'usd')} against {n(nn['price'], 'usd')}; growth needs capex of {n(nn['capex_to_cfo'], 'xx')} operating cash flow.</p>
@@ -540,6 +542,7 @@ def hub(CC):
 <article class="report">
 <figure class="viz viz-ev" aria-label="Duke fair value range, bear to bull, against the price">{bar('DUK', 90, 160)}<p class="vnote">Fair value, bear to bull case</p></figure>
 <div class="report-body">
+{shell.logos("duke")}
 <p class="eyebrow">Company report</p>
 <h3><a href="duke.html">Duke Energy: Steady Rate Base Growth, Priced Close to What It Is Worth</a></h3>
 <p class="report-insight">Base fair value {n(dd['fair_value'], 'usd')} against {n(dd['price'], 'usd')}; EPS grows {n(dd['eps_cagr_25_30'], 'pct')} a year, all of it regulated.</p>
@@ -550,6 +553,7 @@ def hub(CC):
 <article class="report">
 <figure class="viz" aria-label="Eversource base fair value against the price"><p class="viz-head"><b class="num">{d.s('$66', 'Eversource memo')}</b><span>base case fair value, against a {d.s('$72.52', 'Eversource memo')} price</span></p></figure>
 <div class="report-body">
+{shell.logos("eversource")}
 <p class="eyebrow">Thesis memo</p>
 <h3><a href="eversource.html">Eversource: Is the Discount to Peers a Bargain or a Growth Gap?</a></h3>
 <p class="report-insight">The discount to peers is explained by slower growth; an earlier memo, priced on {d.s('3 Dec 2026', 'Eversource memo')}.</p>

@@ -1,0 +1,15 @@
+# Company logos
+
+Each logo is a trademark of its owner, shown unaltered and only to say which company a project is
+about. Nothing here suggests that a company works with, sponsors or endorses this site. If an owner
+asks for a logo to come down, delete the file and the `co` tags that use it.
+
+| File | Mark | From |
+|---|---|---|
+| `nextera.webp` | NextEra Energy symbol | npm package `us-stock-logos` 1.0.1, `dist/png/NEE.png` |
+| `duke.webp` | Duke Energy symbol | the same package, `DUK.png` |
+| `eversource.webp` | Eversource symbol | the same package, `ES.png` |
+| `hubspot.webp` | HubSpot sprocket | the same package, `HUBS.png` |
+| `whoop.svg` | WHOOP circle icon, black | WHOOP's own logo download, https://developer.whoop.com/docs/developing/design-guidelines/ |
+
+In dark mode every logo sits on an ivory tile, because the marks themselves are never recoloured.

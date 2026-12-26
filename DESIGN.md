@@ -40,6 +40,7 @@ Class `forest` and `data-theme="dark"` redefine the same tokens, so components w
 * **Header and footer** come from `projects/site/shell.py`. Edit them there and run it; `--check` fails if a page is out of date.
 * **Pictures**: `projects/site/images.js` and `images.py` retake the thumbnails, social cards and icons from the real pages. Rerun them after a visible change.
 * **Photographs** live in `img/photos/`. Each needs a licence that allows use (CC0 so far) and a line in `img/photos/SOURCES.md`, which `checks.py` enforces. A photo sets the subject (a grid for a utility), it never stands in for a result. Never show a photo as if it were the company's own site.
+* **Company logos** (`.co`, from `logos()` in `shell.py`): on the card and opening of every project about one or two companies, never on projects without one. Unaltered marks, same box size, listed in `img/logos/SOURCES.md`. Dark mode puts them on an ivory tile. The footer says the owners have no link to the site.
 * **Icons**: `img/icons.svg` only (Simple Icons CC0, Phosphor MIT), for the skills row and buttons.
 
 ## Components
