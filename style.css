@@ -1259,3 +1259,34 @@ td.wh-base { background: var(--panel); font-weight: 600; }
 .op-mlabel.you { fill: var(--accent); }
 .op-dd { fill: var(--bad); }
 .op-ddt { fill: var(--bad); font: 500 11px var(--font-data); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+/* Equity research dashboards (projects/equity-research/dashboards/er_dash.js) */
+.er-two { display: grid; gap: 24px; margin-top: 8px; }
+@media (min-width: 900px) { .er-two { grid-template-columns: 1fr 1fr; } }
+.er-h { font-size: 1rem; margin: 18px 0 6px; }
+.er-nee { fill: var(--ink); background: var(--ink); }
+.er-duk { fill: var(--accent); background: var(--accent); }
+.er-peer { fill: var(--ink-soft); opacity: 0.55; }
+.ci-real-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 2.5; }
+.dcf-in .er-check, .er-check { display: flex; gap: 8px; align-items: center; font-size: 0.95rem; }
+.er-two > div { min-width: 0; }
+@media (max-width: 480px) { .er-matrix th, .er-matrix td { padding: 6px 4px; font-size: 0.8rem; } }
+.er-matrix, .er-peers { border-collapse: collapse; width: 100%; font: 0.9rem var(--font-data); font-variant-numeric: tabular-nums; }
+.er-matrix th, .er-matrix td, .er-peers th, .er-peers td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: right; }
+.er-matrix th:first-child, .er-peers th[scope="row"], .er-peers thead th:first-child { text-align: left; }
+.er-matrix thead th, .er-peers thead th { text-transform: capitalize; color: var(--ink-soft); font-weight: 500; }
+.er-matrix .er-pos { color: var(--ink); }
+.er-matrix .er-neg { color: var(--bad); }
+.er-matrix .er-on { outline: 2px solid var(--accent); outline-offset: -2px; font-weight: 600; }
+.er-events { margin: 0; padding-left: 1.2rem; display: grid; gap: 8px; font-size: 0.92rem; }
+.er-events small { color: var(--ink-soft); }
+.er-scroll { overflow-x: auto; margin-top: 22px; }
+.er-peers small { color: var(--ink-soft); font-size: 0.75rem; margin-left: 4px; }
+.er-peers .er-subject th, .er-peers .er-subject td { background: var(--panel); }
+.er-sort { all: unset; cursor: pointer; }
+.er-sort:focus-visible { outline: 2px solid var(--focus); }
+.ci-sw.er-nee { background: var(--ink); } .ci-sw.er-duk { background: var(--accent); }
+.er-dash .ci-chart { overflow-x: auto; }
+@media (max-width: 600px) { .er-dash .ci-chart svg { min-width: 560px; } }
+/* Six nav links (Research added Dec 2026): tighter spacing so the header stays on one line at laptop widths and every link fits on a phone. */
+@media (min-width: 761px) and (max-width: 1100px) { .nav { gap: 12px; } .nav a { font-size: 0.88rem; } .site-head .wrap { column-gap: 16px; } }
+@media (max-width: 420px) { .nav { gap: 6px; } .nav a { font-size: 0.8rem; } }

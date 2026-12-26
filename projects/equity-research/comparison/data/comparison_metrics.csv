@@ -1,0 +1,103 @@
+dimension,key,metric,unit,better,scenario,nee,duk,edge
+Growth,eps_cagr_25_30,Adjusted EPS growth 2025 to 2030 (a year),pct,higher,bear,0.037195,0.03578,NEE
+Growth,eps_cagr_25_30,Adjusted EPS growth 2025 to 2030 (a year),pct,higher,base,0.073952,0.057905,NEE
+Growth,eps_cagr_25_30,Adjusted EPS growth 2025 to 2030 (a year),pct,higher,bull,0.092561,0.078755,NEE
+Growth,eps_2027,EPS 2027E,usd,,bear,3.95122,6.781044,
+Growth,eps_2027,EPS 2027E,usd,,base,4.302007,7.27039,
+Growth,eps_2027,EPS 2027E,usd,,bull,4.510776,7.760615,
+Growth,dps_cagr_26_30,Dividend growth 2026 to 2030 (a year),pct,higher,bear,0.054988,0.015,NEE
+Growth,dps_cagr_26_30,Dividend growth 2026 to 2030 (a year),pct,higher,base,0.06,0.02,NEE
+Growth,dps_cagr_26_30,Dividend growth 2026 to 2030 (a year),pct,higher,bull,0.064988,0.03,NEE
+Growth,ratebase_cagr_25_30,Regulated utility net plant growth 2025 to 2030 (a year),pct,higher,bear,0.074565,0.06887,NEE
+Growth,ratebase_cagr_25_30,Regulated utility net plant growth 2025 to 2030 (a year),pct,higher,base,0.078818,0.073408,NEE
+Growth,ratebase_cagr_25_30,Regulated utility net plant growth 2025 to 2030 (a year),pct,higher,bull,0.083004,0.07787,NEE
+Growth,reg_share_ni_growth,Share of 2025 to 2030 earnings growth from regulated utilities,pct,higher,bear,0.741542,1.218954,DUK
+Growth,reg_share_ni_growth,Share of 2025 to 2030 earnings growth from regulated utilities,pct,higher,base,0.581949,1.139972,DUK
+Growth,reg_share_ni_growth,Share of 2025 to 2030 earnings growth from regulated utilities,pct,higher,bull,0.566828,1.105422,DUK
+Valuation,price,Share price (close 18 Dec 2026),usd,,bear,82.24,125.48,
+Valuation,price,Share price (close 18 Dec 2026),usd,,base,82.24,125.48,
+Valuation,price,Share price (close 18 Dec 2026),usd,,bull,82.24,125.48,
+Valuation,fair_value,"Fair value (30% DDM, 40% P/E, 30% SOTP)",usd,,bear,60.831477,102.178972,
+Valuation,fair_value,"Fair value (30% DDM, 40% P/E, 30% SOTP)",usd,,base,75.002837,122.492506,
+Valuation,fair_value,"Fair value (30% DDM, 40% P/E, 30% SOTP)",usd,,bull,88.739314,146.05487,
+Valuation,fv_low,Fair value range low,usd,,bear,53.347437,84.57074,
+Valuation,fv_low,Fair value range low,usd,,base,66.969795,108.398579,
+Valuation,fv_low,Fair value range low,usd,,bull,82.597963,139.589615,
+Valuation,fv_high,Fair value range high,usd,,bear,67.17074,111.363568,
+Valuation,fv_high,Fair value range high,usd,,base,81.738127,130.267333,
+Valuation,fv_high,Fair value range high,usd,,bull,94.726286,150.657695,
+Valuation,upside,Fair value vs price,pct,higher,bear,-0.260318,-0.185695,DUK
+Valuation,upside,Fair value vs price,pct,higher,base,-0.088001,-0.023809,DUK
+Valuation,upside,Fair value vs price,pct,higher,bull,0.079029,0.163969,DUK
+Valuation,pe_2027,P/E on 2027E,x,lower,bear,20.813824,18.504526,DUK
+Valuation,pe_2027,P/E on 2027E,x,lower,base,19.11666,17.259046,DUK
+Valuation,pe_2027,P/E on 2027E,x,lower,bull,18.231898,16.168821,DUK
+Valuation,peg,P/E 2027E divided by EPS growth,x,lower,bear,5.595936,5.171751,DUK
+Valuation,peg,P/E 2027E divided by EPS growth,x,lower,base,2.585,2.980561,NEE
+Valuation,peg,P/E 2027E divided by EPS growth,x,lower,bull,1.969713,2.053065,NEE
+Valuation,div_yield,Dividend yield (2027E dividend),pct,higher,bear,0.03213,0.034782,DUK
+Valuation,div_yield,Dividend yield (2027E dividend),pct,higher,base,0.03213,0.034954,DUK
+Valuation,div_yield,Dividend yield (2027E dividend),pct,higher,bull,0.03213,0.035296,DUK
+Valuation,ev_ebitda_2027,EV / EBITDA 2027E,x,lower,bear,11.433266,10.642764,DUK
+Valuation,ev_ebitda_2027,EV / EBITDA 2027E,x,lower,base,10.771285,10.076886,DUK
+Valuation,ev_ebitda_2027,EV / EBITDA 2027E,x,lower,bull,10.39639,9.565115,DUK
+Valuation,p_book,Price / book value 2026E,x,lower,bear,2.812045,1.757681,DUK
+Valuation,p_book,Price / book value 2026E,x,lower,base,2.812045,1.757681,DUK
+Valuation,p_book,Price / book value 2026E,x,lower,bull,2.812045,1.757681,DUK
+Valuation,implied_coe,Return implied by today's price (DDM),pct,higher,bear,0.070823,0.068587,NEE
+Valuation,implied_coe,Return implied by today's price (DDM),pct,higher,base,0.076654,0.074429,NEE
+Valuation,implied_coe,Return implied by today's price (DDM),pct,higher,bull,0.082489,0.080934,Even
+Valuation,coe,Required return (cost of equity),pct,,bear,0.08983,0.08483,
+Valuation,coe,Required return (cost of equity),pct,,base,0.08483,0.07983,
+Valuation,coe,Required return (cost of equity),pct,,bull,0.08233,0.07733,
+Valuation,return_gap,Implied minus required return,pct,higher,bear,-0.019007,-0.016243,DUK
+Valuation,return_gap,Implied minus required return,pct,higher,base,-0.008176,-0.005401,DUK
+Valuation,return_gap,Implied minus required return,pct,higher,bull,0.000159,0.003604,DUK
+Capital intensity,capex_26_30,Capex 2026 to 2030 ($m),musd,,bear,203183.65,98700.0,
+Capital intensity,capex_26_30,Capex 2026 to 2030 ($m),musd,,base,205691.0,103000.0,
+Capital intensity,capex_26_30,Capex 2026 to 2030 ($m),musd,,bull,208198.35,107300.0,
+Capital intensity,capex_to_mcap,Capex 2026 to 2030 / market value,x,lower,bear,1.177996,1.008813,DUK
+Capital intensity,capex_to_mcap,Capex 2026 to 2030 / market value,x,lower,base,1.192533,1.052763,DUK
+Capital intensity,capex_to_mcap,Capex 2026 to 2030 / market value,x,lower,bull,1.20707,1.096714,DUK
+Capital intensity,capex_to_cfo,Capex / operating cash flow 2026 to 2030,x,lower,bear,2.338083,1.368217,DUK
+Capital intensity,capex_to_cfo,Capex / operating cash flow 2026 to 2030,x,lower,base,2.127315,1.316746,DUK
+Capital intensity,capex_to_cfo,Capex / operating cash flow 2026 to 2030,x,lower,bull,1.986632,1.269496,DUK
+Capital intensity,capex_per_ni_gain,Capex per $1 of added annual net income,x,lower,bear,79.290889,66.590477,DUK
+Capital intensity,capex_per_ni_gain,Capex per $1 of added annual net income,x,lower,base,47.996538,49.583396,NEE
+Capital intensity,capex_per_ni_gain,Capex per $1 of added annual net income,x,lower,bull,39.762649,40.274372,Even
+Leverage,debt_ebitda_2026,Debt / EBITDA 2026E,x,lower,bear,4.966426,5.168736,NEE
+Leverage,debt_ebitda_2026,Debt / EBITDA 2026E,x,lower,base,4.892382,5.13068,NEE
+Leverage,debt_ebitda_2026,Debt / EBITDA 2026E,x,lower,bull,4.818338,5.092623,NEE
+Leverage,debt_ebitda_2030,Debt / EBITDA 2030E,x,lower,bear,6.105606,5.241516,DUK
+Leverage,debt_ebitda_2030,Debt / EBITDA 2030E,x,lower,base,5.307107,4.895444,DUK
+Leverage,debt_ebitda_2030,Debt / EBITDA 2030E,x,lower,bull,4.804634,4.58406,DUK
+Leverage,cfo_debt_2026,Cash flow / debt 2026E (FFO proxy),pct,higher,bear,0.118729,0.139893,DUK
+Leverage,cfo_debt_2026,Cash flow / debt 2026E (FFO proxy),pct,higher,base,0.127222,0.148349,DUK
+Leverage,cfo_debt_2026,Cash flow / debt 2026E (FFO proxy),pct,higher,bull,0.135975,0.15693,DUK
+Leverage,cfo_debt_2030,Cash flow / debt 2030E (FFO proxy),pct,higher,bear,0.101813,0.139849,DUK
+Leverage,cfo_debt_2030,Cash flow / debt 2030E (FFO proxy),pct,higher,base,0.120634,0.153571,DUK
+Leverage,cfo_debt_2030,Cash flow / debt 2030E (FFO proxy),pct,higher,bull,0.138134,0.167872,DUK
+Leverage,debt_cagr_25_30,Debt growth 2025 to 2030 (a year),pct,lower,bear,0.167355,0.053467,DUK
+Leverage,debt_cagr_25_30,Debt growth 2025 to 2030 (a year),pct,lower,base,0.157767,0.053924,DUK
+Leverage,debt_cagr_25_30,Debt growth 2025 to 2030 (a year),pct,lower,bull,0.147634,0.054323,DUK
+Financing risk,external_to_mcap,New debt plus equity 2026 to 2030 / market value,x,lower,bear,0.750581,0.368371,DUK
+Financing risk,external_to_mcap,New debt plus equity 2026 to 2030 / market value,x,lower,base,0.678838,0.350517,DUK
+Financing risk,external_to_mcap,New debt plus equity 2026 to 2030 / market value,x,lower,bull,0.617655,0.332335,DUK
+Financing risk,equity_to_mcap,New equity 2026 to 2030 / market value,pct,lower,bear,0.103199,0.095209,DUK
+Financing risk,equity_to_mcap,New equity 2026 to 2030 / market value,pct,lower,base,0.080008,0.074767,DUK
+Financing risk,equity_to_mcap,New equity 2026 to 2030 / market value,pct,lower,bull,0.068413,0.054325,DUK
+Financing risk,share_growth_25_30,Share count growth 2025 to 2030,pct,lower,bear,0.109309,0.098025,DUK
+Financing risk,share_growth_25_30,Share count growth 2025 to 2030,pct,lower,base,0.085959,0.077538,DUK
+Financing risk,share_growth_25_30,Share count growth 2025 to 2030,pct,lower,bull,0.074284,0.057051,DUK
+Financing risk,cost_debt_2030,Average cost of debt 2030E,pct,lower,bear,0.055373,0.049385,DUK
+Financing risk,cost_debt_2030,Average cost of debt 2030E,pct,lower,base,0.0502,0.046389,DUK
+Financing risk,cost_debt_2030,Average cost of debt 2030E,pct,lower,bull,0.048387,0.045394,DUK
+Financing risk,interest_to_ebitda_2030,Interest / EBITDA 2030E,pct,lower,bear,0.311778,0.246423,DUK
+Financing risk,interest_to_ebitda_2030,Interest / EBITDA 2030E,pct,lower,base,0.247291,0.217239,DUK
+Financing risk,interest_to_ebitda_2030,Interest / EBITDA 2030E,pct,lower,bull,0.216673,0.199396,DUK
+Regulatory exposure,reg_share_2027,Share of 2027E segment earnings from rate regulated utilities,pct,higher,bear,0.568768,1.0,DUK
+Regulatory exposure,reg_share_2027,Share of 2027E segment earnings from rate regulated utilities,pct,higher,base,0.572444,1.0,DUK
+Regulatory exposure,reg_share_2027,Share of 2027E segment earnings from rate regulated utilities,pct,higher,bull,0.577688,1.0,DUK
+Valuation,up_down_ratio,Upside to bull / downside to bear,x,higher,bear,0.303585,0.883003,DUK
+Valuation,up_down_ratio,Upside to bull / downside to bear,x,higher,base,0.303585,0.883003,DUK
+Valuation,up_down_ratio,Upside to bull / downside to bear,x,higher,bull,0.303585,0.883003,DUK

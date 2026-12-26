@@ -1,0 +1,68 @@
+key,description,unit,bear,base,bull,label,source
+price,DUK share price (close 18 Dec 2026),$,125.48,125.48,125.48,Market,stockanalysis.com daily history; shared/data/market_inputs.csv
+shares_end2025,DUK shares outstanding 31 Dec 2025,m,778,778,778,Reported,DUK 10-Q Q3 2026 balance sheet (778 million at 31 Dec 2025)
+shares_end2026,DUK shares outstanding (10-Q cover 31 Oct 2026; no further issuance assumed),m,779.708,779.708,779.708,Reported,DUK 10-Q Q3 2026 cover page
+dil_securities,Dilutive securities added to average shares,m,0.5,0.5,0.5,Assumption,Basic and diluted shares are equal at 779m to 780m (10-Q Q3 2026 EPS note)
+eps_2025,FY2025 adjusted EPS,$,6.31,6.31,6.31,Reported (non-GAAP),Q4 2025 earnings release (8-K 0001326160-26-000007)
+dil_2025,FY2025 weighted diluted shares,m,777,777,777,Reported,shared/data/database.csv
+eps_2026,FY2026 adjusted EPS (top of the $6.70 to $6.80 range; company expects near the top end),$,6.80,6.80,6.80,Guidance,Q3 2026 earnings release (8-K 0001326160-26-000048)
+adj_eps_9m26,9M 2026 adjusted EPS,$,5.35,5.35,5.35,Reported (non-GAAP),Q3 2026 earnings release
+dil_9m26,9M 2026 weighted diluted shares,m,779,779,779,Reported,shared/data/database.csv
+dps_2026,Dividends declared per share 2026 (1.045 + 3 x 1.085),$,4.30,4.30,4.30,Reported,DUK 10-Q Q3 2026 (9M 3.215; Q3 rate 1.085 carried to Q4)
+dps_g,Dividend growth 2027 to 2030,%,0.015,0.02,0.03,Assumption,FY2021 to FY2025 dividend growth averaged 2.0% a year (database.csv)
+util_ppe_2025,Utility net PP&E 31 Dec 2025 (DEC + DEP + DEF + DEO + DEI + Piedmont),$m,128494,128494,128494,Reported,DUK 10-K 2025 XBRL (subsidiary registrants)
+util_ppe_2024,Utility net PP&E 31 Dec 2024,$m,120299,120299,120299,Reported,DUK 10-K 2025 XBRL (subsidiary registrants)
+util_eq_2025,Utility common equity 31 Dec 2025,$m,62014,62014,62014,Reported,DUK 10-K 2025 XBRL (subsidiary registrants)
+util_eq_2024,Utility common equity 31 Dec 2024,$m,56130,56130,56130,Reported,DUK 10-K 2025 XBRL (subsidiary registrants)
+util_ni_2025,Utility net income FY2025,$m,5881,5881,5881,Reported,DUK 10-K 2025 XBRL (subsidiary registrants)
+util_da_2025,Utility depreciation and amortization FY2025,$m,7416,7416,7416,Reported,DUK 10-K 2025 XBRL (subsidiary registrants)
+def_ni_2025,Duke Energy Florida net income FY2025,$m,1193,1193,1193,Reported,DUK 10-K 2025 XBRL (Duke Energy Florida)
+gas_ni_2025,Gas Utilities and Infrastructure segment income FY2025,$m,559,559,559,Reported,DUK Q4 2025 earnings release segment table
+eui_ni_2025,Electric Utilities and Infrastructure segment income FY2025,$m,5337,5337,5337,Reported,DUK Q4 2025 earnings release segment table
+other_2025,Other net loss FY2025 (incl. $56m preferred dividends),$m,-985,-985,-985,Reported,DUK Q4 2025 earnings release segment table
+util_dep_rate,Utility depreciation as % of opening net PP&E,%,0.0616,0.0616,0.0616,Assumption,FY2025: 7416 / 120299 (10-K XBRL)
+util_eq_share,Utility common equity as % of net PP&E,%,0.485,0.485,0.485,Assumption,46.7% at Dec 2024 and 48.3% at Dec 2025 (XBRL)
+util_roe,Utility return on average common equity 2027 to 2030,%,0.095,0.100,0.105,Assumption,Earned 10.0% in 2025 (5881 / average equity 59072); held flat in the base; North Carolina rate case outcomes are the swing (bull 10.5%)
+capex_real,Capex delivered vs the $103bn plan 2027 to 2030,x,0.95,1.00,1.05,Assumption,Scenario lever
+nci_final,Brookfield's final stake in Florida Progress,%,0.197,0.197,0.197,Reported,DUK 10-Q Q3 2026 note 2
+brookfield_total,Brookfield total investment,$m,6000,6000,6000,Reported,DUK 10-Q Q3 2026 note 2
+def_share,Duke Energy Florida share of utility net income,%,0.203,0.203,0.203,Assumption,FY2025: 1193 / 5881 (XBRL)
+cfo_conv,Operating cash flow as a share of adjusted net income plus D&A,x,0.95,1.00,1.05,Assumption,2023 to 2025 average 1.02 (adjusted EPS x shares plus D&A vs CFO; database.csv)
+da_other_ratio,Consolidated D&A / utility D&A,x,1.039,1.039,1.039,Assumption,FY2025: 7704 / 7416
+other_eq,New common equity a year 2027 to 2030 (ATM beyond the forwards),$m,1500,1000,500,Assumption,$6bn ATM program through September 2028 (10-Q); Brookfield proceeds displace equity through 2029
+fwd_shares,Equity forward shares priced 2025 and 2026 (settle by end 2027),m,10.80,10.80,10.80,Reported,DUK 10-Q Q3 2026: 4.238m (2025) + 6.562m (2026)
+fwd_cash,Approximate equity forward proceeds,$m,1315,1315,1315,Reported,Forward prices in the 10-Q tranche tables (shares x initial forward price)
+u_notional,Equity units August 2026 (settle 1 Aug 2029),$m,2000,2000,2000,Reported,DUK 10-Q Q3 2026 note on equity units
+u_max,Shares per unit at or below $121.18,sh,0.4126,0.4126,0.4126,Reported,DUK 10-Q Q3 2026
+u_min,Shares per unit at or above $151.47,sh,0.3301,0.3301,0.3301,Reported,DUK 10-Q Q3 2026
+u_ref,Reference price,$,121.18,121.18,121.18,Reported,DUK 10-Q Q3 2026
+u_cap,Threshold appreciation price,$,151.47,151.47,151.47,Reported,DUK 10-Q Q3 2026
+debt_2024,DUK total debt 31 Dec 2024,$m,84273,84273,84273,Reported,shared/data/database.csv
+debt_2025,DUK total debt 31 Dec 2025,$m,89836,89836,89836,Reported,shared/data/database.csv
+interest_paid_2025,DUK cash interest paid FY2025,$m,3590,3590,3590,Reported,shared/data/database.csv
+new_debt_rate,Cost of new debt (base),%,0.054,0.054,0.054,Assumption,10y Treasury 4.98% plus spread; Sep 2026 10 year first mortgage bonds at 5.55% (10-Q Q3 2026 issuance table)
+rate_shock,Change in cost of new debt vs base,%,0.0075,0,-0.0025,Assumption,Scenario lever
+parent_share,Share of new debt raised at the parent (not recovered in rates),%,0.35,0.35,0.35,Assumption,Parent debt is about a third of the total (10-K 2025 note 7)
+tax_rate,Tax rate on interest,%,0.25,0.25,0.25,Assumption,21% federal plus state
+equity_book_2025,DUK common equity 31 Dec 2025,$m,51842,51842,51842,Reported,shared/data/database.csv
+book_q3,DUK common equity 30 Sep 2026,$m,55377,55377,55377,Reported,DUK 10-Q Q3 2026 balance sheet
+nci_q3,Noncontrolling interests 30 Sep 2026,$m,2165,2165,2165,Reported,DUK 10-Q Q3 2026 balance sheet
+pref_q3,Preferred stock 30 Sep 2026,$m,973,973,973,Reported,DUK 10-Q Q3 2026 balance sheet
+cash_q3,Cash and equivalents 30 Sep 2026,$m,451,451,451,Reported,shared/data/database.csv
+debt_q3,Total debt 30 Sep 2026,$m,92789,92789,92789,Reported,shared/data/database.csv
+nee_capex_2025,DUK capital expenditure FY2025,$m,14024,14024,14024,Reported,shared/data/database.csv
+rf,10 year US Treasury yield (18 Dec 2026),%,0.0498,0.0498,0.0498,Market,US Treasury daily par yield curve
+erp,Implied equity risk premium (1 Dec 2026),%,0.0462,0.0462,0.0462,Market,Damodaran (2026) implied ERP
+beta,Beta (Blume adjusted Power industry beta 0.48),x,0.65,0.65,0.65,Assumption,Damodaran (2026) industry betas; same as NextEra
+coe_premium,Company specific premium,%,0.005,0,-0.0025,Assumption,Fully regulated; no merchant or development book (NextEra base carries +0.5 pt)
+g2,Dividend growth 2031 to 2035,%,0.04,0.05,0.06,Assumption,Payout drifts back up toward the 60% to 70% range
+g_term,Long run growth after 2035 (DDM) and after 2030 (DCF),%,0.035,0.04,0.045,Assumption,Same as NextEra
+roe_long,Long run return on equity for DCF reinvestment,%,0.095,0.10,0.105,Assumption,Utility earned ROE about 10%
+pe_mult,Forward P/E on 2027E EPS,x,16,17.5,19,Assumption,Regulated peer median 2027E P/E about 17.5x (peers sheet); growth in line with peers
+eui_pe,Electric utilities P/E on 2027E segment income,x,16.5,18,19.5,Assumption,Regulated electric peers 17x to 19x 2027E
+gas_pe,Gas utilities P/E on 2027E segment income,x,15,16.5,18,Assumption,Gas distribution trades a little below electric
+w_ddm,Weight on DDM,%,0.3,0.3,0.3,Assumption,Same as NextEra
+w_pe,Weight on P/E,%,0.4,0.4,0.4,Assumption,Same as NextEra
+w_sotp,Weight on sum of the parts,%,0.3,0.3,0.3,Assumption,Same as NextEra
+util_capex_share,Share of capex that goes into utility net PP&E,%,0.975,0.975,0.975,Assumption,FY2025: utility subsidiaries 13671 of 14024 (XBRL)
+ebitda_ratio,Consolidated EBITDA / utility net income (FY2025),x,2.777,2.777,2.777,Assumption,FY2025: (8626 + 7704) / 5881

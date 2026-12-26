@@ -22,6 +22,7 @@ LIVE = [
     ("research-copilot", "Research Copilot", "research-copilot.html"),
     ("whoop", "WHOOP reverse valuation", "whoop.html"),
     ("hubspot-plan", "HubSpot 2026 budget", "hubspot-plan.html"),
+    ("equity-research", "NextEra and Duke research", "nee-vs-duk.html"),
     ("eversource", "Eversource research memo", "eversource.html"),
     ("client-portfolio", "Client portfolio review", "client-portfolio.html"),
     ("hubspot", "HubSpot deep dive", "hubspot.html"),

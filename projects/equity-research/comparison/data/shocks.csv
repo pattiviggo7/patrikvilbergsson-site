@@ -1,0 +1,7 @@
+key,shock,measure,nee_change,duk_change
+rate_100_common,Cost of new and refinanced debt +1.0 point (same definition),2030 EPS,-0.046101,-0.014452
+rate_100,Cost of new debt +1.0 point (each model as built),2030 EPS,-0.046399,-0.007281
+coe_50,Cost of equity +0.5 point,Fair value,-0.027453,-0.029736
+roe_50,Allowed utility ROE -0.5 point,2030 EPS,-0.028,-0.061314
+capex_90,Utility capex 10% below plan,2030 EPS,-0.022217,-0.033513
+pe_minus1,Exit P/E one turn lower (P/E and SOTP),Fair value,-0.040151,-0.041548

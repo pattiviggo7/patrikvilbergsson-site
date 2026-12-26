@@ -1,0 +1,30 @@
+company,jurisdiction,item,value,label,date,source,accession
+NEE,Florida (FPSC),Authorized ROE (2025 rate agreement),10.95% (range 9.95% to 11.95%),Reported,2026-01,NEE 10-K 2025: Base Rates Effective January 2026 through December 2029,0000753308-26-000015
+NEE,Florida (FPSC),Equity ratio,59.6%,Reported,2026-01,NEE 10-K 2025: 2025 rate agreement,0000753308-26-000015
+NEE,Florida (FPSC),Term,January 2026 to at least December 2029,Reported,2026-01,NEE 10-K 2025: 2025 rate agreement,0000753308-26-000015
+NEE,Florida (FPSC),Rate stabilization mechanism,Up to about $1.5 billion after tax over the term,Reported,2026-01,NEE 10-K 2025: 2025 rate agreement,0000753308-26-000015
+NEE,Florida (FPSC),Model base case earned ROE,11.2% (inside the authorized range),Assumption,2026-12,nextera/data/inputs.csv fpl_roe,
+NEE,Credit,Ratings NEE (Moody's / S&P / Fitch),Baa1 / A- / A-,Reported,2026-02-13,NEE 10-K 2025: Credit Ratings,0000753308-26-000015
+NEE,Credit,Agencies' view of the Dominion mergers,All three agencies indicated the mergers would improve NEE's downgrade thresholds,Reported,2026,Dominion merger proxy (DEFM14A): reasons for the mergers,0001104659-26-087585
+NEE,Dominion approvals,Virginia SCC decision due,2027-01-11,Reported,2026-12,NEE Rule 425 filing 17 Dec 2026,0001104659-26-138570
+NEE,Dominion approvals,South Carolina decision expected,About 2027-01-29,Reported,2026-12,NEE Rule 425 filing 17 Dec 2026,0001104659-26-138570
+NEE,Dominion approvals,North Carolina hearings,2027-02-23,Reported,2026-12,NEE Rule 425 filing 17 Dec 2026,0001104659-26-138570
+NEE,Dominion approvals,HSR waiting period,Expired 18 Nov 2026 (DOJ closed its review 19 Nov),Reported,2026-11,NEE Rule 425 filing 17 Dec 2026,0001104659-26-138570
+NEE,Dominion approvals,Expected close,Second half of 2027,Guidance,2026-10,NEE Q3 2026 earnings release,0000753308-26-000077
+DUK,North Carolina (NCUC),DEC and DEP 2025 rate cases: ROE approved,9.8% on 53% equity,Reported,2026-11-16,DUK 8-K 17 Nov 2026 (NCUC orders approving comprehensive settlements),0001104659-26-128747
+DUK,North Carolina (NCUC),DEC and DEP rate bases (historic base case),DEC about $25.7bn; DEP about $17.8bn,Reported,2026-11-16,DUK 8-K 17 Nov 2026,0001104659-26-128747
+DUK,North Carolina (NCUC),Multi year rate plan capital,DEC about $3.8bn; DEP about $3.4bn (NC retail),Reported,2026-11-16,DUK 8-K 17 Nov 2026,0001104659-26-128747
+DUK,North Carolina (NCUC),New rates effective,2027-01-01,Guidance,2026-11-16,DUK 8-K 17 Nov 2026,0001104659-26-128747
+DUK,North Carolina (NCUC),Requested ROE when filed (Nov 2025),10.95%,Reported,2025-11-20,DUK 10-Q Q3 2026: 2025 North Carolina Rate Case,0001326160-26-000051
+DUK,North Carolina (NCUC),DEC and DEP combination,Targeted effective 1 Jan 2027; FERC approved 30 Jan 2026,Reported,2026-11,DUK 10-Q Q3 2026: Applications to Combine Utilities,0001326160-26-000051
+DUK,South Carolina (PSCSC),DEC and DEP 2025 rate cases ROE,9.99% on 53% equity,Reported,2025-12,DUK 10-K 2025: Approved Rate Cases,0001326160-26-000014
+DUK,Florida (FPSC),DEF 2024 rate case ROE,10.3% (band 9.3% to 11.3%),Reported,2025-01,DUK 10-K 2025: Approved Rate Cases,0001326160-26-000014
+DUK,Indiana (IURC),DEI 2024 rate case ROE,9.75% on 53% equity,Reported,2025-03,DUK 10-K 2025: Approved Rate Cases,0001326160-26-000014
+DUK,Indiana (IURC),DEI multi year rate plan filed,Requests 10.2% ROE on 54% equity; $431m over four steps from Oct 2027,Reported,2026-11-30,DUK 8-K 30 Nov 2026,0001104659-26-132820
+DUK,Kentucky (KPSC),DEK 2024 electric rate case ROE,9.8% on 52.73% equity,Reported,2025-07,DUK 10-K 2025: Approved Rate Cases,0001326160-26-000014
+DUK,Ohio (PUCO),DEO 2021 electric rate case ROE,9.5% on 50.5% equity,Reported,2023-01,DUK 10-K 2025: Approved Rate Cases,0001326160-26-000014
+DUK,Model,Model base case earned utility ROE,10.0% (2025 earned on the same basis 9.96%),Assumption,2026-12,duke/data/inputs.csv util_roe,
+DUK,Credit,Ratings Duke Energy Corporation (Moody's / S&P issuer),Baa2 / BBB+,Reported,2026-02,DUK 10-K 2025: Credit Ratings,0001326160-26-000014
+NEE,Dominion approvals,South Carolina proposed settlement,$499 million of shareholder funded customer benefits,Reported,2026-12,NEE Rule 425 filing 17 Dec 2026,0001104659-26-138570
+NEE,Dominion approvals,Virginia SCC staff conditions,Accepted 49 of 57 without change; proposed changes to 8; raised bill credits,Reported,2026-12,NEE Rule 425 filing 17 Dec 2026,0001104659-26-138570
+NEE,Dominion approvals,Still pending,FERC and NRC approvals,Reported,2026-12,NEE Rule 425 filing 17 Dec 2026,0001104659-26-138570

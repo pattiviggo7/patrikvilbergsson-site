@@ -32,6 +32,7 @@
     <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="4"/><line class="mark-rule" x1="50" y1="24" x2="50" y2="76" stroke-width="2.5"/><path fill="currentColor" d="M20.44 63.0V60.98L25.53 60.72H26.79L32.14 60.98V63.0ZM24.16 63.0Q24.20 61.02 24.20 59.06Q24.20 57.11 24.20 55.13Q24.20 53.15 24.20 51.18V49.32Q24.20 47.34 24.20 45.38Q24.20 43.43 24.20 41.45Q24.20 39.47 24.16 37.54H28.11Q28.11 39.47 28.10 41.43Q28.08 43.39 28.08 45.36Q28.08 47.34 28.08 49.32V51.75Q28.08 53.53 28.08 55.38Q28.08 57.22 28.10 59.12Q28.11 61.02 28.11 63.0ZM26.25 53.04V50.99H30.32Q32.90 50.99 34.46 50.28Q36.02 49.58 36.72 48.27Q37.43 46.96 37.43 45.17Q37.43 42.40 35.81 40.99Q34.2 39.59 30.55 39.59H26.56V37.54H31.04Q34.46 37.54 36.76 38.47Q39.06 39.40 40.24 41.09Q41.42 42.78 41.42 45.10Q41.42 47.34 40.24 49.14Q39.06 50.95 36.59 51.99Q34.12 53.04 30.21 53.04ZM20.44 39.51V37.54H25.72V39.82H25.23ZM65.88 63.19 56.38 37.54H60.53L68.13 59.73H67.97L69.49 54.22L75.19 37.54H77.59L68.62 63.19ZM54.03 39.51V37.54H65.20V39.59L60.30 39.82H58.70ZM70.78 39.59V37.54H80.06V39.51L75.99 39.82H75.00Z"/></svg><b>Patrik Vilbergsson</b><span>Finance and investment research</span></a>
     <nav class="nav" aria-label="Main">
       <a href="projects.html">Projects</a>
+      <a href="equity-research.html">Research</a>
       <a href="tools.html">Tools</a>
       <a href="process.html" aria-current="page">Process</a>
       <a href="about.html">About</a>
@@ -50,7 +51,7 @@
     <div class="wrap stack">
       <p class="eyebrow">Process</p>
       <h1>How every number is checked</h1>
-      <p class="lede">Each project has a Python script that recomputes its published numbers a second way, from the raw data, and stops with an error if anything does not tie. Across the live projects and tools that is <strong data-checks-total>5,538 checks</strong>, all passing on <span data-checks-date>20 December 2026</span>.</p>
+      <p class="lede">Each project has a Python script that recomputes its published numbers a second way, from the raw data, and stops with an error if anything does not tie. Across the live projects and tools that is <strong data-checks-total>11,564 checks</strong>, all passing on <span data-checks-date>26 December 2026</span>.</p>
     </div>
   </section>
 
@@ -63,9 +64,10 @@
         <table class="text-cells checks-table">
           <thead><tr><th>Project or tool</th><th>How the numbers are rebuilt</th><th class="num">Checks</th></tr></thead>
           <tbody>
-            <tr><td><a href="research-copilot.html">Research Copilot</a></td><td>Every figure pulled from Toast's filings compared with the SEC's own XBRL data, guidance outcomes re-read a second way</td><td class="num" data-checks="research-copilot">208</td></tr>
+            <tr><td><a href="research-copilot.html">Research Copilot</a></td><td>Every extracted Toast figure compared with the SEC XBRL API, derived quarters and guidance outcomes recomputed</td><td class="num" data-checks="research-copilot">208</td></tr>
             <tr><td><a href="whoop.html">WHOOP reverse valuation</a></td><td>Year by year loop and a bisection search, compared with the Excel model and the page's JavaScript</td><td class="num" data-checks="whoop">208</td></tr>
             <tr><td><a href="hubspot-plan.html">HubSpot 2026 budget</a></td><td>Closed form sums from the filings data, compared with the Excel model and the scenario engine</td><td class="num" data-checks="hubspot-plan">161</td></tr>
+            <tr><td><a href="nee-vs-duk.html">NextEra and Duke research</a></td><td>SEC facts, both Excel models recalculated against the Python engines in every case, every number in the reports, slides and pages traced, dashboards recomputed</td><td class="num" data-checks="equity-research">5,868</td></tr>
             <tr><td><a href="eversource.html">Eversource research memo</a></td><td>Filing identities and the fair value range, compared with the Excel model and the explorer</td><td class="num" data-checks="eversource">92</td></tr>
             <tr><td><a href="client-portfolio.html">Client portfolio review</a></td><td>pandas from the raw tables, compared with the SQL query results and the Tableau figures</td><td class="num" data-checks="client-portfolio">43</td></tr>
             <tr><td><a href="hubspot.html">HubSpot deep dive</a></td><td>Raw XBRL facts read with the csv module, compared with the model and the Tableau extracts</td><td class="num" data-checks="hubspot">169</td></tr>
@@ -74,7 +76,7 @@
             <tr><td><a href="portfolio.html">Portfolio analyzer and optimizer</a></td><td>SciPy optimisation from SQL inputs, a pandas backtest, a replica Monte Carlo and the recalculated Excel workbook, compared with the page's JavaScript</td><td class="num" data-checks="portfolio-analyzer">3,371</td></tr>
             <tr><td><a href="break-even.html">Break even calculator</a></td><td>A full income statement at two volumes, and the leverage identities</td><td class="num" data-checks="break-even">51</td></tr>
             <tr><td><a href="compound-interest.html">Compound interest calculator</a></td><td>Closed form annuity and a monthly loop, plus the SEC fee example</td><td class="num" data-checks="compound-interest">25</td></tr>
-            <tr><td><a href="index.html">The site itself</a></td><td>Each figure on Home and Recruiter view appears on its project page; links and sharing tags</td><td class="num" data-checks="site">781</td></tr>
+            <tr><td><a href="index.html">The site itself</a></td><td>Each figure on Home and Recruiter view appears on its project page; links and sharing tags</td><td class="num" data-checks="site">939</td></tr>
           </tbody>
         </table>
       </div>

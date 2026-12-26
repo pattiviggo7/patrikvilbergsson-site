@@ -1,0 +1,844 @@
+[
+ {
+  "file": "NextEra-Energy-deck.pptx",
+  "title": "NextEra Energy",
+  "slides": [
+   {
+    "type": "title",
+    "eyebrow": "Equity research \u00b7 NYSE: NEE \u00b7 data to 19 Dec 2026",
+    "title": "NextEra Energy: A great utility priced for a growth engine it has to fund",
+    "sub": "Estimated fair value $67 to $82 (base $75.00) against a $82.24 price, close 18 Dec 2026. Neutral format: no rating, no price target."
+   },
+   {
+    "type": "stats",
+    "title": "The answer in three numbers",
+    "stats": [
+     [
+      "$67 to $82",
+      "Estimated fair value range"
+     ],
+     [
+      "-8.8%",
+      "Base fair value vs price"
+     ],
+     [
+      "7.4%",
+      "EPS growth a year, 2025 to 2030"
+     ]
+    ],
+    "text": "The price implies a 7.7% return in the dividend model against a 8.5% cost of equity.",
+    "notes": "Lead with the range, then say where the price sits in it."
+   },
+   {
+    "type": "stack",
+    "title": "NEER supplies 43% of 2027E segment earnings",
+    "cats": [
+     "2026",
+     "2027",
+     "2028",
+     "2029",
+     "2030"
+    ],
+    "series": [
+     [
+      "FPL (regulated)",
+      [
+       5.55,
+       6.0088,
+       6.4859,
+       6.9913,
+       7.506
+      ]
+     ],
+     [
+      "NEER",
+      [
+       3.97,
+       4.4879,
+       4.8688,
+       5.6962,
+       6.5835
+      ]
+     ]
+    ],
+    "unit": "Net income, $bn",
+    "text": [
+     "FPL: authorized ROE 10.95% to 2029; model earns 11.2%.",
+     "NEER: management forecast times 95% delivery.",
+     "NEER supplies 42% of earnings growth to 2030."
+    ]
+   },
+   {
+    "type": "line",
+    "title": "EPS grows 7.4% a year to $5.30 in the base case",
+    "cats": [
+     "2025",
+     "2026",
+     "2027",
+     "2028",
+     "2029",
+     "2030"
+    ],
+    "series": [
+     [
+      "Bear",
+      [
+       3.71,
+       4.02,
+       3.9512,
+       3.9935,
+       4.2297,
+       4.4532
+      ]
+     ],
+     [
+      "Base",
+      [
+       3.71,
+       4.02,
+       4.302,
+       4.5602,
+       4.9343,
+       5.3003
+      ]
+     ],
+     [
+      "Bull",
+      [
+       3.71,
+       4.02,
+       4.5108,
+       4.8838,
+       5.3327,
+       5.7757
+      ]
+     ]
+    ],
+    "unit": "EPS, $",
+    "text": [
+     "2026 is guidance ($4.02), not reported.",
+     "Bear 3.7%, bull 9.3% a year."
+    ]
+   },
+   {
+    "type": "bar",
+    "title": "Capex is 2.13x operating cash flow; debt reaches $199bn",
+    "cats": [
+     "2026",
+     "2027",
+     "2028",
+     "2029",
+     "2030"
+    ],
+    "series": [
+     [
+      "Debt, $bn",
+      [
+       118.5014,
+       132.1452,
+       151.9866,
+       174.4449,
+       198.9067
+      ]
+     ]
+    ],
+    "unit": "Debt, $bn",
+    "text": [
+     "Debt / EBITDA 4.89x in 2026 and 5.31x in 2030.",
+     "New debt and equity 2026 to 2030: 68% of market value.",
+     "Cash flow / debt 12.1% in 2030."
+    ]
+   },
+   {
+    "type": "hbar",
+    "title": "Fair value $67 to $82 against a $82.24 price",
+    "cats": [
+     "DDM",
+     "P/E 2027E",
+     "Sum of parts",
+     "DCF (check)",
+     "P/B (check)"
+    ],
+    "series": [
+     [
+      "Value per share, $",
+      [
+       66.9698,
+       81.7381,
+       74.0555,
+       65.1359,
+       81.077
+      ]
+     ]
+    ],
+    "unit": "$ per share",
+    "text": [
+     "DDM: $66.97",
+     "P/E 2027E: $81.74",
+     "Sum of parts: $74.06",
+     "Weighted 30/40/30: $75.00"
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Bull, base and bear",
+    "head": [
+     "",
+     "Bear",
+     "Base",
+     "Bull"
+    ],
+    "rows": [
+     [
+      "Fair value",
+      "$60.83",
+      "$75.00",
+      "$88.74"
+     ],
+     [
+      "vs price",
+      "-26.0%",
+      "-8.8%",
+      "+7.9%"
+     ],
+     [
+      "EPS 2027E",
+      "$3.95",
+      "$4.30",
+      "$4.51"
+     ],
+     [
+      "EPS growth to 2030",
+      "3.7%",
+      "7.4%",
+      "9.3%"
+     ],
+     [
+      "Debt / EBITDA 2030E",
+      "6.11x",
+      "5.31x",
+      "4.80x"
+     ],
+     [
+      "P/E on 2027E",
+      "17.0x",
+      "19.0x",
+      "21.0x"
+     ]
+    ],
+    "text": "Upside to bull is 0.30 times the downside to bear."
+   },
+   {
+    "type": "stats",
+    "title": "Dominion: more regulated, slightly accretive, near neutral on value",
+    "stats": [
+     [
+      "+3.2%",
+      "2028 EPS if it closes end 2027"
+     ],
+     [
+      "57% to 68%",
+      "Regulated share of segment earnings"
+     ],
+     [
+      "+$0.09",
+      "Probability weighted value a share"
+     ]
+    ],
+    "text": "Pending: Virginia decision due 11 Jan 2027; never treated as completed. Pro forma debt / EBITDA 5.97x in 2030."
+   },
+   {
+    "type": "bullets",
+    "title": "Risks to the view",
+    "items": [
+     "NEER delivery, tax credit rules and supply chains",
+     "Funding costs: one point on debt costs is -4.6% on 2030 EPS",
+     "Florida regulation after 2029; storm costs",
+     "Dominion conditions or a termination fee",
+     "Exit multiple: one turn lower is -4.0% on fair value"
+    ]
+   },
+   {
+    "type": "close",
+    "title": "Summary",
+    "items": [
+     "Estimated fair value $67 to $82, base $75.00 vs $82.24",
+     "EPS growth 7.4% a year to 2030",
+     "Full report, Excel model and sources on patrikvilbergsson.com"
+    ],
+    "foot": "Independent student research from public sources. Not investment advice. No rating or price target."
+   }
+  ]
+ },
+ {
+  "file": "Duke-Energy-deck.pptx",
+  "title": "Duke Energy",
+  "slides": [
+   {
+    "type": "title",
+    "eyebrow": "Equity research \u00b7 NYSE: DUK \u00b7 data to 19 Dec 2026",
+    "title": "Duke Energy: Steady rate base growth, priced close to what it is worth",
+    "sub": "Estimated fair value $108 to $130 (base $122.49) against a $125.48 price, close 18 Dec 2026. Neutral format: no rating, no price target."
+   },
+   {
+    "type": "stats",
+    "title": "The answer in three numbers",
+    "stats": [
+     [
+      "$108 to $130",
+      "Estimated fair value range"
+     ],
+     [
+      "-2.4%",
+      "Base fair value vs price"
+     ],
+     [
+      "5.8%",
+      "EPS growth a year, 2025 to 2030"
+     ]
+    ],
+    "text": "The price implies a 7.4% return in the dividend model against a 8.0% cost of equity.",
+    "notes": "Lead with the range, then say where the price sits in it."
+   },
+   {
+    "type": "stack",
+    "title": "All of Duke's earnings are rate regulated",
+    "cats": [
+     "2026",
+     "2027",
+     "2028",
+     "2029",
+     "2030"
+    ],
+    "series": [
+     [
+      "Electric (after Brookfield)",
+      [
+       5.6921,
+       6.1035,
+       6.462,
+       6.9305,
+       7.4344
+      ]
+     ],
+     [
+      "Gas",
+      [
+       0.6066,
+       0.655,
+       0.7054,
+       0.7595,
+       0.8147
+      ]
+     ]
+    ],
+    "unit": "Net income, $bn",
+    "text": [
+     "Six utilities; net plant grows 7.3% a year on the $103 billion plan.",
+     "North Carolina: 9.8% ROE on 53% equity from 1 Jan 2027.",
+     "Brookfield takes 19.7% of Florida Progress for 6,000 million."
+    ]
+   },
+   {
+    "type": "line",
+    "title": "EPS grows 5.8% a year to $8.36 in the base case",
+    "cats": [
+     "2025",
+     "2026",
+     "2027",
+     "2028",
+     "2029",
+     "2030"
+    ],
+    "series": [
+     [
+      "Bear",
+      [
+       6.31,
+       6.8,
+       6.781,
+       6.9893,
+       7.2375,
+       7.5226
+      ]
+     ],
+     [
+      "Base",
+      [
+       6.31,
+       6.8,
+       7.2704,
+       7.5857,
+       7.9543,
+       8.3611
+      ]
+     ],
+     [
+      "Bull",
+      [
+       6.31,
+       6.8,
+       7.7606,
+       8.1899,
+       8.683,
+       9.2181
+      ]
+     ]
+    ],
+    "unit": "EPS, $",
+    "text": [
+     "2026 is guidance ($6.80), not reported.",
+     "Bear 3.6%, bull 7.9% a year."
+    ]
+   },
+   {
+    "type": "bar",
+    "title": "Capex is 1.32x operating cash flow; debt reaches $117bn",
+    "cats": [
+     "2026",
+     "2027",
+     "2028",
+     "2029",
+     "2030"
+    ],
+    "series": [
+     [
+      "Debt, $bn",
+      [
+       91.1605,
+       95.2877,
+       102.3324,
+       108.8707,
+       116.8148
+      ]
+     ]
+    ],
+    "unit": "Debt, $bn",
+    "text": [
+     "Debt / EBITDA 5.13x in 2026 and 4.90x in 2030.",
+     "New debt and equity 2026 to 2030: 35% of market value.",
+     "Cash flow / debt 15.4% in 2030."
+    ]
+   },
+   {
+    "type": "hbar",
+    "title": "Fair value $108 to $130 against a $125.48 price",
+    "cats": [
+     "DDM",
+     "P/E 2027E",
+     "Sum of parts",
+     "DCF (check)",
+     "P/B (check)"
+    ],
+    "series": [
+     [
+      "Value per share, $",
+      [
+       108.3986,
+       127.2318,
+       130.2673,
+       110.8322,
+       105.2288
+      ]
+     ]
+    ],
+    "unit": "$ per share",
+    "text": [
+     "DDM: $108.40",
+     "P/E 2027E: $127.23",
+     "Sum of parts: $130.27",
+     "Weighted 30/40/30: $122.49"
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Bull, base and bear",
+    "head": [
+     "",
+     "Bear",
+     "Base",
+     "Bull"
+    ],
+    "rows": [
+     [
+      "Fair value",
+      "$102.18",
+      "$122.49",
+      "$146.05"
+     ],
+     [
+      "vs price",
+      "-18.6%",
+      "-2.4%",
+      "+16.4%"
+     ],
+     [
+      "EPS 2027E",
+      "$6.78",
+      "$7.27",
+      "$7.76"
+     ],
+     [
+      "EPS growth to 2030",
+      "3.6%",
+      "5.8%",
+      "7.9%"
+     ],
+     [
+      "Debt / EBITDA 2030E",
+      "5.24x",
+      "4.90x",
+      "4.58x"
+     ],
+     [
+      "P/E on 2027E",
+      "16.0x",
+      "17.5x",
+      "19.0x"
+     ]
+    ],
+    "text": "Upside to bull is 0.88 times the downside to bear."
+   },
+   {
+    "type": "stats",
+    "title": "Regulation is the swing factor, and it is mostly settled",
+    "stats": [
+     [
+      "-6.1%",
+      "2030 EPS if ROE is half a point lower"
+     ],
+     [
+      "-1.4%",
+      "2030 EPS if debt costs one point more"
+     ],
+     [
+      "1 Jan 2027",
+      "New North Carolina rates"
+     ]
+    ],
+    "text": "Indiana filed for 10.2% on 30 Nov 2026. Ratings Baa2 / BBB+."
+   },
+   {
+    "type": "bullets",
+    "title": "Risks to the view",
+    "items": [
+     "Allowed returns across six states: half a point is -6.1% on 2030 EPS",
+     "Affordability as bills rise with the plan",
+     "Capex delivery: 10% below plan is -3.4% on 2030 EPS",
+     "Storms in the Carolinas and Florida",
+     "Exit multiple: one turn lower is -4.2% on fair value"
+    ]
+   },
+   {
+    "type": "close",
+    "title": "Summary",
+    "items": [
+     "Estimated fair value $108 to $130, base $122.49 vs $125.48",
+     "EPS growth 5.8% a year to 2030",
+     "Full report, Excel model and sources on patrikvilbergsson.com"
+    ],
+    "foot": "Independent student research from public sources. Not investment advice. No rating or price target."
+   }
+  ]
+ },
+ {
+  "file": "NEE-vs-DUK-deck.pptx",
+  "title": "NEE vs DUK",
+  "slides": [
+   {
+    "type": "title",
+    "eyebrow": "Equity research \u00b7 NEE vs DUK \u00b7 data to 19 Dec 2026",
+    "title": "NextEra or Duke? The evidence favours Duke, by a narrow margin",
+    "sub": "Growth, valuation, capital intensity, leverage, financing risk and regulation, on one method for both. Prices: close 18 Dec 2026."
+   },
+   {
+    "type": "stats",
+    "title": "Duke leads, narrowly",
+    "stats": [
+     [
+      "6.4 pts",
+      "Duke's lead in fair value vs price"
+     ],
+     [
+      "6 of 9",
+      "Pairs of cases where Duke offers more value for its price"
+     ],
+     [
+      "6.6%",
+      "Relative price move that erases the lead"
+     ]
+    ],
+    "text": "Duke -2.4% vs fair value; NEE -8.8%. Duke for income and lower risk; NEE for growth."
+   },
+   {
+    "type": "cbar",
+    "title": "Duke offers more value for its price on every method but P/B",
+    "cats": [
+     "DDM",
+     "P/E",
+     "SOTP",
+     "Weighted",
+     "DCF",
+     "P/B"
+    ],
+    "series": [
+     [
+      "NEE",
+      [
+       -0.1857,
+       -0.0061,
+       -0.0995,
+       -0.088,
+       -0.208,
+       -0.0141
+      ]
+     ],
+     [
+      "DUK",
+      [
+       -0.1361,
+       0.014,
+       0.0382,
+       -0.0238,
+       -0.1167,
+       -0.1614
+      ]
+     ]
+    ],
+    "unit": "Value vs price",
+    "pct": true,
+    "text": [
+     "Same cost of equity: NEE still -5.7%.",
+     "NEE draws level at $76.79 or 22.4x P/E."
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Side by side, base cases",
+    "head": [
+     "",
+     "NEE",
+     "DUK"
+    ],
+    "rows": [
+     [
+      "EPS growth 2025 to 2030",
+      "7.4%",
+      "5.8%"
+     ],
+     [
+      "Dividend yield 2027E",
+      "3.2%",
+      "3.5%"
+     ],
+     [
+      "P/E 2027E",
+      "19.1x",
+      "17.3x"
+     ],
+     [
+      "EV / EBITDA 2027E",
+      "10.8x",
+      "10.1x"
+     ],
+     [
+      "Capex / cash flow 2026 to 2030",
+      "2.13x",
+      "1.32x"
+     ],
+     [
+      "New debt and equity / value",
+      "68%",
+      "35%"
+     ],
+     [
+      "Debt / EBITDA 2030E",
+      "5.31x",
+      "4.90x"
+     ],
+     [
+      "Regulated share of earnings",
+      "57%",
+      "100%"
+     ]
+    ],
+    "text": "Same definitions for both companies; model estimates unless stated."
+   },
+   {
+    "type": "cbar",
+    "title": "NEE grows faster but needs twice the outside money",
+    "cats": [
+     "EPS growth 2025 to 2030",
+     "Debt and equity / value"
+    ],
+    "series": [
+     [
+      "NEE",
+      [
+       0.074,
+       0.6788
+      ]
+     ],
+     [
+      "DUK",
+      [
+       0.0579,
+       0.3505
+      ]
+     ]
+    ],
+    "unit": "",
+    "pct": true,
+    "text": [
+     "In the bear cases growth is close: 3.7% vs 3.6%.",
+     "Capex / cash flow 2.13x vs 1.32x."
+    ]
+   },
+   {
+    "type": "cbar",
+    "title": "NEE is exposed to debt markets; Duke to regulators",
+    "cats": [
+     "Debt cost +1 pt",
+     "Cost of equity +0.5",
+     "ROE -0.5 pt",
+     "Capex -10%",
+     "P/E -1 turn"
+    ],
+    "series": [
+     [
+      "NEE",
+      [
+       -0.0461,
+       -0.0275,
+       -0.028,
+       -0.0222,
+       -0.0402
+      ]
+     ],
+     [
+      "DUK",
+      [
+       -0.0145,
+       -0.0297,
+       -0.0613,
+       -0.0335,
+       -0.0415
+      ]
+     ]
+    ],
+    "unit": "Change",
+    "pct": true,
+    "text": [
+     "EPS 2030 for debt cost, ROE and capex; fair value for cost of equity and P/E."
+    ]
+   },
+   {
+    "type": "table",
+    "title": "Leverage and regulation",
+    "head": [
+     "",
+     "NEE",
+     "DUK"
+    ],
+    "rows": [
+     [
+      "Debt / EBITDA 2026E",
+      "4.89x",
+      "5.13x"
+     ],
+     [
+      "Debt / EBITDA 2030E",
+      "5.31x",
+      "4.90x"
+     ],
+     [
+      "Ratings Moody's / S&P",
+      "Baa1 / A-",
+      "Baa2 / BBB+"
+     ],
+     [
+      "Main allowed ROE",
+      "10.95% FPL to 2029",
+      "9.8% North Carolina from 2027"
+     ],
+     [
+      "Retail states",
+      "1",
+      "6"
+     ]
+    ],
+    "text": "NEE starts stronger on credit; Duke's leverage falls while NEE's rises."
+   },
+   {
+    "type": "table",
+    "title": "Duke is ahead in 6 of 9 scenario pairs",
+    "head": [
+     "NEE gap minus DUK gap",
+     "DUK bear",
+     "DUK base",
+     "DUK bull"
+    ],
+    "rows": [
+     [
+      "NEE bear",
+      "-7.5%",
+      "-23.7%",
+      "-42.4%"
+     ],
+     [
+      "NEE base",
+      "+9.8%",
+      "-6.4%",
+      "-25.2%"
+     ],
+     [
+      "NEE bull",
+      "+26.5%",
+      "+10.3%",
+      "-8.5%"
+     ]
+    ],
+    "text": "NEE leads only when its case is better than Duke's."
+   },
+   {
+    "type": "stats",
+    "title": "Dominion does not change the answer",
+    "stats": [
+     [
+      "+3.2%",
+      "NEE 2028 EPS if it closes"
+     ],
+     [
+      "+$0.09",
+      "Probability weighted value a share"
+     ],
+     [
+      "68%",
+      "NEE regulated share pro forma"
+     ]
+    ],
+    "text": "NEE fair value $75.00 standalone, $75.09 with the deal weighted. Pending; never treated as completed."
+   },
+   {
+    "type": "bullets",
+    "title": "What would flip the conclusion",
+    "items": [
+     "NEE at $76.79 with Duke unchanged",
+     "The market paying 22.4x NEE's 2027E EPS",
+     "NEE bull against Duke base: NEE ahead by 10.3 points",
+     "Duke bear against NEE base: NEE ahead by 9.8 points"
+    ]
+   },
+   {
+    "type": "close",
+    "title": "Conclusion",
+    "items": [
+     "Duke favoured, by a narrow margin: -2.4% vs -8.8% to fair value",
+     "Duke: income and lower risk investors",
+     "NextEra: growth investors who accept NEER and funding risk"
+    ],
+    "foot": "Independent student research from public sources. Not investment advice. No ratings or price targets."
+   }
+  ]
+ }
+]
