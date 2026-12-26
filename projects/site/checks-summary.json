@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-21",
-  "live_total": 9121,
+  "date": "2026-12-26",
+  "live_total": 11564,
   "projects": [
     {
       "slug": "research-copilot",
@@ -58,9 +58,9 @@
     },
     {
       "slug": "portfolio-analyzer",
-      "name": "Portfolio analyzer",
+      "name": "Portfolio analyzer and optimizer",
       "page": "portfolio.html",
-      "checks": 932
+      "checks": 3371
     },
     {
       "slug": "break-even",
@@ -78,7 +78,7 @@
       "slug": "site",
       "name": "The site itself",
       "page": "index.html",
-      "checks": 935
+      "checks": 939
     }
   ]
 }

@@ -31,7 +31,7 @@ jobs:
 
       - name: Install Python and Node packages
         run: |
-          pip install --quiet pandas numpy openpyxl beautifulsoup4 lxml pdfplumber pytest reportlab anthropic
+          pip install --quiet pandas numpy openpyxl beautifulsoup4 lxml pdfplumber pytest reportlab anthropic scipy matplotlib
           npm ci
 
       - name: Explainer unit tests

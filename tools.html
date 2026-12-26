@@ -84,13 +84,13 @@
           <span class="tool">JavaScript · Public SEC data</span>
         </li>
         <li class="row" data-tool="portfolio">
-          <a class="thumb" href="portfolio.html" tabindex="-1"><img src="img/thumbs/portfolio.webp" alt="Portfolio analyzer: growth of $10,000 in a 60/40 mix against US stocks, with risk statistics" loading="lazy" width="1200" height="750"></a>
+          <a class="thumb" href="portfolio.html" tabindex="-1"><img src="img/thumbs/portfolio.webp" alt="Portfolio optimizer: the efficient frontier of an eight asset mix with the maximum Sharpe, target volatility and capped portfolios marked" loading="lazy" width="1200" height="750"></a>
           <div>
-            <h3><a href="portfolio.html">Portfolio Analyzer</a></h3>
-            <p><strong>Question.</strong> How has a mix of stocks, sectors, regions and bonds behaved since 1990, and which holdings really carry its risk?</p>
-            <p><strong>Method.</strong> 22 public monthly return series (Kenneth French Data Library, Treasury returns rebuilt from FRED yields) or your own price file. Return, volatility, Sharpe ratio, beta, drawdowns, correlations and each holding's share of risk, checked in Python with 932 tests.</p>
-            <p class="finding">In a 60/40 portfolio the bonds are 40% of the money but only 6% of the risk. It still fell 28% at worst, against 50% for US stocks.</p>
-            <div class="meta"><span class="chip">JavaScript</span><span class="chip">SVG</span><span class="chip">Python</span></div>
+            <h3><a href="portfolio.html">Portfolio Analyzer and Optimizer</a></h3>
+            <p><strong>Question.</strong> Which investment objective should a portfolio be optimised for, and how much of the optimiser's promise survives real time?</p>
+            <p><strong>Method.</strong> Markowitz optimisation with four objectives (maximum Sharpe, minimum volatility, target volatility, holding limits) on 22 public return series stored in SQL. Efficient frontier, VaR and CVaR, Monte Carlo, stress tests, a walk forward backtest with trading costs and rebalancing trades. Checked against SciPy and Excel with 3,371 tests.</p>
+            <p class="finding">Rebuilt each January from the past five years, the maximum Sharpe portfolio promised a Sharpe ratio of 1.35 and delivered 0.37. A 25% cap per holding lifted it to 0.57.</p>
+            <div class="meta"><span class="chip">JavaScript</span><span class="chip">Python (SciPy)</span><span class="chip">SQL</span><span class="chip">Excel</span></div>
             <a class="btn primary open" href="portfolio.html">Open the tool <span class="arr" aria-hidden="true">→</span></a>
           </div>
           <span class="tool">JavaScript · Public data</span>

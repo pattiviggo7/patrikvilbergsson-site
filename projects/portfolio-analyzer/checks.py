@@ -9,6 +9,7 @@
    two periods and three rebalancing rules, and compared with analyzer.js run in Node.
 4. Identities: risk shares add to 100%, the correlation matrix has ones on the diagonal, and with
    monthly rebalancing the volatility from the covariance matrix equals the realised volatility.
+5. The optimiser, risk measures, Monte Carlo, backtest and Excel workbook: validate.py, counted here.
 """
 import json
 import subprocess
@@ -139,6 +140,16 @@ for c, j in zip(cases, js):
         check(f"{tag} covariance vol equals realised vol", j["exante"], p["p"]["vol"])
     if c["rb"] == "m" and c["s"] == 1990:
         summary.append((c["name"], p["p"], p["b"], dict(zip([k for k, _ in c["h"]], p["risk"]))))
+
+# ---------- 5. The optimiser: validate.py (SciPy, SQL, Monte Carlo, backtest, Excel) ----------
+import re, sys  # noqa: E401
+v = subprocess.run([sys.executable, str(HERE / "validate.py")], capture_output=True, text=True)
+mv = re.search(r"^(\d+) checks, (\d+) failures", v.stdout, re.M)
+if not mv or v.returncode != 0:
+    fails.append("validate.py: " + (v.stdout + v.stderr)[-800:])
+else:
+    n_checks += int(mv.group(1))
+    print(f"Optimiser (validate.py): {mv.group(1)} checks, {mv.group(2)} failures")
 
 print(f"\n{n_checks} checks, {len(fails)} failures")
 for f in fails[:20]:
