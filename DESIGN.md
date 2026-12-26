@@ -24,7 +24,7 @@ The idea (Dec 26 2026, a home page design Patrik chose himself): an investment r
 | `--accent` | #1B4030 | Labels, links, key figures |
 | `--mark` | #1F4D39 | First data series in charts |
 | `--blue` | #8A661F | Second data series (ochre; the name is historical) |
-| `--gold` | #D3A756 | Button and thin rule on forest only |
+| `--gold` | #D3A756 | Button and thin rule in the contact band only. In dark mode buttons are ivory and labels sage |
 
 Class `forest` and `data-theme="dark"` redefine the same tokens, so components work on green without extra rules. Light is the default; the choice is stored in `localStorage.theme`. Never name a chart colour in a caption, because it changes with the theme: say solid, dashed, left bar.
 

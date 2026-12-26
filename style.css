@@ -1477,3 +1477,8 @@ input[type="range"], input[type="radio"], input[type="checkbox"] { accent-color:
 pre, code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em; }
 @media (max-width: 620px) { main > section > .wrap > h2::after { min-width: 0; max-width: 40%; } }
 @media (max-width: 480px) { .fx-co-btn { font-size: 0.86rem; gap: 6px; padding-inline: 8px; } }
+
+/* Dark mode keeps sand for the second chart series only: buttons ivory, labels sage (Patrik dislikes gold accents on dark). */
+:root[data-theme="dark"] { --accent: #A9C9B6; --mark: #A9C9B6; --focus: #A9C9B6; --blue: #C8A96E; }
+:root[data-theme="dark"] :is(.btn.gold, .btn.primary, .btn[aria-pressed="true"]),
+:root[data-theme="dark"] :is(.ci-scenarios .btn, .op-obj, .er-dash button)[aria-pressed="true"] { background: #F4EEE2; border-color: #F4EEE2; color: #12291F; }
