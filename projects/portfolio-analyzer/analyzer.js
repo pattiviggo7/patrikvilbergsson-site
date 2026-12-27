@@ -173,7 +173,8 @@
       return '<div class="pa-row">' +
         '<select aria-label="Holding ' + (i + 1) + '" data-i="' + i + '" data-f="key">' + assetOptions(h.key) + '</select>' +
         '<label class="pa-w"><span class="sr-only">Weight of holding ' + (i + 1) + ' in percent</span><input type="number" inputmode="decimal" min="0" max="100" step="5" value="' + h.weight + '" data-i="' + i + '" data-f="weight"><span aria-hidden="true">%</span></label>' +
-        '<button type="button" class="btn pa-x" data-del="' + i + '" aria-label="Remove ' + esc(assetLabel(h.key)) + '"' + (state.holdings.length === 1 ? ' disabled' : '') + '>×</button></div>';
+        '<button type="button" class="btn pa-x" data-del="' + i + '" aria-label="Remove ' + esc(assetLabel(h.key)) + '"' + (state.holdings.length === 1 ? ' disabled' : '') + '>×</button>' +
+        '<span class="pa-wbar" aria-hidden="true"><i></i></span></div>';
     }).join('');
     $('pa-add').disabled = state.holdings.length >= MAX_HOLDINGS;
   }
@@ -202,6 +203,11 @@
     var tEl = $('pa-total');
     tEl.textContent = 'Total ' + (Math.round(total * 100) / 100) + '%' + (Math.abs(total - 100) > 0.01 && total > 0 ? ', scaled to 100%' : '');
     tEl.className = 'pa-total' + (Math.abs(total - 100) > 0.01 ? ' warn' : '');
+    // Thin bar under each holding: its share of the portfolio after scaling to 100%.
+    Array.prototype.forEach.call(document.querySelectorAll('#pa-rows .pa-wbar i'), function (bar, i) {
+      var w = state.holdings[i] && state.holdings[i].weight > 0 && total > 0 ? state.holdings[i].weight / total : 0;
+      bar.style.width = (100 * w).toFixed(1) + '%';
+    });
     var s = Math.min(state.start, state.end), e = Math.max(state.start, state.end);
     var res = compute(state.holdings, {
       start: Math.max(0, indexOf(s, 0)), end: Math.min(D.n - 1, indexOf(e, 11)),
