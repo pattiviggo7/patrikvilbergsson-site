@@ -1,4 +1,5 @@
-"""Writes the Equity Research section of the site: equity-research.html, nextera.html, duke.html, nee-vs-duk.html.
+"""Writes the Equity Research hub (equity-research.html, every sector) and the utilities pages: utilities.html, nextera.html,
+duke.html, nee-vs-duk.html. The oil pages come from projects/oil-majors/site/build_pages.py, which runs first.
 
 Every figure on these pages comes from the approved engines (through comparison/compare.py) or from a sourced file,
 formatted with Doc.n() or registered with Doc.s() / Doc.st(), exactly as in the PDF reports. checks_pages.py extracts
@@ -497,12 +498,12 @@ def comparison(CC):
     return write("nee-vs-duk", d, body)
 
 
-# ------------------------------------------------------------------ hub
-def hub(CC):
+# ------------------------------------------------------------------ power and utilities, the sector page
+def utilities(CC):
     M = CC["M"]
-    d = Doc("hub")
+    d = Doc("utilities")
     n = d.n
-    title = "Equity Research: NextEra, Duke and Eversource"
+    title = "US Utilities: Paying for Growth That Has to Be Funded"
     desc = ("Independent equity research on US utilities from public filings: NextEra Energy, Duke Energy, a NextEra versus Duke comparison "
             "and Eversource, with Excel models, reports, slides and interactive dashboards.")
 
@@ -562,30 +563,87 @@ def hub(CC):
 </div>
 </article>
 </div>"""
-    hero = (f'{cover("hub")}<div class="wrap stack">\n<p class="eyebrow">Equity research · US utilities · public filings</p>\n'
-            f'<h1>{esc(title)}</h1>\n<p class="lede">Company reports and a head to head comparison, each with an Excel model, a PDF report, '
-            f'slides and an interactive dashboard. Fair value ranges, never ratings or price targets.</p>\n{NEUTRAL}\n</div>\n</section>\n')
-    labels = table(["Label", "What it means"], [
-        ["Reported", "From a filing, a rate order or a market data page, as published"],
-        ["Guidance", "Stated by management as a target or range"],
-        ["Consensus", "Not used: no public consensus feed, so peers are valued on their own guidance"],
-        ["Assumption", "My judgement, with a reason and a bear, base and bull value"]], num=False)
-    body = (head(title + " | Patrik Vilbergsson", desc, "equity-research", "equity-research") + hero
-            + section('<h2 style="margin:0 0 1rem">Coverage</h2>\n' + cards)
+    hero = (f'{cover("both")}<div class="wrap stack">\n{shell.logos("nextera", "duke", "eversource")}\n<p class="eyebrow">Equity research · Power and utilities · public filings</p>\n'
+            f'<h1>{esc(title)}</h1>\n<p class="lede">NextEra, Duke and Eversource all trade above my base fair value. NextEra grows fastest and needs the most outside money; '
+            f'Duke pays slightly better for the risk.</p>\n{NEUTRAL}\n</div>\n</section>\n')
+    body = (head(title + " | Patrik Vilbergsson", desc, "utilities", "utilities") + hero
+            + section('<h2 style="margin:0 0 1rem">Reports</h2>\n' + cards)
             + section('<h2 style="margin:0 0 .5rem">Sector monitor</h2>\n<p style="max-width:68ch;color:var(--ink-soft)">Nine listed utilities and '
                       'power companies on one pricing date, the rates that drive their cost of capital, and the dated regulatory events after the '
                       'research cutoff.</p>\n<div class="er-dash" data-er-sector></div>', "band", "monitor")
-            + section('<h2 style="margin:0 0 1rem">How every figure is labelled</h2>\n' + labels
-                      + '<p class="chart-note">Every number on these pages, in the reports and in the slides is traced to a model output or a cited '
-                        'source by a script, and the dashboards are recomputed by the models. Method and sources: '
-                        '<a href="projects/equity-research/METHODOLOGY.md">METHODOLOGY.md</a>.</p>')
-            + foot("Data on these pages: public SEC filings and releases by US utilities, U.S. Treasury yields and public market prices. Analytical studies, not investment advice."))
+            + section('<p style="max-width:68ch">Every number on these pages is traced to a model output or a cited source. Method and sources: '
+                      '<a href="projects/equity-research/METHODOLOGY.md">METHODOLOGY.md</a>. See <a href="equity-research.html">all sectors</a>.</p>')
+            + foot("Data on this page: public SEC filings and releases by US utilities, U.S. Treasury yields and public market prices. Analytical studies, not investment advice."))
+    return write("utilities", d, body)
+
+
+# ------------------------------------------------------------------ hub, by sector
+SECTORS = [("oil", "Oil and gas", "oil-majors", "platform-wide"), ("utilities", "Power and utilities", "utilities", "pylons-wide")]
+OIL = os.path.join(REPO, "projects", "oil-majors", "data", "coverage.json")  # written by projects/oil-majors/site/build_pages.py
+
+
+def covered(CC):
+    """One entry per covered company. A new sector adds its entries here, one line in SECTORS and one sentence in SAYS."""
+    rows = json.load(open(OIL))
+    view = {"NEE": ("nextera", "NextEra Energy", "Priced for growth it still has to fund"), "DUK": ("duke", "Duke Energy", "Priced close to its value; pays slightly better for the risk")}
+    for t, (slug, name, v) in view.items():
+        m = CC["M"][t]
+        rows.append({"slug": slug, "ticker": t, "name": name, "sector": "utilities", "price": m["base"]["price"], "date": "18 Dec 2026", "base": m["base"]["fair_value"],
+                     "bear": m["bear"]["fair_value"], "bull": m["bull"]["fair_value"], "view": v})
+    ev = open(os.path.join(REPO, "eversource.html"), encoding="utf-8").read()  # the memo page holds its own published values
+    bear, base, bull = (float(x) for x in re.search(r'data-live-price data-bear="([\d.]+)" data-base="([\d.]+)" data-bull="([\d.]+)"', ev).groups())
+    rows.append({"slug": "eversource", "ticker": "ES", "name": "Eversource", "sector": "utilities", "price": 72.52, "date": "3 Dec 2026", "base": base, "bear": bear, "bull": bull,
+                 "view": "Cheaper than peers because it grows more slowly"})
+    return rows
+
+
+def hub(CC):
+    d = Doc("hub")
+    n = d.n
+    rows = covered(CC)
+    title = "Equity Research, by Sector"
+    desc = ("Independent equity research by sector from public filings: ExxonMobil, Chevron, ConocoPhillips, NextEra Energy, Duke Energy and Eversource, "
+            "each with a fair value range, an Excel model and an interactive tool.")
+    o = {r["ticker"]: r for r in rows}
+    says = {"oil": (f"Chevron's share price needs {n(o['CVX']['implied'], 'usd0')} oil for good. ExxonMobil's needs {n(o['XOM']['implied'], 'usd0')}.", "Which oil price is each US oil major paying for?"),
+            "utilities": ("NextEra grows fastest and needs the most outside money. Duke pays slightly better for the risk.", "Who pays better for growth that has to be funded?")}
+    names = lambda k: [r for r in rows if r["sector"] == k]  # noqa: E731
+    cards = '<div class="sectors">' + "".join(
+        f'<article class="sector"><img src="img/photos/{ph}.webp" alt="" width="1500" height="1130"><div class="sector-body">{shell.logos(*[r["slug"] for r in names(k)])}'
+        f'<h3><a href="{slug}.html">{lab}</a></h3><p class="report-insight">{says[k][0]}</p><p class="tech">{", ".join(r["name"] for r in names(k))}</p>'
+        f'<span class="more">Open the sector<span class="arr" aria-hidden="true">→</span></span></div></article>\n' for k, lab, slug, ph in SECTORS) + "</div>"
+    LO, HI = -0.6, 0.6
+    X = lambda v: round((v - LO) / (HI - LO) * 100, 2)  # noqa: E731
+    lines = ""
+    for r in sorted(rows, key=lambda q: -(q["base"] / q["price"])):
+        a, b, c = (r[k] / r["price"] - 1 for k in ("bear", "base", "bull"))
+        lines += (f'<li class="cov-row" data-category="{r["sector"]}">{shell.logos(r["slug"])}<div class="cov-name"><h3><a href="{r["slug"]}.html">{r["name"]}</a></h3>'
+                  f'<p>{r["view"]}</p></div>'
+                  f'<div class="cov-bar" role="img" aria-label="{esc(r["name"])}: bear {a:+.0%}, base {b:+.0%}, bull {c:+.0%} against the price"><i class="cov-range" style="left:{X(a)}%;width:{round(X(c) - X(a), 2)}%"></i>'
+                  f'<i class="cov-base" style="left:{X(b)}%"></i><i class="cov-price"></i></div>'
+                  f'<div class="cov-num"><b>{n(r["base"], "usd0")}</b><small>{n(r["price"], "usd")} price</small></div><div class="cov-up">{n(b, "spct")}</div></li>\n')
+    scale = "".join(f'<span style="left:{X(v)}%">{t}</span>' for v, t in ((-0.5, d.s("-50%", "axis")), (0, "price"), (0.5, d.s("+50%", "axis"))))
+    bar = ('<div class="filter-bar" data-filter-bar hidden role="group" aria-label="Filter by sector"><button class="btn" type="button" data-filter="all" aria-pressed="true">All sectors'
+           f'<span>{len(rows)}</span></button>' + "".join(f'<button class="btn" type="button" data-filter="{k}" aria-pressed="false">{lab}<span>{len(names(k))}</span></button>' for k, lab, *_ in SECTORS) + "</div>")
+    cov = (bar + f'\n<div class="cov-head" aria-hidden="true"><span>Company</span><span class="cov-scale">{scale}</span><span class="cov-num">Fair value</span><span class="cov-up">Against price</span></div>'
+           f'\n<ul class="cov">\n{lines}</ul>\n<p class="chart-note">Bar: bear to bull case. Tick: base case. Prices of 18 Dec 2026, Eversource 3 Dec 2026. Fair values depend on each report\'s assumptions, '
+           'and a wider bar means the value depends more on something nobody controls, such as the oil price.</p>')
+    hero = (f'{cover("hub")}<div class="wrap stack">\n<p class="eyebrow">Equity research · public filings</p>\n<h1>{esc(title)}</h1>\n'
+            f'<p class="lede">Pick a sector, then a company. Every report ends in an estimated fair value range with its assumptions, never a rating or a price target.</p>\n{NEUTRAL}\n</div>\n</section>\n')
+    steps = brief([("One question", "Each report starts from the one thing the share price depends on: the oil price for producers, funded growth for utilities."),
+                   ("More than one method", "A cash flow or dividend model first, then multiples as a check, in bear, base and bull cases."),
+                   ("Try to break it", "Every finding is tested with changed assumptions, and the models are run on past years where possible. What does not hold is dropped."),
+                   ("Trace every number", "Each figure is labelled Reported, Guidance, Market or Assumption and traced to a model or a source by a script. Methods: "
+                    '<a href="projects/oil-majors/METHODOLOGY.md">oil and gas</a>, <a href="projects/equity-research/METHODOLOGY.md">utilities</a>.')]).replace("The project in brief", "How I research a company")
+    body = (head(title + " | Patrik Vilbergsson", desc, "equity-research", "equity-research") + hero + section('<h2 style="margin:0 0 1rem">Sectors</h2>\n' + cards)
+            + section('<h2 style="margin:0 0 1rem">Coverage</h2>\n' + cov, "band", "coverage") + section(steps)
+            + foot("Data on these pages: public SEC filings and releases by the companies covered and public market prices. Analytical studies, not investment advice.", dash=False))
     return write("equity-research", d, body)
 
 
 def build():
     CC = C.build()
-    return [company("NEE", CC), company("DUK", CC), comparison(CC), hub(CC)]
+    return [company("NEE", CC), company("DUK", CC), comparison(CC), utilities(CC), hub(CC)]
 
 
 if __name__ == "__main__":

@@ -10,7 +10,8 @@ same two functions.
 import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-RESEARCH = {"equity-research", "nextera", "duke", "nee-vs-duk", "eversource"}
+RESEARCH = {"equity-research", "nextera", "duke", "nee-vs-duk", "eversource", "utilities", "oil-majors", "exxonmobil", "chevron",
+            "conocophillips"}
 PROJECTS = {"projects", "tools", "process", "recruiter", "client-portfolio", "first-cheque-to-exit", "follow-the-money",
             "hubspot", "hubspot-plan", "ma-form-d", "ma-sports-betting", "next-round", "research-copilot", "time-to-exit",
             "whoop", "break-even", "compound-interest", "dcf", "explainer", "portfolio"}
@@ -57,7 +58,8 @@ def header(slug):
 
 
 LOGOS = {"nextera": ("NextEra Energy", "webp"), "duke": ("Duke Energy", "webp"), "eversource": ("Eversource", "webp"),
-         "hubspot": ("HubSpot", "webp"), "whoop": ("WHOOP", "svg")}
+         "hubspot": ("HubSpot", "webp"), "whoop": ("WHOOP", "svg"), "exxonmobil": ("ExxonMobil", "webp"), "chevron": ("Chevron", "webp"),
+         "conocophillips": ("ConocoPhillips", "webp")}
 NOT_AFFILIATED = "Company names and logos belong to their owners, who have no link to this site and do not endorse it."
 
 

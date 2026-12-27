@@ -1,2 +1,3 @@
-docs/
-DESIGN.md
+# Only the root docs folder (design notes). "docs/" without the slash also hid projects/*/docs, the research PDFs.
+/docs/
+/DESIGN.md

@@ -1,4 +1,4 @@
-"""Checks for the Equity Research pages (equity-research.html, nextera.html, duke.html, nee-vs-duk.html).
+"""Checks for the Equity Research pages (equity-research.html, utilities.html, nextera.html, duke.html, nee-vs-duk.html).
 
 Every number inside <main> is a model output or a registered, sourced figure (the same trace as the PDF reports),
 the pages are newer than the models' outputs they were built from, and each page mounts the dashboard it promises.
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), "reports"))
 from lib import text_numbers  # noqa: E402
 from checks_reports import allowed  # noqa: E402
 
-PAGES = {"nextera": 'data-er-company="NEE"', "duke": 'data-er-company="DUK"', "nee-vs-duk": "data-er-compare", "equity-research": "data-er-sector"}
+PAGES = {"nextera": 'data-er-company="NEE"', "duke": 'data-er-company="DUK"', "nee-vs-duk": "data-er-compare", "utilities": "data-er-sector", "equity-research": None}
 
 
 def run(check):
@@ -29,5 +29,6 @@ def run(check):
             known.update(text_numbers("<p>" + k + "</p>"))
         bad = [t for t in text_numbers(main) if t not in known and t.lstrip("+-") not in known and not allowed(t)]
         check("every number on the research page is traced", not bad, f"{stem}: {sorted(set(bad))[:15]}")
-        check("research page mounts its dashboard", mount in h and "er_dash.js" in h, stem)
+        if mount:
+            check("research page mounts its dashboard", mount in h and "er_dash.js" in h, stem)
         check("research page states the neutral format", "not a rating" in h or "never ratings" in h, stem)

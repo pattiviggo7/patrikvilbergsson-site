@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-26",
-  "live_total": 11943,
+  "date": "2026-12-27",
+  "live_total": 15137,
   "projects": [
     {
       "slug": "research-copilot",
@@ -21,10 +21,16 @@
       "checks": 161
     },
     {
+      "slug": "oil-majors",
+      "name": "US oil majors research",
+      "page": "oil-majors.html",
+      "checks": 2006
+    },
+    {
       "slug": "equity-research",
       "name": "NextEra and Duke research",
       "page": "nee-vs-duk.html",
-      "checks": 5868
+      "checks": 5870
     },
     {
       "slug": "eversource",
@@ -78,7 +84,7 @@
       "slug": "site",
       "name": "The site itself",
       "page": "index.html",
-      "checks": 1318
+      "checks": 2504
     }
   ]
 }

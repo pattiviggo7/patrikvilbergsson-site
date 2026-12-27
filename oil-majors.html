@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Which Oil Price Is Each US Oil Major Paying For? | Patrik Vilbergsson</title>
+<meta name="description" content="Equity research on ExxonMobil, Chevron and ConocoPhillips from public filings: the long run oil price each share price needs, with an interactive oil price tool, an Excel model and three company reports.">
+<link rel="canonical" href="https://patrikvilbergsson.com/oil-majors">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F9F5EC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patrik Vilbergsson">
+<meta property="og:title" content="Which Oil Price Is Each US Oil Major Paying For? | Patrik Vilbergsson">
+<meta property="og:description" content="Equity research on ExxonMobil, Chevron and ConocoPhillips from public filings: the long run oil price each share price needs, with an interactive oil price tool, an Excel model and three company reports.">
+<meta property="og:url" content="https://patrikvilbergsson.com/oil-majors">
+<meta property="og:image" content="https://patrikvilbergsson.com/img/social/oil-majors.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Which Oil Price Is Each US Oil Major Paying For?, by Patrik Vilbergsson">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Patrik Vilbergsson, home"><svg class="mark" viewBox="0 0 121 76" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 21.1Q50 15.9 47.8 12.4Q45.7 8.8 40.7 6.9Q35.8 5.1 27.3 5.1H15.9L16.1 1.5H35.5Q44.8 1.5 50.4 4Q56.1 6.6 58.7 10.9Q61.3 15.2 61.3 20.5Q61.3 26 58.6 30.6Q55.9 35.2 50.3 37.9Q44.6 40.7 35.5 40.7H16.1L15.9 37H33.1Q37.9 37 41.7 35.2Q45.6 33.4 47.8 29.9Q50 26.3 50 21.1ZM23.3 1.5V68.2L31.8 70.4V72H3.5V70.4L12 68.2V5.3L3.5 3.1V1.5ZM52.3 5.4 44.6 3.1V1.5H73.2V3.1L64.2 5.3L88.4 61.1L86.4 61.3L106.7 5.5L97.6 3.1V1.5H118.1V3.1L110.5 5.6L85.3 72.9H82Z"/></svg><b>Patrik Vilbergsson</b></a>
+    <button class="menu-open" type="button" data-menu aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <details class="nav-group">
+        <summary>Projects</summary>
+        <div class="nav-panel">
+          <a href="projects.html"><b>All projects</b><small>Research and models</small></a>
+          <a href="tools.html"><b>Tools</b><small>Calculators you can use</small></a>
+          <a href="process.html"><b>Process</b><small>How every number is checked</small></a>
+          <a href="recruiter.html"><b>Recruiter view</b><small>The 60 second version</small></a>
+        </div>
+      </details>
+      <a href="equity-research.html" class="in">Equity Research</a>
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
+    </nav>
+    <div class="head-cta">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#theme"/></svg></button>
+      <a class="btn primary" href="Patrik-Vilbergsson-CV.pdf">Download CV <svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero photo">
+<div class="cover-photo"><img src="img/photos/platform-wide.webp" alt="" width="1500" height="1130"></div>
+<div class="wrap stack">
+<span class="co"><img src="img/logos/exxonmobil.webp" alt="ExxonMobil logo" width="128" height="128"><img src="img/logos/chevron.webp" alt="Chevron logo" width="128" height="128"><img src="img/logos/conocophillips.webp" alt="ConocoPhillips logo" width="128" height="128"></span>
+<p class="eyebrow">Equity research · Oil and gas · data to 18 Dec 2026</p>
+<h1>Which Oil Price Is Each US Oil Major Paying For?</h1>
+<p class="lede">Oil trades near $90, but nobody values an oil company on that. ExxonMobil's share price needs $66 oil in the long run, ConocoPhillips' $69 and Chevron's $74.</p>
+<div class="stats"><div><b>$66</b><span>long run Brent ExxonMobil's price needs</span></div><div><b>$69</b><span>for ConocoPhillips</span></div><div><b>$74</b><span>for Chevron</span></div></div>
+<p class="note"><strong>An analytical study, not investment advice.</strong> It gives an estimated fair value range with its assumptions, not a rating, a recommendation or a price target.</p>
+<div class="downloads"><a class="btn primary" href="projects/oil-majors/oil_majors_model.xlsx" download>Excel model <small>41 KB</small></a><a class="jump" href="#explorer">Jump to the oil price tool</a></div>
+</div>
+</section>
+<section class="band" id="explorer">
+<div class="wrap">
+<h2 style="margin:0 0 .5rem">Set your own oil price</h2>
+<p style="max-width:68ch;color:var(--ink-soft)">Move the long run price and see what each share is worth. The model runs in your browser and matches the Excel file.</p>
+<div class="er-dash oil-dash" data-oil="all"></div>
+<script type="application/json" id="oil-data">{"base_lr":68.0,"co":{"XOM":{"name":"ExxonMobil","infl":0.0225,"brent_2027":82.85,"brent_2028":73.36,"brent_lr":68.0,"rf":0.0498,"erp":0.0462,"kd":0.0575,"tax":0.23,"g2":0.025,"g_term":0.02,"wacc_shift":0.0,"overrun":0.0,"delivery":0.85,"price":154.31,"shares":4079.222,"debt":34250.0,"cash":12153.0,"nci_earn":920.0,"nci_book":6731.0,"interest":940.0,"beta":0.8,"dps":4.28,"std_measure":149129.0,"tengiz_fcf":3000.0,"sens":700.0,"sens_g":0.02,"base_cf":47000.0,"plan_growth":35000.0,"ref_price":65.0,"ref_year":2024.0,"ref_infl":0.025,"capex_2027":29000.0,"capex_lt":30500.0,"windfall_2027":8000.0},"CVX":{"name":"Chevron","infl":0.0225,"brent_2027":82.85,"brent_2028":73.36,"brent_lr":68.0,"rf":0.0498,"erp":0.0462,"kd":0.0575,"tax":0.23,"g2":0.025,"g_term":0.02,"wacc_shift":0.0,"overrun":0.0,"delivery":0.85,"price":200.57,"shares":1965.422,"debt":33534.0,"cash":12804.0,"nci_earn":465.0,"nci_book":5650.0,"interest":1335.0,"beta":0.8,"dps":7.12,"std_measure":111822.0,"tengiz_fcf":6000.0,"sens":600.0,"sens_g":0.025,"base_cf":17600.0,"plan_growth":0.1,"ref_price":70.0,"ref_year":2025.0,"ref_infl":0.027,"capex_2027":19000.0,"capex_lt":19500.0,"windfall_2027":4500.0},"COP":{"name":"ConocoPhillips","infl":0.0225,"brent_2027":82.85,"brent_2028":73.36,"brent_lr":68.0,"rf":0.0498,"erp":0.0462,"kd":0.0575,"tax":0.23,"g2":0.025,"g_term":0.02,"wacc_shift":0.0,"overrun":0.0,"delivery":0.85,"price":129.81,"shares":1182.335,"debt":23262.0,"cash":9929.0,"nci_earn":0.0,"nci_book":0.0,"interest":696.0,"beta":0.95,"dps":3.72,"std_measure":55962.0,"tengiz_fcf":0.0,"sens":280.0,"sens_g":0.02,"base_cf":7319.0,"plan_growth":7000.0,"ref_price":74.25,"ref_year":2025.0,"ref_infl":0.0225,"capex_2027":11800.0,"capex_lt":11500.0,"windfall_2027":0.0}}}</script>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="takes">
+<h2>Key findings</h2>
+<div class="take"><span class="take-n">1</span><div><h3>The futures market prices late 2028 oil at $71, not today's $90</h3><p>In 2026 dollars that is about $68. ExxonMobil's share price needs $66 for good, ConocoPhillips' $69, Chevron's $74. Two of the three are priced for the futures curve. Chevron is priced for something better.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>Two share prices sit near the futures curve; Chevron's needs more.</strong> Upper dots: Brent futures by delivery date, and the late 2028 price in 2026 dollars. Lower dots: the long run Brent price at which my fair value equals the share price.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 260" role="img" aria-labelledby="c1-t c1-d">
+<title id="c1-t">The futures market prices late 2028 oil at $71, not today&#x27;s $90</title>
+<desc id="c1-d">Futures prices by date and the oil price each share price needs.</desc>
+<text class="axis-label" x="40.0" y="16.0" text-anchor="start">What the futures market pays, by delivery</text>
+<circle class="dot" style="--i:0;--dy:0px" cx="647.1" cy="92" r="7"><title>Feb 2027</title></circle>
+<text class="tick" x="647.1" y="64.0" text-anchor="middle">Feb 2027</text>
+<text class="lbl" style="--i:0" x="647.1" y="79.0" text-anchor="middle">$90</text>
+<circle class="dot" style="--i:1;--dy:0px" cx="336.4" cy="92" r="7"><title>Dec 2027</title></circle>
+<text class="tick" x="336.4" y="64.0" text-anchor="middle">Dec 2027</text>
+<text class="lbl" style="--i:1" x="336.4" y="79.0" text-anchor="middle">$76</text>
+<circle class="dot" style="--i:2;--dy:0px" cx="235.7" cy="92" r="7"><title>Dec 2028</title></circle>
+<text class="tick" x="235.7" y="64.0" text-anchor="middle">Dec 2028</text>
+<text class="lbl" style="--i:2" x="235.7" y="79.0" text-anchor="middle">$71</text>
+<circle class="dot" style="--i:3;--dy:0px" cx="170.0" cy="92" r="7"><title>in 2026 $</title></circle>
+<text class="tick" x="170.0" y="64.0" text-anchor="middle">in 2026 $</text>
+<text class="lbl" style="--i:3" x="170.0" y="79.0" text-anchor="middle">$68</text>
+<line class="axis" x1="40" x2="690" y1="92" y2="92"/>
+<text class="axis-label" x="40.0" y="116.0" text-anchor="start">Long run price each share price needs, 2026 dollars</text>
+<circle class="dot big" style="--i:4;--dy:0px" cx="133.0" cy="138" r="8"><title>ExxonMobil</title></circle>
+<text class="lbl big" style="--i:4" x="147.0" y="143.0" text-anchor="start">ExxonMobil $66</text>
+<circle class="dot big" style="--i:5;--dy:0px" cx="195.3" cy="172" r="8"><title>ConocoPhillips</title></circle>
+<text class="lbl big" style="--i:5" x="209.3" y="177.0" text-anchor="start">ConocoPhillips $69</text>
+<circle class="dot big" style="--i:6;--dy:0px" cx="294.9" cy="206" r="8"><title>Chevron</title></circle>
+<text class="lbl big" style="--i:6" x="308.9" y="211.0" text-anchor="start">Chevron $74</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">2</span><div><h3>Chevron needs the highest oil price in all 11 tests</h3><p>Changing the discount rate, the share of the plan that arrives, the oil sensitivity or the cost of projects moves all three together. ExxonMobil and ConocoPhillips swap places in some tests, so I draw no conclusion between those two.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>Chevron is furthest right in every row.</strong> Long run Brent each share price needs, one changed assumption per row.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 363" role="img" aria-labelledby="c2-t c2-d">
+<title id="c2-t">Chevron needs the highest oil price in all 11 tests</title>
+<desc id="c2-d">Oil price needed by each company under each test.</desc>
+<circle class="dot" style="--i:0;--dy:0px" cx="242" cy="12" r="6"/><text class="tick" x="254.0" y="16.0" text-anchor="start">ExxonMobil</text>
+<circle class="dot short" style="--i:0;--dy:0px" cx="352.0" cy="12" r="6"/><text class="tick" x="364.0" y="16.0" text-anchor="start">ConocoPhillips</text>
+<circle class="dot big" style="--i:0;--dy:0px" cx="491.6" cy="12" r="6"/><text class="tick" x="503.6" y="16.0" text-anchor="start">Chevron</text>
+<line class="grid" x1="236.0" x2="236.0" y1="30" y2="335"/>
+<text class="tick" x="236.0" y="353.0" text-anchor="middle">$50</text>
+<line class="grid" x1="300.9" x2="300.9" y1="30" y2="335"/>
+<text class="tick" x="300.9" y="353.0" text-anchor="middle">$55</text>
+<line class="grid" x1="365.7" x2="365.7" y1="30" y2="335"/>
+<text class="tick" x="365.7" y="353.0" text-anchor="middle">$60</text>
+<line class="grid" x1="430.6" x2="430.6" y1="30" y2="335"/>
+<text class="tick" x="430.6" y="353.0" text-anchor="middle">$65</text>
+<line class="grid" x1="495.4" x2="495.4" y1="30" y2="335"/>
+<text class="tick" x="495.4" y="353.0" text-anchor="middle">$70</text>
+<line class="grid" x1="560.3" x2="560.3" y1="30" y2="335"/>
+<text class="tick" x="560.3" y="353.0" text-anchor="middle">$75</text>
+<line class="grid" x1="625.1" x2="625.1" y1="30" y2="335"/>
+<text class="tick" x="625.1" y="353.0" text-anchor="middle">$80</text>
+<line class="grid" x1="690.0" x2="690.0" y1="30" y2="335"/>
+<text class="tick" x="690.0" y="353.0" text-anchor="middle">$85</text>
+<text class="tick" x="224.0" y="50.0" text-anchor="end">Base case</text>
+<line class="grid" x1="447.4" x2="544.3" y1="46" y2="46"/>
+<circle class="dot" style="--i:0;--dy:0px" cx="447.4" cy="46" r="6"><title>ExxonMobil $66, Base case</title></circle>
+<circle class="dot short" style="--i:0;--dy:0px" cx="484.6" cy="46" r="6"><title>ConocoPhillips $69, Base case</title></circle>
+<circle class="dot big" style="--i:0;--dy:0px" cx="544.3" cy="46" r="6"><title>Chevron $74, Base case</title></circle>
+<text class="tick" x="224.0" y="77.0" text-anchor="end">Discount rate 1 point lower</text>
+<line class="grid" x1="326.4" x2="456.6" y1="73" y2="73"/>
+<circle class="dot" style="--i:1;--dy:0px" cx="326.4" cy="73" r="6"><title>ExxonMobil $57, Discount rate 1 point lower</title></circle>
+<circle class="dot short" style="--i:1;--dy:0px" cx="407.3" cy="73" r="6"><title>ConocoPhillips $63, Discount rate 1 point lower</title></circle>
+<circle class="dot big" style="--i:1;--dy:0px" cx="456.6" cy="73" r="6"><title>Chevron $67, Discount rate 1 point lower</title></circle>
+<text class="tick" x="224.0" y="104.0" text-anchor="end">Discount rate 1 point higher</text>
+<line class="grid" x1="564.9" x2="635.4" y1="100" y2="100"/>
+<circle class="dot" style="--i:2;--dy:0px" cx="573.0" cy="100" r="6"><title>ExxonMobil $76, Discount rate 1 point higher</title></circle>
+<circle class="dot short" style="--i:2;--dy:0px" cx="564.9" cy="100" r="6"><title>ConocoPhillips $75, Discount rate 1 point higher</title></circle>
+<circle class="dot big" style="--i:2;--dy:0px" cx="635.4" cy="100" r="6"><title>Chevron $81, Discount rate 1 point higher</title></circle>
+<text class="tick" x="224.0" y="131.0" text-anchor="end">Plans delivered in full</text>
+<line class="grid" x1="359.3" x2="509.2" y1="127" y2="127"/>
+<circle class="dot" style="--i:3;--dy:0px" cx="359.3" cy="127" r="6"><title>ExxonMobil $60, Plans delivered in full</title></circle>
+<circle class="dot short" style="--i:3;--dy:0px" cx="440.5" cy="127" r="6"><title>ConocoPhillips $66, Plans delivered in full</title></circle>
+<circle class="dot big" style="--i:3;--dy:0px" cx="509.2" cy="127" r="6"><title>Chevron $71, Plans delivered in full</title></circle>
+<text class="tick" x="224.0" y="158.0" text-anchor="end">60% of planned growth delivered</text>
+<line class="grid" x1="558.2" x2="598.7" y1="154" y2="154"/>
+<circle class="dot" style="--i:4;--dy:0px" cx="594.1" cy="154" r="6"><title>ExxonMobil $78, 60% of planned growth delivered</title></circle>
+<circle class="dot short" style="--i:4;--dy:0px" cx="558.2" cy="154" r="6"><title>ConocoPhillips $75, 60% of planned growth delivered</title></circle>
+<circle class="dot big" style="--i:4;--dy:0px" cx="598.7" cy="154" r="6"><title>Chevron $78, 60% of planned growth delivered</title></circle>
+<text class="tick" x="224.0" y="185.0" text-anchor="end">Oil sensitivity a third lower</text>
+<line class="grid" x1="435.8" x2="550.8" y1="181" y2="181"/>
+<circle class="dot" style="--i:5;--dy:0px" cx="435.8" cy="181" r="6"><title>ExxonMobil $65, Oil sensitivity a third lower</title></circle>
+<circle class="dot short" style="--i:5;--dy:0px" cx="440.6" cy="181" r="6"><title>ConocoPhillips $66, Oil sensitivity a third lower</title></circle>
+<circle class="dot big" style="--i:5;--dy:0px" cx="550.8" cy="181" r="6"><title>Chevron $74, Oil sensitivity a third lower</title></circle>
+<text class="tick" x="224.0" y="212.0" text-anchor="end">Oil sensitivity a fifth higher</text>
+<line class="grid" x1="451.2" x2="542.1" y1="208" y2="208"/>
+<circle class="dot" style="--i:6;--dy:0px" cx="451.2" cy="208" r="6"><title>ExxonMobil $67, Oil sensitivity a fifth higher</title></circle>
+<circle class="dot short" style="--i:6;--dy:0px" cx="499.3" cy="208" r="6"><title>ConocoPhillips $70, Oil sensitivity a fifth higher</title></circle>
+<circle class="dot big" style="--i:6;--dy:0px" cx="542.1" cy="208" r="6"><title>Chevron $74, Oil sensitivity a fifth higher</title></circle>
+<text class="tick" x="224.0" y="239.0" text-anchor="end">No growth after 2035</text>
+<line class="grid" x1="571.5" x2="645.3" y1="235" y2="235"/>
+<circle class="dot" style="--i:7;--dy:0px" cx="585.6" cy="235" r="6"><title>ExxonMobil $77, No growth after 2035</title></circle>
+<circle class="dot short" style="--i:7;--dy:0px" cx="571.5" cy="235" r="6"><title>ConocoPhillips $76, No growth after 2035</title></circle>
+<circle class="dot big" style="--i:7;--dy:0px" cx="645.3" cy="235" r="6"><title>Chevron $82, No growth after 2035</title></circle>
+<text class="tick" x="224.0" y="266.0" text-anchor="end">No refining windfall in 2027</text>
+<line class="grid" x1="456.1" x2="549.8" y1="262" y2="262"/>
+<circle class="dot" style="--i:8;--dy:0px" cx="456.1" cy="262" r="6"><title>ExxonMobil $67, No refining windfall in 2027</title></circle>
+<circle class="dot short" style="--i:8;--dy:0px" cx="484.6" cy="262" r="6"><title>ConocoPhillips $69, No refining windfall in 2027</title></circle>
+<circle class="dot big" style="--i:8;--dy:0px" cx="549.8" cy="262" r="6"><title>Chevron $74, No refining windfall in 2027</title></circle>
+<text class="tick" x="224.0" y="293.0" text-anchor="end">Same beta for all three (0.80)</text>
+<line class="grid" x1="437.7" x2="544.3" y1="289" y2="289"/>
+<circle class="dot" style="--i:9;--dy:0px" cx="447.4" cy="289" r="6"><title>ExxonMobil $66, Same beta for all three (0.80)</title></circle>
+<circle class="dot short" style="--i:9;--dy:0px" cx="437.7" cy="289" r="6"><title>ConocoPhillips $66, Same beta for all three (0.80)</title></circle>
+<circle class="dot big" style="--i:9;--dy:0px" cx="544.3" cy="289" r="6"><title>Chevron $74, Same beta for all three (0.80)</title></circle>
+<text class="tick" x="224.0" y="320.0" text-anchor="end">Capex runs 10% over guidance</text>
+<line class="grid" x1="501.5" x2="583.9" y1="316" y2="316"/>
+<circle class="dot" style="--i:10;--dy:0px" cx="501.5" cy="316" r="6"><title>ExxonMobil $70, Capex runs 10% over guidance</title></circle>
+<circle class="dot short" style="--i:10;--dy:0px" cx="536.2" cy="316" r="6"><title>ConocoPhillips $73, Capex runs 10% over guidance</title></circle>
+<circle class="dot big" style="--i:10;--dy:0px" cx="583.9" cy="316" r="6"><title>Chevron $77, Capex runs 10% over guidance</title></circle>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">3</span><div><h3>A large part of 2026's extra profit came from refining, which futures cannot tell you about</h3><p>Refining and fuels added $7.3bn to ExxonMobil's nine month earnings, more than the $2.9bn from oil and gas production. At Chevron the split was $6.8bn and $8.0bn. In the model half of a year's refining gain carries into 2027 and none after.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>Refining added more than production at ExxonMobil.</strong> Change in nine month earnings, 2025 to 2026, as reported.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 232" role="img" aria-labelledby="c3-t c3-d">
+<title id="c3-t">A large part of 2026&#x27;s extra profit came from refining, which futures cannot tell you about</title>
+<desc id="c3-d">Change in production and refining earnings, $ billions.</desc>
+<text class="axis-label" x="170.0" y="14.0" text-anchor="start">Change in nine month earnings, $ billions</text>
+<line class="grid" x1="170.0" x2="170.0" y1="24" y2="204"/>
+<text class="tick" x="170.0" y="222.0" text-anchor="middle">$0bn</text>
+<line class="grid" x1="326.7" x2="326.7" y1="24" y2="204"/>
+<text class="tick" x="326.7" y="222.0" text-anchor="middle">$3bn</text>
+<line class="grid" x1="483.3" x2="483.3" y1="24" y2="204"/>
+<text class="tick" x="483.3" y="222.0" text-anchor="middle">$6bn</text>
+<line class="grid" x1="640.0" x2="640.0" y1="24" y2="204"/>
+<text class="tick" x="640.0" y="222.0" text-anchor="middle">$9bn</text>
+<text class="tick" x="158.0" y="58.0" text-anchor="end">ExxonMobil</text>
+<rect class="dot big" style="--i:0;--dy:0px" x="170" y="34" width="152.2" height="18" rx="2"><title>Production</title></rect>
+<text class="lbl" style="--i:0" x="328.2" y="47.0" text-anchor="start">Production $2.9bn</text>
+<rect class="dot" style="--i:1;--dy:0px" x="170" y="55" width="383.3" height="18" rx="2"><title>Refining</title></rect>
+<text class="lbl" style="--i:1" x="559.3" y="68.0" text-anchor="start">Refining $7.3bn</text>
+<text class="tick" x="158.0" y="116.0" text-anchor="end">Chevron</text>
+<rect class="dot big" style="--i:2;--dy:0px" x="170" y="92" width="417.9" height="18" rx="2"><title>Production</title></rect>
+<text class="lbl" style="--i:2" x="593.9" y="105.0" text-anchor="start">Production $8.0bn</text>
+<rect class="dot" style="--i:3;--dy:0px" x="170" y="113" width="354.2" height="18" rx="2"><title>Refining</title></rect>
+<text class="lbl" style="--i:3" x="530.2" y="126.0" text-anchor="start">Refining $6.8bn</text>
+<text class="tick" x="158.0" y="174.0" text-anchor="end">ConocoPhillips</text>
+<rect class="dot big" style="--i:4;--dy:0px" x="170" y="150" width="186.4" height="18" rx="2"><title>Production</title></rect>
+<text class="lbl" style="--i:4" x="362.4" y="163.0" text-anchor="start">Production $3.6bn</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">4</span><div><h3>Behind each oil price is a different bet</h3><p>ExxonMobil: a growth plan still to be delivered, $84 of the $159 value. Chevron: a Kazakh oil field whose licence ends in 2033, $30 a share. ConocoPhillips: one Alaskan project, Willow, $37 a share.</p></div></div>
+</div>
+</div>
+</section>
+<section class="band">
+<div class="wrap">
+<h2 style="margin:0 0 1rem">The three company reports</h2>
+<div class="reports three"><article class="report"><div class="report-body">
+<span class="co"><img src="img/logos/exxonmobil.webp" alt="ExxonMobil logo" width="128" height="128"></span>
+<p class="eyebrow">NYSE: XOM</p>
+<h3><a href="exxonmobil.html">ExxonMobil</a></h3>
+<p class="report-insight">Priced for the futures curve, if the growth plan arrives. Fair value $159 against $154.31.</p>
+<a class="more" href="exxonmobil.html">Read the report<span class="arr" aria-hidden="true">→</span></a>
+</div></article><article class="report"><div class="report-body">
+<span class="co"><img src="img/logos/chevron.webp" alt="Chevron logo" width="128" height="128"></span>
+<p class="eyebrow">NYSE: CVX</p>
+<h3><a href="chevron.html">Chevron</a></h3>
+<p class="report-insight">Priced for more than the futures curve offers. Fair value $172 against $200.57.</p>
+<a class="more" href="chevron.html">Read the report<span class="arr" aria-hidden="true">→</span></a>
+</div></article><article class="report"><div class="report-body">
+<span class="co"><img src="img/logos/conocophillips.webp" alt="ConocoPhillips logo" width="128" height="128"></span>
+<p class="eyebrow">NYSE: COP</p>
+<h3><a href="conocophillips.html">ConocoPhillips</a></h3>
+<p class="report-insight">Priced for the futures curve, with a large bet on one project. Fair value $126 against $129.81.</p>
+<a class="more" href="conocophillips.html">Read the report<span class="arr" aria-hidden="true">→</span></a>
+</div></article></div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 1rem">The project in brief</h2>
+<dl class="brief">
+<div><dt>Business question</dt><dd>Which long run oil price is each big US oil stock paying for, and is that price reasonable?</dd></div>
+<div><dt>Why these three</dt><dd>The two US companies that both produce and refine, ExxonMobil and Chevron, and ConocoPhillips, the largest that only produces. The same oil price reaches them in three different ways.</dd></div>
+<div><dt>Data</dt><dd>Public: annual and quarterly filings, earnings releases and proxy statements (SEC EDGAR), company plans, Brent futures, Treasury yields and Damodaran's betas and risk premium. Closing prices of 18 Dec 2026. No licensed data.</dd></div>
+<div><dt>Method</dt><dd>A cash flow model per company, solved backwards for the oil price that makes fair value equal the share price, then tested with a backtest and changed assumptions.</dd></div>
+<div><dt>Tools</dt><dd><div class="meta"><span class="chip">Excel (formula driven model)</span><span class="chip">Python (engine and checks)</span><span class="chip">JavaScript</span><span class="chip">SEC EDGAR XBRL</span><span class="chip">DCF solved backwards for the oil price</span></div></dd></div>
+<div><dt>What I would do next</dt><dd>Update the model after the fourth quarter results in early 2027, and add a refining margin forecast in place of the half and none rule.</dd></div>
+</dl>
+<details class="how" id="how">
+<summary><b>How I did it</b><small>The side by side table, the model, the industry and the sources</small></summary>
+<div class="how-body">
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Side by side</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th class="num">ExxonMobil</th><th class="num">Chevron</th><th class="num">ConocoPhillips</th></tr></thead><tbody><tr><td>Share price, 18 Dec 2026</td><td class="num">$154.31</td><td class="num">$200.57</td><td class="num">$129.81</td></tr><tr><td>Base fair value</td><td class="num">$158.86</td><td class="num">$172.11</td><td class="num">$125.70</td></tr><tr><td>Value at $60 to $76 oil</td><td class="num">$138 to $180</td><td class="num">$133 to $212</td><td class="num">$98 to $154</td></tr><tr><td>Bear to bull case</td><td class="num">$99 to $219</td><td class="num">$105 to $241</td><td class="num">$76 to $176</td></tr><tr><td>Long run Brent the price needs</td><td class="num">$66.3</td><td class="num">$73.8</td><td class="num">$69.2</td></tr><tr><td>Return the price offers at base oil</td><td class="num">8.6%</td><td class="num">7.5%</td><td class="num">8.5%</td></tr><tr><td>Effect of $1 of oil on value, share of price</td><td class="num">1.7%</td><td class="num">2.5%</td><td class="num">2.7%</td></tr><tr><td>Brent that pays capex and dividend, 2028</td><td class="num">$44</td><td class="num">$60</td><td class="num">$58</td></tr><tr><td>Proved reserves, years of output</td><td class="num">11.2</td><td class="num">7.8</td><td class="num">8.8</td></tr><tr><td>Enterprise value / 2028E cash flow</td><td class="num">9.7x</td><td class="num">10.2x</td><td class="num">8.3x</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">The model</h2>
+<p>Each company's own plan gives cash flow for 2027 to 2030 at the oil price that plan assumes. I count 85% of the planned growth, move the cash flow to futures prices for 2027 and 2028 and to the long run price after, and take off capital spending. Growth then slows to 2.0% a year after 2035. Cash flows are discounted at each company's cost of capital, and net debt and other owners' shares come off. Because value moves in a straight line with the long run oil price, the price each share needs has an exact answer.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">The industry</h2>
+<h3>Where the oil price stands</h3><p>The conflict in the Gulf took oil off the market through the Strait of Hormuz in 2026. Brent averaged $104.52 in the second quarter against $69.06 for all of 2025. The U.S. Energy Information Administration expects exports to recover by mid 2027 and Brent to average $85 in 2027, ending the year at $77. Futures agree: $90.02 for February 2027, $71.03 for December 2028.</p><h3>Why the long run price is what matters</h3><p>The four years to 2030 are only about a fifth of each company's value here. The rest depends on cash flow after 2030, so a year of $90 oil is worth far less than one more dollar on the price that lasts.</p><h3>How the companies compete</h3><p>Oil is a commodity: nobody sets the price, so the winners are those with the lowest cost barrels and the discipline to stop spending. Scale helps in Guyana, liquefied gas and refining, where projects cost billions and take years. The main outside threats are OPEC+ supply, governments that change terms, and slower demand as transport electrifies.</p><div class="table-wrap"><table><thead><tr><th>Force</th><th>Strength</th><th>Why</th></tr></thead><tbody><tr><td>Rivalry</td><td>High</td><td>One world price, so companies compete on cost and on which projects they skip</td></tr><tr><td>New entrants</td><td>Low</td><td>Large projects need billions and decades of experience; US shale is the exception</td></tr><tr><td>Suppliers and host states</td><td>High</td><td>Governments own the oil outside the US and can change terms: see Tengiz</td></tr><tr><td>Buyers</td><td>Low</td><td>Refiners and traders are many; no buyer sets the price</td></tr><tr><td>Substitutes</td><td>Rising</td><td>Electric transport and efficiency slow demand growth, mostly after 2030</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">What the model gets wrong</h2>
+<p>I ran the same method on 2026, with the actual oil price and refining gain. It was within 4% of actual cash flow for Chevron and ConocoPhillips, but 13% too high for ExxonMobil, after being 11% too low for 2025. One or two years are too few to correct for that. The model has no separate forecast for refining, chemicals or gas prices, and it takes the companies' word on capital spending.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Reconciliation</h2>
+<p>The Python engine, the Excel model and the tool on this page are three separate builds of the same model. They are compared in all three cases, every number on these pages is traced to the model or a source, and segment earnings are tied to reported net income. See <a href="projects/oil-majors/METHODOLOGY.md">the methodology</a>.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Sources</h2>
+<div class='refs'><ul class="refs"><li>Chevron (CVX) Q4 2025 earnings call transcript. (2026, January 30). The Motley Fool. https://www.fool.com/earnings/call-transcripts/2026/01/30/chevron-cvx-q4-2025-earnings-call-transcript/</li><li>Chevron Corporation. (2026a, January 30). Fourth quarter 2025 results (Form 8-K, Exhibit 99.1). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/93410/000009341026000019/</li><li>Chevron Corporation. (2026b, February 24). Annual report on Form 10-K for fiscal 2025. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/</li><li>Chevron Corporation. (2026c, April 7). Proxy statement (Schedule 14A). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/93410/000119312526145617/</li><li>Chevron Corporation. (2026d, October 30). Third quarter 2026 results (Form 8-K, Exhibit 99.1). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/93410/000009341026000196/</li><li>Chevron Corporation. (2026e, November 5). Quarterly report on Form 10-Q. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/93410/000009341026000200/</li><li>CMB News. (2026, December 18). Crude oil prices ease as forward curve turns steeply backwardated. https://commodity-board.com/crude-oil-prices-ease-as-forward-curve-turns-steeply-backwardated</li><li>ConocoPhillips. (2026a, February 5). Fourth quarter 2025 results and supplemental data (Form 8-K, Exhibits 99.1 and 99.2). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1163165/000116316526000005/</li><li>ConocoPhillips. (2026b, February 17). Annual report on Form 10-K for fiscal 2025. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1163165/000116316526000009/</li><li>ConocoPhillips. (2026c, March 30). Proxy statement (Schedule 14A). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1163165/000110465926036366/</li><li>ConocoPhillips. (2026d, August 11). Planned leadership succession (Form 8-K). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1163165/000110465926094062/</li><li>ConocoPhillips. (2026e, November 5). Third quarter 2026 results and supplemental data (Form 8-K, Exhibits 99.1 and 99.2). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1163165/000116316526000043/</li><li>ConocoPhillips. (2026f, November 5). Quarterly report on Form 10-Q. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/1163165/000116316526000045/</li><li>Damodaran, A. (2026a). Betas by sector (US) [Data set]. NYU Stern School of Business. https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/Betas.html</li><li>Damodaran, A. (2026b). Implied equity risk premium, December 1, 2026 [Data set]. NYU Stern School of Business. https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm</li><li>Exxon Mobil Corporation. (2025, December). Corporate plan update. https://corporate.exxonmobil.com/</li><li>Exxon Mobil Corporation. (2026a, January 30). Fourth quarter 2025 results (Form 8-K, Exhibit 99.1). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/34088/000003408826000033/</li><li>Exxon Mobil Corporation. (2026b, February 18). Annual report on Form 10-K for fiscal 2025. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/34088/000003408826000045/</li><li>Exxon Mobil Corporation. (2026c, April 8). Proxy statement (Schedule 14A). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/34088/000119312526147614/</li><li>ExxonMobil Holdings Corporation. (2026a, October 30). Third quarter 2026 results (Form 8-K, Exhibit 99.1). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/2115436/000211543626000018/</li><li>ExxonMobil Holdings Corporation. (2026b, November 2). Quarterly report on Form 10-Q. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/2115436/000211543626000020/</li><li>Hollow Point Trading. (2026, December). CVX, XOM, COP: Chevron reclaimed $200. https://hollowpointtrading.substack.com/p/cvx-xom-cop-chevron-reclaimed-200</li><li>Kursiv Media. (2026, September 29). Kazakhstan ready to extend Tengiz agreement, but on new terms. https://kz.kursiv.media/en/2026-09-29/engk-tank-kazakhstan-ready-to-extend-tengiz-agreement-but-on-new-terms/</li><li>Oil &amp; Gas Journal. (2026, December). EIA: Brent to average $85/bbl in 2027 as global oil inventories build. https://www.ogj.com/general-interest/economics-markets/news/55423792/eia-brent-to-average-85-bbl-in-2027-as-global-oil-inventories-build</li><li>U.S. Department of the Treasury. (2026). Daily Treasury par yield curve rates, December 18, 2026 [Data set]. https://home.treasury.gov/</li></ul></div><!--/refs-->
+</div>
+</div>
+</details>
+
+</div>
+</section>
+</main>
+
+<footer class="site-foot forest">
+  <div class="wrap foot-grid">
+    <div class="foot-id">
+      <b>Patrik Vilbergsson</b>
+      <p>Master of Finance candidate, Hult International Business School, Boston. Open to analyst roles from 2027.</p>
+    </div>
+    <ul class="foot-links" aria-label="Pages">
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="equity-research.html">Equity research</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="process.html">Process</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="recruiter.html">Recruiter view</a></li>
+    </ul>
+    <ul class="foot-links" aria-label="Contact">
+      <li><a href="mailto:pattiviggo7@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="Patrik-Vilbergsson-CV.pdf">CV (PDF)</a></li>
+    </ul>
+    <p class="foot-note">© <span data-year>2026</span> Patrik Vilbergsson. Data on this page: public filings and releases by ExxonMobil, Chevron and ConocoPhillips, and public market prices. An analytical study, not investment advice. Visits are counted anonymously, without cookies.</p>
+    <p class="foot-note foot-marks">Company names and logos belong to their owners, who have no link to this site and do not endorse it.</p>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="projects/oil-majors/oil_dash.js" defer></script>
+
+</body>
+</html>

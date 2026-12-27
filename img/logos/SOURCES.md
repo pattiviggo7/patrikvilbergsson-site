@@ -10,6 +10,9 @@ asks for a logo to come down, delete the file and the `co` tags that use it.
 | `duke.webp` | Duke Energy symbol | the same package, `DUK.png` |
 | `eversource.webp` | Eversource symbol | the same package, `ES.png` |
 | `hubspot.webp` | HubSpot sprocket | the same package, `HUBS.png` |
+| `exxonmobil.webp` | ExxonMobil symbol | the same package, `XOM.png` |
+| `chevron.webp` | Chevron symbol | the same package, `CVX.png` |
+| `conocophillips.webp` | ConocoPhillips symbol | the same package, `COP.png` |
 | `whoop.svg` | WHOOP circle icon, black | WHOOP's own logo download, https://developer.whoop.com/docs/developing/design-guidelines/ |
 
 In dark mode every logo sits on an ivory tile, because the marks themselves are never recoloured.
