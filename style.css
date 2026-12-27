@@ -1612,3 +1612,94 @@ section.pa-tool { padding-top: 12px; border-top: 0; }
 .pa-findtop .stats { max-width: none; margin: 24px 0 18px; }
 @media (prefers-reduced-motion: reduce) { .pa-wbar i { transition: none; } }
 .op-sec .ci-headline { font-size: clamp(1.3rem, 2vw, 1.6rem); max-width: 62ch; }
+
+/* Equity research hub: sector cards and the coverage list, every company on one axis against its own share price */
+.sectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.sector { position: relative; background: var(--card); border: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.sector > img { width: 100%; height: 190px; object-fit: cover; display: block; }
+.sector-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px 22px; flex: 1; }
+.sector h3 { font-size: 1.6rem; margin: 4px 0 0; }
+.sector h3 a { text-decoration: none; }
+.sector h3 a::after { content: ""; position: absolute; inset: 0; }
+.sector:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.sector .tech { font-size: 0.88rem; color: var(--ink-soft); }
+.sector .more { margin-top: auto; padding-top: 6px; }
+.cov { list-style: none; margin: 0; padding: 0; }
+.cov-row, .cov-head { display: grid; grid-template-columns: 40px minmax(0, 1.25fr) minmax(0, 1.5fr) 110px 84px; gap: 20px; align-items: center; }
+.cov-row { position: relative; padding: 16px 0; border-top: 1px solid var(--rule); }
+.cov-row[hidden] { display: none; }
+.cov-row:last-child { border-bottom: 1px solid var(--rule); }
+.cov-row .co img { width: 38px; height: 38px; }
+.cov-row h3 { font-size: 1.2rem; margin: 0; }
+.cov-row h3 a { text-decoration: none; }
+.cov-row h3 a::after { content: ""; position: absolute; inset: 0; }
+.cov-row:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.cov-name p { font-size: 0.9rem; line-height: 1.4; color: var(--ink-soft); margin: 2px 0 0; }
+.cov-bar { position: relative; height: 34px; }
+.cov-bar i { position: absolute; }
+.cov-range { top: 11px; height: 12px; border-radius: 2px; background: var(--accent); opacity: 0.38; }
+.cov-base { top: 7px; height: 20px; width: 4px; margin-left: -2px; background: var(--accent); }
+.cov-price { left: 50%; top: -17px; bottom: -17px; border-left: 1px solid var(--ink); }
+.cov-num, .cov-up { text-align: right; font-variant-numeric: tabular-nums; }
+.cov-num b { display: block; font: 500 1.35rem/1.1 var(--font-display); }
+.cov-num small { color: var(--ink-soft); font-size: 0.8rem; }
+.cov-up { font-weight: 600; }
+.cov-head { font-size: 0.8rem; color: var(--ink-soft); padding-bottom: 10px; }
+.cov-head > :first-child { grid-column: 1 / 3; }
+.cov-scale { position: relative; height: 1.2em; }
+.cov-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+@media (max-width: 760px) {
+  .sectors { grid-template-columns: 1fr; }
+  .cov-row { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 4px 14px; }
+  .cov-row .cov-bar { grid-column: 1 / -1; grid-row: 3; margin-top: 6px; }
+  .cov-row .co { grid-row: 1 / 3; align-self: start; }
+  .cov-name { grid-row: 1 / 3; }
+  .cov-up { grid-row: 2; grid-column: 3; }
+  .cov-price { top: 0; bottom: 0; }
+  .cov-head { display: none; }
+}
+
+/* Oil price explorer (projects/oil-majors/oil_dash.js) and the risk table */
+.reports.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.reports.three .report { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) { .reports.three { grid-template-columns: 1fr; } }
+.oil-main { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: baseline; margin: 22px 0 10px; }
+.oil-main strong { font: 500 1.7rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.oil-main input { grid-column: 1 / -1; width: 100%; }
+.oil-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 18px 0 8px; }
+.oil-cards.one { grid-template-columns: 1fr; }
+.oil-card { border-top: 1px solid var(--rule); padding-top: 12px; }
+.oil-card p { margin: 0; }
+.oil-name { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.oil-key { width: 18px; height: 4px; border-radius: 2px; background: currentColor; }
+.oil-fv { font: 500 2.1rem/1.15 var(--font-display); font-variant-numeric: tabular-nums; }
+.oil-fv small { font: 0.85rem var(--font-data); color: var(--ink-soft); margin-left: 8px; }
+.oil-bar { position: relative; height: 8px; margin: 8px 0; background: var(--panel); border-radius: 2px; }
+.oil-bar::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px solid var(--ink); }
+.oil-bar i { position: absolute; top: 0; bottom: 0; background: var(--accent); }
+.oil-bar i.neg { background: var(--bad); }
+.oil-up { font-size: 0.92rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.oil-dash .ci-chart { overflow: visible; }
+.oil-dash .oil-chart svg { min-width: 0; width: 100%; height: auto; display: block; cursor: ew-resize; touch-action: pan-y; }
+.oil-XOM { color: var(--accent); stroke: var(--accent); }
+.oil-CVX { color: var(--blue); stroke: var(--blue); }
+.oil-COP { color: var(--ink); stroke: var(--ink); }
+.oil-line { stroke-width: 2.5; fill: none; }
+.oil-dot { fill: var(--paper); stroke-width: 2.5; }
+.oil-now { fill: currentColor; }
+.oil-price { stroke: var(--ink); stroke-width: 1; }
+.oil-cursor { stroke: var(--ink-soft); stroke-dasharray: 3 4; }
+.oil-lead { stroke: var(--ink-soft); stroke-width: 1; }
+.oil-chart .oil-strong { fill: var(--ink); font-weight: 600; }
+@media (max-width: 700px) { .oil-cards { grid-template-columns: 1fr; gap: 14px; } }
+.risk td:nth-child(3) { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.oil-dash { margin-top: 20px; }
+.oil-dash .ci-chart { margin-top: 18px; }
+p + .table-wrap.risk-wrap, .er-two .table-wrap { margin-top: 18px; }
+.er-two h3 { margin: 28px 0 0; }
+.cov + .chart-note { margin-top: 16px; max-width: 68ch; }
+.chart .lbl.in { fill: var(--paper); font-weight: 600; }
+.chart .lbl.halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.oil-chart .oil-strong { paint-order: stroke; stroke: var(--band); stroke-width: 4px; stroke-linejoin: round; }
+/* The filter bar is text with an underline in both themes, so the dark theme's filled pressed button does not apply to it */
+:root[data-theme="dark"] .filter-bar .btn[aria-pressed="true"] { background: none; color: var(--ink); }

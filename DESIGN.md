@@ -49,6 +49,8 @@ Class `forest` and `data-theme="dark"` redefine the same tokens, so components w
 * **Contact band** (`.contact-cta`): shared by Home and About.
 * **Work rows** (`.rows` / `.row`): thumbnail, question as the title, one line finding, tool and data type on the right. Used on Home, Projects and Tools.
 * **Thumbnails**: real screenshots only, 16:10, WebP under 100 KB, `width` and `height` set, `loading="lazy"` below the fold, alt text that says what the chart shows.
+* **Coverage list** (`.cov`, Equity Research hub): one row per company on one shared axis, bear to bull bar, base case tick, the share price as the centre line. Sorted by base value against the price. **Sector cards** (`.sectors`) sit above it, photo on top.
+* **Oil price explorer** (`.oil-dash`): one main slider, a headline sentence that changes with it, one card per company and a chart that can be dragged.
 * **Variance report** (`.var-table`): budget, actual, variance and a reading cell coloured `--good` or `--bad`; lines that miss by more than the threshold get a small outlined `.flag` badge in `--bad`.
 * **Project page**: the template in CLAUDE.md, with the live dashboard in a `section.band#dashboard` and a "Jump to the live dashboard" link in the opening.
 * **Recruiter view** (`recruiter.html`): one laptop screen. Name, a 30 second pitch in the first person, three projects as ruled rows led by one accent figure, and an "at a glance" list with the CV button beside it. On a phone the CV button comes before the projects. Every figure must appear on the page it links to (checked).

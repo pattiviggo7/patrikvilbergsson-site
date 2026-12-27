@@ -1,0 +1,77 @@
+key,company,description,unit,bear,base,bull,label,source
+infl,ALL,Long run inflation applied to the oil price and to costs after 2030,%,0.0225,0.0225,0.0225,Assumption,Between the 2.5% ExxonMobil plans with and the Federal Reserve's 2% target
+brent_2027,ALL,Average Brent 2027 (nominal),$,72,82.85,93,Market,Base: midpoint of the February 2027 ($90.02) and December 2027 ($75.68) ICE futures on 18 Dec 2026; bear and bull are assumptions
+brent_2028,ALL,Average Brent 2028 (nominal),$,65,73.36,83,Market,Base: midpoint of the December 2027 ($75.68) and December 2028 ($71.03) ICE futures on 18 Dec 2026; bear and bull are assumptions
+brent_lr,ALL,Long run Brent from 2029 in 2026 dollars,$,60,68,76,Assumption,Base: December 2028 futures of $71.03 deflated two years at 2.25% = $67.94
+rf,ALL,10 year US Treasury yield (18 Dec 2026),%,0.0498,0.0498,0.0498,Market,U.S. Treasury daily par yield curve
+erp,ALL,Implied equity risk premium (1 Dec 2026),%,0.0462,0.0462,0.0462,Market,Damodaran (2026b)
+kd,ALL,Pre tax cost of debt,%,0.0575,0.0575,0.0575,Assumption,10 year Treasury plus about 0.75 point for A and AA rated issuers
+tax,ALL,Tax rate on interest,%,0.23,0.23,0.23,Assumption,21% federal plus state
+g2,ALL,Free cash flow growth 2031 to 2035,%,0.020,0.025,0.0275,Assumption,Inflation plus a quarter point in the base
+g_term,ALL,Free cash flow growth after 2035,%,0.015,0.020,0.0225,Assumption,Below inflation in the base: volumes slowly shrink in real terms
+wacc_shift,ALL,Shift applied to every discount rate (for sensitivities),%,0,0,0,Assumption,Zero in all three cases
+overrun,ALL,Capital expenditure above guidance (for sensitivities),%,0,0,0,Assumption,Zero in all three cases
+delivery,ALL,Share of management's growth plan to 2030 that is delivered,x,0.70,0.85,1.00,Assumption,Haircut because plans are targets; the same for all three companies
+price,XOM,Share price (close 18 Dec 2026),$,154.31,154.31,154.31,Market,StockAnalysis daily history
+shares,XOM,Shares outstanding (10-Q cover),m,4079.222,4079.222,4079.222,Reported,Q3 2026 10-Q 0002115436-26-000020
+debt,XOM,Total debt 30 Sep 2026,$m,34250,34250,34250,Reported,Q3 2026 10-Q: 4523 current plus 29727 long term
+cash,XOM,Cash and equivalents 30 Sep 2026,$m,12153,12153,12153,Reported,Q3 2026 10-Q
+nci_earn,XOM,Earnings of noncontrolling interests FY2025,$m,920,920,920,Reported,Q4 2025 release: 29764 less 28844
+nci_book,XOM,Noncontrolling interests on the balance sheet 30 Sep 2026,$m,6731,6731,6731,Reported,Q3 2026 10-Q
+interest,XOM,Annual interest expense,$m,940,940,940,Reported,Q3 2026 10-Q: nine months 705 x 4/3
+beta,XOM,Beta,x,0.80,0.80,0.80,Assumption,Damodaran (2026a) exploration and production beta 0.72 Blume adjusted = 0.81; the integrated figure of 0.30 rests on 4 firms and is not used
+dps,XOM,Ordinary dividend a share at the current quarterly rate,$,4.28,4.28,4.28,Reported,$1.07 a quarter (Q3 2026 release)
+std_measure,XOM,Standardized measure of proved reserves 31 Dec 2025,$m,149129,149129,149129,Reported,FY2025 10-K supplemental oil and gas information
+tengiz_fcf,XOM,Free cash flow a year from Tengizchevroil at $70 Brent,$m,3000,3000,3000,Assumption,Half of Chevron's figure: ExxonMobil owns 25% and Chevron 50% (10-K filings)
+sens,XOM,After tax cash flow per $1 of Brent a year,$m,700,700,700,Guidance,FY2025 10-K: about $700 million after tax Upstream earnings per $1 a barrel for 2026
+sens_g,XOM,Growth of that sensitivity with volumes,%,0.02,0.02,0.02,Assumption,Production plan of 5.5 million barrels a day in 2030 from about 4.7 million in 2025
+base_cf,XOM,Base year operating cash flow at plan prices (2024),$m,47000,47000,47000,Reported (non-GAAP),Corporate plan update Dec 2025: 2024 cash flow at $65 real Brent and 2010 to 2019 average margins
+plan_growth,XOM,Planned growth in operating cash flow 2024 to 2030,$m,35000,35000,35000,Guidance,Corporate plan update Dec 2025; reaffirmed 1 Dec 2026
+ref_price,XOM,Brent price the plan is stated at,$,65,65,65,Guidance,Corporate plan: $65 real Brent in 2024 dollars
+ref_year,XOM,Dollar year of that price,year,2024,2024,2024,Guidance,Corporate plan
+ref_infl,XOM,Inflation in the plan,%,0.025,0.025,0.025,Guidance,Corporate plan: 2.5% a year from 2024
+capex_2027,XOM,Cash capital expenditure 2027,$m,30000,29000,28000,Guidance,2027 guidance of $28 to $30 billion (1 Dec 2026)
+capex_lt,XOM,Cash capital expenditure a year 2028 to 2030,$m,33000,30500,28000,Guidance,"$28 to $33 billion a year 2026 to 2030 (Dec 2024 plan; no increase in the Dec 2025 plan)"
+windfall_2027,XOM,Extra refining cash flow kept in 2027,$m,0,8000,16000,Assumption,Half of the 2026 excess: Energy Products adjusted earnings up $12.0 billion in nine months (x 4/3)
+price,CVX,Share price (close 18 Dec 2026),$,200.57,200.57,200.57,Market,Hollow Point Trading review of the 18 Dec 2026 close
+shares,CVX,Shares outstanding (10-Q cover),m,1965.422,1965.422,1965.422,Reported,Q3 2026 10-Q 0000093410-26-000200
+debt,CVX,Total debt 30 Sep 2026,$m,33534,33534,33534,Reported,Q3 2026 release
+cash,CVX,Cash and equivalents 30 Sep 2026,$m,12804,12804,12804,Reported,Q3 2026 release
+nci_earn,CVX,Earnings of noncontrolling interests (nine months 2026 x 4/3),$m,465,465,465,Reported,Q3 2026 release: 349 x 4/3
+nci_book,CVX,Noncontrolling interests on the balance sheet 30 Sep 2026,$m,5650,5650,5650,Reported,Q3 2026 release
+interest,CVX,Annual interest expense,$m,1335,1335,1335,Reported,Q3 2026 release: nine months 1001 x 4/3
+beta,CVX,Beta,x,0.80,0.80,0.80,Assumption,Same as ExxonMobil
+dps,CVX,Ordinary dividend a share at the current quarterly rate,$,7.12,7.12,7.12,Reported,$1.78 a quarter (Q3 2026 release)
+std_measure,CVX,Standardized measure of proved reserves 31 Dec 2025,$m,111822,111822,111822,Reported,FY2025 10-K supplemental oil and gas information
+tengiz_fcf,CVX,Free cash flow a year from Tengizchevroil at $70 Brent,$m,6000,6000,6000,Guidance,2026 guidance for Chevron's share (Q4 2025 earnings call); includes loan repayments so it is an upper estimate
+sens,CVX,After tax cash flow per $1 of Brent a year,$m,600,600,600,Guidance,Q4 2025 earnings call slides: $600 million per $1 change in Brent
+sens_g,CVX,Growth of that sensitivity with volumes,%,0.025,0.025,0.025,Guidance,Investor day Nov 2025: production growth of 2% to 3% a year to 2030
+base_cf,CVX,Base year free cash flow before working capital (2025),$m,17600,17600,17600,Reported (non-GAAP),Q4 2025 release: 34.9 billion operating cash flow before working capital less 17.3 billion capex
+plan_growth,CVX,Planned free cash flow growth a year to 2030,%,0.10,0.10,0.10,Guidance,Investor day Nov 2025: more than 10% a year at $70 Brent
+ref_price,CVX,Brent price the plan is stated at,$,70,70,70,Guidance,Investor presentation Nov 2026: $70 Brent in 2025 dollars
+ref_year,CVX,Dollar year of that price,year,2025,2025,2025,Guidance,Investor presentation Nov 2026
+ref_infl,CVX,Inflation in the plan,%,0.027,0.027,0.027,Guidance,Investor presentation Nov 2026: 2.7% a year
+capex_2027,CVX,Organic capital expenditure 2027,$m,19500,19000,18500,Guidance,2027 budget of $18.5 to $19.5 billion (2 Dec 2026)
+capex_lt,CVX,Organic capital expenditure a year 2028 to 2030,$m,21000,19500,18000,Guidance,$18 to $21 billion a year (investor day Nov 2025)
+windfall_2027,CVX,Extra refining cash flow kept in 2027,$m,0,4500,9000,Assumption,Half of the 2026 excess: downstream earnings up $6.8 billion in nine months (x 4/3)
+price,COP,Share price (close 18 Dec 2026),$,129.81,129.81,129.81,Market,Hollow Point Trading review of the 18 Dec 2026 close
+shares,COP,Shares outstanding (10-Q cover),m,1182.335,1182.335,1182.335,Reported,Q3 2026 10-Q 0001163165-26-000045
+debt,COP,Total debt 30 Sep 2026,$m,23262,23262,23262,Reported,Q3 2026 supplemental: 878 plus 22384
+cash,COP,Cash and short term investments 30 Sep 2026,$m,9929,9929,9929,Reported,Q3 2026 supplemental: 7765 plus 2164
+nci_earn,COP,Earnings of noncontrolling interests,$m,0,0,0,Reported,None reported
+nci_book,COP,Noncontrolling interests on the balance sheet,$m,0,0,0,Reported,None reported
+interest,COP,Annual interest expense,$m,696,696,696,Reported,Q3 2026 supplemental: nine months 522 x 4/3
+beta,COP,Beta,x,0.95,0.95,0.95,Assumption,ExxonMobil and Chevron plus 0.15: no refining or chemicals to cushion a fall in the oil price
+dps,COP,Ordinary dividend a share at the current quarterly rate,$,3.72,3.72,3.72,Reported,$0.93 a quarter (Q3 2026 release)
+std_measure,COP,Standardized measure of proved reserves 31 Dec 2025,$m,55962,55962,55962,Reported,FY2025 10-K supplemental oil and gas information
+tengiz_fcf,COP,Free cash flow a year from Tengizchevroil at $70 Brent,$m,0,0,0,Reported,No interest
+sens,COP,After tax cash flow per $1 of Brent a year,$m,280,280,280,Assumption,Slope of quarterly operating cash flow before working capital on Brent; seven quarters to Q3 2026 (company supplemental data); the company does not publish a figure in its filings
+sens_g,COP,Growth of that sensitivity with volumes,%,0.02,0.02,0.02,Guidance,Low single digit underlying production growth (Q3 2026 call)
+base_cf,COP,Base year free cash flow before working capital (2025),$m,7319,7319,7319,Reported (non-GAAP),Q4 2025 supplemental: 19872 less 12553 capex and investments
+plan_growth,COP,Planned growth in free cash flow 2025 to 2029,$m,7000,7000,7000,Guidance,"$7 billion by 2029 at $70 WTI, $10 TTF and $4 Henry Hub: about $1 billion a year in 2026 to 2028 and $4 billion from Willow in 2029"
+ref_price,COP,Brent price the plan is stated at,$,74.25,74.25,74.25,Guidance,$70 WTI plus the 2025 average Brent premium of $4.25 (company supplemental data)
+ref_year,COP,Dollar year of that price,year,2025,2025,2025,Assumption,Read as 2025 dollars; the company does not say
+ref_infl,COP,Inflation in the plan,%,0.0225,0.0225,0.0225,Assumption,Same as the long run assumption
+capex_2027,COP,Capital expenditure 2027,$m,12200,11800,11500,Guidance,Modestly lower than about $12 billion in 2026 (Q3 2026 call)
+capex_lt,COP,Capital expenditure a year 2028 to 2030,$m,11800,11500,11000,Assumption,Falls as Willow and LNG projects finish (Feb 2026 call)
+windfall_2027,COP,Extra refining cash flow kept in 2027,$m,0,0,0,Reported,No refining business

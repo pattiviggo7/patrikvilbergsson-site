@@ -68,7 +68,7 @@ blocks += re.findall(r'<li><a href="[a-z-]+\.html"><b class="num">.*?</li>', hom
 blocks += re.findall(r'<div><dt>[^<]*</dt><dd>.*?</dd></div>', home.split('class="ledger"')[1].split('</section>')[0], re.S)
 features = re.findall(r'<article class="feature">.*?</article>', home, re.S)
 check("Home has three featured projects", len(features) == 3)
-blocks += [f + ' href="equity-research.html"' for f in features]  # the hub page rounds the bear and bull values
+blocks += [f + ' href="utilities.html"' for f in features]  # the utilities page rounds the bear and bull values
 num_re = re.compile(r'\$?\d[\d,]*(?:\.\d+)?(?:%|x|B|M)?')
 for b in blocks:
     targets = sorted(set(re.findall(r'href="([a-z-]+\.html)"', b)))
@@ -120,11 +120,21 @@ for b in re.findall(r"<li>\s*<span class=\"fig\">.*?</li>", rv, re.S):
         if n in ("1", "2026") or n.endswith(","): continue
         check(f"Recruiter figure {n} found on {target}", n in body or n.lstrip("$") in body)
 
+def hidden(path):
+    """True when .vercelignore keeps this file off the live site (the plain patterns it uses: names and folders)."""
+    for pat in read(".vercelignore").splitlines():
+        pat = pat.strip()
+        if not pat or pat.startswith("#"): continue
+        rooted, name = pat.startswith("/") or "/" in pat.strip("/"), pat.strip("/")
+        if path == name or path.startswith(name + "/") or (not rooted and name in path.split("/")): return True
+    return False
+
 # 8. Every local link and download on every page points to a file that exists
 for p in pages:
     for href in re.findall(r'href="([^"#:?]+)(?:#[^"]*)?"', read(p)):
         if href.startswith(("http", "mailto", "/")) or href.endswith(".css"): continue
         check(f"{p}: link {href} exists", os.path.exists(href))
+        check(f"{p}: link {href} is deployed", not hidden(href), "excluded by .vercelignore")
 
 # 9. Eversource live check uses the same fair values as the memo's table
 ev = read("eversource.html")
@@ -153,8 +163,8 @@ for ph in sorted(os.listdir("img/photos")):
         check(f"Photo {ph} has a source", f"`{ph}`" in sources)
         check(f"Photo {ph} is under 100 KB", os.path.getsize(f"img/photos/{ph}") < 100_000)
 
-# 9c. The fair value bars on the home cards are the ones on the Equity Research page
-hub = read("equity-research.html")
+# 9c. The fair value bars on the home cards are the ones on the utilities page
+hub = read("utilities.html")
 for name, f in (("NextEra", features[0]), ("Duke", features[1])):
     for style in re.findall(r'style="(left:[^"]+)"', f):
         check(f"Home {name} bar {style}", style in hub or style.replace("left:", "--to:") in hub)

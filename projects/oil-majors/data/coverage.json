@@ -1,0 +1,41 @@
+[
+ {
+  "slug": "exxonmobil",
+  "ticker": "XOM",
+  "name": "ExxonMobil",
+  "sector": "oil",
+  "price": 154.31,
+  "date": "18 Dec 2026",
+  "base": 158.8623261196697,
+  "bear": 98.79647387236749,
+  "bull": 219.47646693960306,
+  "implied": 66.29395521094793,
+  "view": "Priced for the futures curve, if the growth plan arrives"
+ },
+ {
+  "slug": "chevron",
+  "ticker": "CVX",
+  "name": "Chevron",
+  "sector": "oil",
+  "price": 200.57,
+  "date": "18 Dec 2026",
+  "base": 172.11267192906357,
+  "bear": 104.80313394915159,
+  "bull": 240.94895655114138,
+  "implied": 73.76395013475202,
+  "view": "Priced for more than the futures curve offers"
+ },
+ {
+  "slug": "conocophillips",
+  "ticker": "COP",
+  "name": "ConocoPhillips",
+  "sector": "oil",
+  "price": 129.81,
+  "date": "18 Dec 2026",
+  "base": 125.70219449683678,
+  "bear": 76.01622846270557,
+  "bull": 176.00464904444095,
+  "implied": 69.16661715479755,
+  "view": "Priced for the futures curve, with a large bet on one project"
+ }
+]

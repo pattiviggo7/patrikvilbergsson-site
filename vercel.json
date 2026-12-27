@@ -56,6 +56,26 @@
   ],
   "redirects": [
     {
+      "source": "/projects/oil-majors",
+      "destination": "/oil-majors",
+      "permanent": false
+    },
+    {
+      "source": "/projects/oil-majors/exxonmobil",
+      "destination": "/exxonmobil",
+      "permanent": false
+    },
+    {
+      "source": "/projects/oil-majors/chevron",
+      "destination": "/chevron",
+      "permanent": false
+    },
+    {
+      "source": "/projects/oil-majors/conocophillips",
+      "destination": "/conocophillips",
+      "permanent": false
+    },
+    {
       "source": "/projects/equity-research",
       "destination": "/equity-research",
       "permanent": false

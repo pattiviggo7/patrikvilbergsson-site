@@ -46,6 +46,8 @@ You are the builder of Patrik Vilbergsson's portfolio website. Patrik is an MFin
 5. **About and Contact**: background, strengths, career goals.
 6. **Recruiter view** (`recruiter.html`): the 60 second version on one screen, linked from the home page. Update its three projects when the strongest work changes.
 
+**Equity research is organised by sector**: `equity-research.html` is the hub (sector cards and a filterable coverage list), each sector has its own page (`oil-majors.html`, `utilities.html`) and each company its own report. To add a sector such as financial services, follow "Add a sector to the site" in `projects/oil-majors/README.md`. Never publish an empty sector.
+
 Every page also has a Cmd+K search (built in `main.js` from the Projects and Tools pages), and project pages show download buttons for their Excel model, PDF memo or other files when those hold only fictional or public data.
 
 ## Project page template (every project, in this order)
@@ -102,6 +104,7 @@ Every project opens with a one line summary that states the insight, not the top
 * **HubSpot's 2026 Budget: Right on Revenue, Wrong on Why** (FP&A: Excel model and in page JavaScript scenario engine, `projects/hubspot-plan/`, public SEC filings and earnings releases; driver budget, scenarios, sensitivity, variance, rolling forecast)
 * **Eversource: Is the Discount to Peers a Bargain or a Growth Gap?** (Excel model and research thesis memo, `projects/eversource/`, public SEC and company filings; neutral memo format: estimated fair value range, no rating or price target)
 * **Research Copilot: Every Number Traced to Its Source** (Python, SQLite and a Vercel Python function, live on the page for any US ticker, plus an optional Streamlit and Claude version, `projects/research-copilot/`, public SEC filings of Toast; source linked extraction, guidance tracker, commentary check, risk compare, draft report)
+* **Which Oil Price Is Each US Oil Major Paying For?** (`projects/oil-majors/`, public SEC filings and company plans; ExxonMobil, Chevron and ConocoPhillips: reverse valuation on the long run oil price, Excel model, three PDF reports, in page JavaScript explorer; neutral fair value ranges)
 * **What Has to Be True for WHOOP to Be Worth $10.1 Billion?** (reverse valuation: Excel model, JavaScript explorer and Tableau Public, `projects/whoop/`, public WHOOP releases and peer filings plus labelled estimates)
 
 ## Idea backlog

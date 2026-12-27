@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://patrikvilbergsson.com/</loc><lastmod>2026-12-16</lastmod></url>
-  <url><loc>https://patrikvilbergsson.com/projects</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://patrikvilbergsson.com/projects</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://patrikvilbergsson.com/tools</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://patrikvilbergsson.com/recruiter</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://patrikvilbergsson.com/about</loc><lastmod>2026-12-13</lastmod></url>
@@ -18,7 +18,12 @@
   <url><loc>https://patrikvilbergsson.com/research-copilot</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://patrikvilbergsson.com/whoop</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://patrikvilbergsson.com/duke</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://patrikvilbergsson.com/equity-research</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://patrikvilbergsson.com/equity-research</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://patrikvilbergsson.com/nee-vs-duk</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://patrikvilbergsson.com/nextera</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://patrikvilbergsson.com/utilities</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://patrikvilbergsson.com/oil-majors</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://patrikvilbergsson.com/exxonmobil</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://patrikvilbergsson.com/chevron</loc><lastmod>2026-12-27</lastmod></url>
+  <url><loc>https://patrikvilbergsson.com/conocophillips</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>

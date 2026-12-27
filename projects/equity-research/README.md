@@ -75,7 +75,7 @@ ROE and debt cost shifts, and `dashboards/checks_dashboards.py` recomputes every
 
 ## Stage 7: site pages
 
-`site/build_pages.py` writes `equity-research.html` (coverage and sector monitor), `nextera.html`, `duke.html` and
+`site/build_pages.py` writes `equity-research.html` (the hub: every sector, reading `projects/oil-majors/data/coverage.json`), `utilities.html` (reports and sector monitor), `nextera.html`, `duke.html` and
 `nee-vs-duk.html` at the repository root, with inline SVG charts drawn from the engines in the site's chart style.
 Every number on the pages is registered with its source as in the reports; `site/checks_pages.py` fails on any untraced
 figure. The dashboards mount from `dashboards/er_dash.js`. Old paths under `/projects/equity-research/` redirect to the

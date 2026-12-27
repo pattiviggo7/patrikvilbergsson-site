@@ -1,0 +1,29 @@
+company,key,value,source
+XOM,plan_cf,35000,Corporate plan update Dec 2025
+XOM,sens,700,FY2025 10-K
+XOM,buyback_2027,20000,Q3 2026 release
+XOM,prod_2025,4736,Q4 2025 release
+XOM,reserves,19.3,FY2025 10-K (billion barrels of oil equivalent)
+XOM,savings,16900,Q3 2026 release
+XOM,savings_target,20000,FY2025 10-K
+XOM,price_effect,7960,Q3 2026 10-Q: price effect on Upstream earnings nine months ($m)
+XOM,ref_ytd2025,4033,Q3 2026 release Energy Products
+XOM,ref_ytd2026,11372,Q3 2026 release Energy Products
+XOM,ups_ytd2025,17837,Q3 2026 release Upstream
+XOM,ups_ytd2026,20752,Q3 2026 release Upstream
+CVX,tengiz,6000,Q4 2025 earnings call: Chevron share of TCO free cash flow at $70 Brent
+CVX,tengiz_ask,10000,Kursiv Media 29 Sep 2026 citing Bloomberg
+CVX,buyback_low,10000,Investor day Nov 2025: $10 to $20 billion a year at $60 to $80 Brent
+CVX,prod_2025,3723,FY2025 10-K
+CVX,reserves,10.6,FY2025 10-K (billion barrels of oil equivalent)
+CVX,venezuela,7000,Q3 2026 release
+CVX,ref_ytd2025,2199,Q3 2026 release Downstream
+CVX,ref_ytd2026,8982,Q3 2026 release Downstream
+CVX,ups_ytd2025,9787,Q3 2026 release Upstream
+CVX,ups_ytd2026,17789,Q3 2026 release Upstream
+COP,willow_fcf,4000,Q3 2026 call and Feb 2026 plan
+COP,payout,0.45,Q3 2026 release
+COP,prod_2025,2375,FY2025 10-K
+COP,reserves,7.637,FY2025 10-K (billion barrels of oil equivalent)
+COP,ups_ytd2025,6546,Q3 2026 supplemental: total earnings
+COP,ups_ytd2026,10115,Q3 2026 supplemental: total earnings
