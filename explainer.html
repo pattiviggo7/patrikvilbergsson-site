@@ -53,21 +53,15 @@
 </header>
 
 <main id="main">
-  <section class="hero">
+  <section class="hero fx-top">
     <div class="wrap stack">
-      <p class="eyebrow"><a href="tools.html">Tools</a> · Public SEC filings · Numbers by code, plain English by AI</p>
+      <p class="eyebrow"><a href="tools.html">Tools</a> · Public SEC filings</p>
       <h1>Financial Statement Explainer</h1>
-      <p class="lede">Search any US listed company and get a plain English read of its latest annual report: how profitable it is, whether profit turns into cash, and how much debt it carries.</p>
-      <ol class="fx-steps" aria-label="How it works">
-        <li><strong>Reads the filing</strong><span>The latest annual report, straight from SEC EDGAR.</span></li>
-        <li><strong>Code does the maths</strong><span>Every figure is calculated, with its source shown.</span></li>
-        <li><strong>AI writes the words</strong><span>Any text with a number not in the figures is thrown away.</span></li>
-      </ol>
-      <p class="note"><strong>Not investment advice.</strong> It describes what a company reported, nothing about the share price or whether to buy or sell.</p>
+      <p class="lede">Pick any US listed company and get a plain English read of its latest annual report.</p>
     </div>
   </section>
 
-  <section>
+  <section class="fx-tool">
     <div class="wrap">
       <form id="fx-form" class="fx-form" novalidate role="search">
         <label for="fx-ticker">Company name or ticker</label>
@@ -85,6 +79,8 @@
         <div class="fx-sectors" id="fx-sectors" role="tablist" aria-label="Sectors"></div>
         <div class="fx-cos" id="fx-cos" role="tabpanel"></div>
       </div>
+
+      <p class="fx-advice">Not investment advice. It describes what a company reported, nothing about the share price or whether to buy or sell.</p>
 
       <p id="fx-status" class="fx-status" role="status" aria-live="polite"></p>
 
@@ -129,6 +125,12 @@
 
   <section>
     <div class="wrap">
+      <h2 class="fx-how">How it works</h2>
+      <ol class="fx-steps">
+        <li><strong>Reads the filing</strong><span>The latest annual report, straight from SEC EDGAR.</span></li>
+        <li><strong>Code does the maths</strong><span>Every figure is calculated, with its source shown.</span></li>
+        <li><strong>AI writes the words</strong><span>Any text with a number not in the figures is thrown away.</span></li>
+      </ol>
       <details class="fx-method">
         <summary>Method, checks and limits</summary>
       <div class="grid-2">
