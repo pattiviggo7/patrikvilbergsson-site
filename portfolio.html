@@ -53,90 +53,22 @@
 </header>
 
 <main id="main">
-  <section class="hero">
+  <section class="hero fx-top pa-top">
     <div class="wrap stack">
-      <p class="eyebrow"><a href="tools.html">Tools</a> · Portfolio optimisation and risk · JavaScript, Python, SQL and Excel on public data</p>
+      <p class="eyebrow"><a href="tools.html">Tools</a> · Portfolio optimisation and risk</p>
       <h1>Portfolio Analyzer and Optimizer</h1>
-      <p class="lede">On paper, Markowitz's optimal portfolio beats every other mix. Rebuilt each January from the previous five years, it delivered the worst risk adjusted return of six strategies. Holding limits recovered most of the gap; trading costs barely mattered.</p>
-      <div class="stats"><div><b>1.35 → 0.37</b><span>Sharpe ratio the "optimal" portfolio promised each January, and what it delivered, 1996 to 2026</span></div><div><b>13 of 14</b><span>robustness tests where a simple 25% cap per holding beat the unconstrained optimum</span></div><div><b>25%</b><span>more loss in the worst 5% of months than a bell curve predicts (CVaR, eight asset mix)</span></div></div>
-      <div class="downloads">
-        <a class="btn primary" href="projects/portfolio-analyzer/docs/portfolio-optimizer-validation.xlsx" download>Excel validation <small>XLSX</small></a>
-        <a class="btn" href="projects/portfolio-analyzer/docs/methodology-and-validation.pdf" download>Methodology and validation <small>PDF</small></a>
-        <a class="btn" href="projects/portfolio-analyzer/sql/prices.sqlite" download>Price database <small>SQLite</small></a>
-        <a class="jump" href="#optimize">Jump to the optimiser</a>
-      </div>
+      <p class="lede">Build a mix of holdings, see how it has done since 1990, then let the optimiser find a better one.</p>
     </div>
   </section>
 
-  <section>
-    <div class="wrap takes">
-      <h2>Key findings</h2>
-      <div class="take"><span class="take-n">1</span><div><h3>The optimiser's promise shrank by three quarters in real time</h3><p>Each January the maximum Sharpe portfolio expected a Sharpe ratio of 1.35 from the past five years. It delivered 0.37, below equal weight (0.60) and a fixed mix (0.62). It chased winners: 51% emerging markets and 44% utilities going into 2008, a 44% fall, then 69% two year Treasuries for the recovery. Promise beat delivery in all 14 robustness tests.</p></div></div>
-      <figure class="chart-fig">
-        <figcaption><strong>Every optimised strategy promised more than it delivered; the unconstrained optimum fell furthest.</strong> Sharpe ratio expected at each January rebalance against the Sharpe ratio realised, eight asset mix, 60 month window, 10 basis point costs, January 1996 to September 2026.</figcaption>
-        <div class="chart-scroll">
-<!-- chart:promise -->
-<svg class="chart fit" viewBox="0 0 440 372" role="img" aria-labelledby="chp-t chp-d">
-<title id="chp-t">Every optimised strategy promised more than it delivered</title>
-<desc id="chp-d">Sharpe ratio promised at each January rebalance and delivered, January 1996 to September 2026. Max Sharpe: promised 1.35, delivered 0.37; Target 10% volatility: promised 1.08, delivered 0.41; Max Sharpe, 25% cap: promised 1.06, delivered 0.57; Lowest volatility: promised 0.64, delivered 0.54; Equal weight: promised 0.65, delivered 0.60; Your fixed mix: promised 0.70, delivered 0.62.</desc>
-<line class="grid" x1="16.0" x2="16.0" y1="26" y2="346"/><text class="tick" x="16.0" y="364" text-anchor="middle">0.0</text>
-<line class="grid" x1="142.7" x2="142.7" y1="26" y2="346"/><text class="tick" x="142.7" y="364" text-anchor="middle">0.5</text>
-<line class="grid" x1="269.3" x2="269.3" y1="26" y2="346"/><text class="tick" x="269.3" y="364" text-anchor="middle">1.0</text>
-<line class="grid" x1="396.0" x2="396.0" y1="26" y2="346"/><text class="tick" x="396.0" y="364" text-anchor="middle">1.5</text>
-<text class="axis-label" x="16" y="14">Sharpe ratio: ○ promised, ● delivered</text>
-<text class="tick" x="16" y="44.0" style="fill:var(--ink);font-weight:600">Max Sharpe</text>
-<line class="axis" x1="110.3" x2="357.2" y1="64.0" y2="64.0"/>
-<circle class="dot short" style="--i:0;--dy:0px" cx="357.2" cy="64.0" r="6"><title>Promised 1.35</title></circle>
-<circle class="dot big" style="--i:6;--dy:0px" cx="110.3" cy="64.0" r="6"><title>Delivered 0.37</title></circle>
-<text class="lbl big" style="--i:8" x="100.3" y="68.0" text-anchor="end">0.37</text>
-<text class="lbl" style="--i:8" x="367.2" y="68.0">1.35</text>
-<text class="tick" x="16" y="96.0">Target 10% volatility</text>
-<line class="axis" x1="119.8" x2="290.5" y1="116.0" y2="116.0"/>
-<circle class="dot short" style="--i:1;--dy:0px" cx="290.5" cy="116.0" r="6"><title>Promised 1.08</title></circle>
-<circle class="dot" style="--i:7;--dy:0px" cx="119.8" cy="116.0" r="6"><title>Delivered 0.41</title></circle>
-<text class="lbl" style="--i:9" x="109.8" y="120.0" text-anchor="end">0.41</text>
-<text class="lbl" style="--i:9" x="300.5" y="120.0">1.08</text>
-<text class="tick" x="16" y="148.0">Max Sharpe, 25% cap</text>
-<line class="axis" x1="161.2" x2="285.6" y1="168.0" y2="168.0"/>
-<circle class="dot short" style="--i:2;--dy:0px" cx="285.6" cy="168.0" r="6"><title>Promised 1.06</title></circle>
-<circle class="dot" style="--i:8;--dy:0px" cx="161.2" cy="168.0" r="6"><title>Delivered 0.57</title></circle>
-<text class="lbl" style="--i:10" x="151.2" y="172.0" text-anchor="end">0.57</text>
-<text class="lbl" style="--i:10" x="295.6" y="172.0">1.06</text>
-<text class="tick" x="16" y="200.0">Lowest volatility</text>
-<line class="axis" x1="152.3" x2="177.5" y1="220.0" y2="220.0"/>
-<circle class="dot short" style="--i:3;--dy:0px" cx="177.5" cy="220.0" r="6"><title>Promised 0.64</title></circle>
-<circle class="dot" style="--i:9;--dy:0px" cx="152.3" cy="220.0" r="6"><title>Delivered 0.54</title></circle>
-<text class="lbl" style="--i:11" x="142.3" y="224.0" text-anchor="end">0.54</text>
-<text class="lbl" style="--i:11" x="187.5" y="224.0">0.64</text>
-<text class="tick" x="16" y="252.0">Equal weight</text>
-<line class="axis" x1="168.6" x2="180.5" y1="272.0" y2="272.0"/>
-<circle class="dot short" style="--i:4;--dy:0px" cx="180.5" cy="272.0" r="6"><title>Promised 0.65</title></circle>
-<circle class="dot" style="--i:10;--dy:0px" cx="168.6" cy="272.0" r="6"><title>Delivered 0.60</title></circle>
-<text class="lbl" style="--i:12" x="158.6" y="276.0" text-anchor="end">0.60</text>
-<text class="lbl" style="--i:12" x="190.5" y="276.0">0.65</text>
-<text class="tick" x="16" y="304.0">Your fixed mix</text>
-<line class="axis" x1="173.6" x2="192.3" y1="324.0" y2="324.0"/>
-<circle class="dot short" style="--i:5;--dy:0px" cx="192.3" cy="324.0" r="6"><title>Promised 0.70</title></circle>
-<circle class="dot" style="--i:11;--dy:0px" cx="173.6" cy="324.0" r="6"><title>Delivered 0.62</title></circle>
-<text class="lbl" style="--i:13" x="163.6" y="328.0" text-anchor="end">0.62</text>
-<text class="lbl" style="--i:13" x="202.3" y="328.0">0.70</text>
-</svg>
-<!-- /chart:promise -->
-        </div>
-      </figure>
-      <div class="take"><span class="take-n">2</span><div><h3>Holding limits are the cheap fix; trading costs are not the problem</h3><p>Capping each holding at 25% lifted the delivered Sharpe ratio from 0.37 to 0.57 (0.65 at a 20% cap), and shrinking expected returns lifted it to 0.60. Even at 50 basis points a trade, costs cut the optimum's return by only 0.3 points a year: estimation error, not trading, is what hurts.</p></div></div>
-      <div class="take"><span class="take-n">3</span><div><h3>Bell curve risk numbers understate the bad months</h3><p>In its worst 5% of months the eight asset mix lost 6.6% on average (historical CVaR), against 5.3% under a normal distribution. The gap is why the optimiser reports both, and why the Monte Carlo resamples real years instead of drawing from a bell curve.</p></div></div>
-    </div>
-  </section>
 
-  <section class="band">
+  <section class="pa-tool" id="build">
     <div class="wrap">
-      <h2 class="op-h2">Build a portfolio</h2>
-      <p class="ci-sub">Pick up to ten holdings from 22 public return series since 1990, or upload your own prices.</p>
+      <h2 class="sr-only">Build a portfolio</h2>
 <div class="pa">
         <div class="pa-in">
-          <div class="ci-scenarios" role="group" aria-label="Example portfolios">
-            <span>Examples:</span>
+          <div class="ci-scenarios pa-presets" role="group" aria-label="Example portfolios">
+            <span>Start from</span>
             <button type="button" class="btn" data-preset="multi">Eight asset mix</button>
             <button type="button" class="btn" data-preset="sixty">60/40</button>
             <button type="button" class="btn" data-preset="global">Global stocks</button>
@@ -144,7 +76,7 @@
             <button type="button" class="btn" data-preset="tech">Tech heavy</button>
             <button type="button" class="btn" data-preset="defensive">Defensive</button>
           </div>
-          <h2 class="pa-h3">Holdings</h2>
+          <div class="pa-head"><h3 class="pa-h3">Holding</h3><span class="pa-h3">Weight</span></div>
           <div id="pa-rows" class="pa-rows"></div>
           <div class="pa-under">
             <button type="button" class="btn" id="pa-add">+ Add holding</button>
@@ -177,13 +109,17 @@
             <p id="pa-headline" class="ci-headline" aria-live="polite"></p>
             <p id="pa-sub" class="ci-sub"></p>
             <dl id="pa-kpis" class="ci-kpis pa-kpis"></dl>
+            <h3 class="pa-h3 pa-gh">Growth of $10,000 <span class="pa-scale">log scale</span></h3>
+            <div id="pa-growth" class="pa-chart"></div>
+            <div class="ci-legend"><span class="ci-sw pa-sw-port"></span>Your portfolio <span class="ci-sw pa-sw-mkt"></span>US stock market</div>
+            <a class="btn primary pa-go" href="#optimize">Optimise this mix <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="op-sec" id="optimize">
+  <section class="op-sec band" id="optimize">
     <div class="wrap">
       <h2>Optimise the mix</h2>
       <p class="ci-sub op-intro">The holdings above are the menu and their weights are your starting point. Pick an objective and see how the optimal portfolio changes.</p>
@@ -270,13 +206,81 @@
     </div>
   </section>
 
+  <section id="findings">
+    <div class="wrap takes">
+      <h2>What the backtest found</h2>
+      <div class="pa-findtop">
+        <p class="lede pa-find-lede">On paper, Markowitz's optimal portfolio beats every other mix. Rebuilt each January from the previous five years, it delivered the worst risk adjusted return of six strategies. Holding limits recovered most of the gap; trading costs barely mattered.</p>
+        <div class="stats"><div><b>1.35 → 0.37</b><span>Sharpe ratio the "optimal" portfolio promised each January, and what it delivered, 1996 to 2026</span></div><div><b>13 of 14</b><span>robustness tests where a simple 25% cap per holding beat the unconstrained optimum</span></div><div><b>25%</b><span>more loss in the worst 5% of months than a bell curve predicts (CVaR, eight asset mix)</span></div></div>
+        <div class="downloads">
+          <a class="btn primary" href="projects/portfolio-analyzer/docs/portfolio-optimizer-validation.xlsx" download>Excel validation <small>XLSX</small></a>
+          <a class="btn" href="projects/portfolio-analyzer/docs/methodology-and-validation.pdf" download>Methodology and validation <small>PDF</small></a>
+          <a class="btn" href="projects/portfolio-analyzer/sql/prices.sqlite" download>Price database <small>SQLite</small></a>
+          <a class="jump" href="#build">Back to the tool</a>
+        </div>
+      </div>
+      <div class="take"><span class="take-n">1</span><div><h3>The optimiser's promise shrank by three quarters in real time</h3><p>Each January the maximum Sharpe portfolio expected a Sharpe ratio of 1.35 from the past five years. It delivered 0.37, below equal weight (0.60) and a fixed mix (0.62). It chased winners: 51% emerging markets and 44% utilities going into 2008, a 44% fall, then 69% two year Treasuries for the recovery. Promise beat delivery in all 14 robustness tests.</p></div></div>
+      <figure class="chart-fig">
+        <figcaption><strong>Every optimised strategy promised more than it delivered; the unconstrained optimum fell furthest.</strong> Sharpe ratio expected at each January rebalance against the Sharpe ratio realised, eight asset mix, 60 month window, 10 basis point costs, January 1996 to September 2026.</figcaption>
+        <div class="chart-scroll">
+<!-- chart:promise -->
+<svg class="chart fit" viewBox="0 0 440 372" role="img" aria-labelledby="chp-t chp-d">
+<title id="chp-t">Every optimised strategy promised more than it delivered</title>
+<desc id="chp-d">Sharpe ratio promised at each January rebalance and delivered, January 1996 to September 2026. Max Sharpe: promised 1.35, delivered 0.37; Target 10% volatility: promised 1.08, delivered 0.41; Max Sharpe, 25% cap: promised 1.06, delivered 0.57; Lowest volatility: promised 0.64, delivered 0.54; Equal weight: promised 0.65, delivered 0.60; Your fixed mix: promised 0.70, delivered 0.62.</desc>
+<line class="grid" x1="16.0" x2="16.0" y1="26" y2="346"/><text class="tick" x="16.0" y="364" text-anchor="middle">0.0</text>
+<line class="grid" x1="142.7" x2="142.7" y1="26" y2="346"/><text class="tick" x="142.7" y="364" text-anchor="middle">0.5</text>
+<line class="grid" x1="269.3" x2="269.3" y1="26" y2="346"/><text class="tick" x="269.3" y="364" text-anchor="middle">1.0</text>
+<line class="grid" x1="396.0" x2="396.0" y1="26" y2="346"/><text class="tick" x="396.0" y="364" text-anchor="middle">1.5</text>
+<text class="axis-label" x="16" y="14">Sharpe ratio: ○ promised, ● delivered</text>
+<text class="tick" x="16" y="44.0" style="fill:var(--ink);font-weight:600">Max Sharpe</text>
+<line class="axis" x1="110.3" x2="357.2" y1="64.0" y2="64.0"/>
+<circle class="dot short" style="--i:0;--dy:0px" cx="357.2" cy="64.0" r="6"><title>Promised 1.35</title></circle>
+<circle class="dot big" style="--i:6;--dy:0px" cx="110.3" cy="64.0" r="6"><title>Delivered 0.37</title></circle>
+<text class="lbl big" style="--i:8" x="100.3" y="68.0" text-anchor="end">0.37</text>
+<text class="lbl" style="--i:8" x="367.2" y="68.0">1.35</text>
+<text class="tick" x="16" y="96.0">Target 10% volatility</text>
+<line class="axis" x1="119.8" x2="290.5" y1="116.0" y2="116.0"/>
+<circle class="dot short" style="--i:1;--dy:0px" cx="290.5" cy="116.0" r="6"><title>Promised 1.08</title></circle>
+<circle class="dot" style="--i:7;--dy:0px" cx="119.8" cy="116.0" r="6"><title>Delivered 0.41</title></circle>
+<text class="lbl" style="--i:9" x="109.8" y="120.0" text-anchor="end">0.41</text>
+<text class="lbl" style="--i:9" x="300.5" y="120.0">1.08</text>
+<text class="tick" x="16" y="148.0">Max Sharpe, 25% cap</text>
+<line class="axis" x1="161.2" x2="285.6" y1="168.0" y2="168.0"/>
+<circle class="dot short" style="--i:2;--dy:0px" cx="285.6" cy="168.0" r="6"><title>Promised 1.06</title></circle>
+<circle class="dot" style="--i:8;--dy:0px" cx="161.2" cy="168.0" r="6"><title>Delivered 0.57</title></circle>
+<text class="lbl" style="--i:10" x="151.2" y="172.0" text-anchor="end">0.57</text>
+<text class="lbl" style="--i:10" x="295.6" y="172.0">1.06</text>
+<text class="tick" x="16" y="200.0">Lowest volatility</text>
+<line class="axis" x1="152.3" x2="177.5" y1="220.0" y2="220.0"/>
+<circle class="dot short" style="--i:3;--dy:0px" cx="177.5" cy="220.0" r="6"><title>Promised 0.64</title></circle>
+<circle class="dot" style="--i:9;--dy:0px" cx="152.3" cy="220.0" r="6"><title>Delivered 0.54</title></circle>
+<text class="lbl" style="--i:11" x="142.3" y="224.0" text-anchor="end">0.54</text>
+<text class="lbl" style="--i:11" x="187.5" y="224.0">0.64</text>
+<text class="tick" x="16" y="252.0">Equal weight</text>
+<line class="axis" x1="168.6" x2="180.5" y1="272.0" y2="272.0"/>
+<circle class="dot short" style="--i:4;--dy:0px" cx="180.5" cy="272.0" r="6"><title>Promised 0.65</title></circle>
+<circle class="dot" style="--i:10;--dy:0px" cx="168.6" cy="272.0" r="6"><title>Delivered 0.60</title></circle>
+<text class="lbl" style="--i:12" x="158.6" y="276.0" text-anchor="end">0.60</text>
+<text class="lbl" style="--i:12" x="190.5" y="276.0">0.65</text>
+<text class="tick" x="16" y="304.0">Your fixed mix</text>
+<line class="axis" x1="173.6" x2="192.3" y1="324.0" y2="324.0"/>
+<circle class="dot short" style="--i:5;--dy:0px" cx="192.3" cy="324.0" r="6"><title>Promised 0.70</title></circle>
+<circle class="dot" style="--i:11;--dy:0px" cx="173.6" cy="324.0" r="6"><title>Delivered 0.62</title></circle>
+<text class="lbl" style="--i:13" x="163.6" y="328.0" text-anchor="end">0.62</text>
+<text class="lbl" style="--i:13" x="202.3" y="328.0">0.70</text>
+</svg>
+<!-- /chart:promise -->
+        </div>
+      </figure>
+      <div class="take"><span class="take-n">2</span><div><h3>Holding limits are the cheap fix; trading costs are not the problem</h3><p>Capping each holding at 25% lifted the delivered Sharpe ratio from 0.37 to 0.57 (0.65 at a 20% cap), and shrinking expected returns lifted it to 0.60. Even at 50 basis points a trade, costs cut the optimum's return by only 0.3 points a year: estimation error, not trading, is what hurts.</p></div></div>
+      <div class="take"><span class="take-n">3</span><div><h3>Bell curve risk numbers understate the bad months</h3><p>In its worst 5% of months the eight asset mix lost 6.6% on average (historical CVaR), against 5.3% under a normal distribution. The gap is why the optimiser reports both, and why the Monte Carlo resamples real years instead of drawing from a bell curve.</p></div></div>
+    </div>
+  </section>
+
   <section class="band">
     <div class="wrap">
       <h2>How your portfolio behaved since 1990</h2>
 <div id="pa-more">
-        <h2 class="be-h2">Growth of $10,000</h2>
-        <div id="pa-growth" class="pa-chart"></div>
-        <div class="ci-legend"><span class="ci-sw pa-sw-port"></span>Your portfolio <span class="ci-sw pa-sw-mkt"></span>US stock market <span class="pa-scale">Log scale: equal steps are equal percentage changes.</span></div>
 
         <h2 class="be-h2">How far it fell from each high</h2>
         <div id="pa-dd" class="pa-chart"></div>

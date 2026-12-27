@@ -1566,3 +1566,49 @@ pre, code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospac
   .rows:not(.collection) .row:has(.co) .tool { order: -1; padding-block: 18px 0; }
   .rows:not(.collection) .row:has(.co) > div { padding-block: 10px 20px; }
 }
+
+/* Portfolio Analyzer, tool first (Dec 27 2026): the builder sits right under a short title.
+   Left: the holdings as a ruled list, each with a thin bar for its share. Right: the answer,
+   key figures between rules, and the growth chart, kept in view while the left side scrolls. */
+.hero.pa-top { padding-bottom: 20px; }
+section.pa-tool { padding-top: 12px; border-top: 0; }
+.pa-tool .pa { gap: 48px; }
+.pa-in { border-top: 2px solid var(--mark); padding-top: 16px; }
+.pa-presets { gap: 6px; margin-bottom: 18px; }
+.pa-presets > span { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin-right: 4px; }
+.pa-presets .btn { font-size: 0.85rem; padding: 5px 12px; min-height: 0; }
+.pa-head { display: grid; grid-template-columns: minmax(0, 1fr) 128px; padding: 0 0 6px 8px; border-bottom: 1px solid var(--rule); }
+.pa-head .pa-h3 { margin: 0; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; }
+.pa-tool .pa-rows { gap: 0; }
+.pa-tool .pa-row { grid-template-columns: minmax(0, 1fr) 84px 36px; row-gap: 0; padding: 5px 0 6px; border-bottom: 1px solid var(--rule); }
+.pa-tool .pa-row select, .pa-tool .pa-row input[type="number"] { padding-block: 6px; }
+.pa-tool .pa-row select { background: transparent; border-color: transparent; padding-left: 8px; font-weight: 500; cursor: pointer; }
+.pa-tool .pa-row select:hover, .pa-tool .pa-row select:focus { border-color: var(--rule); }
+.pa-tool .pa-x { border-color: transparent; background: transparent; color: var(--ink-soft); }
+.pa-tool .pa-x:hover:not(:disabled) { border-color: var(--rule); color: var(--ink); }
+.pa-wbar { grid-column: 1 / -1; display: block; height: 3px; background: var(--panel); border-radius: 2px; overflow: hidden; margin: 3px 0 0 8px; }
+.pa-wbar i { display: block; height: 100%; width: 0; background: var(--mark); transition: width 0.25s; }
+.pa-tool .pa-under { margin-top: 12px; }
+.pa-tool .pa-opts { margin-top: 22px; }
+@media (min-width: 901px) { .pa-tool .pa-out { position: sticky; top: 92px; } }
+.pa-tool .ci-headline { margin-top: 0; font-size: clamp(1.3rem, 2vw, 1.6rem); }
+:is(.pa-tool, .op-sec) .pa-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); margin-bottom: 22px; }
+:is(.pa-tool, .op-sec) .pa-kpis div { background: none; border-radius: 0; border-bottom: 1px solid var(--rule); padding: 12px 14px 10px 0; }
+:is(.pa-tool, .op-sec) .pa-kpis div:not(:nth-child(3n + 1)) { padding-left: 14px; border-left: 1px solid var(--rule); }
+:is(.pa-tool, .op-sec) .pa-kpis dt { font-size: 0.78rem; }
+:is(.pa-tool, .op-sec) .pa-kpis dd { font: 500 1.6rem/1.15 var(--font-display); color: var(--accent); margin-top: 4px; }
+:is(.pa-tool, .op-sec) .pa-kpis dd.pa-vs { font: 0.8rem var(--font-body); color: var(--ink-soft); }
+.pa-gh { margin: 0 0 4px; }
+.pa-gh .pa-scale { text-transform: none; letter-spacing: 0; margin-left: 6px; }
+.pa-go { margin-top: 18px; }
+@media (max-width: 560px) {
+  :is(.pa-tool, .op-sec) .pa-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :is(.pa-tool, .op-sec) .pa-kpis div:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }
+  :is(.pa-tool, .op-sec) .pa-kpis div:nth-child(2n) { padding-left: 12px; border-left: 1px solid var(--rule); }
+  :is(.pa-tool, .op-sec) .pa-kpis dd { font-size: 1.35rem; }
+}
+.takes > .pa-findtop { grid-column: 1 / -1; margin-bottom: 40px; }
+.pa-find-lede { margin: 0 0 8px; max-width: 70ch; }
+.pa-findtop .stats { max-width: none; margin: 24px 0 18px; }
+@media (prefers-reduced-motion: reduce) { .pa-wbar i { transition: none; } }
+.op-sec .ci-headline { font-size: clamp(1.3rem, 2vw, 1.6rem); max-width: 62ch; }
