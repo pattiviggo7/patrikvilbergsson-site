@@ -569,6 +569,7 @@ td.neg { color: var(--bad); }
 .chart .dot { fill: var(--blue); }
 .chart .dot.big { fill: var(--accent); }
 .chart .dot.short { fill: var(--paper); stroke: var(--blue); stroke-width: 1.5; }
+.chart .dot.alt { fill: var(--ink); }
 .chart .line { fill: none; stroke-width: 2.5; }
 .chart .line.actual { stroke: var(--accent); }
 .chart .line.naive { stroke: var(--ink-soft); stroke-dasharray: 0.012 0.008; stroke-width: 1.5; }
@@ -1614,7 +1615,7 @@ section.pa-tool { padding-top: 12px; border-top: 0; }
 .op-sec .ci-headline { font-size: clamp(1.3rem, 2vw, 1.6rem); max-width: 62ch; }
 
 /* Equity research hub: sector cards and the coverage list, every company on one axis against its own share price */
-.sectors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.sectors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .sector { position: relative; background: var(--card); border: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .sector > img { width: 100%; height: 190px; object-fit: cover; display: block; }
 .sector-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px 22px; flex: 1; }
@@ -1648,6 +1649,7 @@ section.pa-tool { padding-top: 12px; border-top: 0; }
 .cov-head > :first-child { grid-column: 1 / 3; }
 .cov-scale { position: relative; height: 1.2em; }
 .cov-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+@media (max-width: 1020px) { .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
   .sectors { grid-template-columns: 1fr; }
   .cov-row { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 4px 14px; }
@@ -1703,3 +1705,58 @@ p + .table-wrap.risk-wrap, .er-two .table-wrap { margin-top: 18px; }
 .oil-chart .oil-strong { paint-order: stroke; stroke: var(--band); stroke-width: 4px; stroke-linejoin: round; }
 /* The filter bar is text with an underline in both themes, so the dark theme's filled pressed button does not apply to it */
 :root[data-theme="dark"] .filter-bar .btn[aria-pressed="true"] { background: none; color: var(--ink); }
+
+/* The return board (projects/big-banks/bank_dash.js): one row per bank on one return axis, a real slider on top of the markers */
+.reports.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reports.four .report { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 700px) { .reports.four { grid-template-columns: 1fr; } }
+h3.sub:not(:first-of-type) { margin-top: 20px; }
+.bk-dash { margin-top: 20px; }
+.bk-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 6px; font-size: 0.88rem; color: var(--ink-soft); }
+.bk-legend span { display: inline-flex; align-items: center; gap: 8px; }
+/* four figures on one row for the four bank study */
+.hero .stats:has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.hero .stats:has(> :nth-child(4)) > div { padding-right: 14px; }
+.hero .stats:has(> :nth-child(4)) > div + div { padding-left: 16px; }
+.bk-legend { max-width: none; }
+.bk-legend span .bk-m { position: static; transform: none; margin: 0; }
+.bk-row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 190px; gap: 24px; align-items: center; padding: 14px 0; border-top: 1px solid var(--rule); }
+.bk-name strong, .bk-val strong { display: block; font: 500 1.25rem/1.2 var(--font-display); }
+.bk-val strong { font-size: 1.9rem; font-variant-numeric: tabular-nums; }
+.bk-name span, .bk-val span { font-size: 0.88rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.bk-track { position: relative; height: 62px; }
+.bk-in { position: absolute; inset: 0 12px; }
+.bk-in > * { position: absolute; }
+.bk-line { left: -12px; right: -12px; top: 38px; border-top: 1px solid var(--ink-soft); }
+.bk-m { display: inline-block; box-sizing: border-box; }
+.bk-m.avg { width: 12px; height: 12px; top: 32px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--ink); background: var(--band); }
+.bk-m.band { height: 22px; top: 27px; background: var(--blue); opacity: 0.4; border-radius: 2px; }
+.bk-legend .bk-m.band { width: 22px; height: 14px; }
+.bk-m.need { width: 3px; height: 34px; top: 21px; margin-left: -1.5px; background: var(--ink); }
+.bk-legend .bk-m.need { height: 18px; }
+.bk-m.you { width: 16px; height: 16px; border-radius: 50%; background: var(--accent); }
+.bk-gap { top: 36px; height: 5px; border-radius: 2px; }
+.bk-gap.pos { background: var(--accent); }
+.bk-gap.neg { background: var(--bad); }
+.bk-needs { top: 0; transform: translateX(-50%); white-space: nowrap; font-size: 0.86rem; font-weight: 600; }
+.bk-needs.end { transform: translateX(-85%); }
+.bk-needs.start { transform: translateX(-15%); }
+.bk-track input { position: absolute; left: 0; top: 26px; width: 100%; height: 24px; margin: 0; padding: 0; background: none; border: 0; -webkit-appearance: none; appearance: none; cursor: ew-resize; touch-action: pan-y; }
+.bk-track input::-webkit-slider-runnable-track { background: none; border: 0; height: 24px; }
+.bk-track input::-moz-range-track { background: none; border: 0; }
+.bk-track input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin: 0; border-radius: 50%; background: var(--accent); border: 3px solid var(--band); box-shadow: none; }
+.bk-track input::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); border: 3px solid var(--band); }
+.bk-axis { padding: 4px 0 0; }
+.bk-axis .bk-track { height: 22px; }
+.bk-axis span { transform: translateX(-50%); font-size: 0.8rem; color: var(--ink-soft); }
+.bk-dash .ci-kpis { margin: 18px 0 0; }
+.bk-note { margin: 18px 0 0; max-width: 72ch; }
+@media (max-width: 760px) {
+  .hero .stats:has(> :nth-child(4)) { grid-template-columns: 1fr 1fr; }
+  .hero .stats:has(> :nth-child(4)) > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .bk-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; }
+  .bk-row .bk-track { grid-column: 1 / -1; grid-row: 2; }
+  .bk-val { text-align: right; }
+  .bk-val strong { font-size: 1.5rem; }
+  .bk-axis > div:not(.bk-track) { display: none; }
+}

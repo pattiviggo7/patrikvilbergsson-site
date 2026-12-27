@@ -109,7 +109,8 @@ def bridge(d, cid, title, desc, steps, price, top, step):
         h = Y(lo_) - Y(lo_ + val)
         s += f'<rect class="{cls}" style="--i:{i * 2};--dy:{h:.0f}px" x="{x:.1f}" y="{Y(lo_ + val):.1f}" width="{w:.1f}" height="{h:.1f}" rx="2"><title>{esc(lab.replace("|", " "))}</title></rect>\n'
         top_, hit = Y(lo_ + val), kind != "part" and -2 < Y(lo_ + val) - Y(price) < 24  # inside the bar when the price line would cross the label
-        s += _t(x + w / 2, top_ + (18 if hit else -7), d.n(val, "usd0"), "lbl in" if hit else "lbl big" if kind == "total" else "lbl", "middle", i * 2)
+        thin = hit and h < 24  # too thin to hold the label, so it goes below the bar
+        s += _t(x + w / 2, Y(lo_) + 17 if thin else top_ + (18 if hit else -7), d.n(val, "usd0"), "lbl" if thin else "lbl in" if hit else "lbl big" if kind == "total" else "lbl", "middle", i * 2)
         for k, part in enumerate(lab.split("|")):
             s += _t(x + w / 2, B + 18 + 15 * k, esc(part), anchor="middle")
     s += f'<line class="line actual" pathLength="1" x1="{L}" x2="{R}" y1="{Y(price):.1f}" y2="{Y(price):.1f}"/>\n'
@@ -145,8 +146,8 @@ def cash(d, cid, title, desc, hist, fc, payout, top, step, labels=("Free cash fl
     return s + labs + "</svg>"
 
 
-def ranges(d, cid, title, desc, rows, price, lo, hi, step):
-    """rows: [(label, low, high, mark, big)]; a dot when low equals high."""
+def ranges(d, cid, title, desc, rows, price, lo, hi, step, beside=False):
+    """rows: [(label, low, high, mark, big)]; a dot when low equals high, its label beside it if asked."""
     L, R, T = 236, 684, 26
     B = T + len(rows) * 50
     X = lambda v: L + (v - lo) / (hi - lo) * (R - L)  # noqa: E731
@@ -155,7 +156,7 @@ def ranges(d, cid, title, desc, rows, price, lo, hi, step):
         y, cls = T + 6 + i * 50, "dot big" if big else "dot"
         s += _t(L - 14, y + 14, esc(lab), anchor="end")
         if abs(b - a) < 0.01:
-            s += f'<circle class="{cls}" style="--i:{i};--dy:0px" cx="{X(a):.1f}" cy="{y + 9}" r="7"><title>{esc(lab)}</title></circle>\n' + _t(X(a), y + 32, d.n(a, "usd0"), "lbl", "middle", i)
+            s += f'<circle class="{cls}" style="--i:{i};--dy:0px" cx="{X(a):.1f}" cy="{y + 9}" r="7"><title>{esc(lab)}</title></circle>\n' + (_t(X(a) + 13, y + 14, d.n(a, "usd0"), "lbl", "start", i) if beside else _t(X(a), y + 32, d.n(a, "usd0"), "lbl", "middle", i))
             continue
         s += f'<rect class="{cls}" style="--i:{i};--dy:0px" x="{X(a):.1f}" y="{y}" width="{X(b) - X(a):.1f}" height="18" rx="2"><title>{esc(lab)}</title></rect>\n'
         s += _t(X(a), y + 32, d.n(a, "usd0"), "lbl", "middle", i) + _t(X(b), y + 32, d.n(b, "usd0"), "lbl", "middle", i)

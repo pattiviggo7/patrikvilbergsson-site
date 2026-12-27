@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JPMorgan: A Price That Needs a 20% Return for Good | Patrik Vilbergsson</title>
+<meta name="description" content="Equity research on JPMorgan Chase (NYSE: JPM) from public filings: a fair value range, the return on equity its share price needs, risks in dollars a share, a PDF report and an Excel model.">
+<link rel="canonical" href="https://patrikvilbergsson.com/jpmorgan">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F9F5EC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patrik Vilbergsson">
+<meta property="og:title" content="JPMorgan: A Price That Needs a 20% Return for Good | Patrik Vilbergsson">
+<meta property="og:description" content="Equity research on JPMorgan Chase (NYSE: JPM) from public filings: a fair value range, the return on equity its share price needs, risks in dollars a share, a PDF report and an Excel model.">
+<meta property="og:url" content="https://patrikvilbergsson.com/jpmorgan">
+<meta property="og:image" content="https://patrikvilbergsson.com/img/social/jpmorgan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JPMorgan: A Price That Needs a 20% Return for Good, by Patrik Vilbergsson">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Patrik Vilbergsson, home"><svg class="mark" viewBox="0 0 121 76" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 21.1Q50 15.9 47.8 12.4Q45.7 8.8 40.7 6.9Q35.8 5.1 27.3 5.1H15.9L16.1 1.5H35.5Q44.8 1.5 50.4 4Q56.1 6.6 58.7 10.9Q61.3 15.2 61.3 20.5Q61.3 26 58.6 30.6Q55.9 35.2 50.3 37.9Q44.6 40.7 35.5 40.7H16.1L15.9 37H33.1Q37.9 37 41.7 35.2Q45.6 33.4 47.8 29.9Q50 26.3 50 21.1ZM23.3 1.5V68.2L31.8 70.4V72H3.5V70.4L12 68.2V5.3L3.5 3.1V1.5ZM52.3 5.4 44.6 3.1V1.5H73.2V3.1L64.2 5.3L88.4 61.1L86.4 61.3L106.7 5.5L97.6 3.1V1.5H118.1V3.1L110.5 5.6L85.3 72.9H82Z"/></svg><b>Patrik Vilbergsson</b></a>
+    <button class="menu-open" type="button" data-menu aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <details class="nav-group">
+        <summary>Projects</summary>
+        <div class="nav-panel">
+          <a href="projects.html"><b>All projects</b><small>Research and models</small></a>
+          <a href="tools.html"><b>Tools</b><small>Calculators you can use</small></a>
+          <a href="process.html"><b>Process</b><small>How every number is checked</small></a>
+          <a href="recruiter.html"><b>Recruiter view</b><small>The 60 second version</small></a>
+        </div>
+      </details>
+      <a href="equity-research.html" class="in">Equity Research</a>
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
+    </nav>
+    <div class="head-cta">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#theme"/></svg></button>
+      <a class="btn primary" href="Patrik-Vilbergsson-CV.pdf">Download CV <svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero photo">
+<div class="cover-photo"><img src="img/photos/midtown-wide.webp" alt="" width="1200" height="904"></div>
+<div class="wrap stack">
+<span class="co"><img src="img/logos/jpmorgan.webp" alt="JPMorgan Chase logo" width="128" height="128"></span>
+<p class="eyebrow">Equity research · Financial services · NYSE: JPM · data to 24 Dec 2026</p>
+<h1>JPMorgan: A Price That Needs a 20% Return for Good</h1>
+<p class="lede">The best of the big banks is also the only one priced for more than it promises. The $311.50 share price needs a return of 20.3% on tangible equity for good. The finance chief calls 17% a reasonable expectation.</p>
+<div class="stats"><div><b>$249 to $282</b><span>estimated fair value, my long run return one point either way, base $265</span></div><div><b>20.3%</b><span>return on tangible equity the $311.50 price needs (24 Dec 2026)</span></div><div><b>9.2%</b><span>yearly return the price offers if the bank earns 17.4% for good</span></div></div>
+<p class="note"><strong>An analytical study, not investment advice.</strong> It gives an estimated fair value range with its assumptions, not a rating, a recommendation or a price target.</p>
+<div class="downloads"><a class="btn primary" href="projects/big-banks/docs/JPMorgan-research-report.pdf">Research report (PDF) <small>326 KB</small></a><a class="btn" href="projects/big-banks/big_banks_model.xlsx" download>Excel model <small>53 KB</small></a><a class="jump" href="#explorer">Jump to the tool</a></div>
+<p class="note">Part of a four bank study: <a href="big-banks.html">What return is each big US bank's share price paying for?</a></p>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="takes">
+<h2>Key findings</h2>
+<div class="take"><span class="take-n">1</span><div><h3>At the 17% it expects, the shares offer 9.0% a year</h3><p>I ask 10.1% for a bank share, so that is about one point short. JPMorgan has earned what the price needs in 3 of the last ten years, all since 2021.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>The price needs the best years to become normal.</strong> Return on tangible common equity. Reported by the bank for 2016 to 2025, modelled for 2027 to 2031. 2026 is left out because the year is not reported yet.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 304" role="img" aria-labelledby="c1-t c1-d">
+<title id="c1-t">JPMorgan: return on tangible common equity</title>
+<desc id="c1-d">Ten years reported and five modelled, with the cost of equity and the return the price needs.</desc>
+<rect class="dot" style="--i:0;--dy:0px" x="50" y="6" width="14" height="12" rx="2"/><text class="tick" x="70.0" y="16.0" text-anchor="start">Reported ROTCE</text>
+<rect class="dot big" style="--i:0;--dy:0px" x="200" y="6" width="14" height="12" rx="2"/><text class="tick" x="220.0" y="16.0" text-anchor="start">Model, base case</text>
+<line class="grid" x1="50" x2="618" y1="268.0" y2="268.0"/>
+<text class="tick" x="42.0" y="272.0" text-anchor="end">0%</text>
+<line class="grid" x1="50" x2="618" y1="222.8" y2="222.8"/>
+<text class="tick" x="42.0" y="226.8" text-anchor="end">5%</text>
+<line class="grid" x1="50" x2="618" y1="177.6" y2="177.6"/>
+<text class="tick" x="42.0" y="181.6" text-anchor="end">10%</text>
+<line class="grid" x1="50" x2="618" y1="132.4" y2="132.4"/>
+<text class="tick" x="42.0" y="136.4" text-anchor="end">15%</text>
+<line class="grid" x1="50" x2="618" y1="87.2" y2="87.2"/>
+<text class="tick" x="42.0" y="91.2" text-anchor="end">20%</text>
+<line class="grid" x1="50" x2="618" y1="42.0" y2="42.0"/>
+<text class="tick" x="42.0" y="46.0" text-anchor="end">25%</text>
+<rect class="dot" style="--i:0;--dy:118px" x="54.5" y="150.5" width="28.8" height="117.5" rx="2"><title>2016: 13.0%</title></rect>
+<rect class="dot" style="--i:1;--dy:108px" x="92.4" y="159.5" width="28.8" height="108.5" rx="2"><title>2017: 12.0%</title></rect>
+<rect class="dot" style="--i:2;--dy:154px" x="130.3" y="114.3" width="28.8" height="153.7" rx="2"><title>2018: 17.0%</title></rect>
+<rect class="dot" style="--i:3;--dy:172px" x="168.1" y="96.2" width="28.8" height="171.8" rx="2"><title>2019: 19.0%</title></rect>
+<rect class="dot" style="--i:4;--dy:127px" x="206.0" y="141.4" width="28.8" height="126.6" rx="2"><title>2020: 14.0%</title></rect>
+<rect class="dot" style="--i:5;--dy:208px" x="243.9" y="60.1" width="28.8" height="207.9" rx="2"><title>2021: 23.0%</title></rect>
+<rect class="dot" style="--i:6;--dy:163px" x="281.7" y="105.3" width="28.8" height="162.7" rx="2"><title>2022: 18.0%</title></rect>
+<rect class="dot" style="--i:7;--dy:190px" x="319.6" y="78.2" width="28.8" height="189.8" rx="2"><title>2023: 21.0%</title></rect>
+<rect class="dot" style="--i:8;--dy:199px" x="357.5" y="69.1" width="28.8" height="198.9" rx="2"><title>2024: 22.0%</title></rect>
+<rect class="dot" style="--i:9;--dy:181px" x="395.3" y="87.2" width="28.8" height="180.8" rx="2"><title>2025: 20.0%</title></rect>
+<rect class="dot big" style="--i:10;--dy:198px" x="433.2" y="69.5" width="28.8" height="198.5" rx="2"><title>2027: 22.0%</title></rect>
+<rect class="dot big" style="--i:11;--dy:188px" x="471.1" y="79.7" width="28.8" height="188.3" rx="2"><title>2028: 20.8%</title></rect>
+<rect class="dot big" style="--i:12;--dy:178px" x="508.9" y="89.9" width="28.8" height="178.1" rx="2"><title>2029: 19.7%</title></rect>
+<rect class="dot big" style="--i:13;--dy:168px" x="546.8" y="100.1" width="28.8" height="167.9" rx="2"><title>2030: 18.6%</title></rect>
+<rect class="dot big" style="--i:14;--dy:158px" x="584.7" y="110.3" width="28.8" height="157.7" rx="2"><title>2031: 17.4%</title></rect>
+<line class="line actual" pathLength="1" x1="50" x2="618" y1="84.7" y2="84.7"/>
+<line class="line actual" pathLength="1" x1="50" x2="618" y1="176.6" y2="176.6"/>
+<text class="tick" x="68.9" y="286.0" text-anchor="middle">16</text>
+<text class="tick" x="106.8" y="286.0" text-anchor="middle">17</text>
+<text class="tick" x="144.7" y="286.0" text-anchor="middle">18</text>
+<text class="tick" x="182.5" y="286.0" text-anchor="middle">19</text>
+<text class="tick" x="220.4" y="286.0" text-anchor="middle">20</text>
+<text class="tick" x="258.3" y="286.0" text-anchor="middle">21</text>
+<text class="tick" x="296.1" y="286.0" text-anchor="middle">22</text>
+<text class="tick" x="334.0" y="286.0" text-anchor="middle">23</text>
+<text class="tick" x="371.9" y="286.0" text-anchor="middle">24</text>
+<text class="tick" x="409.7" y="286.0" text-anchor="middle">25</text>
+<text class="tick" x="447.6" y="286.0" text-anchor="middle">27E</text>
+<text class="tick" x="485.5" y="286.0" text-anchor="middle">28E</text>
+<text class="tick" x="523.3" y="286.0" text-anchor="middle">29E</text>
+<text class="tick" x="561.2" y="286.0" text-anchor="middle">30E</text>
+<text class="tick" x="599.1" y="286.0" text-anchor="middle">31E</text>
+<text class="tick" x="624.0" y="83.7" text-anchor="start">Price needs</text>
+<text class="lbl big" style="--i:8" x="624.0" y="98.7" text-anchor="start">20.3%</text>
+<text class="tick" x="624.0" y="175.6" text-anchor="start">Cost of equity</text>
+<text class="lbl big" style="--i:8" x="624.0" y="190.6" text-anchor="start">10.1%</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">2</span><div><h3>It has cleared every past bar: 9 out of 9</h3><p>Each year end price since 2016 needed less than the bank went on to earn. That is the strongest argument against my view. The bar was 13.5% then and is 20.3% now.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>The bar has never been this high.</strong> Return each year end price needed, and the average return earned over the next three years (fewer for the last two).</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 306" role="img" aria-labelledby="c2-t c2-d">
+<title id="c2-t">JPMorgan: needed and earned</title>
+<desc id="c2-d">Return needed by each year end price and return earned after.</desc>
+<circle class="dot big" style="--i:0;--dy:0px" cx="66" cy="12" r="6"/><text class="tick" x="78.0" y="16.0" text-anchor="start">Return the year end price needed</text>
+<circle class="dot short" style="--i:0;--dy:0px" cx="322" cy="12" r="6"/><text class="tick" x="334.0" y="16.0" text-anchor="start">Average earned over the next three years</text>
+<line class="grid" x1="60" x2="640" y1="270.0" y2="270.0"/>
+<text class="tick" x="52.0" y="274.0" text-anchor="end">8%</text>
+<line class="grid" x1="60" x2="640" y1="212.5" y2="212.5"/>
+<text class="tick" x="52.0" y="216.5" text-anchor="end">12%</text>
+<line class="grid" x1="60" x2="640" y1="155.0" y2="155.0"/>
+<text class="tick" x="52.0" y="159.0" text-anchor="end">16%</text>
+<line class="grid" x1="60" x2="640" y1="97.5" y2="97.5"/>
+<text class="tick" x="52.0" y="101.5" text-anchor="end">20%</text>
+<line class="grid" x1="60" x2="640" y1="40.0" y2="40.0"/>
+<text class="tick" x="52.0" y="44.0" text-anchor="end">24%</text>
+<polyline class="line actual" pathLength="1" points="80.0,190.5 134.0,177.1 188.0,174.4 242.0,152.0 296.0,214.9 350.0,197.9 404.0,148.4 458.0,174.5 512.0,133.9 566.0,100.4 620.0,93.6"/>
+<circle class="dot big" style="--i:0;--dy:0px" cx="80.0" cy="190.5" r="6"><title>2016: needed 13.5%</title></circle>
+<text class="tick" x="80.0" y="290.0" text-anchor="middle">2016</text>
+<circle class="dot short" style="--i:0;--dy:0px" cx="80.0" cy="155.0" r="6"><title>2016: earned after 16.0%</title></circle>
+<circle class="dot big" style="--i:1;--dy:0px" cx="134.0" cy="177.1" r="6"><title>2017: needed 14.5%</title></circle>
+<text class="tick" x="134.0" y="290.0" text-anchor="middle">2017</text>
+<circle class="dot short" style="--i:1;--dy:0px" cx="134.0" cy="145.4" r="6"><title>2017: earned after 16.7%</title></circle>
+<circle class="dot big" style="--i:2;--dy:0px" cx="188.0" cy="174.4" r="6"><title>2018: needed 14.7%</title></circle>
+<text class="tick" x="188.0" y="290.0" text-anchor="middle">2018</text>
+<circle class="dot short" style="--i:2;--dy:0px" cx="188.0" cy="116.7" r="6"><title>2018: earned after 18.7%</title></circle>
+<circle class="dot big" style="--i:3;--dy:0px" cx="242.0" cy="152.0" r="6"><title>2019: needed 16.2%</title></circle>
+<text class="tick" x="242.0" y="290.0" text-anchor="middle">2019</text>
+<circle class="dot short" style="--i:3;--dy:0px" cx="242.0" cy="121.5" r="6"><title>2019: earned after 18.3%</title></circle>
+<circle class="dot big" style="--i:4;--dy:0px" cx="296.0" cy="214.9" r="6"><title>2020: needed 11.8%</title></circle>
+<text class="tick" x="296.0" y="290.0" text-anchor="middle">2020</text>
+<circle class="dot short" style="--i:4;--dy:0px" cx="296.0" cy="87.9" r="6"><title>2020: earned after 20.7%</title></circle>
+<circle class="dot big" style="--i:5;--dy:0px" cx="350.0" cy="197.9" r="6"><title>2021: needed 13.0%</title></circle>
+<text class="tick" x="350.0" y="290.0" text-anchor="middle">2021</text>
+<circle class="dot short" style="--i:5;--dy:0px" cx="350.0" cy="92.7" r="6"><title>2021: earned after 20.3%</title></circle>
+<circle class="dot big" style="--i:6;--dy:0px" cx="404.0" cy="148.4" r="6"><title>2022: needed 16.5%</title></circle>
+<text class="tick" x="404.0" y="290.0" text-anchor="middle">2022</text>
+<circle class="dot short" style="--i:6;--dy:0px" cx="404.0" cy="83.1" r="6"><title>2022: earned after 21.0%</title></circle>
+<circle class="dot big" style="--i:7;--dy:0px" cx="458.0" cy="174.5" r="6"><title>2023: needed 14.6%</title></circle>
+<text class="tick" x="458.0" y="290.0" text-anchor="middle">2023</text>
+<circle class="dot short" style="--i:7;--dy:0px" cx="458.0" cy="83.1" r="6"><title>2023: earned after 21.0%</title></circle>
+<circle class="dot big" style="--i:8;--dy:0px" cx="512.0" cy="133.9" r="6"><title>2024: needed 17.5%</title></circle>
+<text class="tick" x="512.0" y="290.0" text-anchor="middle">2024</text>
+<circle class="dot short" style="--i:8;--dy:0px" cx="512.0" cy="97.5" r="6"><title>2024: earned after 20.0%</title></circle>
+<circle class="dot big" style="--i:9;--dy:0px" cx="566.0" cy="100.4" r="6"><title>2025: needed 19.8%</title></circle>
+<text class="tick" x="566.0" y="290.0" text-anchor="middle">2025</text>
+<circle class="dot big" style="--i:10;--dy:0px" cx="620.0" cy="93.6" r="6"><title>Now: needed 20.3%</title></circle>
+<text class="tick" x="620.0" y="290.0" text-anchor="middle">Now</text>
+<text class="lbl big" style="--i:0" x="80.0" y="212.5" text-anchor="middle">13.5%</text>
+<text class="lbl big" style="--i:11" x="632.0" y="97.6" text-anchor="start">20.3%</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">3</span><div><h3>Other banks' prices say $314, if this year lasts</h3><p>JPMorgan earned 24% in nine months, helped by $5.6bn of one time gains. On the line through nine banks that return is worth about today's price. So the question is not whether the market is consistent, but whether 24% is normal.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>The top bar is the range I would defend.</strong> Top bar: my long run return, one point either way. The nine bank line is a cross check with no weight.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 254" role="img" aria-labelledby="c3-t c3-d">
+<title id="c3-t">JPMorgan: value by method</title>
+<desc id="c3-d">Value a share under each method against the $311.50 price.</desc>
+<line class="grid" x1="236.0" x2="236.0" y1="20" y2="226"/>
+<text class="tick" x="236.0" y="244.0" text-anchor="middle">$200</text>
+<line class="grid" x1="385.3" x2="385.3" y1="20" y2="226"/>
+<text class="tick" x="385.3" y="244.0" text-anchor="middle">$250</text>
+<line class="grid" x1="534.7" x2="534.7" y1="20" y2="226"/>
+<text class="tick" x="534.7" y="244.0" text-anchor="middle">$300</text>
+<line class="grid" x1="684.0" x2="684.0" y1="20" y2="226"/>
+<text class="tick" x="684.0" y="244.0" text-anchor="middle">$350</text>
+<text class="tick" x="222.0" y="46.0" text-anchor="end">One point either way</text>
+<rect class="dot big" style="--i:0;--dy:0px" x="382.6" y="32" width="97.5" height="18" rx="2"><title>One point either way</title></rect>
+<text class="lbl" style="--i:0" x="382.6" y="64.0" text-anchor="middle">$249</text>
+<text class="lbl" style="--i:0" x="480.2" y="64.0" text-anchor="middle">$282</text>
+<line stroke="var(--paper)" stroke-width="3" x1="431.4" x2="431.4" y1="31" y2="51"/>
+<text class="lbl big" style="--i:0" x="431.4" y="64.0" text-anchor="middle">$265</text>
+<text class="tick" x="222.0" y="96.0" text-anchor="end">Bear to bull case</text>
+<rect class="dot" style="--i:1;--dy:0px" x="287.0" y="82" width="306.4" height="18" rx="2"><title>Bear to bull case</title></rect>
+<text class="lbl" style="--i:1" x="287.0" y="114.0" text-anchor="middle">$217</text>
+<text class="lbl" style="--i:1" x="593.4" y="114.0" text-anchor="middle">$320</text>
+<line stroke="var(--paper)" stroke-width="3" x1="431.4" x2="431.4" y1="81" y2="101"/>
+<text class="lbl big" style="--i:1" x="431.4" y="114.0" text-anchor="middle">$265</text>
+<text class="tick" x="222.0" y="146.0" text-anchor="end">Ten year average to target</text>
+<rect class="dot" style="--i:2;--dy:0px" x="409.5" y="132" width="43.9" height="18" rx="2"><title>Ten year average to target</title></rect>
+<text class="lbl" style="--i:2" x="409.5" y="164.0" text-anchor="middle">$258</text>
+<text class="lbl" style="--i:2" x="453.3" y="164.0" text-anchor="middle">$273</text>
+<text class="tick" x="222.0" y="196.0" text-anchor="end">Nine bank line</text>
+<circle class="dot" style="--i:3;--dy:0px" cx="575.4" cy="191" r="7"><title>Nine bank line</title></circle>
+<text class="lbl" style="--i:3" x="588.4" y="196.0" text-anchor="start">$314</text>
+<line class="line actual" pathLength="1" x1="569.0" x2="569.0" y1="20" y2="226"/>
+<text class="lbl big" style="--i:8" x="569.0" y="12.0" text-anchor="middle">Price $311.50</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">4</span><div><h3>Handing back spare capital would not close the gap</h3><p>JPMorgan holds about $33bn above its requirement and a one point buffer. Paid out at once, it lowers the return the price needs only a little, from 20.3% to 19.9%.</p></div></div>
+</div>
+</div>
+</section>
+<section class="band" id="explorer">
+<div class="wrap">
+<h2 style="margin:0 0 .5rem">What JPMorgan is worth at your return</h2>
+<p style="max-width:68ch;color:var(--ink-soft)">Drag the dot to the return you think the bank can earn for good, then add a recession or move interest rates.</p>
+<div class="er-dash bk-dash" data-bank="JPM"></div>
+<script type="application/json" id="bank-data">{"JPM":{"name":"JPMorgan","now":0.24,"rf":0.0503,"erp":0.0462,"beta":1.1,"ke_shift":0.0,"g":0.04,"fade":0.0,"excess":0.0,"stress":0.0,"dy":0.0,"cash_yield":0.033,"price":311.5,"shares":2655.6,"tbvps":112.64,"nii":116000.0,"fees":101000.0,"exp":116500.0,"prov":12000.0,"tax":0.225,"pref":1600.0,"avg":0.179,"t_lo":0.17,"t_hi":0.17,"lr_shift":0.0,"cet1":0.14,"req":0.115,"rwa":2177516.0,"fed_pretax":-300.0,"nii_up":1400.0,"nii_dn":-2200.0,"dps":6.6},"BAC":{"name":"Bank of America","now":0.152,"rf":0.0503,"erp":0.0462,"beta":1.1,"ke_shift":0.0,"g":0.04,"fade":0.0,"excess":0.0,"stress":0.0,"dy":0.0,"cash_yield":0.033,"price":47.45,"shares":6922.7,"tbvps":29.14,"nii":70000.0,"fees":59800.0,"exp":76500.0,"prov":5800.0,"tax":0.21,"pref":1530.0,"avg":0.132,"t_lo":0.16,"t_hi":0.18,"lr_shift":0.0,"cet1":0.109,"req":0.105,"rwa":1821000.0,"fed_pretax":-12500.0,"nii_up":1400.0,"nii_dn":-1900.0,"dps":1.28},"WFC":{"name":"Wells Fargo","now":0.162,"rf":0.0503,"erp":0.0462,"beta":1.1,"ke_shift":0.0,"g":0.04,"fade":0.0,"excess":0.0,"stress":0.0,"dy":0.0,"cash_yield":0.033,"price":79.84,"shares":3001.6,"tbvps":44.46,"nii":53000.0,"fees":39800.0,"exp":57500.0,"prov":4800.0,"tax":0.18,"pref":1000.0,"avg":0.119,"t_lo":0.17,"t_hi":0.18,"lr_shift":0.0,"cet1":0.1,"req":0.085,"rwa":1339800.0,"fed_pretax":-18200.0,"nii_up":1500.0,"nii_dn":-1900.0,"dps":2.0},"C":{"name":"Citigroup","now":0.126,"rf":0.0503,"erp":0.0462,"beta":1.1,"ke_shift":0.0,"g":0.04,"fade":0.0,"excess":0.0,"stress":0.0,"dy":0.0,"cash_yield":0.033,"price":112.22,"shares":1655.2,"tbvps":101.59,"nii":67500.0,"fees":32500.0,"exp":57500.0,"prov":11200.0,"tax":0.25,"pref":1800.0,"avg":0.087,"t_lo":0.14,"t_hi":0.15,"lr_shift":0.0,"cet1":0.128,"req":0.116,"rwa":1232261.0,"fed_pretax":1300.0,"nii_up":1409.0,"nii_dn":-1670.0,"dps":2.68}}</script>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 .5rem">What each risk is worth</h2>
+<p style="max-width:68ch;color:var(--ink-soft)">Change in base fair value a share, one risk at a time.</p>
+<div class="table-wrap risk-wrap"><table class="risk"><thead><tr><th>Risk</th><th>What would cause it</th><th>Effect on value a share</th><th>What to watch</th></tr></thead><tbody><tr><td>The bank earns its ten year average</td><td>17.9% for good, close to my base case</td><td>+$7</td><td>Return after one time gains</td></tr><tr><td>The Fed's severe recession arrives</td><td>Unemployment to 10%, house prices down 30%</td><td>-$59</td><td>Card losses, unemployment claims</td></tr><tr><td>Investors want one point more return</td><td>A higher risk premium with rates unchanged</td><td>-$36</td><td>Bank shares against the market</td></tr><tr><td>Rates rise one point</td><td>Lending income up, required return up more</td><td>-$30</td><td>10 year Treasury yield</td></tr><tr><td>Long run return one point lower</td><td>Competition for deposits, private credit, higher costs</td><td>-$16</td><td>ROTCE without one time items</td></tr></tbody></table></div><div class="er-two"><div><h3>What to watch</h3><div class="table-wrap"><table><thead><tr><th>When</th><th>What</th></tr></thead><tbody><tr><td>14 January 2027</td><td>Fourth quarter results: the return without one time gains</td></tr><tr><td>Early 2027</td><td>Company update: does 17% stay the number?</td></tr><tr><td>Mid 2027</td><td>Federal Reserve stress test, which sets capital needs from 2028</td></tr></tbody></table></div></div><div><h3>What would change my mind</h3><p>Two more years above 20% without one time gains, including one with rising loan losses, would show that the high return is normal. A lower risk premium would also close the gap.</p></div></div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 1rem">The project in brief</h2>
+<dl class="brief">
+<div><dt>Business question</dt><dd>Which return on equity does JPMorgan's share price need, and what has to go right?</dd></div>
+<div><dt>The company</dt><dd>The largest US bank, with $5,092bn of assets and $2,781bn of deposits. It leads or is close to the lead in cards, branch banking, trading, investment banking and payments.<ul><li>Consumer and Community Banking: branches, cards, home and car loans. The Apple Card portfolio moves here over about two years from January 2026</li><li>Commercial and Investment Bank: trading, deals, payments and lending to companies. Half of profit in 2026</li><li>Asset and Wealth Management: fees on client money</li></ul></dd></div>
+<div><dt>Data</dt><dd>Public: SEC filings and releases, the Federal Reserve's 2026 stress test, Treasury yields and Damodaran's betas and risk premium. Closing price of 24 Dec 2026. No licensed data.</dd></div>
+<div><dt>Method</dt><dd>A residual income model: tangible equity plus the value today of profit above its cost, solved backwards for the return the share price needs. Nine banks' prices are a cross check.</dd></div>
+<div><dt>Tools</dt><dd><div class="meta"><span class="chip">Excel (formula driven model)</span><span class="chip">Python (engine and checks)</span><span class="chip">JavaScript</span><span class="chip">SEC EDGAR XBRL</span><span class="chip">Residual income model solved backwards</span></div></dd></div>
+<div><dt>What I would do next</dt><dd>Update after the fourth quarter results in January 2027.</dd></div>
+</dl>
+<details class="how" id="how">
+<summary><b>How I did it</b><small>The cases, the forecast, the valuation, reported results and the sources</small></summary>
+<div class="how-body">
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">The cases</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th class="num">Bear</th><th class="num">Base</th><th class="num">Bull</th></tr></thead><tbody><tr><td>ROTCE in 2027</td><td class="num">19.1%</td><td class="num">22.0%</td><td class="num">23.8%</td></tr><tr><td>Long run ROTCE</td><td class="num">15.4%</td><td class="num">17.4%</td><td class="num">19.4%</td></tr><tr><td>Growth of equity and profit</td><td class="num">3.5%</td><td class="num">4.0%</td><td class="num">4.5%</td></tr><tr><td>Fair value</td><td class="num">$217.08</td><td class="num">$265.42</td><td class="num">$319.66</td></tr><tr><td>Against the price</td><td class="num">-30.3%</td><td class="num">-14.8%</td><td class="num">+2.6%</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">The forecast for 2027</h2>
+<div class="table-wrap"><table><thead><tr><th>$ billions</th><th class="num">2025</th><th class="num">2026, nine months at a yearly rate</th><th class="num">2027 bear</th><th class="num">2027 base</th><th class="num">2027 bull</th></tr></thead><tbody><tr><td>Net interest income</td><td class="num">95.4</td><td class="num">103.9</td><td class="num">113.0</td><td class="num">116.0</td><td class="num">118.0</td></tr><tr><td>Fees and other income</td><td class="num">87.0</td><td class="num">105.9</td><td class="num">97.0</td><td class="num">101.0</td><td class="num">105.0</td></tr><tr><td>Expenses</td><td class="num">95.6</td><td class="num">108.6</td><td class="num">118.0</td><td class="num">116.5</td><td class="num">116.0</td></tr><tr><td>Provision for credit losses</td><td class="num">14.2</td><td class="num">10.4</td><td class="num">15.0</td><td class="num">12.0</td><td class="num">11.0</td></tr><tr><td>Profit for common shareholders</td><td class="num">55.7</td><td class="num">69.4</td><td class="num">58.1</td><td class="num">67.0</td><td class="num">72.8</td></tr><tr><td>ROTCE</td><td class="num">20.0%</td><td class="num">24.0%</td><td class="num">19.1%</td><td class="num">22.0%</td><td class="num">23.8%</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">From 2027 to 2031, base case</h2>
+<div class="table-wrap"><table><thead><tr><th>$ billions unless stated</th><th class="num">2027E</th><th class="num">2028E</th><th class="num">2029E</th><th class="num">2030E</th><th class="num">2031E</th></tr></thead><tbody><tr><td>Tangible equity, start of year</td><td class="num">299.1</td><td class="num">311.1</td><td class="num">323.5</td><td class="num">336.5</td><td class="num">349.9</td></tr><tr><td>ROTCE</td><td class="num">22.0%</td><td class="num">20.8%</td><td class="num">19.7%</td><td class="num">18.6%</td><td class="num">17.4%</td></tr><tr><td>Profit for common shareholders</td><td class="num">67.0</td><td class="num">66.1</td><td class="num">65.0</td><td class="num">63.8</td><td class="num">62.3</td></tr><tr><td>Cost of the equity</td><td class="num">30.2</td><td class="num">31.5</td><td class="num">32.7</td><td class="num">34.0</td><td class="num">35.4</td></tr><tr><td>Excess profit</td><td class="num">36.7</td><td class="num">34.6</td><td class="num">32.3</td><td class="num">29.7</td><td class="num">26.9</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">From equity to a share</h2>
+<div class="table-wrap"><table><thead><tr><th>From equity to a share</th><th class="num">$ billions</th></tr></thead><tbody><tr><td>Tangible common equity today</td><td class="num">299.1</td></tr><tr><td>Excess profit 2027 to 2031, today</td><td class="num">123.0</td></tr><tr><td>Excess profit after 2031, today</td><td class="num">282.8</td></tr><tr><td>Equity value</td><td class="num">704.9</td></tr><tr><td>Shares, millions</td><td class="num">2,656</td></tr><tr><td>Fair value a share, dollars</td><td class="num">265.42</td></tr></tbody></table></div><p>A bank's value here is the tangible equity its shareholders own, plus the value today of profit above what that equity costs (10.1% a year: the Treasury yield plus 1.10 times the equity risk premium). The 2027 profit is built from guidance and this year's results. The return then moves to a long run level in 2031, halfway between the bank's own ten year average and the middle of its target. Equity and profit grow 4% a year. Because value moves in a straight line with the long run return, the return each price needs has an exact answer.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Value by return and cost of equity</h2>
+<div class="table-wrap"><table><thead><tr><th>Cost of equity</th><th class="num">10%</th><th class="num">12%</th><th class="num">14%</th><th class="num">16%</th><th class="num">18%</th><th class="num">20%</th></tr></thead><tbody><tr><td>9.1%</td><td class="num">$167</td><td class="num">$207</td><td class="num">$246</td><td class="num">$286</td><td class="num">$326</td><td class="num">$366</td></tr><tr><td>9.6%</td><td class="num">$154</td><td class="num">$190</td><td class="num">$226</td><td class="num">$262</td><td class="num">$298</td><td class="num">$334</td></tr><tr><td>10.1%</td><td class="num">$144</td><td class="num">$176</td><td class="num">$209</td><td class="num">$242</td><td class="num">$274</td><td class="num">$307</td></tr><tr><td>10.6%</td><td class="num">$135</td><td class="num">$165</td><td class="num">$195</td><td class="num">$224</td><td class="num">$254</td><td class="num">$284</td></tr><tr><td>11.1%</td><td class="num">$127</td><td class="num">$155</td><td class="num">$182</td><td class="num">$210</td><td class="num">$237</td><td class="num">$264</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">What other banks' prices say</h2>
+<figure class="chart-fig">
+<figcaption><strong>Nine banks, one line.</strong> Price to tangible book against the return earned in 2026. A cross check with no weight. PNC is the average of two quarters, and Truist is without the cost of selling loans.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 344" role="img" aria-labelledby="c8-t c8-d">
+<title id="c8-t">Price to tangible book against return</title>
+<desc id="c8-d">Nine large US banks and the line through them.</desc>
+<text class="axis-label" x="60.0" y="12.0" text-anchor="start">Price to tangible book</text>
+<text class="axis-label" x="690.0" y="338.0" text-anchor="end">Return on tangible common equity, 2026</text>
+<line class="grid" x1="60" x2="690" y1="300.0" y2="300.0"/>
+<text class="tick" x="52.0" y="304.0" text-anchor="end">0x</text>
+<line class="grid" x1="60" x2="690" y1="221.1" y2="221.1"/>
+<text class="tick" x="52.0" y="225.1" text-anchor="end">1x</text>
+<line class="grid" x1="60" x2="690" y1="142.3" y2="142.3"/>
+<text class="tick" x="52.0" y="146.3" text-anchor="end">2x</text>
+<line class="grid" x1="60" x2="690" y1="63.4" y2="63.4"/>
+<text class="tick" x="52.0" y="67.4" text-anchor="end">3x</text>
+<text class="tick" x="60.0" y="318.0" text-anchor="middle">10%</text>
+<text class="tick" x="165.0" y="318.0" text-anchor="middle">13%</text>
+<text class="tick" x="270.0" y="318.0" text-anchor="middle">16%</text>
+<text class="tick" x="375.0" y="318.0" text-anchor="middle">19%</text>
+<text class="tick" x="480.0" y="318.0" text-anchor="middle">22%</text>
+<text class="tick" x="585.0" y="318.0" text-anchor="middle">25%</text>
+<text class="tick" x="690.0" y="318.0" text-anchor="middle">28%</text>
+<line class="line actual" pathLength="1" x1="95.0" x2="655.0" y1="229.4" y2="46.0"/>
+<circle class="dot big" style="--i:0;--dy:0px" cx="550.0" cy="81.9" r="7"><title>JPMorgan</title></circle>
+<text class="lbl big" style="--i:0" x="561.0" y="97.9" text-anchor="start">JPMorgan</text>
+<circle class="dot" style="--i:1;--dy:0px" cx="242.0" cy="171.6" r="7"><title>Bank of America</title></circle>
+<text class="lbl" style="--i:1" x="232.0" y="164.6" text-anchor="end">Bank of America</text>
+<circle class="dot" style="--i:2;--dy:0px" cx="277.0" cy="158.4" r="7"><title>Wells Fargo</title></circle>
+<text class="lbl" style="--i:2" x="267.0" y="151.4" text-anchor="end">Wells Fargo</text>
+<circle class="dot" style="--i:3;--dy:0px" cx="151.0" cy="212.9" r="7"><title>Citigroup</title></circle>
+<text class="lbl" style="--i:3" x="162.0" y="228.9" text-anchor="start">Citigroup</text>
+<circle class="dot" style="--i:4;--dy:0px" cx="342.4" cy="156.0" r="7"><title>U.S. Bancorp</title></circle>
+<text class="lbl" style="--i:4" x="353.4" y="172.0" text-anchor="start">U.S. Bancorp</text>
+<circle class="dot" style="--i:5;--dy:0px" cx="342.8" cy="151.3" r="7"><title>PNC</title></circle>
+<text class="lbl" style="--i:5" x="332.8" y="144.3" text-anchor="end">PNC</text>
+<circle class="dot" style="--i:6;--dy:0px" cx="221.0" cy="194.1" r="7"><title>Truist</title></circle>
+<text class="lbl" style="--i:6" x="232.0" y="210.1" text-anchor="start">Truist</text>
+<circle class="dot" style="--i:7;--dy:0px" cx="494.0" cy="110.8" r="7"><title>Goldman Sachs</title></circle>
+<text class="lbl" style="--i:7" x="505.0" y="126.8" text-anchor="start">Goldman Sachs</text>
+<circle class="dot" style="--i:8;--dy:0px" cx="599.0" cy="53.5" r="7"><title>Morgan Stanley</title></circle>
+<text class="lbl" style="--i:8" x="589.0" y="46.5" text-anchor="end">Morgan Stanley</text>
+</svg>
+</div>
+</figure>
+
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Reported results</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th class="num">2021</th><th class="num">2022</th><th class="num">2023</th><th class="num">2024</th><th class="num">2025</th></tr></thead><tbody><tr><td>Net interest income, $bn</td><td class="num">52.3</td><td class="num">66.7</td><td class="num">89.3</td><td class="num">92.6</td><td class="num">95.4</td></tr><tr><td>Revenue, $bn</td><td class="num">121.6</td><td class="num">128.7</td><td class="num">158.1</td><td class="num">177.6</td><td class="num">182.4</td></tr><tr><td>Expenses, $bn</td><td class="num">71.3</td><td class="num">76.1</td><td class="num">87.2</td><td class="num">91.8</td><td class="num">95.6</td></tr><tr><td>Provision for credit losses, $bn</td><td class="num">-9.3</td><td class="num">6.4</td><td class="num">9.3</td><td class="num">10.7</td><td class="num">14.2</td></tr><tr><td>Net income, $bn</td><td class="num">48.3</td><td class="num">37.7</td><td class="num">49.6</td><td class="num">58.5</td><td class="num">57.0</td></tr><tr><td>Earnings a share</td><td class="num">15.36</td><td class="num">12.09</td><td class="num">16.23</td><td class="num">19.75</td><td class="num">20.02</td></tr><tr><td>Dividends a share</td><td class="num">3.80</td><td class="num">4.00</td><td class="num">4.10</td><td class="num">4.80</td><td class="num">5.80</td></tr><tr><td>Share buybacks, $bn</td><td class="num">18.4</td><td class="num">3.2</td><td class="num">9.8</td><td class="num">18.8</td><td class="num">31.6</td></tr><tr><td>Tangible book value a share</td><td class="num">71.53</td><td class="num">73.12</td><td class="num">86.08</td><td class="num">97.30</td><td class="num">107.56</td></tr><tr><td>ROTCE</td><td class="num">23.0%</td><td class="num">18.0%</td><td class="num">21.0%</td><td class="num">22.0%</td><td class="num">20.0%</td></tr></tbody></table></div><div class="table-wrap"><table><thead><tr><th>Net income, $ billions</th><th class="num">9M 2025</th><th class="num">9M 2026</th></tr></thead><tbody><tr><td>Consumer and Community Banking</td><td class="num">14.6</td><td class="num">16.0</td></tr><tr><td>Commercial and Investment Bank</td><td class="num">20.5</td><td class="num">27.0</td></tr><tr><td>Asset and Wealth Management</td><td class="num">4.7</td><td class="num">5.6</td></tr><tr><td>Corporate</td><td class="num">4.2</td><td class="num">4.5</td></tr><tr><td>Total</td><td class="num">44.0</td><td class="num">53.0</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Board, controls and what they mean for value</h2>
+<ul><li>Board: one person is chair and chief executive, with a lead independent director. The 2025 pay vote passed with 91% support.</li><li>Succession: the same person has led the bank for about two decades. The proxy says the full board discusses succession regularly.</li><li>What it means for value: a price this high leans on management. A change at the top is a risk my model does not put a number on.</li></ul>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Reconciliation</h2>
+<p>Python, Excel and the tool on this page are compared in all three cases, and every number here is traced to the model or a source. See <a href="projects/big-banks/METHODOLOGY.md">the methodology</a>.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Sources</h2>
+<div class='refs'><ul class="refs"><li>Board of Governors of the Federal Reserve System. (2026a, June 24). Dodd-Frank Act stress test 2026: Supervisory stress test results. https://www.federalreserve.gov/publications/files/2026-dfast-results-20260624.pdf</li><li>Board of Governors of the Federal Reserve System. (2026b, December 10). Agencies finalize capital rules [Press release]. https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm</li><li>CoinGlass. (2026). Stock prices, December 24, 2026 [Data set]. https://www.coinglass.com/stocks/WFC</li><li>Damodaran, A. (2026a). Betas by sector (US) [Data set]. NYU Stern School of Business. https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/Betas.html</li><li>Damodaran, A. (2026b). Implied equity risk premiums: December 1, 2026, and historical [Data set]. NYU Stern School of Business. https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm</li><li>The Goldman Sachs Group, Inc. (2026). Third quarter 2026 results (Form 8-K). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/886982/000088698226000529/</li><li>JPMorgan Chase &amp; Co. (2026a). Annual report on Form 10-K for fiscal 2025. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/19617/000162828026008131/</li><li>JPMorgan Chase &amp; Co. (2026b, February 23). 2026 company update: Firm overview [Transcript]. https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/2026-company-updates/company-update-firm-overview-transcript.pdf</li><li>JPMorgan Chase &amp; Co. (2026c, April 6). Proxy statement (Schedule 14A). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/19617/000001961726000096/</li><li>JPMorgan Chase &amp; Co. (2026d). Third quarter 2026 results (Form 8-K, Exhibits 99.1 and 99.2). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/19617/000162828026065582/</li><li>JPMorgan Chase &amp; Co. (2026e). Quarterly report on Form 10-Q for the third quarter of 2026. U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/19617/000162828026069523/</li><li>JPMorgan Chase at the Goldman Sachs 2026 U.S. Financial Services Conference [Transcript]. (2026, December). StockAnalysis. https://stockanalysis.com/stocks/jpm/transcripts/799364-goldman-sachs-2026-u-s-financial-services-conference/</li><li>Mayer Brown. (2026, December 14). US banking regulators finalize reforms to capital requirements. https://www.mayerbrown.com/en/insights/publications/2026/12/us-banking-regulators-finalize-reforms-to-capital-requirements</li><li>Morgan Stanley. (2026). Third quarter 2026 results (Form 8-K). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/895421/000089542126000288/</li><li>Mortgage News Daily. (2026, December 23). Daily newsletter: 10 year Treasury yield. https://www.mortgagenewsdaily.com/newsletter/n/20261223</li><li>The PNC Financial Services Group, Inc. (2026). Third quarter 2026 results (Form 8-K). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/713676/000162828026065936/</li><li>StockAnalysis. (2026). Statistics: Beta (5Y) [Data set]. https://stockanalysis.com/</li><li>Truist Financial Corporation. (2026). Third quarter 2026 results (Form 8-K). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/92230/000009223026000108/</li><li>U.S. Bancorp. (2026). Third quarter 2026 results (Form 8-K). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/36104/000003610426000054/</li></ul></div><!--/refs-->
+</div>
+</div>
+</details>
+
+</div>
+</section>
+</main>
+
+<footer class="site-foot forest">
+  <div class="wrap foot-grid">
+    <div class="foot-id">
+      <b>Patrik Vilbergsson</b>
+      <p>Master of Finance candidate, Hult International Business School, Boston. Open to analyst roles from 2027.</p>
+    </div>
+    <ul class="foot-links" aria-label="Pages">
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="equity-research.html">Equity research</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="process.html">Process</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="recruiter.html">Recruiter view</a></li>
+    </ul>
+    <ul class="foot-links" aria-label="Contact">
+      <li><a href="mailto:pattiviggo7@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="Patrik-Vilbergsson-CV.pdf">CV (PDF)</a></li>
+    </ul>
+    <p class="foot-note">© <span data-year>2026</span> Patrik Vilbergsson. Data on this page: public filings and releases by JPMorgan and its peers, Federal Reserve results and public market prices. An analytical study, not investment advice. Visits are counted anonymously, without cookies.</p>
+    <p class="foot-note foot-marks">Company names and logos belong to their owners, who have no link to this site and do not endorse it.</p>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="projects/big-banks/bank_dash.js" defer></script>
+
+</body>
+</html>

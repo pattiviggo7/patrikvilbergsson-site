@@ -13,6 +13,10 @@ asks for a logo to come down, delete the file and the `co` tags that use it.
 | `exxonmobil.webp` | ExxonMobil symbol | the same package, `XOM.png` |
 | `chevron.webp` | Chevron symbol | the same package, `CVX.png` |
 | `conocophillips.webp` | ConocoPhillips symbol | the same package, `COP.png` |
+| `jpmorgan.webp` | JPMorgan Chase symbol | the same package, `JPM.png` |
+| `bank-of-america.webp` | Bank of America symbol | the same package, `BAC.png` |
+| `wells-fargo.webp` | Wells Fargo symbol | the same package, `WFC.png` |
+| `citigroup.webp` | Citigroup symbol | the same package, `C.png` |
 | `whoop.svg` | WHOOP circle icon, black | WHOOP's own logo download, https://developer.whoop.com/docs/developing/design-guidelines/ |
 
 In dark mode every logo sits on an ivory tile, because the marks themselves are never recoloured.

@@ -578,13 +578,13 @@ def utilities(CC):
 
 
 # ------------------------------------------------------------------ hub, by sector
-SECTORS = [("oil", "Oil and gas", "oil-majors", "platform-wide"), ("utilities", "Power and utilities", "utilities", "pylons-wide")]
-OIL = os.path.join(REPO, "projects", "oil-majors", "data", "coverage.json")  # written by projects/oil-majors/site/build_pages.py
+SECTORS = [("banks", "Financial services", "big-banks", "rockefeller-wide"), ("oil", "Oil and gas", "oil-majors", "platform-wide"), ("utilities", "Power and utilities", "utilities", "pylons-wide")]
+COVERAGE = [os.path.join(REPO, "projects", p, "data", "coverage.json") for p in ("big-banks", "oil-majors")]  # each written by that project's site/build_pages.py
 
 
 def covered(CC):
-    """One entry per covered company. A new sector adds its entries here, one line in SECTORS and one sentence in SAYS."""
-    rows = json.load(open(OIL))
+    """One entry per covered company. A new sector adds its coverage.json here, one line in SECTORS and one sentence in SAYS."""
+    rows = [r for p in COVERAGE for r in json.load(open(p))]
     view = {"NEE": ("nextera", "NextEra Energy", "Priced for growth it still has to fund"), "DUK": ("duke", "Duke Energy", "Priced close to its value; pays slightly better for the risk")}
     for t, (slug, name, v) in view.items():
         m = CC["M"][t]
@@ -602,10 +602,11 @@ def hub(CC):
     n = d.n
     rows = covered(CC)
     title = "Equity Research, by Sector"
-    desc = ("Independent equity research by sector from public filings: ExxonMobil, Chevron, ConocoPhillips, NextEra Energy, Duke Energy and Eversource, "
+    desc = ("Independent equity research by sector from public filings: JPMorgan, Bank of America, Wells Fargo, Citigroup, ExxonMobil, Chevron, ConocoPhillips, NextEra Energy, Duke Energy and Eversource, "
             "each with a fair value range, an Excel model and an interactive tool.")
     o = {r["ticker"]: r for r in rows}
-    says = {"oil": (f"Chevron's share price needs {n(o['CVX']['implied'], 'usd0')} oil for good. ExxonMobil's needs {n(o['XOM']['implied'], 'usd0')}.", "Which oil price is each US oil major paying for?"),
+    says = {"banks": (f"JPMorgan's share price needs a {n(o['JPM']['implied'], 'pct0')} return on equity for good. Citigroup's needs {n(o['C']['implied'], 'pct0')}.", "What return is each big US bank's share price paying for?"),
+            "oil": (f"Chevron's share price needs {n(o['CVX']['implied'], 'usd0')} oil for good. ExxonMobil's needs {n(o['XOM']['implied'], 'usd0')}.", "Which oil price is each US oil major paying for?"),
             "utilities": ("NextEra grows fastest and needs the most outside money. Duke pays slightly better for the risk.", "Who pays better for growth that has to be funded?")}
     names = lambda k: [r for r in rows if r["sector"] == k]  # noqa: E731
     cards = '<div class="sectors">' + "".join(
@@ -626,15 +627,15 @@ def hub(CC):
     bar = ('<div class="filter-bar" data-filter-bar hidden role="group" aria-label="Filter by sector"><button class="btn" type="button" data-filter="all" aria-pressed="true">All sectors'
            f'<span>{len(rows)}</span></button>' + "".join(f'<button class="btn" type="button" data-filter="{k}" aria-pressed="false">{lab}<span>{len(names(k))}</span></button>' for k, lab, *_ in SECTORS) + "</div>")
     cov = (bar + f'\n<div class="cov-head" aria-hidden="true"><span>Company</span><span class="cov-scale">{scale}</span><span class="cov-num">Fair value</span><span class="cov-up">Against price</span></div>'
-           f'\n<ul class="cov">\n{lines}</ul>\n<p class="chart-note">Bar: bear to bull case. Tick: base case. Prices of 18 Dec 2026, Eversource 3 Dec 2026. Fair values depend on each report\'s assumptions, '
-           'and a wider bar means the value depends more on something nobody controls, such as the oil price.</p>')
+           f'\n<ul class="cov">\n{lines}</ul>\n<p class="chart-note">Bar: bear to bull case. Tick: base case. Prices of 18 Dec 2026, banks 24 Dec 2026, Eversource 3 Dec 2026. Fair values depend on each report\'s assumptions, '
+           'and a wider bar means the value depends more on something nobody controls, such as the oil price or the return on equity investors believe in.</p>')
     hero = (f'{cover("hub")}<div class="wrap stack">\n<p class="eyebrow">Equity research · public filings</p>\n<h1>{esc(title)}</h1>\n'
             f'<p class="lede">Pick a sector, then a company. Every report ends in an estimated fair value range with its assumptions, never a rating or a price target.</p>\n{NEUTRAL}\n</div>\n</section>\n')
-    steps = brief([("One question", "Each report starts from the one thing the share price depends on: the oil price for producers, funded growth for utilities."),
-                   ("More than one method", "A cash flow or dividend model first, then multiples as a check, in bear, base and bull cases."),
+    steps = brief([("One question", "Each report starts from the one thing the share price depends on: the return on equity for banks, the oil price for producers, funded growth for utilities."),
+                   ("More than one method", "The valuation model that fits the business first, then multiples as a check, in bear, base and bull cases."),
                    ("Try to break it", "Every finding is tested with changed assumptions, and the models are run on past years where possible. What does not hold is dropped."),
                    ("Trace every number", "Each figure is labelled Reported, Guidance, Market or Assumption and traced to a model or a source by a script. Methods: "
-                    '<a href="projects/oil-majors/METHODOLOGY.md">oil and gas</a>, <a href="projects/equity-research/METHODOLOGY.md">utilities</a>.')]).replace("The project in brief", "How I research a company")
+                    '<a href="projects/big-banks/METHODOLOGY.md">banks</a>, <a href="projects/oil-majors/METHODOLOGY.md">oil and gas</a>, <a href="projects/equity-research/METHODOLOGY.md">utilities</a>.')]).replace("The project in brief", "How I research a company")
     body = (head(title + " | Patrik Vilbergsson", desc, "equity-research", "equity-research") + hero + section('<h2 style="margin:0 0 1rem">Sectors</h2>\n' + cards)
             + section('<h2 style="margin:0 0 1rem">Coverage</h2>\n' + cov, "band", "coverage") + section(steps)
             + foot("Data on these pages: public SEC filings and releases by the companies covered and public market prices. Analytical studies, not investment advice.", dash=False))
