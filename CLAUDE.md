@@ -46,7 +46,7 @@ You are the builder of Patrik Vilbergsson's portfolio website. Patrik is an MFin
 5. **About and Contact**: background, strengths, career goals.
 6. **Recruiter view** (`recruiter.html`): the 60 second version on one screen, linked from the home page. Update its three projects when the strongest work changes.
 
-**Equity research is organised by sector**: `equity-research.html` is the hub (every company on one share price line, grouped by sector, with a second view across sectors), each sector has its own page (`big-banks.html`, `oil-majors.html`, `utilities.html`) and each company its own report. To add a sector such as health care, follow "Add a sector to the site" in `projects/oil-majors/README.md`. Never publish an empty sector.
+**Equity research is organised by sector**: `equity-research.html` is the hub (every company on one scale against its share price, grouped by sector, with a second view across sectors), each sector has its own page (`big-banks.html`, `oil-majors.html`, `utilities.html`) and each company its own report. To add a sector such as health care, follow "Add a sector to the site" in `projects/oil-majors/README.md`. Never publish an empty sector.
 
 Every page also has a Cmd+K search (built in `main.js` from the Projects and Tools pages), and project pages show download buttons for their Excel model, PDF memo or other files when those hold only fictional or public data.
 

@@ -1614,9 +1614,9 @@ section.pa-tool { padding-top: 12px; border-top: 0; }
 @media (prefers-reduced-motion: reduce) { .pa-wbar i { transition: none; } }
 .op-sec .ci-headline { font-size: clamp(1.3rem, 2vw, 1.6rem); max-width: 62ch; }
 
-/* Equity research hub, "the price line": one vertical line is every company's share price, and each
-   company's bear to bull range hangs on it, grouped by sector. .pl-group and .pl-axis share one grid,
-   so the line runs unbroken from the axis to the last row. */
+/* Equity research hub: every company's bear to bull range on one shared scale, centred on its own share
+   price, grouped by sector. The dot is the share price and the tick the base case, as in every fair value
+   range on the site. .pl-group and .pl-axis share one grid, so the scale lines up with every row. */
 .pl { --side: 290px; --gutter: 48px; padding-block: 40px 64px; }
 .pl-hero { padding: 0; }
 .pl-hero > .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; }
@@ -1628,11 +1628,10 @@ section.pa-tool { padding-top: 12px; border-top: 0; }
 .pl-key { margin: 0 calc(50% - 50vw) 0 0; margin-right: calc((min(100vw, var(--wide)) - 100vw) / 2 - 24px); padding: 48px 48px 40px; display: flex; flex-direction: column; justify-content: center; }
 .pl-key figcaption { font: 500 1.35rem/1.2 var(--font-display); }
 .pl-key p { font-size: 0.95rem; color: var(--ink-soft); max-width: 46ch; }
-.pl-demo { position: relative; margin: 100px 0 64px; }
-.pl-demo::before { content: ""; position: absolute; left: 50%; top: -72px; bottom: -40px; border-left: 2px solid var(--ink); margin-left: -1px; }
+.pl-demo { position: relative; margin: 84px 0 56px; }
 .pl-at { position: absolute; bottom: 100%; margin-bottom: 14px; font-size: 0.88rem; line-height: 1.35; color: var(--ink-soft); white-space: nowrap; }
 .pl-at b { display: block; margin-top: 3px; font: 500 1.6rem/1.1 var(--font-display); color: var(--ink); }
-.pl-at.price { text-align: right; padding-right: 12px; }
+.pl-at.price { text-align: right; margin-right: -8px; }
 .pl-at.base { margin-left: -2px; }
 .pl-end { position: absolute; top: 100%; margin-top: 2px; padding-inline: 8px; font-size: 0.88rem; color: var(--ink-soft); }
 .pl-key .pl-bar { height: 40px; }
@@ -1669,17 +1668,18 @@ section.pa-tool { padding-top: 12px; border-top: 0; }
 .pl-row h3 a { text-decoration: none; }
 .pl-row h3 a::after { content: ""; position: absolute; inset: 0; }
 .pl-row:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.pl-row:hover .pl-range { opacity: 0.6; }
+.pl-row:hover .pl-range { opacity: 0.42; }
 .pl-name p { font-size: 0.9rem; line-height: 1.4; color: var(--ink-soft); margin-top: 2px; }
 .pl-bar { position: relative; height: 34px; }
 .pl-bar i { position: absolute; top: 50%; transform: translateY(-50%); }
-.pl-range { height: 14px; background: var(--accent); opacity: 0.38; border-radius: 2px; transition: opacity 0.2s; }
+.pl-range { height: 14px; background: var(--accent); opacity: 0.26; border-radius: 2px; transition: opacity 0.2s; }
 .pl-base { height: 24px; width: 4px; margin-left: -2px; background: var(--accent); }
 .pl-bar small { position: absolute; top: 50%; transform: translateY(-50%); padding-inline: 8px; font-size: 0.82rem; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
-/* The line itself. Each row draws its part; the first and last reach across the space between groups. */
-.pl-row .pl-bar::before { content: ""; position: absolute; left: 50%; top: -100px; bottom: -100px; border-left: 2px solid var(--ink); margin-left: -1px; }
-.pl-row { clip-path: inset(-37px 0 -37px 0); }
-.pl-row:not(:first-child) { clip-path: inset(-1px 0 -37px 0); }
+.pl-bar::after, .pl-scale .pl-zero::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--blue); }
+.pl-bar::after { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.pl-scale .pl-zero::before { display: inline-block; width: 9px; height: 9px; margin-right: 7px; }
+.pl-key .pl-bar::after { width: 16px; height: 16px; }
+:root[data-theme="dark"] .pl-row .pl-bar::after, :root[data-theme="dark"] .pl-zero::before { background: var(--ink); }
 .pl-num, .pl-gap { text-align: right; font-variant-numeric: tabular-nums; }
 .pl-num b { display: block; font: 500 1.4rem/1.1 var(--font-display); }
 .pl-num small { color: var(--ink-soft); font-size: 0.8rem; }
@@ -1696,7 +1696,6 @@ section.pa-tool { padding-top: 12px; border-top: 0; }
   .pl-sector { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: center; }
   .pl-sector > img { margin: 0; height: 150px; }
   .pl-sector > :only-child { grid-column: 1 / -1; }
-  .pl-row:first-child { clip-path: inset(0 0 -37px 0); }
 }
 @media (max-width: 900px) {
   .pl-hero > .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -1720,7 +1719,6 @@ section.pa-tool { padding-top: 12px; border-top: 0; }
   .pl-row .pl-num { grid-area: 1 / 3; }
   .pl-row .pl-gap { grid-area: 2 / 3; font-size: 0.9rem; }
   .pl-row .pl-bar { grid-area: 3 / 1 / 4 / -1; margin-top: 8px; }
-  .pl-row .pl-bar::before { top: -4px; bottom: -4px; }
 }
 
 /* Oil price explorer (projects/oil-majors/oil_dash.js) and the risk table */

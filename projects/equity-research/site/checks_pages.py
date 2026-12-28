@@ -33,11 +33,11 @@ def run(check):
             check("research page mounts its dashboard", mount in h and "er_dash.js" in h, stem)
         check("research page states the neutral format", "not a rating" in h or "never ratings" in h, stem)
 
-    # The hub's price line, recomputed from the dollar values a reader sees: order, gap and bar positions agree with them.
+    # The hub's fair value bars, recomputed from the dollar values a reader sees: order, gap and bar positions agree with them.
     h = open(os.path.join(REPO, "equity-research.html"), encoding="utf-8").read()
     rows = re.findall(r'<li class="pl-row" data-gap="([-\d.]+)">.*?left:([\d.]+)%;width:([\d.]+)%.*?class="pl-base" style="left:([\d.]+)%".*?class="pl-bear"[^>]*>\$(\d+)<.*?class="pl-bull"[^>]*>\$(\d+)<'
                       r'.*?class="pl-num"><b>\$(\d+)</b><small>\$([\d.]+) price.*?class="pl-gap">([-+][\d.]+)%', h, re.S)
-    check("every hub company has a bar on the price line", len(rows) == h.count('class="pl-row"') > 0, f"{len(rows)} read")
+    check("every hub company has a fair value bar", len(rows) == h.count('class="pl-row"') > 0, f"{len(rows)} read")
     for gap, left, width, tick, bear, bull, base, price, shown in rows:
         gap, left, width, tick, bear, bull, base, price, shown = map(float, (gap, left, width, tick, bear, bull, base, price, shown))
         at = lambda v: ((v / price - 1) + 0.7) / 1.4 * 100  # noqa: E731

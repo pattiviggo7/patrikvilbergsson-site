@@ -644,7 +644,7 @@ def hub(CC):
     key = (f'<figure class="pl-key forest"><figcaption>How to read it: {x["name"]}</figcaption>\n<div class="pl-demo"><span class="pl-at price" style="right:{round(100 - X(0), 2)}%">Share price<b>{n(x["price"], "usd")}</b></span>'
            f'<span class="pl-at base" style="left:{X(x["base"] / x["price"] - 1)}%">Base case<b>{n(x["base"], "usd0")}</b></span>{bar(x)}'
            f'<span class="pl-end" style="right:{round(100 - X(x["bear"] / x["price"] - 1), 2)}%">Bear</span><span class="pl-end" style="left:{X(x["bull"] / x["price"] - 1)}%">Bull</span></div>\n'
-           '<p>The bar runs from the bear case to the bull case. The line is the share price, and every company below sits on the same line.</p></figure>')
+           '<p>The bar runs from the bear case to the bull case. The dot is the share price and the tick is the base case, on the same scale for every company.</p></figure>')
     hero = ('<section class="hero pl-hero">\n<div class="wrap">\n<div class="stack">\n<h1>What is each share price already paying for?</h1>\n'
             '<p class="lede">Equity research by sector, from public filings. Each report works out what a company has to deliver to be worth its price, then estimates a range of fair value.</p>\n'
             f'<nav class="pl-jump" aria-label="Sectors">{"".join(f"<a href=\"#{k}\">{lab}</a>" for k, lab, *_ in SECTORS)}</nav>\n{NEUTRAL}\n</div>\n{key}\n</div>\n</section>\n')
