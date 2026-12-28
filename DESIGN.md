@@ -38,7 +38,7 @@ Class `forest` and `data-theme="dark"` redefine the same tokens, so components w
 ## Shared parts and generated files
 
 * **Header and footer** come from `projects/site/shell.py`. Edit them there and run it; `--check` fails if a page is out of date.
-* **Pictures**: `projects/site/images.js` and `images.py` retake the thumbnails, social cards and icons from the real pages. Rerun them after a visible change.
+* **Pictures**: `projects/site/images.js` and `images.py` retake the thumbnails, social cards and icons from the real pages. Chart thumbnails show the marks without their labels, cropped and drawn heavier, because labels are unreadable at that size (`images.js`). The HubSpot one is cropped by hand from the Tableau dashboard. Rerun them after a visible change.
 * **Photographs** live in `img/photos/`. Each needs a licence that allows use (CC0 so far) and a line in `img/photos/SOURCES.md`, which `checks.py` enforces. A photo sets the subject (a grid for a utility), it never stands in for a result. Never show a photo as if it were the company's own site.
 * **Company logos** (`.co`, from `logos()` in `shell.py`): on the card and opening of every project about one or two companies, never on projects without one. Unaltered marks, same box size, listed in `img/logos/SOURCES.md`. Dark mode puts them on an ivory tile. The footer says the owners have no link to the site.
 * **Icons**: `img/icons.svg` only (Simple Icons CC0, Phosphor MIT), for the skills row and buttons.
@@ -52,7 +52,7 @@ Class `forest` and `data-theme="dark"` redefine the same tokens, so components w
 * **Labels** (`.eyebrow`): sentence case in soft ink, and only when they add something the heading does not say. Small capitals are kept for the home hero.
 * **Covers without a photo**: headline left, key figures as a ledger on the right (laptop); one column on tablets and phones.
 * **Result figures** (`.ci-kpis`): serif numbers between rules, never boxes, in every tool and explorer.
-* **Thumbnails**: real screenshots only, 16:10, WebP under 100 KB, `width` and `height` set, `loading="lazy"` below the fold, alt text that says what the chart shows. Chart thumbnails show the marks without their labels, cropped and drawn heavier, because labels are unreadable at that size (`images.js`). The HubSpot one is cropped by hand from the Tableau dashboard.
+* **Thumbnails**: real screenshots only, 16:10, WebP under 100 KB, `width` and `height` set, `loading="lazy"` below the fold, alt text that says what the chart shows.
 * **Coverage list** (`.cov`, Equity Research hub): one row per company on one shared axis, bear to bull bar, base case tick, the share price as the centre line. Sorted by base value against the price. **Sector cards** (`.sectors`) sit above it, photo on top.
 * **Return board** (`.bk-dash`): one row per bank on a shared scale, the slider itself is the dot, with markers for the ten year average, the target and what the price needs.
 * **Oil price explorer** (`.oil-dash`): one main slider, a headline sentence that changes with it, one card per company and a chart that can be dragged.
