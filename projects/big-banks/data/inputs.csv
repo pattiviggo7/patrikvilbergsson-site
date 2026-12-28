@@ -1,0 +1,91 @@
+key,company,description,unit,bear,base,bull,label,source
+rf,ALL,10 year US Treasury yield (23 Dec 2026),%,0.0503,0.0503,0.0503,Market,Mortgage News Daily (2026)
+erp,ALL,Implied equity risk premium (1 Dec 2026),%,0.0462,0.0462,0.0462,Market,Damodaran (2026b)
+beta,ALL,"Beta, the same for all four",x,1.1,1.1,1.1,Assumption,"Published betas disagree by source (0.95 to 1.24 for these four; 0.76 for the industry in Damodaran, 2026a). One value for all keeps the ranking free of beta noise. Own betas are a test"
+ke_shift,ALL,Shift in the cost of equity (sensitivity),%,0,0,0,Assumption,Zero in every case; used by the tests and the tool
+g,ALL,"Growth of tangible equity and earnings, a year",%,0.035,0.04,0.045,Assumption,"About one point below the 10 year Treasury yield, near long run nominal growth"
+fade,ALL,Growth of excess profit after 2031 relative to equity growth,%,0,0,0,Assumption,"Zero: excess profit grows with equity for ever. A test sets it to minus 4 points, so excess profit stops growing"
+excess,ALL,Share of spare capital paid out at once (test),%,0,0,0,Assumption,Zero in every case; the test pays out all capital above requirement plus a 1 point buffer
+stress,ALL,Share of the Federal Reserve severe recession that happens (test),%,0,0,0,Assumption,Zero in every case; used by the recession test and the tool
+dy,ALL,Change in interest rates (test),%,0,0,0,Assumption,Zero in every case; moves the Treasury yield and net interest income together
+cash_yield,ALL,After tax yield on spare capital,%,0.033,0.033,0.033,Assumption,Fed funds near 4.1% less 21% tax
+price,JPM,"Share price, close 24 Dec 2026",$,311.5,311.5,311.5,Market,CoinGlass (2026)
+shares,JPM,"Shares outstanding, 30 Sep 2026 (millions)",m,2655.6,2655.6,2655.6,Reported,10-Q for the third quarter of 2026
+tbvps,JPM,"Tangible book value a share, 30 Sep 2026",$,112.64,112.64,112.64,Reported (non-GAAP),10-Q for the third quarter of 2026
+nii,JPM,Net interest income 2027,$m,113000,116000,118000,Guidance,"Guidance: about $107bn outside Markets in 2027 (Dec 2026 conference) plus about $9bn in Markets, the 2026 split"
+fees,JPM,Fees and other income 2027,$m,97000,101000,105000,Assumption,"Nine months at a yearly rate without $5.6bn of one time gains, plus about 3%"
+exp,JPM,Expenses 2027,$m,118000,116500,116000,Guidance,Guidance: about $116bn to $117bn in 2027 (Dec 2026 conference)
+prov,JPM,Provision for credit losses 2027,$m,15000,12000,11000,Assumption,Nine months at a yearly rate ($10.4bn) plus card growth and the Apple Card portfolio
+tax,JPM,Tax rate 2027,%,0.225,0.225,0.225,Assumption,Nine months 2026: 22.3%
+pref,JPM,Preferred dividends and other owners 2027,$m,1600,1600,1600,Assumption,Preferred dividends at a yearly rate ($1.2bn) plus about $0.4bn to participating securities
+avg,JPM,"ROTCE, average 2016 to 2025",%,0.179,0.179,0.179,Reported (non-GAAP),"Ten annual reports, data/history.csv"
+t_lo,JPM,"Management target for ROTCE, low end",%,0.17,0.17,0.17,Guidance,"Guidance: 17% through the cycle (CFO, Feb 2026)"
+t_hi,JPM,"Management target for ROTCE, high end",%,0.17,0.17,0.17,Guidance,"Guidance: 17% through the cycle (CFO, Feb 2026)"
+lr_shift,JPM,Long run ROTCE against the rule (points),%,-0.02,0,0.02,Assumption,The rule: halfway between the ten year average and the middle of the target. Bear and bull are 2 points either way
+cet1,JPM,"CET1 capital ratio, 30 Sep 2026",%,0.14,0.14,0.14,Reported,10-Q for the third quarter of 2026
+req,JPM,CET1 requirement,%,0.115,0.115,0.115,Reported,10-Q for the third quarter of 2026
+rwa,JPM,"Risk weighted assets, 30 Sep 2026",$m,2177516,2177516,2177516,Reported,10-Q for the third quarter of 2026
+fed_pretax,JPM,Pre tax income over nine quarters in the severe scenario,$m,-300,-300,-300,Reported,Federal Reserve 2026 stress test
+nii_up,JPM,"Change in 12 month net interest income, rates up 1 point",$m,1400,1400,1400,Reported,10-Q for the third quarter of 2026
+nii_dn,JPM,"Change in 12 month net interest income, rates down 1 point",$m,-2200,-2200,-2200,Reported,10-Q for the third quarter of 2026
+dps,JPM,"Dividend a share at the latest quarterly rate, times four",$,6.6,6.6,6.6,Reported,Third quarter 2026 release
+price,BAC,"Share price, close 24 Dec 2026",$,47.45,47.45,47.45,Market,CoinGlass (2026)
+shares,BAC,"Shares outstanding, 30 Sep 2026 (millions)",m,6922.7,6922.7,6922.7,Reported,10-Q for the third quarter of 2026
+tbvps,BAC,"Tangible book value a share, 30 Sep 2026",$,29.14,29.14,29.14,Reported (non-GAAP),10-Q for the third quarter of 2026
+nii,BAC,Net interest income 2027,$m,67500,70000,71000,Guidance,"Guidance: up 8% or more in 2027, on about $65bn in 2026"
+fees,BAC,Fees and other income 2027,$m,57500,59800,62000,Assumption,Nine months at a yearly rate plus about 3%
+exp,BAC,Expenses 2027,$m,77000,76500,76000,Assumption,Nine months without the $1.2bn settlement at a yearly rate ($74.2bn) plus 3%: 2 to 3 points of operating leverage is guided
+prov,BAC,Provision for credit losses 2027,$m,7500,5800,5200,Assumption,Nine months at a yearly rate ($5.3bn) plus loan growth
+tax,BAC,Tax rate 2027,%,0.21,0.21,0.21,Assumption,Nine months 2026: 20.5%
+pref,BAC,Preferred dividends and other owners 2027,$m,1530,1530,1530,Assumption,Nine months at a yearly rate
+avg,BAC,"ROTCE, average 2016 to 2025",%,0.132,0.132,0.132,Reported (non-GAAP),"Ten annual reports, data/history.csv"
+t_lo,BAC,"Management target for ROTCE, low end",%,0.16,0.16,0.16,Guidance,Guidance: 16% to 18% medium term (Nov 2025 investor day)
+t_hi,BAC,"Management target for ROTCE, high end",%,0.18,0.18,0.18,Guidance,Guidance: 16% to 18% medium term (Nov 2025 investor day)
+lr_shift,BAC,Long run ROTCE against the rule (points),%,-0.02,0,0.02,Assumption,The rule: halfway between the ten year average and the middle of the target. Bear and bull are 2 points either way
+cet1,BAC,"CET1 capital ratio, 30 Sep 2026",%,0.109,0.109,0.109,Reported,10-Q for the third quarter of 2026
+req,BAC,CET1 requirement,%,0.105,0.105,0.105,Reported,10-Q for the third quarter of 2026 (surcharge of 3.5% from 1 Jan 2027)
+rwa,BAC,"Risk weighted assets, 30 Sep 2026",$m,1821000,1821000,1821000,Reported,10-Q for the third quarter of 2026
+fed_pretax,BAC,Pre tax income over nine quarters in the severe scenario,$m,-12500,-12500,-12500,Reported,Federal Reserve 2026 stress test
+nii_up,BAC,"Change in 12 month net interest income, rates up 1 point",$m,1400,1400,1400,Reported,10-Q for the third quarter of 2026
+nii_dn,BAC,"Change in 12 month net interest income, rates down 1 point",$m,-1900,-1900,-1900,Reported,10-Q for the third quarter of 2026
+dps,BAC,"Dividend a share at the latest quarterly rate, times four",$,1.28,1.28,1.28,Reported,Third quarter 2026 release
+price,WFC,"Share price, close 24 Dec 2026",$,79.84,79.84,79.84,Market,CoinGlass (2026)
+shares,WFC,"Shares outstanding, 30 Sep 2026 (millions)",m,3001.6,3001.6,3001.6,Reported,10-Q for the third quarter of 2026
+tbvps,WFC,"Tangible book value a share, 30 Sep 2026",$,44.46,44.46,44.46,Reported (non-GAAP),10-Q for the third quarter of 2026
+nii,WFC,Net interest income 2027,$m,50500,53000,54500,Assumption,Fourth quarter 2026 guidance of about $13bn at a yearly rate plus 2%. No 2027 guidance yet
+fees,WFC,Fees and other income 2027,$m,38000,39800,41000,Assumption,Nine months at a yearly rate plus about 3%
+exp,WFC,Expenses 2027,$m,58500,57500,57000,Assumption,Nine months at a yearly rate ($55.6bn) plus 3%
+prov,WFC,Provision for credit losses 2027,$m,6500,4800,4300,Assumption,Nine months at a yearly rate ($4.1bn) plus loan growth
+tax,WFC,Tax rate 2027,%,0.18,0.18,0.18,Assumption,"Nine months 2026: 15.6%, moving part of the way to its 2025 level and the statutory rate"
+pref,WFC,Preferred dividends and other owners 2027,$m,1000,1000,1000,Assumption,Nine months at a yearly rate
+avg,WFC,"ROTCE, average 2016 to 2025",%,0.119,0.119,0.119,Reported (non-GAAP),"Ten annual reports, data/history.csv"
+t_lo,WFC,"Management target for ROTCE, low end",%,0.17,0.17,0.17,Guidance,Guidance: 17% to 18% medium term
+t_hi,WFC,"Management target for ROTCE, high end",%,0.18,0.18,0.18,Guidance,Guidance: 17% to 18% medium term
+lr_shift,WFC,Long run ROTCE against the rule (points),%,-0.02,0,0.02,Assumption,The rule: halfway between the ten year average and the middle of the target. Bear and bull are 2 points either way
+cet1,WFC,"CET1 capital ratio, 30 Sep 2026",%,0.1,0.1,0.1,Reported,10-Q for the third quarter of 2026
+req,WFC,CET1 requirement,%,0.085,0.085,0.085,Reported,10-Q for the third quarter of 2026
+rwa,WFC,"Risk weighted assets, 30 Sep 2026",$m,1339800,1339800,1339800,Reported,10-Q for the third quarter of 2026
+fed_pretax,WFC,Pre tax income over nine quarters in the severe scenario,$m,-18200,-18200,-18200,Reported,Federal Reserve 2026 stress test
+nii_up,WFC,"Change in 12 month net interest income, rates up 1 point",$m,1500,1500,1500,Reported,10-Q for the third quarter of 2026
+nii_dn,WFC,"Change in 12 month net interest income, rates down 1 point",$m,-1900,-1900,-1900,Reported,10-Q for the third quarter of 2026
+dps,WFC,"Dividend a share at the latest quarterly rate, times four",$,2.0,2.0,2.0,Reported,Third quarter 2026 release
+price,C,"Share price, close 24 Dec 2026",$,112.22,112.22,112.22,Market,CoinGlass (2026)
+shares,C,"Shares outstanding, 30 Sep 2026 (millions)",m,1655.2,1655.2,1655.2,Reported,10-Q for the third quarter of 2026
+tbvps,C,"Tangible book value a share, 30 Sep 2026",$,101.59,101.59,101.59,Reported (non-GAAP),10-Q for the third quarter of 2026
+nii,C,Net interest income 2027,$m,65500,67500,69000,Assumption,Nine months at a yearly rate plus 1.5%. Banamex is still counted in full
+fees,C,Fees and other income 2027,$m,31000,32500,33500,Assumption,Nine months at a yearly rate plus 4%
+exp,C,Expenses 2027,$m,58500,57500,57000,Assumption,"2026 at about $57.0bn with the guided fourth quarter, plus 1%"
+prov,C,Provision for credit losses 2027,$m,13500,11200,10300,Assumption,Nine months at a yearly rate ($10.6bn) plus loan growth
+tax,C,Tax rate 2027,%,0.25,0.25,0.25,Assumption,Nine months 2026: 23.9%
+pref,C,Preferred dividends and other owners 2027,$m,1800,1800,1800,Assumption,"Preferred dividends and minority interests, nine months at a yearly rate ($2.0bn), lower as preferred stock is redeemed"
+avg,C,"ROTCE, average 2016 to 2025",%,0.087,0.087,0.087,Reported (non-GAAP),"Ten annual reports, data/history.csv"
+t_lo,C,"Management target for ROTCE, low end",%,0.14,0.14,0.14,Guidance,Guidance: 14% to 15% for 2029 to 2031 (May 2026 investor day)
+t_hi,C,"Management target for ROTCE, high end",%,0.15,0.15,0.15,Guidance,Guidance: 14% to 15% for 2029 to 2031 (May 2026 investor day)
+lr_shift,C,Long run ROTCE against the rule (points),%,-0.02,0,0.02,Assumption,The rule: halfway between the ten year average and the middle of the target. Bear and bull are 2 points either way
+cet1,C,"CET1 capital ratio, 30 Sep 2026",%,0.128,0.128,0.128,Reported,10-Q for the third quarter of 2026
+req,C,CET1 requirement,%,0.116,0.116,0.116,Reported,10-Q for the third quarter of 2026
+rwa,C,"Risk weighted assets, 30 Sep 2026",$m,1232261,1232261,1232261,Reported,10-Q for the third quarter of 2026
+fed_pretax,C,Pre tax income over nine quarters in the severe scenario,$m,1300,1300,1300,Reported,Federal Reserve 2026 stress test
+nii_up,C,"Change in 12 month net interest income, rates up 1 point",$m,1409,1409,1409,Reported,10-Q for the third quarter of 2026
+nii_dn,C,"Change in 12 month net interest income, rates down 1 point",$m,-1670,-1670,-1670,Reported,10-Q for the third quarter of 2026
+dps,C,"Dividend a share at the latest quarterly rate, times four",$,2.68,2.68,2.68,Reported,Third quarter 2026 release

@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..', '..');
 
 // Thumbnail name: the chart on that page it shows.
 const CHARTS = {
-  'nee-vs-duk': '.chart', 'oil-majors': '[aria-labelledby^="c2"]', whoop: '.chart', 'hubspot-plan': '.chart', eversource: '.chart',
+  'nee-vs-duk': '.chart', 'big-banks': '[aria-labelledby^="c1"]', 'oil-majors': '[aria-labelledby^="c2"]', whoop: '.chart', 'hubspot-plan': '.chart', eversource: '.chart',
   portfolio: '#op-p-frontier svg', 'break-even': '.ci-chart svg', 'compound-interest': '.ci-chart svg'
 };
 
@@ -88,11 +88,12 @@ const PAGES = { dcf: ['dcf.html', '#dcf-headline'], explainer: ['explainer.html?
     }).then(() => true);
   };
   const PHOTO = { nextera: 'wind', duke: 'pylons', 'nee-vs-duk': 'wind', portfolio: 'frontier', utilities: 'pylons',
-    'oil-majors': 'platform-wide', exxonmobil: 'refinery-wide', chevron: 'refinery-bay-wide', conocophillips: 'pumpjack-wide' };
+    'oil-majors': 'platform-wide', exxonmobil: 'refinery-wide', chevron: 'refinery-bay-wide', conocophillips: 'pumpjack-wide',
+    'big-banks': 'rockefeller-wide', jpmorgan: 'midtown-wide', 'bank-of-america': 'charlotte-wide', 'wells-fargo': 'san-francisco-wide', citigroup: 'downtown-wide' };
   await shot(1200, 630, 'about.html', card, ['Patrik Vilbergsson', 'Investment analysis and financial research', 'tower-1800'], 'social-card.png');
   for (const f of fs.readdirSync(path.join(ROOT, 'img', 'social'))) {
     const slug = f.replace('.png', ''), html = fs.readFileSync(path.join(ROOT, slug + '.html'), 'utf8');
-    const title = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#8209;/g, '-').trim();
+    const title = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#8209;/g, '-').replace(/&#x27;/g, "'").trim();
     await shot(1200, 630, 'about.html', card, [title, 'Patrik Vilbergsson', PHOTO[slug] || 'tower-1800'], `social-${f}`);
   }
 

@@ -15,5 +15,5 @@ Method, tests and limits: [METHODOLOGY.md](METHODOLOGY.md).
 ## Add a sector to the site
 
 1. Build a sector page and company pages the way this folder does, and write a `coverage.json`.
-2. Add the rows in `covered()`, one line in `SECTORS` and one sentence in `says` in `projects/equity-research/site/build_pages.py`. The hub draws the sector card, the filter button and the coverage rows from those.
+2. Add the folder to `COVERAGE`, one line in `SECTORS` and one sentence in `says` in `projects/equity-research/site/build_pages.py`. The hub draws the sector card, the filter button and the coverage rows from those.
 3. Add the page names to `RESEARCH` in `projects/site/shell.py`.

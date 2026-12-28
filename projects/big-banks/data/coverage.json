@@ -1,0 +1,54 @@
+[
+ {
+  "slug": "jpmorgan",
+  "ticker": "JPM",
+  "name": "JPMorgan Chase",
+  "sector": "banks",
+  "price": 311.5,
+  "date": "24 Dec 2026",
+  "base": 265.4238855602377,
+  "bear": 217.08025792340868,
+  "bull": 319.66400273275707,
+  "implied": 0.20271531223978095,
+  "view": "The best returns, at a price that needs even more"
+ },
+ {
+  "slug": "bank-of-america",
+  "ticker": "BAC",
+  "name": "Bank of America",
+  "sector": "banks",
+  "price": 47.45,
+  "date": "24 Dec 2026",
+  "base": 55.88899452092534,
+  "bear": 44.42341405275949,
+  "bull": 68.70683219020677,
+  "implied": 0.13102426299005968,
+  "view": "Priced for its past, not its target"
+ },
+ {
+  "slug": "wells-fargo",
+  "ticker": "WFC",
+  "name": "Wells Fargo",
+  "sector": "banks",
+  "price": 79.84,
+  "date": "24 Dec 2026",
+  "base": 82.83523051760308,
+  "bear": 64.08672433062189,
+  "bull": 102.68844951913101,
+  "implied": 0.1423531094035716,
+  "view": "Free to grow, and priced for it"
+ },
+ {
+  "slug": "citigroup",
+  "ticker": "C",
+  "name": "Citigroup",
+  "sector": "banks",
+  "price": 112.22,
+  "date": "24 Dec 2026",
+  "base": 132.48767358877546,
+  "bear": 96.49829670522155,
+  "bull": 171.85622083489298,
+  "implied": 0.10223885423202095,
+  "view": "Priced as if the turnaround stops here"
+ }
+]

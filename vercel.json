@@ -56,6 +56,31 @@
   ],
   "redirects": [
     {
+      "source": "/projects/big-banks",
+      "destination": "/big-banks",
+      "permanent": false
+    },
+    {
+      "source": "/projects/big-banks/jpmorgan",
+      "destination": "/jpmorgan",
+      "permanent": false
+    },
+    {
+      "source": "/projects/big-banks/bank-of-america",
+      "destination": "/bank-of-america",
+      "permanent": false
+    },
+    {
+      "source": "/projects/big-banks/wells-fargo",
+      "destination": "/wells-fargo",
+      "permanent": false
+    },
+    {
+      "source": "/projects/big-banks/citigroup",
+      "destination": "/citigroup",
+      "permanent": false
+    },
+    {
       "source": "/projects/oil-majors",
       "destination": "/oil-majors",
       "permanent": false

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "live_total": 15137,
+  "live_total": 20522,
   "projects": [
     {
       "slug": "research-copilot",
@@ -19,6 +19,12 @@
       "name": "HubSpot 2026 budget",
       "page": "hubspot-plan.html",
       "checks": 161
+    },
+    {
+      "slug": "big-banks",
+      "name": "Big US banks research",
+      "page": "big-banks.html",
+      "checks": 4937
     },
     {
       "slug": "oil-majors",
@@ -84,7 +90,7 @@
       "slug": "site",
       "name": "The site itself",
       "page": "index.html",
-      "checks": 2504
+      "checks": 2952
     }
   ]
 }
