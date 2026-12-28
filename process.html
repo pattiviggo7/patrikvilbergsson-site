@@ -55,7 +55,6 @@
 <main id="main">
   <section class="hero">
     <div class="wrap stack">
-      <p class="eyebrow">Process</p>
       <h1>How every number is checked</h1>
       <p class="lede">Each project has a Python script that recomputes its published numbers a second way, from the raw data, and stops with an error if anything does not tie. Across the live projects and tools that is <strong data-checks-total>20,522 checks</strong>, all passing on <span data-checks-date>27 December 2026</span>.</p>
     </div>
@@ -63,7 +62,6 @@
 
   <section id="scripts">
     <div class="wrap stack">
-      <p class="eyebrow">01 One script per project</p>
       <h2>Recomputed a second way, not read back</h2>
       <p>A check that reuses the model's own code only proves the code ran. Each script shares no code with the page or the workbook: it rebuilds the figures by a different route and compares the two.</p>
       <div class="table-wrap">
@@ -98,7 +96,6 @@ All checks tie.</code></pre>
 
   <section id="gate" class="band">
     <div class="wrap stack">
-      <p class="eyebrow">02 Every change</p>
       <h2>Nothing reaches the site without passing</h2>
       <ol class="timeline">
         <li><span class="when">Step 1</span><div><h3>A branch and a pull request</h3><p>Every change, from a new project to one word, is made on its own branch.</p></div></li>
@@ -111,7 +108,6 @@ All checks tie.</code></pre>
 
   <section id="assistant">
     <div class="wrap stack">
-      <p class="eyebrow">03 The chat assistant</p>
       <h2>An AI that has to show its sources</h2>
       <p>The "Ask about my work" button on every page opens an assistant I built with the Claude API. It answers from this site's own pages and says so when they do not cover a question.</p>
       <details class="how" id="assistant-how"><summary><b>How it works</b><small>Search, two tools, a check on every figure, and what happens when a check fails</small></summary>
@@ -127,7 +123,6 @@ All checks tie.</code></pre>
 
   <section id="model" class="band">
     <div class="wrap stack">
-      <p class="eyebrow">04 Power BI data model</p>
       <h2>A star schema with one fact table</h2>
       <p>Built on my Boston venture practice dataset: 60 fictional companies, 30 investors and 197 deals, made to practise modelling in Power BI and Tableau. Each deal is one row in the fact table and points to the company that raised the money and the investor that led the round. Both relationships are one to many, so filters flow from the dimensions into the deals and every measure aggregates correctly.</p>
       <div class="diagram" role="img" aria-label="Star schema: Companies and Investors dimension tables each relate one to many to the Deals fact table.">

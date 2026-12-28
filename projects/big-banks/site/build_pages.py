@@ -65,7 +65,7 @@ def sector_page(C):
     desc = ("Equity research on JPMorgan, Bank of America, Wells Fargo and Citigroup from public filings: the return on equity each share price needs, "
             "with an interactive return board, an Excel model and four company reports.")
     down = ('<div class="downloads">' + P.dl(d, "Excel model", XLSX, True, True) + '<a class="jump" href="#explorer">Jump to the return board</a></div>')
-    hero = (f'{P.cover("BANKS")}<div class="wrap stack">\n{P.shell.logos(*[K.STEM[c] for c in K.COS])}\n<p class="eyebrow">Equity research · Financial services · data to {K.DATE}</p>\n'
+    hero = (f'{P.cover("BANKS")}<div class="wrap stack">\n{P.shell.logos(*[K.STEM[c] for c in K.COS])}\n<p class="eyebrow">Financial services equity research, data to {K.DATE}</p>\n'
             f'<h1>{P.esc(S["title"])}</h1>\n<p class="lede">{S["lede"]}</p>\n{P.stats(S["stats"])}\n{P.NEUTRAL}\n{down}\n</div>\n</section>\n')
     dash = P.section('<h2 style="margin:0 0 .5rem">Set your own view of each bank</h2>\n<p style="max-width:68ch;color:var(--ink-soft)">Drag the dot to the return you think a bank can earn for good and see what a share is worth. '
                      f'Then add a recession or move interest rates. The model runs in your browser and matches the Excel file.</p>\n{explorer(C, "all")}', "band", "explorer")
@@ -112,7 +112,7 @@ def company_page(C, c):
             "risks in dollars a share, a PDF report and an Excel model.")
     down = ('<div class="downloads">' + P.dl(d, "Research report (PDF)", f"{DOCS}{K.FILE[c]}-research-report.pdf", True) + P.dl(d, "Excel model", XLSX, download=True)
             + '<a class="jump" href="#explorer">Jump to the tool</a></div>')
-    hero = (f'{P.cover(c)}<div class="wrap stack">\n{P.shell.logos(stem)}\n<p class="eyebrow">Equity research · Financial services · NYSE: {c} · data to {K.DATE}</p>\n<h1>{P.esc(O["title"])}</h1>\n'
+    hero = (f'{P.cover(c)}<div class="wrap stack">\n{P.shell.logos(stem)}\n<p class="eyebrow">Financial services equity research, NYSE: {c}, data to {K.DATE}</p>\n<h1>{P.esc(O["title"])}</h1>\n'
             f'<p class="lede">{O["lede"]}</p>\n{P.stats(O["stats"])}\n{P.NEUTRAL}\n{down}\n<p class="note">Part of a four bank study: <a href="big-banks.html">What return is each big US bank\'s share price paying for?</a></p>\n</div>\n</section>\n')
     dash = P.section(f'<h2 style="margin:0 0 .5rem">What {nm} is worth at your return</h2>\n<p style="max-width:68ch;color:var(--ink-soft)">Drag the dot to the return you think the bank can earn for good, then add a recession '
                      f'or move interest rates.</p>\n{explorer(C, c)}', "band", "explorer")

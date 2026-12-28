@@ -47,8 +47,12 @@ Class `forest` and `data-theme="dark"` redefine the same tokens, so components w
 
 * **Home**: photo hero, three featured pieces as horizontal cards (NextEra, Duke and the Financial Statement Explainer), four more pieces of research, the other tools, one row of technical skills with the evidence folded below, About, and the forest contact band with a landscape photo.
 * **Contact band** (`.contact-cta`): shared by Home and About.
-* **Work rows** (`.rows` / `.row`): thumbnail, question as the title, one line finding, tool and data type on the right. Used on Home, Projects and Tools.
-* **Thumbnails**: real screenshots only, 16:10, WebP under 100 KB, `width` and `height` set, `loading="lazy"` below the fold, alt text that says what the chart shows.
+* **Projects page** (`.work`): one section per theme (equity research, company deep dives, portfolio and research tools). The theme stays in view on the left; its projects are ruled rows on the right with picture, question, a finding of at most two sentences, and one line that names the tools and the data. The whole row is the link.
+* **Tool cards** (`.rows.collection`): picture, what the tool answers, what it found, the button, then the method folded under "How it works".
+* **Labels** (`.eyebrow`): sentence case in soft ink, and only when they add something the heading does not say. Small capitals are kept for the home hero.
+* **Covers without a photo**: headline left, key figures as a ledger on the right (laptop); one column on tablets and phones.
+* **Result figures** (`.ci-kpis`): serif numbers between rules, never boxes, in every tool and explorer.
+* **Thumbnails**: real screenshots only, 16:10, WebP under 100 KB, `width` and `height` set, `loading="lazy"` below the fold, alt text that says what the chart shows. Chart thumbnails show the marks without their labels, cropped and drawn heavier, because labels are unreadable at that size (`images.js`). The HubSpot one is cropped by hand from the Tableau dashboard.
 * **Coverage list** (`.cov`, Equity Research hub): one row per company on one shared axis, bear to bull bar, base case tick, the share price as the centre line. Sorted by base value against the price. **Sector cards** (`.sectors`) sit above it, photo on top.
 * **Return board** (`.bk-dash`): one row per bank on a shared scale, the slider itself is the dot, with markers for the ten year average, the target and what the price needs.
 * **Oil price explorer** (`.oil-dash`): one main slider, a headline sentence that changes with it, one card per company and a chart that can be dragged.
@@ -58,7 +62,7 @@ Class `forest` and `data-theme="dark"` redefine the same tokens, so components w
 * **Downloads** (`.downloads`): the files behind a project as plain `.btn` links with type and size in small type (`PDF memo 136 KB`), then the jump link. Only files that hold fictional or public data. At most three buttons; the main file is `.primary`.
 * **Live check** (`.live`, Eversource only so far): an accent rule on the left, one sentence that restates the fair value range against the latest price, and a single range bar (bear to bull shaded in `--blue`, base as a tick, the price as an accent dot). The HTML holds the memo's own price, so without JavaScript or without a price it still reads correctly. The source and time are always shown.
 * **Command palette**: Cmd+K or Ctrl+K, or the Search button in the header. A native `<dialog>` with one hairline border, no shadow and no blur; the selected result gets the panel tint and an accent left rule. Projects and tools are read from their pages, so it never needs updating by hand.
-* **Chat** (`chat.js`, `chat.css`): a forest button at the bottom right ("Ask" on phones); the Top button sits above it. The panel is one bordered card (full screen on phones): questions in a `--panel` block on the right, answers as plain text on the left with underlined source links below. No avatar, icon, bubble tail or typing dots; the waiting line says what is being read. Loaded only on the first click.
+* **Chat** (`chat.js`, `chat.css`): a forest button at the bottom right ("Ask" on phones); the Top button sits above it. Both step aside while the page scrolls down and return on the way up (`.reading`). The panel is one bordered card (full screen on phones): questions in a `--panel` block on the right, answers as plain text on the left with underlined source links below. No avatar, icon, bubble tail or typing dots; the waiting line says what is being read. Loaded only on the first click.
 * **Tools**: inputs on the left or top, results with the key figure in accent, a method section and APA 7th references at the bottom.
 
 ## Motion

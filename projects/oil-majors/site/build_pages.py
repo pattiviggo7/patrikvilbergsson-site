@@ -59,7 +59,7 @@ def sector_page(C):
             "with an interactive oil price tool, an Excel model and three company reports.")
     down = ('<div class="downloads">' + P.dl(d, "Excel model", XLSX, True, True)
             + '<a class="jump" href="#explorer">Jump to the oil price tool</a></div>')
-    hero = (f'{P.cover("OIL")}<div class="wrap stack">\n{P.shell.logos("exxonmobil", "chevron", "conocophillips")}\n<p class="eyebrow">Equity research · Oil and gas · data to 18 Dec 2026</p>\n'
+    hero = (f'{P.cover("OIL")}<div class="wrap stack">\n{P.shell.logos("exxonmobil", "chevron", "conocophillips")}\n<p class="eyebrow">Oil and gas equity research, data to 18 Dec 2026</p>\n'
             f'<h1>{P.esc(S["title"])}</h1>\n<p class="lede">{S["lede"]}</p>\n{P.stats(S["stats"])}\n{P.NEUTRAL}\n{down}\n</div>\n</section>\n')
     dash = P.section('<h2 style="margin:0 0 .5rem">Set your own oil price</h2>\n<p style="max-width:68ch;color:var(--ink-soft)">Move the long run price and see what each share is worth. '
                      f'The model runs in your browser and matches the Excel file.</p>\n{explorer(C, "all", d)}', "band", "explorer")
@@ -102,7 +102,7 @@ def company_page(C, c):
             "risks in dollars a share, a PDF report and an Excel model.")
     down = ('<div class="downloads">' + P.dl(d, "Research report (PDF)", f"{DOCS}{K.FILE[c]}-research-report.pdf", True) + P.dl(d, "Excel model", XLSX, download=True)
             + '<a class="jump" href="#explorer">Jump to the oil price tool</a></div>')
-    hero = (f'{P.cover(c)}<div class="wrap stack">\n{P.shell.logos(stem)}\n<p class="eyebrow">Equity research · Oil and gas · NYSE: {c} · data to 18 Dec 2026</p>\n<h1>{P.esc(O["title"])}</h1>\n'
+    hero = (f'{P.cover(c)}<div class="wrap stack">\n{P.shell.logos(stem)}\n<p class="eyebrow">Oil and gas equity research, NYSE: {c}, data to 18 Dec 2026</p>\n<h1>{P.esc(O["title"])}</h1>\n'
             f'<p class="lede">{O["lede"]}</p>\n{P.stats(O["stats"])}\n{P.NEUTRAL}\n{down}\n<p class="note">Part of a three company study: <a href="oil-majors.html">Which oil price is each US oil major paying for?</a></p>\n</div>\n</section>\n')
     dash = P.section(f'<h2 style="margin:0 0 .5rem">What {nm} is worth at your oil price</h2>\n<p style="max-width:68ch;color:var(--ink-soft)">Move the oil price, the share of the plan that arrives '
                      f'or the discount rate.</p>\n{explorer(C, c, d)}', "band", "explorer")
