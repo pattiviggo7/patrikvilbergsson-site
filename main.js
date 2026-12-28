@@ -136,6 +136,38 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   apply(location.hash.slice(1) || 'all');
 })();
 
+// Equity research hub: show the companies by sector, or in one list ordered by the gap between
+// base case and share price. Rows move to their new place, so it is clear where each one went.
+(function () {
+  var views = document.querySelector('[data-pl-views]');
+  var ranked = document.querySelector('[data-pl-ranked]');
+  if (!views || !ranked) return;
+  var list = ranked.querySelector('ul');
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.pl-group[id]'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.pl-row'));
+  var homes = rows.map(function (r) { return r.parentNode; });
+  var byGap = rows.slice().sort(function (a, b) { return b.getAttribute('data-gap') - a.getAttribute('data-gap'); });
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(view) {
+    var flat = view === 'gap';
+    if (flat !== ranked.hidden) return;
+    var from = rows.map(function (r) { return r.getBoundingClientRect().top; });
+    if (flat) byGap.forEach(function (r) { list.appendChild(r); });
+    else rows.forEach(function (r, i) { homes[i].appendChild(r); });
+    groups.forEach(function (g) { g.hidden = flat; });
+    ranked.hidden = !flat;
+    views.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false'); });
+    if (still || !rows[0].animate) return;
+    rows.forEach(function (r, i) {
+      r.animate([{ transform: 'translateY(' + (from[i] - r.getBoundingClientRect().top) + 'px)' }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+    });
+  }
+  views.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.getAttribute('data-view')); });
+  // A link to one sector needs the sectors on the page.
+  document.querySelectorAll('.pl-jump a').forEach(function (a) { a.addEventListener('click', function () { show('sector'); }); });
+  views.hidden = false;
+})();
+
 // Header: the Projects menu closes on Escape, on a click elsewhere and when focus leaves it.
 // On phones a Menu button opens the links as one plain list.
 (function () {

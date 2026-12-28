@@ -1614,51 +1614,113 @@ section.pa-tool { padding-top: 12px; border-top: 0; }
 @media (prefers-reduced-motion: reduce) { .pa-wbar i { transition: none; } }
 .op-sec .ci-headline { font-size: clamp(1.3rem, 2vw, 1.6rem); max-width: 62ch; }
 
-/* Equity research hub: sector cards and the coverage list, every company on one axis against its own share price */
-.sectors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-.sector { position: relative; background: var(--card); border: 1px solid color-mix(in srgb, var(--rule) 60%, transparent); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
-.sector > img { width: 100%; height: 190px; object-fit: cover; display: block; }
-.sector-body { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 20px 22px; flex: 1; }
-.sector h3 { font-size: 1.6rem; margin: 4px 0 0; }
-.sector h3 a { text-decoration: none; }
-.sector h3 a::after { content: ""; position: absolute; inset: 0; }
-.sector:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.sector .tech { font-size: 0.88rem; color: var(--ink-soft); }
-.sector .more { margin-top: auto; padding-top: 6px; }
-.cov { list-style: none; margin: 0; padding: 0; }
-.cov-row, .cov-head { display: grid; grid-template-columns: 40px minmax(0, 1.25fr) minmax(0, 1.5fr) 110px 84px; gap: 20px; align-items: center; }
-.cov-row { position: relative; padding: 16px 0; border-top: 1px solid var(--rule); }
-.cov-row[hidden] { display: none; }
-.cov-row:last-child { border-bottom: 1px solid var(--rule); }
-.cov-row .co img { width: 38px; height: 38px; }
-.cov-row h3 { font-size: 1.2rem; margin: 0; }
-.cov-row h3 a { text-decoration: none; }
-.cov-row h3 a::after { content: ""; position: absolute; inset: 0; }
-.cov-row:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.cov-name p { font-size: 0.9rem; line-height: 1.4; color: var(--ink-soft); margin: 2px 0 0; }
-.cov-bar { position: relative; height: 34px; }
-.cov-bar i { position: absolute; }
-.cov-range { top: 11px; height: 12px; border-radius: 2px; background: var(--accent); opacity: 0.38; }
-.cov-base { top: 7px; height: 20px; width: 4px; margin-left: -2px; background: var(--accent); }
-.cov-price { left: 50%; top: -17px; bottom: -17px; border-left: 1px solid var(--ink); }
-.cov-num, .cov-up { text-align: right; font-variant-numeric: tabular-nums; }
-.cov-num b { display: block; font: 500 1.35rem/1.1 var(--font-display); }
-.cov-num small { color: var(--ink-soft); font-size: 0.8rem; }
-.cov-up { font-weight: 600; }
-.cov-head { font-size: 0.8rem; color: var(--ink-soft); padding-bottom: 10px; }
-.cov-head > :first-child { grid-column: 1 / 3; }
-.cov-scale { position: relative; height: 1.2em; }
-.cov-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-@media (max-width: 1020px) { .sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Equity research hub, "the price line": one vertical line is every company's share price, and each
+   company's bear to bull range hangs on it, grouped by sector. .pl-group and .pl-axis share one grid,
+   so the line runs unbroken from the axis to the last row. */
+.pl { --side: 290px; --gutter: 48px; padding-block: 40px 64px; }
+.pl-hero { padding: 0; }
+.pl-hero > .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; }
+.pl-hero .stack { padding-block: 60px 52px; }
+.hero.pl-hero .stack > h1 { margin-top: 0; max-width: 18ch; font-size: clamp(2.4rem, 4.5vw, 3.7rem); }
+.pl-jump { display: flex; flex-wrap: wrap; gap: 6px 28px; font-weight: 500; }
+.hero .stack > .pl-jump { margin-top: 26px; }
+.pl-jump a { padding-block: 6px; }
+.pl-key { margin: 0 calc(50% - 50vw) 0 0; margin-right: calc((min(100vw, var(--wide)) - 100vw) / 2 - 24px); padding: 48px 48px 40px; display: flex; flex-direction: column; justify-content: center; }
+.pl-key figcaption { font: 500 1.35rem/1.2 var(--font-display); }
+.pl-key p { font-size: 0.95rem; color: var(--ink-soft); max-width: 46ch; }
+.pl-demo { position: relative; margin: 100px 0 64px; }
+.pl-demo::before { content: ""; position: absolute; left: 50%; top: -72px; bottom: -40px; border-left: 2px solid var(--ink); margin-left: -1px; }
+.pl-at { position: absolute; bottom: 100%; margin-bottom: 14px; font-size: 0.88rem; line-height: 1.35; color: var(--ink-soft); white-space: nowrap; }
+.pl-at b { display: block; margin-top: 3px; font: 500 1.6rem/1.1 var(--font-display); color: var(--ink); }
+.pl-at.price { text-align: right; padding-right: 12px; }
+.pl-at.base { margin-left: -2px; }
+.pl-end { position: absolute; top: 100%; margin-top: 2px; padding-inline: 8px; font-size: 0.88rem; color: var(--ink-soft); }
+.pl-key .pl-bar { height: 40px; }
+.pl-key .pl-bar small { font-size: 0.95rem; color: var(--ink); }
+.pl-key .pl-range { height: 20px; background: var(--ink); opacity: 0.35; }
+.pl-key .pl-base { height: 36px; background: var(--ink); }
+
+.pl-views { display: flex; gap: 28px; }
+.pl-views[hidden] { display: none; }
+.pl-views button { font: 500 1rem var(--font-body); color: var(--ink-soft); background: none; border: 0; padding: 10px 0; cursor: pointer; }
+.pl-views button:hover { color: var(--ink); }
+.pl-views button[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.pl-group, .pl-axis { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); gap: var(--gutter); }
+.pl-row, .pl-cols { display: grid; grid-template-columns: 40px minmax(0, 1fr) minmax(0, 1.4fr) 92px 62px; column-gap: 18px; align-items: center; }
+.pl-axis { position: sticky; top: 76px; z-index: 5; background: var(--paper); border-bottom: 1px solid var(--rule); font-size: 0.85rem; color: var(--ink-soft); }
+.pl-cols { grid-column: 2; padding-block: 12px; }
+.pl-scale { grid-column: 3; position: relative; height: 1.5em; }
+.pl-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.pl-zero { color: var(--ink); font-weight: 600; }
+.pl-group { padding-block: 36px; border-top: 1px solid var(--rule); scroll-margin-top: 47px; }
+.pl-axis + .pl-group { border-top: 0; }
+.pl-group[hidden] { display: none; }
+.pl-sector > img { width: 100%; height: 168px; object-fit: cover; border-radius: var(--radius); margin-bottom: 18px; }
+.pl-sector h2 { font-size: 1.75rem; }
+.pl-sector h2 a { text-decoration: none; }
+.pl-sector h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.pl-sector p { margin: 8px 0 14px; line-height: 1.5; }
+.pl-sector .more { font-weight: 500; }
+.pl-rows { list-style: none; margin: 0; padding: 0; display: grid; }
+.pl-row { position: relative; padding-block: 17px; }
+.pl-row + .pl-row { border-top: 1px solid var(--rule); }
+.pl-row .co img { width: 38px; height: 38px; }
+.pl-row h3 { font-size: 1.25rem; }
+.pl-row h3 a { text-decoration: none; }
+.pl-row h3 a::after { content: ""; position: absolute; inset: 0; }
+.pl-row:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.pl-row:hover .pl-range { opacity: 0.6; }
+.pl-name p { font-size: 0.9rem; line-height: 1.4; color: var(--ink-soft); margin-top: 2px; }
+.pl-bar { position: relative; height: 34px; }
+.pl-bar i { position: absolute; top: 50%; transform: translateY(-50%); }
+.pl-range { height: 14px; background: var(--accent); opacity: 0.38; border-radius: 2px; transition: opacity 0.2s; }
+.pl-base { height: 24px; width: 4px; margin-left: -2px; background: var(--accent); }
+.pl-bar small { position: absolute; top: 50%; transform: translateY(-50%); padding-inline: 8px; font-size: 0.82rem; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+/* The line itself. Each row draws its part; the first and last reach across the space between groups. */
+.pl-row .pl-bar::before { content: ""; position: absolute; left: 50%; top: -100px; bottom: -100px; border-left: 2px solid var(--ink); margin-left: -1px; }
+.pl-row { clip-path: inset(-37px 0 -37px 0); }
+.pl-row:not(:first-child) { clip-path: inset(-1px 0 -37px 0); }
+.pl-num, .pl-gap { text-align: right; font-variant-numeric: tabular-nums; }
+.pl-num b { display: block; font: 500 1.4rem/1.1 var(--font-display); }
+.pl-num small { color: var(--ink-soft); font-size: 0.8rem; }
+.pl-row .pl-gap { font-weight: 600; }
+.pl > .wrap > .chart-note { margin: 8px 0 0 calc(var(--side) + var(--gutter)); max-width: 68ch; }
+@keyframes pl-open { from { transform: translateY(-50%) scaleX(0); } to { transform: translateY(-50%); } }
+@media (prefers-reduced-motion: no-preference) { .pl-range { animation: pl-open 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; } }
+
+@media (max-width: 1100px) {
+  .pl { --side: 0px; --gutter: 0px; }
+  .pl-group, .pl-axis { grid-template-columns: minmax(0, 1fr); }
+  .pl-cols { grid-column: 1; }
+  .pl-group { gap: 22px; }
+  .pl-sector { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; align-items: center; }
+  .pl-sector > img { margin: 0; height: 150px; }
+  .pl-sector > :only-child { grid-column: 1 / -1; }
+  .pl-row:first-child { clip-path: inset(0 0 -37px 0); }
+}
+@media (max-width: 900px) {
+  .pl-hero > .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pl-axis { top: 64px; }
+  .pl-hero .stack { padding-block: 40px 36px; }
+  .pl-key { margin-inline: calc(50% - 50vw); padding: 36px max(18px, calc(50vw - 50%)); }
+}
+@media (min-width: 901px) and (max-width: 1020px) { .pl-axis { top: 64px; } }
+@media (max-width: 340px) { .pl-axis { position: static; } }
 @media (max-width: 760px) {
-  .sectors { grid-template-columns: 1fr; }
-  .cov-row { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 4px 14px; }
-  .cov-row .cov-bar { grid-column: 1 / -1; grid-row: 3; margin-top: 6px; }
-  .cov-row .co { grid-row: 1 / 3; align-self: start; }
-  .cov-name { grid-row: 1 / 3; }
-  .cov-up { grid-row: 2; grid-column: 3; }
-  .cov-price { top: 0; bottom: 0; }
-  .cov-head { display: none; }
+  .pl { padding-block: 24px 48px; }
+  .pl-group { scroll-margin-top: 0; }
+  .pl-sector { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .pl-sector > img { height: 180px; }
+  .pl-cols { grid-template-columns: minmax(0, 1fr); }
+  .pl-cols .pl-scale { grid-column: 1; }
+  .pl-cols .pl-num, .pl-cols .pl-gap { display: none; }
+  .pl-row { grid-template-columns: 38px minmax(0, 1fr) auto; gap: 2px 14px; }
+  .pl-row .co { grid-area: 1 / 1 / 3; align-self: start; }
+  .pl-name { grid-area: 1 / 2 / 3; }
+  .pl-row .pl-num { grid-area: 1 / 3; }
+  .pl-row .pl-gap { grid-area: 2 / 3; font-size: 0.9rem; }
+  .pl-row .pl-bar { grid-area: 3 / 1 / 4 / -1; margin-top: 8px; }
+  .pl-row .pl-bar::before { top: -4px; bottom: -4px; }
 }
 
 /* Oil price explorer (projects/oil-majors/oil_dash.js) and the risk table */
@@ -1699,7 +1761,6 @@ section.pa-tool { padding-top: 12px; border-top: 0; }
 .oil-dash .ci-chart { margin-top: 18px; }
 p + .table-wrap.risk-wrap, .er-two .table-wrap { margin-top: 18px; }
 .er-two h3 { margin: 28px 0 0; }
-.cov + .chart-note { margin-top: 16px; max-width: 68ch; }
 .chart .lbl.in { fill: var(--paper); font-weight: 600; }
 .chart .lbl.halo { paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
 .oil-chart .oil-strong { paint-order: stroke; stroke: var(--band); stroke-width: 4px; stroke-linejoin: round; }
