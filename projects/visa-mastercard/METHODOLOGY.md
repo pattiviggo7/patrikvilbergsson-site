@@ -27,7 +27,7 @@ Neutral format: estimated fair value ranges, never ratings or price targets. Pri
 * Legal costs are left out of both adjusted figures and out of the base case. Visa's US cases are largely carried by holders of its class B shares. They are tested at the five year average.
 * Buybacks are not modelled: the share count is today's.
 * The two companies define services differently. Mastercard's services growth is for nine months, Visa's for its fiscal year.
-* Visa's as converted share count and services revenue come from its 10-K as quoted by secondary readers of the filing, because the filing's later pages could not be opened. The share count was cross checked against the shares by class.
+* Visa's as converted share count (1,867m) and services revenue ($14.2bn, against $10.9bn a year earlier) were read from the 10-K's own data tables: Schedule of Common Stock as Converted, and Revenue, Additional Information. Visa rounds services revenue to $0.1bn, so its growth is good to about one point either way.
 
 ## Labels
 
