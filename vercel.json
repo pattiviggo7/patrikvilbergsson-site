@@ -56,6 +56,11 @@
   ],
   "redirects": [
     {
+      "source": "/projects/visa-mastercard",
+      "destination": "/visa-vs-mastercard",
+      "permanent": false
+    },
+    {
       "source": "/projects/big-banks",
       "destination": "/big-banks",
       "permanent": false

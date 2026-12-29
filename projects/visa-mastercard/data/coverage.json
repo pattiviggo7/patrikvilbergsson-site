@@ -1,0 +1,30 @@
+[
+ {
+  "slug": "visa-vs-mastercard",
+  "logo": "visa",
+  "ticker": "V",
+  "name": "Visa",
+  "sector": "banks",
+  "price": 447.41,
+  "date": "24 Dec 2026",
+  "base": 404.27960539556454,
+  "bear": 350.16148747765453,
+  "bull": 465.9626482507455,
+  "implied": 0.12772797345453968,
+  "view": "Priced for more growth than it guides to"
+ },
+ {
+  "slug": "visa-vs-mastercard",
+  "logo": "mastercard",
+  "ticker": "MA",
+  "name": "Mastercard",
+  "sector": "banks",
+  "price": 685.49,
+  "date": "24 Dec 2026",
+  "base": 624.3151585580532,
+  "bear": 537.8440428326429,
+  "bull": 723.0566605282705,
+  "implied": 0.1361976992749533,
+  "view": "Priced to keep growing faster than Visa"
+ }
+]

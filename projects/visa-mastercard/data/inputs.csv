@@ -1,0 +1,29 @@
+key,company,description,unit,bear,base,bull,label,source
+rf,ALL,10 year US Treasury yield (23 Dec 2026),%,0.0503,0.0503,0.0503,Market,Mortgage News Daily (2026)
+erp,ALL,Implied equity risk premium (1 Dec 2026),%,0.0462,0.0462,0.0462,Market,Damodaran (2026)
+beta,ALL,"Beta, the same for both",x,0.84,0.84,0.84,Assumption,"Published betas are 0.77 (Visa) and 0.75 (Mastercard), StockAnalysis (2026). Their average of 0.76 moved a third of the way to 1, the usual adjustment"
+shift,ALL,Shift in the discount rate (sensitivity),%,0,0,0,Assumption,Zero in every case; used by the tests and the tool
+gt,ALL,Growth after year ten,%,0.04,0.04,0.04,Assumption,About one point below the Treasury yield
+hold,ALL,Years of full growth before it fades,n,5,5,5,Assumption,"Growth then falls in a straight line to the long run rate by year ten"
+conv,ALL,Free cash flow as a share of operating profit after tax,%,0.90,0.90,0.90,Assumption,"Between the two companies' own three year records, stock pay counted as a cost (see cash.csv)"
+roll,ALL,Years from the accounts (30 Sep 2026) to the price date,n,0.2329,0.2329,0.2329,Calculated,85 days / 365
+rev,V,Net revenue in the twelve months to September 2026,$m,45903,45903,45903,Reported,Visa (2026a)
+rev,MA,Net revenue in the twelve months to September 2026,$m,36288,36288,36288,Reported,"Mastercard (2026a, 2026b): 32,791 less 23,985 plus 27,482"
+opex,V,Adjusted operating expenses in the same twelve months,$m,14919,14919,14919,Reported,Visa (2026a)
+opex,MA,Adjusted operating expenses in the same twelve months,$m,14490,14490,14490,Reported,"Mastercard (2026b, 2026c): 13,389 less 9,668 plus 10,769"
+tax,V,Tax rate,%,0.19,0.19,0.19,Guidance,Visa (2026b): about 19% in fiscal 2027
+tax,MA,Tax rate,%,0.205,0.205,0.205,Guidance,Mastercard (2026d): 20% to 21%
+g,V,Revenue growth for five years,%,0.09,0.11,0.13,Assumption,"Base: Visa guides to low double digits for fiscal 2027 (Visa, 2026b)"
+g,MA,Revenue growth for five years,%,0.10,0.12,0.14,Assumption,"Base: Mastercard targets the high end of low double digits for 2025 to 2027 (Mastercard, 2024)"
+dm,V,Change in operating margin over five years,%,-0.02,0,0.02,Assumption,Flat in the base case
+dm,MA,Change in operating margin over five years,%,-0.02,0,0.02,Assumption,Flat in the base case
+legal,V,Legal costs as a share of revenue,%,0,0,0,Assumption,Left out of adjusted expenses; the five year average is a test
+legal,MA,Legal costs as a share of revenue,%,0,0,0,Assumption,Left out of adjusted expenses; the five year average is a test
+debt,V,Debt 30 Sep 2026,$m,22071,22071,22071,Reported,Visa (2026a)
+debt,MA,Debt 30 Sep 2026,$m,23938,23938,23938,Reported,Mastercard (2026b)
+cash,V,Cash and investments 30 Sep 2026,$m,14177,14177,14177,Reported,"Visa (2026a): 12,938 plus 1,145 plus 94"
+cash,MA,Cash and investments 30 Sep 2026,$m,10464,10464,10464,Reported,"Mastercard (2026b): 10,147 plus 317"
+shares,V,Class A shares with every other class converted,m,1867,1867,1867,Reported,Visa (2026c) at 30 Sep 2026
+shares,MA,Class A and B shares,m,871.176,871.176,871.176,Reported,Mastercard (2026b) at 26 Oct 2026
+price,V,Share price (close 24 Dec 2026),$,447.41,447.41,447.41,Market,CoinGlass (2026)
+price,MA,Share price (close 24 Dec 2026),$,685.49,685.49,685.49,Market,CoinGlass (2026)

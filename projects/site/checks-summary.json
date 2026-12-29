@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-27",
-  "live_total": 20522,
+  "date": "2026-12-29",
+  "live_total": 21419,
   "projects": [
     {
       "slug": "research-copilot",
@@ -19,6 +19,12 @@
       "name": "HubSpot 2026 budget",
       "page": "hubspot-plan.html",
       "checks": 161
+    },
+    {
+      "slug": "visa-mastercard",
+      "name": "Visa and Mastercard research",
+      "page": "visa-vs-mastercard.html",
+      "checks": 789
     },
     {
       "slug": "big-banks",
@@ -90,7 +96,7 @@
       "slug": "site",
       "name": "The site itself",
       "page": "index.html",
-      "checks": 2952
+      "checks": 3060
     }
   ]
 }

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Visa or Mastercard: Is the Faster Grower Still Worth Paying Up For? | Patrik Vilbergsson</title>
+<meta name="description" content="Equity research on Visa (NYSE: V) and Mastercard (NYSE: MA) from public filings: the revenue growth each share price needs, how much faster Mastercard has to grow, fair value ranges, an Excel model and an interactive growth board.">
+<link rel="canonical" href="https://patrikvilbergsson.com/visa-vs-mastercard">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F9F5EC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patrik Vilbergsson">
+<meta property="og:title" content="Visa or Mastercard: Is the Faster Grower Still Worth Paying Up For? | Patrik Vilbergsson">
+<meta property="og:description" content="Equity research on Visa (NYSE: V) and Mastercard (NYSE: MA) from public filings: the revenue growth each share price needs, how much faster Mastercard has to grow, fair value ranges, an Excel model and an interactive growth board.">
+<meta property="og:url" content="https://patrikvilbergsson.com/visa-vs-mastercard">
+<meta property="og:image" content="https://patrikvilbergsson.com/img/social/visa-vs-mastercard.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Visa or Mastercard: Is the Faster Grower Still Worth Paying Up For?, by Patrik Vilbergsson">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Patrik Vilbergsson, home"><svg class="mark" viewBox="0 0 121 76" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 21.1Q50 15.9 47.8 12.4Q45.7 8.8 40.7 6.9Q35.8 5.1 27.3 5.1H15.9L16.1 1.5H35.5Q44.8 1.5 50.4 4Q56.1 6.6 58.7 10.9Q61.3 15.2 61.3 20.5Q61.3 26 58.6 30.6Q55.9 35.2 50.3 37.9Q44.6 40.7 35.5 40.7H16.1L15.9 37H33.1Q37.9 37 41.7 35.2Q45.6 33.4 47.8 29.9Q50 26.3 50 21.1ZM23.3 1.5V68.2L31.8 70.4V72H3.5V70.4L12 68.2V5.3L3.5 3.1V1.5ZM52.3 5.4 44.6 3.1V1.5H73.2V3.1L64.2 5.3L88.4 61.1L86.4 61.3L106.7 5.5L97.6 3.1V1.5H118.1V3.1L110.5 5.6L85.3 72.9H82Z"/></svg><b>Patrik Vilbergsson</b></a>
+    <button class="menu-open" type="button" data-menu aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <details class="nav-group">
+        <summary>Projects</summary>
+        <div class="nav-panel">
+          <a href="projects.html"><b>All projects</b><small>Research and models</small></a>
+          <a href="tools.html"><b>Tools</b><small>Calculators you can use</small></a>
+          <a href="process.html"><b>Process</b><small>How every number is checked</small></a>
+          <a href="recruiter.html"><b>Recruiter view</b><small>The 60 second version</small></a>
+        </div>
+      </details>
+      <a href="equity-research.html" class="in">Equity Research</a>
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
+    </nav>
+    <div class="head-cta">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#theme"/></svg></button>
+      <a class="btn primary" href="Patrik-Vilbergsson-CV.pdf">Download CV <svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+<div class="wrap stack">
+<span class="co"><img src="img/logos/visa.webp" alt="Visa logo" width="128" height="128"><img src="img/logos/mastercard.webp" alt="Mastercard logo" width="128" height="128"></span>
+<p class="eyebrow">Financial services equity research, V against MA, data to 24 Dec 2026</p>
+<h1>Visa or Mastercard: Is the Faster Grower Still Worth Paying Up For?</h1>
+<p class="lede">Mastercard's share price needs revenue to grow 0.8 points a year faster than Visa's. It has done almost twice that over five years, but its lead has shrunk from 4.3 points to 0.5 in a year.</p>
+<div class="stats"><div><b>12.8%</b><span>growth a year Visa's price needs for five years</span></div><div><b>13.6%</b><span>growth a year Mastercard's price needs</span></div><div><b>0.8 points</b><span>lead Mastercard's price needs</span></div><div><b>0.5 points</b><span>Mastercard's lead in the year to September 2026</span></div></div>
+<p class="note"><strong>An analytical study, not investment advice.</strong> It gives an estimated fair value range with its assumptions, not a rating, a recommendation or a price target.</p>
+<div class="downloads"><a class="btn primary" href="projects/visa-mastercard/visa_mastercard_model.xlsx" download>Excel model <small>30 KB</small></a><a class="jump" href="#explorer">Jump to the growth board</a></div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="takes">
+<h2>Key findings</h2>
+<div class="take"><span class="take-n">1</span><div><h3>The two prices ask for almost the same thing: 12.8% and 13.6% growth</h3><p>Both closed at record highs on 24 December. Both companies guide to low double digit growth, so I use 11% for Visa and 12% for Mastercard. At those rates each share is worth about a tenth less than its price, and each offers about 8.5% a year.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>Both prices need more than guidance and less than the last five years.</strong> Revenue growth a year for five years. The last five years start in the rebound after the pandemic.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 206" role="img" aria-labelledby="c1-t c1-d">
+<title id="c1-t">The two prices ask for almost the same thing: 12.8% and 13.6% growth</title>
+<desc id="c1-d">Base case growth, growth the price needs and growth over the last five years.</desc>
+<rect class="dot" style="--i:0;--dy:0px" x="130" y="6" width="12" height="12" rx="2"/><text class="tick" x="150.0" y="16.0" text-anchor="start">Base case, from guidance</text>
+<circle class="dot big" style="--i:0;--dy:0px" cx="340" cy="12" r="7"/><text class="tick" x="354.0" y="16.0" text-anchor="start">Needed by the price</text>
+<circle class="dot short" style="--i:0;--dy:0px" cx="510" cy="12" r="6"/><text class="tick" x="524.0" y="16.0" text-anchor="start">Last five years</text>
+<line class="grid" x1="130.0" x2="130.0" y1="36" y2="178"/>
+<text class="tick" x="130.0" y="196.0" text-anchor="middle">9%</text>
+<line class="grid" x1="200.0" x2="200.0" y1="36" y2="178"/>
+<text class="tick" x="200.0" y="196.0" text-anchor="middle">10%</text>
+<line class="grid" x1="270.0" x2="270.0" y1="36" y2="178"/>
+<text class="tick" x="270.0" y="196.0" text-anchor="middle">11%</text>
+<line class="grid" x1="340.0" x2="340.0" y1="36" y2="178"/>
+<text class="tick" x="340.0" y="196.0" text-anchor="middle">12%</text>
+<line class="grid" x1="410.0" x2="410.0" y1="36" y2="178"/>
+<text class="tick" x="410.0" y="196.0" text-anchor="middle">13%</text>
+<line class="grid" x1="480.0" x2="480.0" y1="36" y2="178"/>
+<text class="tick" x="480.0" y="196.0" text-anchor="middle">14%</text>
+<line class="grid" x1="550.0" x2="550.0" y1="36" y2="178"/>
+<text class="tick" x="550.0" y="196.0" text-anchor="middle">15%</text>
+<line class="grid" x1="620.0" x2="620.0" y1="36" y2="178"/>
+<text class="tick" x="620.0" y="196.0" text-anchor="middle">16%</text>
+<line class="grid" x1="690.0" x2="690.0" y1="36" y2="178"/>
+<text class="tick" x="690.0" y="196.0" text-anchor="middle">17%</text>
+<text class="lbl" x="116.0" y="83.0" text-anchor="end">Visa</text>
+<line class="line actual" pathLength="1" x1="270.0" x2="394.1" y1="78" y2="78"/>
+<rect class="dot" style="--i:0;--dy:0px" x="263.0" y="71" width="14" height="14" rx="2"><title>Visa: base case</title></rect>
+<text class="lbl" style="--i:0" x="270.0" y="63.0" text-anchor="middle">11%</text>
+<circle class="dot short" style="--i:0;--dy:0px" cx="462.4" cy="78" r="6"><title>Visa: last five years</title></circle>
+<text class="lbl" style="--i:0" x="462.4" y="63.0" text-anchor="middle">13.7%</text>
+<circle class="dot big" style="--i:0;--dy:0px" cx="394.1" cy="78" r="8"><title>Visa: needed</title></circle>
+<text class="lbl big" style="--i:0" x="394.1" y="63.0" text-anchor="middle">12.8%</text>
+<text class="lbl" x="116.0" y="149.0" text-anchor="end">Mastercard</text>
+<line class="line actual" pathLength="1" x1="340.0" x2="453.4" y1="144" y2="144"/>
+<rect class="dot" style="--i:1;--dy:0px" x="333.0" y="137" width="14" height="14" rx="2"><title>Mastercard: base case</title></rect>
+<text class="lbl" style="--i:1" x="340.0" y="129.0" text-anchor="middle">12%</text>
+<circle class="dot short" style="--i:1;--dy:0px" cx="572.8" cy="144" r="6"><title>Mastercard: last five years</title></circle>
+<text class="lbl" style="--i:1" x="572.8" y="129.0" text-anchor="middle">15.3%</text>
+<circle class="dot big" style="--i:1;--dy:0px" cx="453.4" cy="144" r="8"><title>Mastercard: needed</title></circle>
+<text class="lbl big" style="--i:1" x="453.4" y="129.0" text-anchor="middle">13.6%</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">2</span><div><h3>Mastercard's lead was 1.6 points a year over five years. In the last year it was 0.5</h3><p>It was above the 0.8 points the price needs at 15 of the last 20 quarter ends, but not at the latest one. Part of the 2025 peak was bought: acquisitions added 1 point to Mastercard's growth that year.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>Mastercard's growth lead over Visa, and what its price needs.</strong> Revenue of the last four quarters against the four before, Mastercard less Visa. Reported figures, with currency and acquisitions in them.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 320" role="img" aria-labelledby="c2-t c2-d">
+<title id="c2-t">Mastercard&#x27;s lead was 1.6 points a year over five years. In the last year it was 0.5</title>
+<desc id="c2-d">Mastercard&#x27;s growth lead at each quarter end since September 2019 against the lead its price needs.</desc>
+<text class="axis-label" x="46.0" y="12.0" text-anchor="start">Points of growth a year</text>
+<line class="grid" x1="46" x2="604" y1="282.0" y2="282.0"/>
+<text class="tick" x="38.0" y="286.0" text-anchor="end">-1</text>
+<line class="axis" x1="46" x2="604" y1="239.3" y2="239.3"/>
+<text class="tick" x="38.0" y="243.3" text-anchor="end">0</text>
+<line class="grid" x1="46" x2="604" y1="196.7" y2="196.7"/>
+<text class="tick" x="38.0" y="200.7" text-anchor="end">+1</text>
+<line class="grid" x1="46" x2="604" y1="154.0" y2="154.0"/>
+<text class="tick" x="38.0" y="158.0" text-anchor="end">+2</text>
+<line class="grid" x1="46" x2="604" y1="111.3" y2="111.3"/>
+<text class="tick" x="38.0" y="115.3" text-anchor="end">+3</text>
+<line class="grid" x1="46" x2="604" y1="68.7" y2="68.7"/>
+<text class="tick" x="38.0" y="72.7" text-anchor="end">+4</text>
+<line class="grid" x1="46" x2="604" y1="26.0" y2="26.0"/>
+<text class="tick" x="38.0" y="30.0" text-anchor="end">+5</text>
+<rect class="dot big" style="--i:0;--dy:47px" x="48.7" y="192.1" width="13.9" height="47.3" rx="1.5"><title>2019-09-30: +1.1 points</title></rect>
+<text class="tick" x="55.6" y="302.0" text-anchor="middle">Sep 19</text>
+<rect class="dot big" style="--i:1;--dy:96px" x="67.9" y="143.8" width="13.9" height="95.6" rx="1.5"><title>2019-12-31: +2.2 points</title></rect>
+<rect class="dot big" style="--i:2;--dy:52px" x="87.2" y="186.9" width="13.9" height="52.4" rx="1.5"><title>2020-03-31: +1.2 points</title></rect>
+<rect class="dot" style="--i:3;--dy:24px" x="106.4" y="215.1" width="13.9" height="24.2" rx="1.5"><title>2020-06-30: +0.6 points</title></rect>
+<rect class="dot" style="--i:4;--dy:31px" x="125.7" y="207.8" width="13.9" height="31.5" rx="1.5"><title>2020-09-30: +0.7 points</title></rect>
+<text class="tick" x="132.6" y="302.0" text-anchor="middle">Sep 20</text>
+<rect class="dot" style="--i:5;--dy:29px" x="144.9" y="239.3" width="13.9" height="28.7" rx="1.5"><title>2020-12-31: -0.7 points</title></rect>
+<rect class="dot big" style="--i:6;--dy:62px" x="164.1" y="177.7" width="13.9" height="61.7" rx="1.5"><title>2021-03-31: +1.4 points</title></rect>
+<rect class="dot big" style="--i:7;--dy:153px" x="183.4" y="86.4" width="13.9" height="153.0" rx="1.5"><title>2021-06-30: +3.6 points</title></rect>
+<rect class="dot big" style="--i:8;--dy:159px" x="202.6" y="80.5" width="13.9" height="158.8" rx="1.5"><title>2021-09-30: +3.7 points</title></rect>
+<text class="tick" x="209.6" y="302.0" text-anchor="middle">Sep 21</text>
+<rect class="dot big" style="--i:9;--dy:205px" x="221.9" y="34.4" width="13.9" height="204.9" rx="1.5"><title>2021-12-31: +4.8 points</title></rect>
+<text class="lbl big" style="--i:9" x="228.8" y="27.4" text-anchor="middle">4.8</text>
+<rect class="dot big" style="--i:10;--dy:113px" x="241.1" y="126.0" width="13.9" height="113.4" rx="1.5"><title>2022-03-31: +2.7 points</title></rect>
+<rect class="dot big" style="--i:11;--dy:59px" x="260.3" y="179.9" width="13.9" height="59.4" rx="1.5"><title>2022-06-30: +1.4 points</title></rect>
+<rect class="dot" style="--i:12;--dy:2px" x="279.6" y="237.6" width="13.9" height="1.7" rx="1.5"><title>2022-09-30: +0.0 points</title></rect>
+<text class="tick" x="286.5" y="302.0" text-anchor="middle">Sep 22</text>
+<rect class="dot" style="--i:13;--dy:31px" x="298.8" y="239.3" width="13.9" height="31.2" rx="1.5"><title>2022-12-31: -0.7 points</title></rect>
+<rect class="dot" style="--i:14;--dy:14px" x="318.1" y="239.3" width="13.9" height="14.2" rx="1.5"><title>2023-03-31: -0.3 points</title></rect>
+<rect class="dot" style="--i:15;--dy:12px" x="337.3" y="239.3" width="13.9" height="12.4" rx="1.5"><title>2023-06-30: -0.3 points</title></rect>
+<rect class="dot big" style="--i:16;--dy:52px" x="356.6" y="187.4" width="13.9" height="51.9" rx="1.5"><title>2023-09-30: +1.2 points</title></rect>
+<text class="tick" x="363.5" y="302.0" text-anchor="middle">Sep 23</text>
+<rect class="dot big" style="--i:17;--dy:102px" x="375.8" y="137.6" width="13.9" height="101.7" rx="1.5"><title>2023-12-31: +2.4 points</title></rect>
+<rect class="dot big" style="--i:18;--dy:104px" x="395.0" y="135.7" width="13.9" height="103.6" rx="1.5"><title>2024-03-31: +2.4 points</title></rect>
+<rect class="dot big" style="--i:19;--dy:93px" x="414.3" y="146.7" width="13.9" height="92.6" rx="1.5"><title>2024-06-30: +2.2 points</title></rect>
+<rect class="dot big" style="--i:20;--dy:73px" x="433.5" y="166.4" width="13.9" height="72.9" rx="1.5"><title>2024-09-30: +1.7 points</title></rect>
+<text class="tick" x="440.4" y="302.0" text-anchor="middle">Sep 24</text>
+<rect class="dot big" style="--i:21;--dy:80px" x="452.8" y="159.1" width="13.9" height="80.2" rx="1.5"><title>2024-12-31: +1.9 points</title></rect>
+<rect class="dot big" style="--i:22;--dy:125px" x="472.0" y="114.5" width="13.9" height="124.8" rx="1.5"><title>2025-03-31: +2.9 points</title></rect>
+<rect class="dot big" style="--i:23;--dy:137px" x="491.2" y="102.4" width="13.9" height="136.9" rx="1.5"><title>2025-06-30: +3.2 points</title></rect>
+<rect class="dot big" style="--i:24;--dy:182px" x="510.5" y="57.5" width="13.9" height="181.9" rx="1.5"><title>2025-09-30: +4.3 points</title></rect>
+<text class="tick" x="517.4" y="302.0" text-anchor="middle">Sep 25</text>
+<rect class="dot big" style="--i:25;--dy:168px" x="529.7" y="70.9" width="13.9" height="168.4" rx="1.5"><title>2025-12-31: +3.9 points</title></rect>
+<rect class="dot big" style="--i:26;--dy:102px" x="549.0" y="137.6" width="13.9" height="101.7" rx="1.5"><title>2026-03-31: +2.4 points</title></rect>
+<rect class="dot big" style="--i:27;--dy:69px" x="568.2" y="170.0" width="13.9" height="69.4" rx="1.5"><title>2026-06-30: +1.6 points</title></rect>
+<rect class="dot" style="--i:28;--dy:23px" x="587.5" y="216.4" width="13.9" height="22.9" rx="1.5"><title>2026-09-30: +0.5 points</title></rect>
+<text class="tick" x="594.4" y="302.0" text-anchor="middle">Sep 26</text>
+<text class="lbl big" style="--i:28" x="594.4" y="255.3" text-anchor="middle">0.5</text>
+<line class="line naive" pathLength="1" x1="46" x2="604" y1="203.2" y2="203.2"/>
+<text class="tick" x="612.0" y="201.2" text-anchor="start">Price needs</text>
+<text class="lbl big" style="--i:8" x="612.0" y="217.2" text-anchor="start">0.8</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">3</span><div><h3>Changing the shared assumptions hardly moves the lead. Changing one company alone does</h3><p>Discount rate, long run growth and fade leave it between 0.7 and 1.0 points. With each company's own cash record Mastercard needs no lead at all, and a 3 point rise in one company's margin moves it by about 0.8. The gap is too small to call one share cheaper.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>One changed assumption per row.</strong> Above the line: something both companies share. Below: something about one company, or different for each.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 448" role="img" aria-labelledby="c3-t c3-d">
+<title id="c3-t">Changing the shared assumptions hardly moves the lead. Changing one company alone does</title>
+<desc id="c3-d">Lead Mastercard&#x27;s price needs under twelve tests.</desc>
+<line class="grid" x1="254.0" x2="254.0" y1="38" y2="404"/>
+<text class="tick" x="254.0" y="422.0" text-anchor="middle">-0.5</text>
+<line class="axis" x1="341.2" x2="341.2" y1="38" y2="404"/>
+<text class="tick" x="341.2" y="422.0" text-anchor="middle">0.0</text>
+<line class="grid" x1="428.4" x2="428.4" y1="38" y2="404"/>
+<text class="tick" x="428.4" y="422.0" text-anchor="middle">0.5</text>
+<line class="grid" x1="515.6" x2="515.6" y1="38" y2="404"/>
+<text class="tick" x="515.6" y="422.0" text-anchor="middle">1.0</text>
+<line class="grid" x1="602.8" x2="602.8" y1="38" y2="404"/>
+<text class="tick" x="602.8" y="422.0" text-anchor="middle">1.5</text>
+<line class="grid" x1="690.0" x2="690.0" y1="38" y2="404"/>
+<text class="tick" x="690.0" y="422.0" text-anchor="middle">2.0</text>
+<text class="tick" x="472.0" y="442.0" text-anchor="middle">Lead Mastercard's price needs, points of growth a year</text>
+<line class="line naive" pathLength="1" x1="435.0" x2="435.0" y1="38" y2="404"/>
+<text class="tick" x="435.0" y="16.0" text-anchor="middle">Last year</text>
+<text class="lbl" x="435.0" y="32.0" text-anchor="middle">0.5</text>
+<line class="line naive" pathLength="1" x1="616.3" x2="616.3" y1="38" y2="404"/>
+<text class="tick" x="616.3" y="16.0" text-anchor="middle">Five years</text>
+<text class="lbl" x="616.3" y="32.0" text-anchor="middle">1.6</text>
+<text class="tick" x="242.0" y="62.0" text-anchor="end">Base case</text>
+<circle class="dot big" style="--i:0;--dy:0px" cx="488.9" cy="58" r="7"><title>Base case: +0.8 points</title></circle>
+<text class="tick" x="242.0" y="90.0" text-anchor="end">Discount rate 1 point lower</text>
+<circle class="dot big" style="--i:1;--dy:0px" cx="482.9" cy="86" r="7"><title>Discount rate 1 point lower: +0.8 points</title></circle>
+<text class="tick" x="242.0" y="118.0" text-anchor="end">Discount rate 1 point higher</text>
+<circle class="dot big" style="--i:2;--dy:0px" cx="494.2" cy="114" r="7"><title>Discount rate 1 point higher: +0.9 points</title></circle>
+<text class="tick" x="242.0" y="146.0" text-anchor="end">Growth after year ten of 3%</text>
+<circle class="dot big" style="--i:3;--dy:0px" cx="493.1" cy="142" r="7"><title>Growth after year ten of 3%: +0.9 points</title></circle>
+<text class="tick" x="242.0" y="174.0" text-anchor="end">Growth holds for eight years</text>
+<circle class="dot big" style="--i:4;--dy:0px" cx="464.3" cy="170" r="7"><title>Growth holds for eight years: +0.7 points</title></circle>
+<text class="tick" x="242.0" y="202.0" text-anchor="end">Growth holds for three years</text>
+<circle class="dot big" style="--i:5;--dy:0px" cx="512.8" cy="198" r="7"><title>Growth holds for three years: +1.0 points</title></circle>
+<text class="tick" x="242.0" y="248.0" text-anchor="end">Each company&#x27;s own beta</text>
+<circle class="dot short" style="--i:6;--dy:0px" cx="423.5" cy="244" r="7"><title>Each company&#x27;s own beta: +0.5 points</title></circle>
+<text class="tick" x="242.0" y="276.0" text-anchor="end">Same tax rate for both</text>
+<circle class="dot short" style="--i:7;--dy:0px" cx="431.0" cy="272" r="7"><title>Same tax rate for both: +0.5 points</title></circle>
+<text class="tick" x="242.0" y="304.0" text-anchor="end">Past legal costs continue</text>
+<circle class="dot short" style="--i:8;--dy:0px" cx="406.3" cy="300" r="7"><title>Past legal costs continue: +0.4 points</title></circle>
+<text class="tick" x="242.0" y="332.0" text-anchor="end">Each company&#x27;s own cash record</text>
+<circle class="dot short" style="--i:9;--dy:0px" cx="306.6" cy="328" r="7"><title>Each company&#x27;s own cash record: -0.2 points</title></circle>
+<text class="tick" x="242.0" y="360.0" text-anchor="end">Mastercard&#x27;s margin rises 3 points</text>
+<circle class="dot short" style="--i:10;--dy:0px" cx="346.9" cy="356" r="7"><title>Mastercard&#x27;s margin rises 3 points: +0.0 points</title></circle>
+<text class="tick" x="242.0" y="388.0" text-anchor="end">Visa&#x27;s margin rises 3 points</text>
+<circle class="dot short" style="--i:11;--dy:0px" cx="614.9" cy="384" r="7"><title>Visa&#x27;s margin rises 3 points: +1.6 points</title></circle>
+<line class="grid" x1="0" x2="690" y1="221" y2="221"/>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">4</span><div><h3>Visa's services, its fastest growing part, now grow faster than Mastercard's</h3><p>Services such as fraud checks, data and advice grew 30% at Visa and 20% at Mastercard. They are 31% of Visa's revenue and 42% of Mastercard's. Each company draws the line around services itself, so read the direction, not the decimals.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>Services against the rest of the business.</strong> Upper bar Visa, fiscal 2026. Lower bar Mastercard, first nine months of 2026 for growth, twelve months to September for the share.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 206" role="img" aria-labelledby="c4-t c4-d">
+<title id="c4-t">Visa&#x27;s services, its fastest growing part, now grow faster than Mastercard&#x27;s</title>
+<desc id="c4-d">Growth in services, growth in the rest and services as a share of revenue.</desc>
+<line class="grid" x1="290.0" x2="290.0" y1="16" y2="176"/>
+<text class="tick" x="290.0" y="194" text-anchor="middle">0%</text>
+<line class="grid" x1="362.0" x2="362.0" y1="16" y2="176"/>
+<text class="tick" x="362.0" y="194" text-anchor="middle">10%</text>
+<line class="grid" x1="434.0" x2="434.0" y1="16" y2="176"/>
+<text class="tick" x="434.0" y="194" text-anchor="middle">20%</text>
+<line class="grid" x1="506.0" x2="506.0" y1="16" y2="176"/>
+<text class="tick" x="506.0" y="194" text-anchor="middle">30%</text>
+<line class="grid" x1="578.0" x2="578.0" y1="16" y2="176"/>
+<text class="tick" x="578.0" y="194" text-anchor="middle">40%</text>
+<line class="grid" x1="650.0" x2="650.0" y1="16" y2="176"/>
+<text class="tick" x="650.0" y="194" text-anchor="middle">50%</text>
+<line class="axis" x1="290.0" x2="290.0" y1="16" y2="176"/>
+<text class="tick" x="278" y="42" text-anchor="end">Growth in services</text>
+<rect class="dot" style="--i:0;--dy:0px" x="290.0" y="24" width="218.0" height="15" rx="2"><title>Visa: Growth in services</title></rect>
+<text class="lbl" style="--i:0" x="514.0" y="36" text-anchor="start">30.3%</text>
+<rect class="dot big" style="--i:1;--dy:0px" x="290.0" y="42" width="145.5" height="15" rx="2"><title>Mastercard: Growth in services</title></rect>
+<text class="lbl big" style="--i:1" x="441.5" y="54" text-anchor="start">20.2%</text>
+<text class="tick" x="278" y="94" text-anchor="end">Growth in the rest</text>
+<rect class="dot" style="--i:2;--dy:0px" x="290.0" y="76" width="64.4" height="15" rx="2"><title>Visa: Growth in the rest</title></rect>
+<text class="lbl" style="--i:2" x="360.4" y="88" text-anchor="start">8.9%</text>
+<rect class="dot big" style="--i:3;--dy:0px" x="290.0" y="94" width="78.7" height="15" rx="2"><title>Mastercard: Growth in the rest</title></rect>
+<text class="lbl big" style="--i:3" x="374.7" y="106" text-anchor="start">10.9%</text>
+<text class="tick" x="278" y="146" text-anchor="end">Services, share of revenue</text>
+<rect class="dot" style="--i:4;--dy:0px" x="290.0" y="128" width="222.7" height="15" rx="2"><title>Visa: Services, share of revenue</title></rect>
+<text class="lbl" style="--i:4" x="518.7" y="140" text-anchor="start">30.9%</text>
+<rect class="dot big" style="--i:5;--dy:0px" x="290.0" y="146" width="302.0" height="15" rx="2"><title>Mastercard: Services, share of revenue</title></rect>
+<text class="lbl big" style="--i:5" x="598.0" y="158" text-anchor="start">41.9%</text>
+</svg>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section class="band" id="explorer">
+<div class="wrap">
+<h2 style="margin:0 0 .5rem">Set your own growth for each</h2>
+<p style="max-width:68ch;color:var(--ink-soft)">Drag each dot to the growth you believe in and see which share offers the better yearly return. The model runs in your browser and matches the Excel file.</p>
+<div class="er-dash bk-dash" data-cards></div>
+<script type="application/json" id="card-data">{"V":{"name":"Visa","five":0.13748790328311555,"last":0.147575,"rf":0.0503,"erp":0.0462,"beta":0.84,"shift":0.0,"gt":0.04,"hold":5.0,"conv":0.9,"roll":0.2329,"rev":45903.0,"opex":14919.0,"tax":0.19,"g":0.11,"dm":0.0,"legal":0.0,"debt":22071.0,"cash":14177.0,"shares":1867.0,"price":447.41},"MA":{"name":"Mastercard","five":0.15325987605501368,"last":0.1529516426256592,"rf":0.0503,"erp":0.0462,"beta":0.84,"shift":0.0,"gt":0.04,"hold":5.0,"conv":0.9,"roll":0.2329,"rev":36288.0,"opex":14490.0,"tax":0.205,"g":0.12,"dm":0.0,"legal":0.0,"debt":23938.0,"cash":10464.0,"shares":871.176,"price":685.49}}</script>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 .5rem">What each share is worth</h2>
+<p style="max-width:68ch;color:var(--ink-soft)">Growth is two points lower in the bear case and two points higher in the bull case, and the margin moves two points the same way.</p>
+<div class="table-wrap"><table class="wrap-first"><thead><tr><th></th><th class="num">Visa</th><th class="num">Mastercard</th></tr></thead><tbody><tr><td>Share price</td><td class="num">$447.41</td><td class="num">$685.49</td></tr><tr><td>Fair value, bear</td><td class="num">$350</td><td class="num">$538</td></tr><tr><td>Fair value, base</td><td class="num">$404</td><td class="num">$624</td></tr><tr><td>Fair value, bull</td><td class="num">$466</td><td class="num">$723</td></tr><tr><td>Base value against the price</td><td class="num">-9.6%</td><td class="num">-8.9%</td></tr><tr><td>Yearly return offered, base</td><td class="num">8.4%</td><td class="num">8.5%</td></tr></tbody></table></div><div class="er-two"><div><h3>What to watch</h3><div class="table-wrap"><table class="text-cells wrap-first"><thead><tr><th>When</th><th>What</th></tr></thead><tbody><tr><td>Late January 2027</td><td>Visa's first quarter and Mastercard's full year results. Mastercard gives its 2027 guidance. A lead below the one its price needs for a second quarter would matter.</td></tr><tr><td>Any day</td><td>Ruling on the merchant settlement: US credit card fees 0.10 points lower for five years. The fees go to banks, but merchants could also turn some cards away.</td></tr><tr><td>Fiscal 2027</td><td>About 25% of Visa's payments volume is up for renewal, against 20% in 2026. Renewals usually mean larger incentives to banks.</td></tr><tr><td>2028, likely</td><td>Trial in the Justice Department's debit case against Visa. Mastercard is not a defendant.</td></tr></tbody></table></div></div><div><h3>What would change my mind</h3><p>Mastercard looks the better value if its lead returns to the 1.6 points of the last five years: it would then offer 9.4% a year against 9.2% for Visa, with both repeating their five year growth. Visa looks better if the lead stays near 0.5 points, unless Mastercard's margin rises. A gain of 3.1 points over five years would remove the need for any lead.</p></div></div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 1rem">The project in brief</h2>
+<dl class="brief">
+<div><dt>Business question</dt><dd>Visa and Mastercard run the same business. How much faster does Mastercard have to grow to be worth its price as much as Visa is?</dd></div>
+<div><dt>Data</dt><dd>Public: annual and quarterly filings, earnings releases and calls, quarterly revenue from SEC EDGAR, Treasury yields and Damodaran's equity risk premium. Closing prices of 24 Dec 2026. No licensed data.</dd></div>
+<div><dt>Method</dt><dd>One discounted cash flow model for both, solved backwards for the growth each price needs. The difference is then compared with the lead Mastercard has had, and tested twelve ways.</dd></div>
+<div><dt>Tools</dt><dd><div class="meta"><span class="chip">Excel (formula driven model)</span><span class="chip">Python (engine and checks)</span><span class="chip">JavaScript</span><span class="chip">SEC EDGAR XBRL</span></div></dd></div>
+<div><dt>What I would do next</dt><dd>Take currency and acquisitions out of the growth history, then rerun it after both report in January 2027.</dd></div>
+</dl>
+<details class="how" id="how">
+<summary><b>How I did it</b><small>The side by side table, the model, every test and the sources</small></summary>
+<div class="how-body">
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Side by side</h2>
+<div class="table-wrap"><table><thead><tr><th>Twelve months to September 2026</th><th class="num">Visa</th><th class="num">Mastercard</th></tr></thead><tbody><tr><td>Net revenue</td><td class="num">$45.9bn</td><td class="num">$36.3bn</td></tr><tr><td>Revenue growth</td><td class="num">14.8%</td><td class="num">15.3%</td></tr><tr><td>Adjusted operating margin</td><td class="num">67.5%</td><td class="num">60.1%</td></tr><tr><td>Price to adjusted earnings</td><td class="num">33.7x</td><td class="num">34.8x</td></tr><tr><td>Market value</td><td class="num">$835bn</td><td class="num">$597bn</td></tr><tr><td>Cash kept from adjusted profit, three years</td><td class="num">87.4%</td><td class="num">92.7%</td></tr><tr><td>Legal costs, share of revenue, five years</td><td class="num">3.6%</td><td class="num">1.6%</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">The model</h2>
+<p>Revenue grows at one rate for five years, then fades in a straight line to 4% by year ten. It earns today's adjusted operating margin, pays tax, and 90% of the result becomes free cash flow, with stock pay counted as a cost. Cash is discounted at 8.9%: the 5.03% Treasury yield plus 0.84 times a 4.62% equity risk premium. The same rate is used for both, because their published betas are almost equal and the companies face the same risks. Solving backwards gives the growth at which value equals the price.</p><div class="table-wrap"><table><thead><tr><th>Base case</th><th class="num">2027</th><th class="num">2029</th><th class="num">2031</th><th class="num">2036</th></tr></thead><tbody><tr><td>Visa, growth</td><td class="num">11.0%</td><td class="num">11.0%</td><td class="num">11.0%</td><td class="num">4.0%</td></tr><tr><td>Visa, revenue</td><td class="num">$51.0bn</td><td class="num">$62.8bn</td><td class="num">$77.3bn</td><td class="num">$107.4bn</td></tr><tr><td>Visa, free cash flow</td><td class="num">$25.1bn</td><td class="num">$30.9bn</td><td class="num">$38.1bn</td><td class="num">$52.8bn</td></tr><tr><td>Mastercard, growth</td><td class="num">12.0%</td><td class="num">12.0%</td><td class="num">12.0%</td><td class="num">4.0%</td></tr><tr><td>Mastercard, revenue</td><td class="num">$40.6bn</td><td class="num">$51.0bn</td><td class="num">$64.0bn</td><td class="num">$90.4bn</td></tr><tr><td>Mastercard, free cash flow</td><td class="num">$17.5bn</td><td class="num">$21.9bn</td><td class="num">$27.5bn</td><td class="num">$38.9bn</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Every test</h2>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th class="num">Visa needs</th><th class="num">Mastercard needs</th><th class="num">Lead, points</th></tr></thead><tbody><tr><td>Base case</td><td class="num">12.8%</td><td class="num">13.6%</td><td class="num">0.8</td></tr><tr><td>Discount rate 1 point lower</td><td class="num">8.8%</td><td class="num">9.6%</td><td class="num">0.8</td></tr><tr><td>Discount rate 1 point higher</td><td class="num">16.2%</td><td class="num">17.1%</td><td class="num">0.9</td></tr><tr><td>Growth after year ten of 3%</td><td class="num">15.4%</td><td class="num">16.3%</td><td class="num">0.9</td></tr><tr><td>Growth holds for eight years</td><td class="num">11.4%</td><td class="num">12.1%</td><td class="num">0.7</td></tr><tr><td>Growth holds for three years</td><td class="num">14.1%</td><td class="num">15.1%</td><td class="num">1.0</td></tr><tr><td>Each company's own beta</td><td class="num">11.5%</td><td class="num">12.0%</td><td class="num">0.5</td></tr><tr><td>Same tax rate for both</td><td class="num">13.0%</td><td class="num">13.5%</td><td class="num">0.5</td></tr><tr><td>Past legal costs continue</td><td class="num">13.7%</td><td class="num">14.1%</td><td class="num">0.4</td></tr><tr><td>Each company's own cash record</td><td class="num">13.3%</td><td class="num">13.1%</td><td class="num">-0.2</td></tr><tr><td>Mastercard's margin rises 3 points</td><td class="num">12.8%</td><td class="num">12.8%</td><td class="num">0.0</td></tr><tr><td>Visa's margin rises 3 points</td><td class="num">12.1%</td><td class="num">13.6%</td><td class="num">1.6</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">What the model gets wrong</h2>
+<p>The level of the needed growth is soft: a discount rate one point lower cuts it to 8.8% for Visa and 9.6% for Mastercard, inside guidance. The lead is steadier, but it rests on both companies turning profit into cash equally well. The growth history is as reported, so currency moves and acquisitions are in it. Visa's year ends in September and Mastercard's in December, so I use twelve months to September for both.</p><p>Both leave legal costs out of adjusted expenses. Over five years they came to 3.6% of Visa's revenue and 1.6% of Mastercard's. I leave them out of the base case, because holders of Visa's class B shares carry much of the US cost, and test them above.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Reconciliation</h2>
+<p>The Python engine, the Excel model and the tool on this page are three separate builds of the same model, compared in every case, and a fourth calculation follows the cash for twelve hundred years without a terminal value formula. Every number on this page is traced to the model or a source. See <a href="projects/visa-mastercard/METHODOLOGY.md">the methodology</a>.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Sources</h2>
+<div class='refs'><ul class="refs"><li>CoinGlass. (2026). Stock prices, December 24, 2026 [Data set]. https://www.coinglass.com/stocks/V</li><li>Damodaran, A. (2026). Implied equity risk premiums: December 1, 2026 [Data set]. NYU Stern School of Business. https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm</li><li>Mastercard Incorporated. (2024, November 13). Current report (Form 8-K): 2025 to 2027 performance objectives. https://www.sec.gov/Archives/edgar/data/1141391/000114139124000211/ma-20241113.htm</li><li>Mastercard Incorporated. (2026a, February 11). Annual report on Form 10-K for 2025. https://www.sec.gov/Archives/edgar/data/1141391/000114139126000013/ma-20251231.htm</li><li>Mastercard Incorporated. (2026b, October 29). Third quarter 2026 results and quarterly report on Form 10-Q. https://www.sec.gov/Archives/edgar/data/1141391/000114139126000124/ma-20260930.htm</li><li>Mastercard Incorporated. (2026c, January 29). Fourth quarter and full year 2025 results (Form 8-K, Exhibit 99.1). https://www.sec.gov/Archives/edgar/data/1141391/000114139126000003/ma12312025-exx991xearnings.htm</li><li>Mastercard Incorporated. (2026d, October 29). Third quarter 2026 earnings call [Transcript]. The Motley Fool. https://www.fool.com/earnings/call-transcripts/2026/10/29/mastercard-ma-q3-2026-earnings-call-transcript/</li><li>Mortgage News Daily. (2026, December 23). Daily newsletter: 10 year Treasury yield. https://www.mortgagenewsdaily.com/newsletter/n/20261223</li><li>Payments Dive. (2026a, June 9). Court approves Visa-Mastercard settlement. https://www.paymentsdive.com/news/court-approves-visa-mastercard-settlement/822440/</li><li>Payments Dive. (2026b, August 20). Visa, DOJ lawyers clash ahead of trial. https://www.paymentsdive.com/news/visa-doj-lawyers-clash-ahead-of-trial/828378/</li><li>StockAnalysis. (2026). Statistics: Beta (5Y) [Data set]. https://stockanalysis.com/</li><li>U.S. Securities and Exchange Commission. (2026). EDGAR company facts: Visa Inc. (CIK 1403161) and Mastercard Incorporated (CIK 1141391) [Data set]. https://data.sec.gov/</li><li>Visa Inc. (2025, October 28). Fiscal fourth quarter and full year 2025 results. https://s1.q4cdn.com/050606653/files/doc_financials/2025/q4/Q4-2025-Earnings-Release_vF.pdf</li><li>Visa Inc. (2026a, October 27). Fiscal fourth quarter and full year 2026 results. https://s1.q4cdn.com/050606653/files/content_files/4Q26-Earnings-Release_vFINAL.pdf</li><li>Visa Inc. (2026b, October 27). Fiscal fourth quarter 2026 earnings call [Transcript]. https://s1.q4cdn.com/050606653/files/doc_financials/2026/q4/V-US-CORRECTED-TRANSCRIPT-Visa-Inc-V-US-Q4-2026-Earnings-Call-27-October-2026-500-ET-PM.pdf</li><li>Visa Inc. (2026c, November 5). Annual report on Form 10-K for fiscal 2026. https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm</li></ul></div><!--/refs-->
+</div>
+</div>
+</details>
+
+</div>
+</section>
+</main>
+
+<footer class="site-foot forest">
+  <div class="wrap foot-grid">
+    <div class="foot-id">
+      <b>Patrik Vilbergsson</b>
+      <p>Master of Finance candidate, Hult International Business School, Boston. Open to analyst roles from 2027.</p>
+    </div>
+    <ul class="foot-links" aria-label="Pages">
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="equity-research.html">Equity research</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="process.html">Process</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="recruiter.html">Recruiter view</a></li>
+    </ul>
+    <ul class="foot-links" aria-label="Contact">
+      <li><a href="mailto:pattiviggo7@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="Patrik-Vilbergsson-CV.pdf">CV (PDF)</a></li>
+    </ul>
+    <p class="foot-note">© <span data-year>2026</span> Patrik Vilbergsson. Data on this page: public filings, releases and calls by Visa and Mastercard and public market prices. An analytical study, not investment advice. Visits are counted anonymously, without cookies.</p>
+    <p class="foot-note foot-marks">Company names and logos belong to their owners, who have no link to this site and do not endorse it.</p>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="projects/visa-mastercard/card_dash.js" defer></script>
+
+</body>
+</html>
