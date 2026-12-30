@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-29",
-  "live_total": 21419,
+  "date": "2026-12-30",
+  "live_total": 21381,
   "projects": [
     {
       "slug": "research-copilot",
@@ -42,7 +42,7 @@
       "slug": "equity-research",
       "name": "NextEra and Duke research",
       "page": "nee-vs-duk.html",
-      "checks": 5870
+      "checks": 5883
     },
     {
       "slug": "eversource",
@@ -96,7 +96,7 @@
       "slug": "site",
       "name": "The site itself",
       "page": "index.html",
-      "checks": 3060
+      "checks": 3009
     }
   ]
 }

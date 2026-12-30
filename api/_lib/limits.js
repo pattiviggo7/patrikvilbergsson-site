@@ -88,13 +88,18 @@ function dailyLimiter(capEnv, defaultCap, perVisitor) {
     const taken = i => live(mine.get(places[i])) || seen[i];
     const until = Math.min(...places.map((_, i) => (taken(i) || { until: Infinity }).until), Date.now() + DAY);
     if (mine.size > 20000) for (const [k, r] of mine) if (r.until <= Date.now() || mine.size > 20000) mine.delete(k);
+    let lost = false;
     for (let i = 0; i < perVisitor; i++) {
       if (taken(i)) continue;
+      // After losing a place the first look is out of date: look again, so as not to write
+      // over a place that someone else has already won.
+      const won = lost && await read(places[i]);
+      if (won) { mine.set(places[i], won); continue; }
       if (n >= Number(process.env[capEnv] || defaultCap)) return { ok: false, reason: 'daily_cap' };
       await write(places[i], { id, until });
       await new Promise(r => setTimeout(r, settle));
       const now = await read(places[i]);
-      if (now && now.id !== id) { mine.set(places[i], now); continue; }
+      if (now && now.id !== id) { mine.set(places[i], now); lost = true; continue; }
       await write(all, { n: await total() + 1, until: Date.now() + DAY });
       return { ok: true };
     }

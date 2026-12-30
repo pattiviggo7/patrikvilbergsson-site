@@ -55,15 +55,13 @@
 <main id="main">
   <section class="hero">
     <div class="wrap stack">
-      <p class="eyebrow">Process</p>
       <h1>How every number is checked</h1>
-      <p class="lede">Each project has a Python script that recomputes its published numbers a second way, from the raw data, and stops with an error if anything does not tie. Across the live projects and tools that is <strong data-checks-total>21,419 checks</strong>, all passing on <span data-checks-date>29 December 2026</span>.</p>
+      <p class="lede">Each project has a Python script that recomputes its published numbers a second way, from the raw data, and stops with an error if anything does not tie. Across the live projects and tools that is <strong data-checks-total>21,381 checks</strong>, all passing on <span data-checks-date>30 December 2026</span>.</p>
     </div>
   </section>
 
   <section id="scripts">
     <div class="wrap stack">
-      <p class="eyebrow">01 One script per project</p>
       <h2>Recomputed a second way, not read back</h2>
       <p>A check that reuses the model's own code only proves the code ran. Each script shares no code with the page or the workbook: it rebuilds the figures by a different route and compares the two.</p>
       <div class="table-wrap">
@@ -76,7 +74,7 @@
             <tr><td><a href="visa-vs-mastercard.html">Visa and Mastercard research</a></td><td>A second valuation that follows the cash for twelve hundred years, the Excel model recalculated in every case, the page's JavaScript on a grid of settings, every number on the page traced</td><td class="num" data-checks="visa-mastercard">789</td></tr>
             <tr><td><a href="big-banks.html">Big US banks research</a></td><td>A second valuation from the dividends each bank could pay, the Excel model recalculated in every case, the page's JavaScript on a grid of settings, every number in the pages and reports traced</td><td class="num" data-checks="big-banks">4,937</td></tr>
             <tr><td><a href="oil-majors.html">US oil majors research</a></td><td>A second valuation built year by year without the model's formulas, the Excel model recalculated in every case, the page's JavaScript on a grid of settings, every number in the pages and reports traced</td><td class="num" data-checks="oil-majors">2,006</td></tr>
-            <tr><td><a href="nee-vs-duk.html">NextEra and Duke research</a></td><td>SEC facts, both Excel models recalculated against the Python engines in every case, every number in the reports, slides and pages traced, dashboards recomputed</td><td class="num" data-checks="equity-research">5,870</td></tr>
+            <tr><td><a href="nee-vs-duk.html">NextEra and Duke research</a></td><td>SEC facts, both Excel models recalculated against the Python engines in every case, every number in the reports, slides and pages traced, dashboards recomputed</td><td class="num" data-checks="equity-research">5,883</td></tr>
             <tr><td><a href="eversource.html">Eversource research memo</a></td><td>Filing identities and the fair value range, compared with the Excel model and the explorer</td><td class="num" data-checks="eversource">92</td></tr>
             <tr><td><a href="client-portfolio.html">Client portfolio review</a></td><td>pandas from the raw tables, compared with the SQL query results and the Tableau figures</td><td class="num" data-checks="client-portfolio">43</td></tr>
             <tr><td><a href="hubspot.html">HubSpot deep dive</a></td><td>Raw XBRL facts read with the csv module, compared with the model and the Tableau extracts</td><td class="num" data-checks="hubspot">169</td></tr>
@@ -85,7 +83,7 @@
             <tr><td><a href="portfolio.html">Portfolio analyzer and optimizer</a></td><td>SciPy optimisation from SQL inputs, a pandas backtest, a replica Monte Carlo and the recalculated Excel workbook, compared with the page's JavaScript</td><td class="num" data-checks="portfolio-analyzer">3,371</td></tr>
             <tr><td><a href="break-even.html">Break even calculator</a></td><td>A full income statement at two volumes, and the leverage identities</td><td class="num" data-checks="break-even">51</td></tr>
             <tr><td><a href="compound-interest.html">Compound interest calculator</a></td><td>Closed form annuity and a monthly loop, plus the SEC fee example</td><td class="num" data-checks="compound-interest">25</td></tr>
-            <tr><td><a href="index.html">The site itself</a></td><td>Each figure on Home and Recruiter view appears on its project page; links and sharing tags</td><td class="num" data-checks="site">3,060</td></tr>
+            <tr><td><a href="index.html">The site itself</a></td><td>Each figure on Home and Recruiter view appears on its project page; links and sharing tags</td><td class="num" data-checks="site">3,009</td></tr>
           </tbody>
         </table>
       </div>
@@ -99,7 +97,6 @@ All checks tie.</code></pre>
 
   <section id="gate" class="band">
     <div class="wrap stack">
-      <p class="eyebrow">02 Every change</p>
       <h2>Nothing reaches the site without passing</h2>
       <ol class="timeline">
         <li><span class="when">Step 1</span><div><h3>A branch and a pull request</h3><p>Every change, from a new project to one word, is made on its own branch.</p></div></li>
@@ -112,7 +109,6 @@ All checks tie.</code></pre>
 
   <section id="assistant">
     <div class="wrap stack">
-      <p class="eyebrow">03 The chat assistant</p>
       <h2>An AI that has to show its sources</h2>
       <p>The "Ask about my work" button on every page opens an assistant I built with the Claude API. It answers from this site's own pages and says so when they do not cover a question.</p>
       <details class="how" id="assistant-how"><summary><b>How it works</b><small>Search, two tools, a check on every figure, and what happens when a check fails</small></summary>
@@ -128,7 +124,6 @@ All checks tie.</code></pre>
 
   <section id="model" class="band">
     <div class="wrap stack">
-      <p class="eyebrow">04 Power BI data model</p>
       <h2>A star schema with one fact table</h2>
       <p>Built on my Boston venture practice dataset: 60 fictional companies, 30 investors and 197 deals, made to practise modelling in Power BI and Tableau. Each deal is one row in the fact table and points to the company that raised the money and the investor that led the round. Both relationships are one to many, so filters flow from the dimensions into the deals and every measure aggregates correctly.</p>
       <div class="diagram" role="img" aria-label="Star schema: Companies and Investors dimension tables each relate one to many to the Deals fact table.">

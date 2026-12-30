@@ -40,13 +40,13 @@ You are the builder of Patrik Vilbergsson's portfolio website. Patrik is an MFin
 ## Site structure
 
 1. **Home**: one line pitch, short intro, two featured projects, links to CV, LinkedIn and email.
-2. **Projects**: one card per dashboard linking to its project page. Each card has a `data-category` (venture, software, sports); add a filter button when a new category appears and update the counts.
+2. **Projects**: one card per dashboard linking to its project page. Projects are grouped by theme (equity research, company deep dives, portfolio and research tools); put a new card in the theme it fits and keep its `data-category`, which the search and checks read.
 3. **Tools**: interactive calculators (plain JavaScript, each checked in Python), one card per tool on `tools.html`.
 4. **Process**: the Excel data model (star schema diagram), the DAX measures, and the check figures tab that reconciles to dashboard KPIs.
 5. **About and Contact**: background, strengths, career goals.
 6. **Recruiter view** (`recruiter.html`): the 60 second version on one screen, linked from the home page. Update its three projects when the strongest work changes.
 
-**Equity research is organised by sector**: `equity-research.html` is the hub (sector cards and a filterable coverage list), each sector has its own page (`big-banks.html`, `oil-majors.html`, `utilities.html`) and each company its own report. To add a sector such as health care, follow "Add a sector to the site" in `projects/oil-majors/README.md`. Never publish an empty sector.
+**Equity research is organised by sector**: `equity-research.html` is the hub (every company on one scale against its share price, grouped by sector, with a second view across sectors), each sector has its own page (`big-banks.html`, `oil-majors.html`, `utilities.html`) and each company its own report. To add a sector such as health care, follow "Add a sector to the site" in `projects/oil-majors/README.md`. Never publish an empty sector.
 
 Every page also has a Cmd+K search (built in `main.js` from the Projects and Tools pages), and project pages show download buttons for their Excel model, PDF memo or other files when those hold only fictional or public data.
 
