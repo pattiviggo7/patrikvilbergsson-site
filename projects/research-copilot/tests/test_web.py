@@ -162,3 +162,38 @@ def test_document_export_keeps_every_passage_within_budget():
     assert full["cut"] == [] and len(full["passages"]) == 11
     small = webexport.export_docs(con, budget=200_000)
     assert small["cut"] and len(json.dumps(small)) < 400_000
+
+
+def _pas(rows):
+    return pd.DataFrame([{"id": i + 1, "kind": k, "text": t, "section": "", "rows_json": r} for i, (k, t, r) in enumerate(rows)])
+
+
+def test_guidance_plus_or_minus_and_fiscal_quarter_heading():
+    g = G.parse_doc(_pas([("text", "Example Co's outlook for the first quarter of fiscal 2027 is as follows:", None),
+                          ("text", "\u2022 Revenue is expected to be $78.0 billion, plus or minus 2%.", None),
+                          ("text", "\u2022 GAAP and non-GAAP gross margins are expected to be 74.9% and 75.0%, respectively, plus or minus 50 basis points.", None)]), 1)
+    assert len(g) == 1 and g[0]["target_period"] == "Q1 2027" and g[0]["low"] == 76.44e9 and g[0]["high"] == 79.56e9
+
+
+def test_guidance_heading_with_outlook_word_and_sub_bullets():
+    g = G.parse_doc(_pas([("text", "Example Co is providing the following guidance:", None),
+                          ("text", "\u2022 First Quarter 2026 Outlook:", None),
+                          ("text", "\u25e6 Revenue between $951 million and $961 million.", None),
+                          ("text", "\u25e6 Non-GAAP net income per share between $0.49 and $0.51.", None)]), 12)
+    assert [(x["metric_label"], x["target_period"], x["low"]) for x in g] == [("Revenue", "Q1 2026", 951e6)]
+
+
+def test_guidance_table():
+    rows = json.dumps([["Q1 FY27 Guidance"], ["GAAP", "Non-GAAP"], ["Revenue", "$11.03 - $11.08 billion", "N/A"],
+                       ["Revenue growth", "12% - 13%", "10% - 11%"], ["Diluted net income per share", "$1.77 - $1.79", "$3.11 - $3.13"]])
+    g = G.parse_doc(_pas([("table", "", rows)]), 1)
+    assert [(x["metric_label"], x["target_period"], x["low"], x["high"]) for x in g] == [("Revenue", "Q1 2027", 11.03e9, 11.08e9)]
+    assert G.norm_label("Total revenues") == G.norm_label("Revenue") == "revenue"
+
+
+def test_track_record_counts_and_sentences():
+    t = _toast()["track"]
+    assert t["judged"] == 10 and t["outcomes"]["Above range"] == 10 and not t["small"]
+    assert t["statements"]["checked"] == sum(v for k, v in t["statements"].items() if k != "checked")
+    assert any(l.startswith("Still open: the FY 2026 Adjusted EBITDA outlook, raised 3 times") for l in t["lines"])
+    assert not any(w in " ".join(t["lines"]).lower() for w in ("grade", "score", "rating"))

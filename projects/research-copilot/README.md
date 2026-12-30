@@ -38,6 +38,13 @@ and nothing to wake up:
   (Commentary check), headwind themes and a searchable list of every risk factor (Risks), and every filing
   readable and searchable in the page (Documents, loaded only when opened: `?ticker=X&part=docs`). Charts are
   small inline SVGs, no library.
+* **Track record** (`webexport.track_record`): how management's guidance compared with what it later reported,
+  as counts with the rows behind them: results above, within or below the final range (and the first range when
+  it was revised), the average gap to the midpoint, every raise or cut of an earlier range, open outlooks already
+  revised, and the commentary check's verdicts grouped. No score or grade. Fewer than four judged periods are
+  flagged as too few. Guidance is read from sentences, outlook headings ("First Quarter 2026 Outlook:"),
+  "plus or minus 2%" bands and guidance tables ("Q1 FY27 Guidance"); the result is the value most reads agree on,
+  so a segment column headed "Revenue" is not taken for the total.
 * **Test a statement**: a visitor types what management said and picks a quarter; the page posts the sentence
   with the figures it already holds, and `copilot/livecheck.py` runs the same `claims_in_sentence` and
   `check` the filings get ("than last quarter" compares with the prior quarter). Nothing is stored.

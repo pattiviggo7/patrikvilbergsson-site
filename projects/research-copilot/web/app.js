@@ -92,7 +92,7 @@
   });
 
   /* ---------- rendering ---------- */
-  var TABS = [["overview", "Overview"], ["numbers", "Numbers"], ["guidance", "Guidance"], ["claims", "Commentary check"],
+  var TABS = [["overview", "Overview"], ["track", "Track record"], ["numbers", "Numbers"], ["guidance", "Guidance"], ["claims", "Commentary check"],
               ["risks", "Risks"], ["docs", "Documents"], ["report", "Report"]];
   var FLAG = ["Contradicted", "Mixed", "Differs from filing", "Definition differs"];
   var VERDICTS = ["Contradicted", "Mixed", "Differs from filing", "Definition differs", "Supported", "Matches filing", "Not checkable"];
@@ -108,13 +108,14 @@
     var bar = el("div", { cls: "rc-tabs", role: "tablist", "aria-label": "Research Copilot views" });
     TABS.forEach(function (t) {
       if (t[0] === "guidance" && !D.guidance.length) return;
+      if (t[0] === "track" && !D.track) return;
       bar.appendChild(el("button", { type: "button", role: "tab", cls: "rc-tab", id: "rc-tab-" + t[0], "aria-selected": String(tab === t[0]),
         "aria-controls": "rc-panel", on: { click: function () { tab = t[0]; render(); track("copilot_tab", { tab: t[0] }); } } },
         t[1], t[0] === "claims" && c.flagged ? el("span", { cls: "rc-count", text: String(c.flagged) }) : null));
     });
     out.appendChild(bar);
     var panel = el("div", { id: "rc-panel", role: "tabpanel", "aria-labelledby": "rc-tab-" + tab, cls: "rc-panel" });
-    ({ overview: overview, numbers: numbers, guidance: guidance, claims: claims, risks: risks, docs: documents, report: report })[tab](panel);
+    ({ overview: overview, track: trackRecord, numbers: numbers, guidance: guidance, claims: claims, risks: risks, docs: documents, report: report })[tab](panel);
     out.appendChild(panel);
   }
 
@@ -235,11 +236,88 @@
         t.d ? el("dd", { cls: "rc-vs", text: t.d }) : null));
     });
     if (D.tiles.length) p.appendChild(kpis);
+    if (D.track && D.track.lines.length) {
+      p.appendChild(el("div", { cls: "rc-tr-teaser" },
+        el("h4", { cls: "rc-h", text: "Management track record" }),
+        el("p", { text: D.track.lines.slice(0, 2).join(" ") }),
+        el("button", { type: "button", cls: "rc-src", on: { click: function () { tab = "track"; render(); track("copilot_tab", { tab: "track" }); } } }, "See the record and the rows behind it")));
+    }
     p.appendChild(el("h4", { cls: "rc-h", text: "What to look at first" }));
-    p.appendChild(el("ul", { cls: "rc-insights" }, D.insights.map(function (i) {
+    var shown = D.track && D.track.lines.length ? D.insights.filter(function (i) { return !/^Results came in above|outlook raised at/.test(i[0]); }) : D.insights;
+    p.appendChild(el("ul", { cls: "rc-insights" }, shown.map(function (i) {
       return el("li", null, el("strong", { text: i[0] }), " " + i[1]);
     })));
     p.appendChild(el("p", { cls: "rc-note", text: "Read by code from the filings: XBRL tags first, then the tables, checked against each other. Not investment advice." }));
+  }
+
+  /* ---------- Track record: how management's words compared with what it reported. Counts, not a grade. ---------- */
+  function trackRecord(p) {
+    var T = D.track, S = T.statements, n = T.judged, o = T.outcomes, R = T.revisions || {};
+    p.appendChild(el("p", { cls: "rc-lead", text: "How management's guidance and statements compared with what the company later reported." }));
+    if (T.small) p.appendChild(el("p", { cls: "rc-warn", text: n ? "Only " + n + " guided period" + (n === 1 ? " has" : "s have") + " a reported result in these filings: too few to read a pattern into." :
+      (D.guidance.length ? "The guidance found here has no reported result yet, so there is no record to judge." :
+      "No guidance range was found in these filings: some companies give none, and some give it in a form the reader does not recognise yet (see How this is counted).") }));
+    var nUp = R.Raised || 0, nDown = R.Lowered || 0, nRev = Object.keys(R).reduce(function (a, k) { return a + R[k]; }, 0);
+    var kp = el("dl", { cls: "ci-kpis rc-kpis" });
+    var add = function (label, value, sub) { kp.appendChild(el("div", null, el("dt", { text: label }), el("dd", { text: value }), sub ? el("dd", { cls: "rc-vs", text: sub }) : null)); };
+    if (n) {
+      add("Results above the final guided range", o["Above range"] + " of " + n, o["Below range"] ? o["Below range"] + " below it" : "none below it");
+      add("Average result vs guided midpoint", pct(T.avg_vs_mid), "final range given before each result");
+    }
+    if (nRev) add("Updates to an earlier range", nUp + " raised, " + nDown + " lowered", nRev - nUp - nDown ? (nRev - nUp - nDown) + " kept or reshaped" : "of " + nRev + " updates");
+    if (S.checked) add("Statements that disagree with the figures", S.disagree + " of " + S.checked, S.definition ? S.definition + " use the company's own definition" : "");
+    if (kp.childNodes.length) p.appendChild(kp);
+
+    if (n) {
+      p.appendChild(el("h4", { cls: "rc-h", text: o["Above range"] === n ? "Every result came in above the range management gave" : o["Below range"] ? "Results fell below the guided range " + o["Below range"] + " of " + n + " times" : "Results against the final guided midpoint" }));
+      var max = Math.max.apply(null, T.rows.map(function (r) { return Math.abs(r.vs_mid || 0); }).concat([0.01]));
+      var anyNeg = T.rows.some(function (r) { return r.vs_mid < 0; }), half = anyNeg ? 50 : 100;
+      p.appendChild(el("div", { cls: "rc-div", role: "list", "aria-label": "Result versus guided midpoint, by period" }, T.rows.map(function (r) {
+        var w = Math.abs(r.vs_mid || 0) / max * half;
+        return el("div", { cls: "rc-div-row", role: "listitem" },
+          el("span", { cls: "rc-div-l", text: r.target + " \u00b7 " + r.metric }),
+          el("span", { cls: "rc-div-t" + (anyNeg ? " two" : "") }, el("i", { cls: r.vs_mid < 0 ? "neg" : "", style: (r.vs_mid < 0 ? "right:50%;" : "left:" + (anyNeg ? 50 : 0) + "%;") + "width:" + w.toFixed(1) + "%" })),
+          el("span", { cls: "num" + (r.vs_mid < 0 ? " neg" : ""), text: pct(r.vs_mid) }));
+      })));
+      p.appendChild(el("p", { cls: "rc-note rc-tight", text: anyNeg ? "Each bar: the reported result against the midpoint of the last range given before it. Right of the centre line is above the midpoint." : "Each bar: how far the reported result came in above the midpoint of the last range given before it." }));
+
+      var revised = T.rows.some(function (r) { return r.updates; });
+      var body = el("tbody");
+      T.rows.slice().reverse().forEach(function (r) {
+        var rg = function (lo, hi) { return lo === hi ? fmt(lo, "USD") : fmt(lo, "USD") + " to " + fmt(hi, "USD"); };
+        body.appendChild(el("tr", null,
+          el("td", { text: r.metric }), el("td", { text: r.target }),
+          el("td", { cls: "num" }, el("button", { type: "button", cls: "rc-num", title: "Show the sentence", on: { click: function () { showPassage(r.first_pid, null, ""); } } }, rg(r.first_lo, r.first_hi)),
+            el("span", { cls: "rc-sub", text: r.first_filed })),
+          revised ? el("td", { cls: "num" }, r.updates ? el("button", { type: "button", cls: "rc-num", title: "Show the sentence", on: { click: function () { showPassage(r.pid, null, ""); } } }, rg(r.lo, r.hi)) : "same",
+            r.updates ? el("span", { cls: "rc-sub", text: r.updates + (r.updates === 1 ? " update" : " updates") }) : null) : null,
+          el("td", { cls: "num" }, r.afig && D.figures[r.afig] ? el("button", { type: "button", cls: "rc-num", on: { click: function () { showFigure(r.afig); } } }, fmt(r.actual, "USD")) : fmt(r.actual, "USD")),
+          el("td", { cls: "num", text: pct(r.vs_mid) }),
+          revised ? el("td", { cls: "num", text: r.updates ? pct(r.first_vs_mid) : "same" }) : null,
+          el("td", { cls: "rc-out-" + r.outcome.split(" ")[0].toLowerCase(), text: r.outcome })));
+      });
+      p.appendChild(el("div", { cls: "table-wrap rc-table" }, el("table", null, el("thead", null, el("tr", null,
+        (revised ? ["Metric", "Period", "First range", "Final range", "Result", "vs final midpoint", "vs first midpoint", "Outcome"]
+                 : ["Metric", "Period", "Guided range", "Result", "vs midpoint", "Outcome"]).map(function (h, i, a) {
+          return el("th", { cls: i >= 2 && i < a.length - 1 ? "num" : null, text: h });
+        }))), body)));
+      if (!revised) p.appendChild(el("p", { cls: "rc-note rc-tight", text: "No range for these periods was changed before the result came out, so the first and final ranges are the same." }));
+    }
+    if (T.pending && T.pending.length) {
+      p.appendChild(el("h4", { cls: "rc-h", text: "Still open: outlooks already revised" }));
+      T.pending.forEach(function (pd) {
+        p.appendChild(el("p", { cls: "rc-path" }, el("strong", { text: pd.target + " " + pd.metric + ": " }), pd.path.map(function (x, i) {
+          return el("span", null, i ? " \u2192 " : "", el("button", { type: "button", cls: "rc-num", title: x.status + " on " + x.filed, on: { click: function () { showPassage(x.pid, null, ""); } } },
+            x.lo === x.hi ? fmt(x.lo, "USD") : fmt(x.lo, "USD") + " to " + fmt(x.hi, "USD")), el("span", { cls: "rc-sub", text: shortDate(x.filed) }));
+        })));
+      });
+    }
+    p.appendChild(el("details", { cls: "rc-more rc-gap" }, el("summary", { text: "How this is counted, and what it cannot tell you" }),
+      el("ul", { cls: "rc-insights" },
+        el("li", { text: "Guidance is read by rules from the earnings releases in the filings shown under Documents (about a year): ranges written in sentences or under an outlook heading. Ranges only in tables, and per share guidance, are not read." }),
+        el("li", { text: "Each period is judged on the last range given before its result, as analysts usually do, and also on the first range, because a range raised three times and then beaten says less than a first range beaten." }),
+        el("li", { text: "Statements are the Commentary check's verdicts. \u201cOwn definition\u201d means the company states a standard measure on its own basis, which it is allowed to do; the tab shows its definition beside each one." }),
+        el("li", { text: "This is a record, not a rating: beating guidance can mean a strong quarter or a cautious range, and a year of filings is a short window." }))));
   }
 
   /* ---------- Numbers: trend chart, period table, period comparison ---------- */

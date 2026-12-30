@@ -176,6 +176,39 @@ fy26 = con.execute("SELECT low, high FROM guidance WHERE metric_label='Adjusted 
 ok([x[0] for x in fy26] == [775e6, 790e6, 805e6, 840e6], f"FY 2026 Adjusted EBITDA guidance path {fy26}")
 print("PASS  FY 2026 Adjusted EBITDA guidance: $775m to $795m raised three times to $840m to $850m")
 
+# Management track record (the page's Track record tab): recount from the raw guidance and figures tables
+# with plain SQL, independent of guidance.track and webexport.track_record.
+from copilot import webexport as _we
+_t = _we.export(con)["track"]
+_g = con.execute("""SELECT g.metric_label, g.target_end, g.target_months, g.low, g.high, d.filed
+                    FROM guidance g JOIN documents d ON d.id = g.doc_id ORDER BY d.filed, g.id""").fetchall()
+import re as _re
+_key = lambda x: " ".join(_re.sub(r"non gaap", " ", _re.sub(r"[^a-z0-9 ]", " ", x.lower())).split())
+_last, _first, _n = {}, {}, {}
+for lab, te, tm, lo, hi, filed in _g:
+    k = (_key(lab), te, tm)
+    _first.setdefault(k, (lo, hi)); _last[k] = (lo, hi, filed); _n[k] = _n.get(k, 0) + 1
+_above = _judged = 0
+_vs = []
+for (lab, te, tm), (lo, hi, filed) in _last.items():
+    row = next((r for r in con.execute("""SELECT f.value, f.label FROM figures f JOIN documents d ON d.id = f.doc_id
+                         WHERE f.method='table' AND f.unit='USD' AND f.period_end=? AND f.months=? AND d.filed > ?
+                         ORDER BY d.filed, f.id""", (te, tm, filed)).fetchall() if _key(r[1]) == lab), None)
+    if row is None:
+        continue
+    _judged += 1
+    _above += row[0] > hi
+    _vs.append(row[0] / ((lo + hi) / 2) - 1)
+ok(_judged == _t["judged"] == 10 and _above == _t["outcomes"]["Above range"] == 10,
+   f"track record: judged {_judged}/{_t['judged']}, above {_above}/{_t['outcomes']}")
+ok(abs(sum(_vs) / len(_vs) - _t["avg_vs_mid"]) < 1e-9 and round(_t["avg_vs_mid"] * 100, 1) == 6.8, f"track record average vs midpoint {_t['avg_vs_mid']}")
+_raised = sum(1 for k, c in _n.items() if c > 1 for _ in range(c - 1))
+ok(_t["revisions"] == {"Raised": 6} and _raised == 6, f"track record revisions {_t['revisions']} vs {_raised} updates")
+ok(_t["statements"] == {"checked": 68, "consistent": 60, "definition": 8, "disagree": 0, "unchecked": 0}, f"track record statements {_t['statements']}")
+ok(sum(_t["statements"].values()) - _t["statements"]["checked"] == _t["statements"]["checked"], "statement groups add up to the total")
+print(f"PASS  track record: above the final range {_above} of {_judged}, {sum(_vs) / len(_vs) * 100:.1f}% above the midpoint on average, "
+      f"6 updates all raises, 68 statements (60 consistent, 8 own definition, 0 disagree)")
+
 # PDF upload path: the same Q3 2026 release printed to PDF must give the same numbers as the SEC XBRL API
 from copilot import pipeline as _pl, db as _db
 from pathlib import Path as _P
