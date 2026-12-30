@@ -17,6 +17,8 @@ asks for a logo to come down, delete the file and the `co` tags that use it.
 | `bank-of-america.webp` | Bank of America symbol | the same package, `BAC.png` |
 | `wells-fargo.webp` | Wells Fargo symbol | the same package, `WFC.png` |
 | `citigroup.webp` | Citigroup symbol | the same package, `C.png` |
+| `visa.webp` | Visa wordmark | the same package, `V.png` |
+| `mastercard.webp` | Mastercard symbol | the same package, `MA.png` |
 | `whoop.svg` | WHOOP circle icon, black | WHOOP's own logo download, https://developer.whoop.com/docs/developing/design-guidelines/ |
 
 In dark mode every logo sits on an ivory tile, because the marks themselves are never recoloured.

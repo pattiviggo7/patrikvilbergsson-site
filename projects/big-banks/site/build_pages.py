@@ -69,7 +69,7 @@ def sector_page(C):
             f'<h1>{P.esc(S["title"])}</h1>\n<p class="lede">{S["lede"]}</p>\n{P.stats(S["stats"])}\n{P.NEUTRAL}\n{down}\n</div>\n</section>\n')
     dash = P.section('<h2 style="margin:0 0 .5rem">Set your own view of each bank</h2>\n<p style="max-width:68ch;color:var(--ink-soft)">Drag the dot to the return you think a bank can earn for good and see what a share is worth. '
                      f'Then add a recession or move interest rates. The model runs in your browser and matches the Excel file.</p>\n{explorer(C, "all")}', "band", "explorer")
-    cards = '<h2 style="margin:0 0 1rem">The four company reports</h2>\n<div class="reports four">' + "".join(card(d, C, c) for c in K.COS) + "</div>"
+    cards = '<h2 style="margin:0 0 1rem">The four company reports</h2>\n<div class="reports four">' + "".join(card(d, C, c) for c in K.COS) + "</div>" + '<p class="note" style="margin-top:20px">Also in financial services: <a href="visa-vs-mastercard.html">Visa or Mastercard, is the faster grower still worth paying up for?</a></p>'
     ind = "".join(f'<h3 class="sub">{a}</h3><p>{b}</p>' for a, b in K.industry(d, C))
     forces = P.table(["Force", "Strength", "Why"], K.FORCES, num=False)
     B = P.brief([("Business question", "Which return on equity is each big US bank's share price paying for, and is it reasonable?"),

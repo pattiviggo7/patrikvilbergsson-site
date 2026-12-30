@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..', '..');
 
 // Thumbnail name: the chart on that page it shows.
 const CHARTS = {
-  'nee-vs-duk': '.chart', 'big-banks': '[aria-labelledby^="c1"]', 'oil-majors': '[aria-labelledby^="c2"]', whoop: '.chart', 'hubspot-plan': '.chart', eversource: '.chart', 'client-portfolio': '.chart',
+  'nee-vs-duk': '.chart', 'visa-vs-mastercard': '[aria-labelledby^="c2"]', 'big-banks': '[aria-labelledby^="c1"]', 'oil-majors': '[aria-labelledby^="c2"]', whoop: '.chart', 'hubspot-plan': '.chart', eversource: '.chart', 'client-portfolio': '.chart',
   portfolio: '#op-p-frontier svg', 'break-even': '.ci-chart svg', 'compound-interest': '.ci-chart svg'
 };
 

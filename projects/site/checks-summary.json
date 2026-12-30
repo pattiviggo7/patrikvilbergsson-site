@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-28",
-  "live_total": 20508,
+  "date": "2026-12-30",
+  "live_total": 21381,
   "projects": [
     {
       "slug": "research-copilot",
@@ -21,6 +21,12 @@
       "checks": 161
     },
     {
+      "slug": "visa-mastercard",
+      "name": "Visa and Mastercard research",
+      "page": "visa-vs-mastercard.html",
+      "checks": 789
+    },
+    {
       "slug": "big-banks",
       "name": "Big US banks research",
       "page": "big-banks.html",
@@ -36,7 +42,7 @@
       "slug": "equity-research",
       "name": "NextEra and Duke research",
       "page": "nee-vs-duk.html",
-      "checks": 5870
+      "checks": 5883
     },
     {
       "slug": "eversource",
@@ -90,7 +96,7 @@
       "slug": "site",
       "name": "The site itself",
       "page": "index.html",
-      "checks": 2938
+      "checks": 3009
     }
   ]
 }
