@@ -605,39 +605,55 @@ def hub(CC):
     desc = ("Independent equity research by sector from public filings: JPMorgan, Bank of America, Wells Fargo, Citigroup, ExxonMobil, Chevron, ConocoPhillips, NextEra Energy, Duke Energy and Eversource, "
             "each with a fair value range, an Excel model and an interactive tool.")
     o = {r["ticker"]: r for r in rows}
-    says = {"banks": (f"JPMorgan's share price needs a {n(o['JPM']['implied'], 'pct0')} return on equity for good. Citigroup's needs {n(o['C']['implied'], 'pct0')}.", "What return is each big US bank's share price paying for?"),
-            "oil": (f"Chevron's share price needs {n(o['CVX']['implied'], 'usd0')} oil for good. ExxonMobil's needs {n(o['XOM']['implied'], 'usd0')}.", "Which oil price is each US oil major paying for?"),
-            "utilities": ("NextEra grows fastest and needs the most outside money. Duke pays slightly better for the risk.", "Who pays better for growth that has to be funded?")}
-    names = lambda k: [r for r in rows if r["sector"] == k]  # noqa: E731
-    cards = '<div class="sectors">' + "".join(
-        f'<article class="sector"><img src="img/photos/{ph}.webp" alt="" width="1500" height="1130"><div class="sector-body">{shell.logos(*[r["slug"] for r in names(k)])}'
-        f'<h3><a href="{slug}.html">{lab}</a></h3><p class="report-insight">{says[k][0]}</p><p class="tech">{", ".join(r["name"] for r in names(k))}</p>'
-        f'<span class="more">Open the sector<span class="arr" aria-hidden="true">→</span></span></div></article>\n' for k, lab, slug, ph in SECTORS) + "</div>"
-    LO, HI = -0.6, 0.6
+    says = {"banks": (f"JPMorgan's share price needs a {n(o['JPM']['implied'], 'pct0')} return on equity for good. Citigroup's needs {n(o['C']['implied'], 'pct0')}."),
+            "oil": (f"Chevron's share price needs {n(o['CVX']['implied'], 'usd0')} oil for good. ExxonMobil's needs {n(o['XOM']['implied'], 'usd0')}."),
+            "utilities": ("NextEra grows fastest and needs the most outside money. Duke pays slightly better for the risk.")}
+    inside = lambda k: sorted((r for r in rows if r["sector"] == k), key=lambda q: -(q["base"] / q["price"]))  # noqa: E731
+    LO, HI = -0.7, 0.7
     X = lambda v: round((v - LO) / (HI - LO) * 100, 2)  # noqa: E731
-    lines = ""
-    for r in sorted(rows, key=lambda q: -(q["base"] / q["price"])):
+
+    def bar(r, cls=""):
+        """Bear to bull on the shared axis. Every bar is centred on that company's own share price."""
         a, b, c = (r[k] / r["price"] - 1 for k in ("bear", "base", "bull"))
-        lines += (f'<li class="cov-row" data-category="{r["sector"]}">{shell.logos(r["slug"])}<div class="cov-name"><h3><a href="{r["slug"]}.html">{r["name"]}</a></h3>'
-                  f'<p>{r["view"]}</p></div>'
-                  f'<div class="cov-bar" role="img" aria-label="{esc(r["name"])}: bear {a:+.0%}, base {b:+.0%}, bull {c:+.0%} against the price"><i class="cov-range" style="left:{X(a)}%;width:{round(X(c) - X(a), 2)}%"></i>'
-                  f'<i class="cov-base" style="left:{X(b)}%"></i><i class="cov-price"></i></div>'
-                  f'<div class="cov-num"><b>{n(r["base"], "usd0")}</b><small>{n(r["price"], "usd")} price</small></div><div class="cov-up">{n(b, "spct")}</div></li>\n')
-    scale = "".join(f'<span style="left:{X(v)}%">{t}</span>' for v, t in ((-0.5, d.s("-50%", "axis")), (0, "price"), (0.5, d.s("+50%", "axis"))))
-    bar = ('<div class="filter-bar" data-filter-bar hidden role="group" aria-label="Filter by sector"><button class="btn" type="button" data-filter="all" aria-pressed="true">All sectors'
-           f'<span>{len(rows)}</span></button>' + "".join(f'<button class="btn" type="button" data-filter="{k}" aria-pressed="false">{lab}<span>{len(names(k))}</span></button>' for k, lab, *_ in SECTORS) + "</div>")
-    cov = (bar + f'\n<div class="cov-head" aria-hidden="true"><span>Company</span><span class="cov-scale">{scale}</span><span class="cov-num">Fair value</span><span class="cov-up">Against price</span></div>'
-           f'\n<ul class="cov">\n{lines}</ul>\n<p class="chart-note">Bar: bear to bull case. Tick: base case. Prices of 18 Dec 2026, banks 24 Dec 2026, Eversource 3 Dec 2026. Fair values depend on each report\'s assumptions, '
-           'and a wider bar means the value depends more on something nobody controls, such as the oil price or the return on equity investors believe in.</p>')
-    hero = (f'{cover("hub")}<div class="wrap stack">\n<p class="eyebrow">Equity research · public filings</p>\n<h1>{esc(title)}</h1>\n'
-            f'<p class="lede">Pick a sector, then a company. Every report ends in an estimated fair value range with its assumptions, never a rating or a price target.</p>\n{NEUTRAL}\n</div>\n</section>\n')
-    steps = brief([("One question", "Each report starts from the one thing the share price depends on: the return on equity for banks, the oil price for producers, funded growth for utilities."),
-                   ("More than one method", "The valuation model that fits the business first, then multiples as a check, in bear, base and bull cases."),
-                   ("Try to break it", "Every finding is tested with changed assumptions, and the models are run on past years where possible. What does not hold is dropped."),
-                   ("Trace every number", "Each figure is labelled Reported, Guidance, Market or Assumption and traced to a model or a source by a script. Methods: "
+        grow = round((X(0) - X(a)) / (X(c) - X(a)) * 100, 1)  # the bar opens outwards from the price
+        return (f'<div class="pl-bar{cls}" role="img" aria-label="{esc(r["name"])}: bear {n(r["bear"], "usd0")}, base {n(r["base"], "usd0")}, bull {n(r["bull"], "usd0")}, share price {n(r["price"], "usd")}">'
+                f'<i class="pl-range" style="left:{X(a)}%;width:{round(X(c) - X(a), 2)}%;transform-origin:{grow}% 50%"></i><i class="pl-base" style="left:{X(b)}%"></i>'
+                f'<small class="pl-bear" style="right:{round(100 - X(a), 2)}%">{n(r["bear"], "usd0")}</small><small class="pl-bull" style="left:{X(c)}%">{n(r["bull"], "usd0")}</small></div>')
+
+    def line(r):
+        gap = r["base"] / r["price"] - 1
+        return (f'<li class="pl-row" data-gap="{gap:.4f}">{shell.logos(r["slug"])}<div class="pl-name"><h3><a href="{r["slug"]}.html">{r["name"]}</a></h3><p>{r["view"]}</p></div>'
+                f'{bar(r)}<div class="pl-num"><b>{n(r["base"], "usd0")}</b><small>{n(r["price"], "usd")} price</small></div><div class="pl-gap">{n(gap, "spct")}</div></li>\n')
+
+    groups = "".join(
+        f'<section class="pl-group" id="{k}" aria-labelledby="{k}-h"><div class="pl-sector"><img src="img/photos/{ph}.webp" alt="" width="1500" height="1130"{" loading=\"lazy\"" if i else ""}>'
+        f'<div><h2 id="{k}-h"><a href="{slug}.html">{lab}</a></h2><p>{says[k]}</p><a class="more" href="{slug}.html">Open the sector</a></div></div>\n'
+        f'<ul class="pl-rows">\n{"".join(line(r) for r in inside(k))}</ul></section>\n' for i, (k, lab, slug, ph) in enumerate(SECTORS))
+    scale = "".join(f'<span style="left:{X(v)}%"{c}>{t}</span>' for v, t, c in ((-0.5, d.s("-50%", "axis"), ""), (0, "Share price", ' class="pl-zero"'), (0.5, d.s("+50%", "axis"), "")))
+    board = ('<section class="pl" id="coverage" aria-label="Every company against its share price">\n<div class="wrap">\n'
+             '<div class="pl-views" data-pl-views hidden role="group" aria-label="Arrange the companies"><button type="button" aria-pressed="true" data-view="sector">By sector</button>'
+             '<button type="button" aria-pressed="false" data-view="gap">By gap to share price</button></div>\n'
+             f'<div class="pl-axis" aria-hidden="true"><div class="pl-cols"><span class="pl-scale">{scale}</span><span class="pl-num">Base case</span><span class="pl-gap">Gap</span></div></div>\n'
+             + groups +
+             '<div class="pl-group" data-pl-ranked hidden><div class="pl-sector"><div><h2>All sectors together</h2><p>Ordered by the gap between the base case and the share price. '
+             'The order follows from each report\'s assumptions, so it is not a list of what to buy.</p></div></div><ul class="pl-rows"></ul></div>\n'
+             '<p class="chart-note">Prices of 18 Dec 2026, banks 24 Dec 2026, Eversource 3 Dec 2026. A wider bar means the value depends more on something nobody controls, '
+             'such as the oil price or the return on equity investors believe in.</p>\n</div>\n</section>\n')
+    # the opening explains the chart with one real company: the one whose base case is furthest above its price, so the labels have room
+    x = max(rows, key=lambda q: q["base"] / q["price"])
+    key = (f'<figure class="pl-key forest"><figcaption>How to read it: {x["name"]}</figcaption>\n<div class="pl-demo"><span class="pl-at price" style="right:{round(100 - X(0), 2)}%">Share price<b>{n(x["price"], "usd")}</b></span>'
+           f'<span class="pl-at base" style="left:{X(x["base"] / x["price"] - 1)}%">Base case<b>{n(x["base"], "usd0")}</b></span>{bar(x)}'
+           f'<span class="pl-end" style="right:{round(100 - X(x["bear"] / x["price"] - 1), 2)}%">Bear</span><span class="pl-end" style="left:{X(x["bull"] / x["price"] - 1)}%">Bull</span></div>\n'
+           '<p>The bar runs from the bear case to the bull case. The dot is the share price and the tick is the base case, on the same scale for every company.</p></figure>')
+    hero = ('<section class="hero pl-hero">\n<div class="wrap">\n<div class="stack">\n<h1>What is each share price already paying for?</h1>\n'
+            '<p class="lede">Equity research by sector, from public filings. Each report works out what a company has to deliver to be worth its price, then estimates a range of fair value.</p>\n'
+            f'<nav class="pl-jump" aria-label="Sectors">{"".join(f"<a href=\"#{k}\">{lab}</a>" for k, lab, *_ in SECTORS)}</nav>\n{NEUTRAL}\n</div>\n{key}\n</div>\n</section>\n')
+    steps = brief([("One question", "Start from the one thing the share price depends on: the return on equity for banks, the oil price for producers, funded growth for utilities."),
+                   ("More than one method", "Use the valuation model that fits the business, then multiples as a check, in bear, base and bull cases."),
+                   ("Try to break it", "Change the assumptions and run the models on past years where possible. Drop what does not hold."),
+                   ("Trace every number", "Label each figure Reported, Guidance, Market or Assumption, and trace it to a model or a source by a script. Methods: "
                     '<a href="projects/big-banks/METHODOLOGY.md">banks</a>, <a href="projects/oil-majors/METHODOLOGY.md">oil and gas</a>, <a href="projects/equity-research/METHODOLOGY.md">utilities</a>.')]).replace("The project in brief", "How I research a company")
-    body = (head(title + " | Patrik Vilbergsson", desc, "equity-research", "equity-research") + hero + section('<h2 style="margin:0 0 1rem">Sectors</h2>\n' + cards)
-            + section('<h2 style="margin:0 0 1rem">Coverage</h2>\n' + cov, "band", "coverage") + section(steps)
+    body = (head(title + " | Patrik Vilbergsson", desc, "equity-research", "equity-research") + hero + board + section(steps, "band pl-how")
             + foot("Data on these pages: public SEC filings and releases by the companies covered and public market prices. Analytical studies, not investment advice.", dash=False))
     return write("equity-research", d, body)
 
