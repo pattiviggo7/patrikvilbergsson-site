@@ -181,6 +181,13 @@ def export(con, max_passage_chars=2400) -> dict:
     if not insights:
         insights.append(["No statement disagrees with the reported figures.", "See the comparison table for the trend."])
 
+    # ---- management track record: counts, not a grade
+    track = track_record(gtrack, claims, con)
+    for r in track["rows"]:
+        want_pas.add(r["pid"]); want_pas.add(r["first_pid"])
+        if r["afig"]:
+            want_fig.add(r["afig"])
+
     # ---- figures and passages that anything points to
     figures = {}
     for r in fig[fig["id"].isin(want_fig)].itertuples():
@@ -210,10 +217,106 @@ def export(con, max_passage_chars=2400) -> dict:
         "docs": [{"id": int(r.id), "t": r.title, "k": r.kind, "filed": r.filed, "pe": r.period_end, "url": r.source_url or ""}
                  for r in docs.itertuples()],
         "tiles": tiles, "insights": insights, "labels": labels, "table": TABLE, "metrics": rows,
-        "guidance": guid, "claims": cl,
+        "guidance": guid, "claims": cl, "track": track,
         "risks": {"changes": changes, "headwinds": headwinds, "counts": rf_counts, "all": all_rf},
         "figures": figures, "passages": passages, "report": rep["html"], "report_md": rep["markdown"],
     }
+
+
+def period_month(d: str) -> str:
+    return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(d[5:7]) - 1] + " " + d[:4]
+
+
+def times(n: int) -> str:
+    return "once" if n == 1 else "twice" if n == 2 else f"{n} times"
+
+
+SMALL = 4  # fewer judged guides than this and the page says the record is too short to read much into
+
+
+def track_record(gtrack: pd.DataFrame, claims: pd.DataFrame, con=None) -> dict:
+    """How management's words compared with what it later reported, as counts with the rows behind them.
+
+    Guidance: every target period with a reported result, judged on the last range given before the
+    result (as the tracker does) and also on the first range given, since a range raised three times
+    and then beaten says less than a first range beaten. Revisions: each update to an earlier range.
+    Statements: the commentary check's verdicts, grouped. No score or grade: the counts are the record."""
+    rows, pending = [], []
+    if not gtrack.empty:
+        g = gtrack.sort_values(["metric_key", "target_end", "target_months", "filed"])
+        for _, grp in g.groupby(["metric_key", "target_end", "target_months"], sort=False):
+            last, first = grp.iloc[-1], grp.iloc[0]
+            if last["outcome"] not in ("Above range", "Within range", "Below range"):
+                if len(grp) > 1:  # an open target that has already been revised: the path so far
+                    pending.append({"metric": _short(con, last["metric_label"]) if con is not None else last["metric_label"],
+                                    "target": last["target_period"], "tend": last["target_end"],
+                                    "path": [{"lo": _num(r.low), "hi": _num(r.high), "filed": r.filed, "status": r.status,
+                                              "pid": int(r.passage_id)} for r in grp.itertuples()]})
+                continue
+            act = float(last["actual"])
+            fmid = (first["low"] + first["high"]) / 2
+            rows.append({"metric": _short(con, last["metric_label"]) if con is not None else last["metric_label"],
+                         "target": last["target_period"], "tend": last["target_end"], "tmo": int(last["target_months"]),
+                         "lo": _num(last["low"]), "hi": _num(last["high"]), "filed": last["filed"],
+                         "first_lo": _num(first["low"]), "first_hi": _num(first["high"]), "first_filed": first["filed"],
+                         "updates": int(len(grp) - 1), "actual": act, "outcome": last["outcome"],
+                         "vs_mid": _num(last["vs_mid_pct"]), "first_vs_mid": (act / fmid - 1) if fmid else None,
+                         "first_outcome": "Above range" if act > first["high"] else "Below range" if act < first["low"] else "Within range",
+                         "pid": int(last["passage_id"]), "first_pid": int(first["passage_id"]),
+                         "afig": int(last["actual_figure_id"]) if pd.notna(last["actual_figure_id"]) else None})
+    rows.sort(key=lambda r: (r["tend"], r["tmo"], r["metric"]))
+    n = len(rows)
+    outcomes = {k: sum(1 for r in rows if r["outcome"] == k) for k in ("Above range", "Within range", "Below range")}
+    first = {k: sum(1 for r in rows if r["first_outcome"] == k) for k in ("Above range", "Within range", "Below range")}
+    vs = [r["vs_mid"] for r in rows if r["vs_mid"] is not None]
+    fvs = [r["first_vs_mid"] for r in rows if r["first_vs_mid"] is not None]
+    rev = {}
+    if not gtrack.empty:
+        for s_ in gtrack["status"]:
+            if s_ != "Initiated":
+                rev[s_] = rev.get(s_, 0) + 1
+    vc = claims["verdict"].value_counts().to_dict() if not claims.empty else {}
+    stmts = {"checked": int(len(claims)),
+             "consistent": int(vc.get("Supported", 0) + vc.get("Matches filing", 0)),
+             "definition": int(vc.get("Definition differs", 0)),
+             "disagree": int(vc.get("Contradicted", 0) + vc.get("Differs from filing", 0) + vc.get("Mixed", 0)),
+             "unchecked": int(vc.get("Not checkable", 0))}
+
+    lines = []
+    if n:
+        a, b = outcomes["Above range"], outcomes["Below range"]
+        avg = sum(vs) / len(vs) * 100 if vs else 0
+        lines.append(f"Results came in above the final guided range {a} of {n} times" +
+                     (f" and below it {times(b)}" if b else ", never below it") +
+                     f", on average {abs(avg):.1f}% {'above' if avg >= 0 else 'below'} the midpoint.")
+        upd = [r for r in rows if r["updates"]]
+        if upd and fvs:
+            favg = sum(fvs) / len(fvs) * 100
+            lines.append(f"Against the first range given for each period the gap is {abs(favg):.1f}% "
+                         f"{'above' if favg >= 0 else 'below'} the midpoint; {first['Above range']} of {n} beat even that.")
+    up, down = rev.get("Raised", 0), rev.get("Lowered", 0)
+    if up or down or rev:
+        held = rev.get("Maintained", 0) + rev.get("Narrowed", 0) + rev.get("Widened", 0)
+        lines.append(f"Of {sum(rev.values())} updates to an earlier range, {up} raised it, {down} lowered it"
+                     + (f" and {held} kept or reshaped it." if held else "."))
+    rng = lambda x: fmt(x["lo"], "USD") + ("" if x["lo"] == x["hi"] else " to " + fmt(x["hi"], "USD"))
+    for pnd in pending[:2]:
+        pa = pnd["path"]
+        cnt = {}
+        for x in pa[1:]:
+            cnt[x["status"]] = cnt.get(x["status"], 0) + 1
+        if len(cnt) == 1:
+            moved = f"{next(iter(cnt)).lower()} {times(len(pa) - 1)}"
+        else:
+            moved = f"updated {times(len(pa) - 1)} (" + ", ".join(f"{k.lower()} {times(v)}" for k, v in cnt.items()) + ")"
+        lines.append(f"Still open: the {pnd['target']} {pnd['metric']} "
+                     f"outlook, {moved} so far, from {rng(pa[0])} ({period_month(pa[0]['filed'])}) to {rng(pa[-1])} ({period_month(pa[-1]['filed'])}).")
+    if stmts["checked"]:
+        lines.append(f"Of {stmts['checked']} statements about results, {stmts['disagree']} disagree with the reported figures"
+                     + (f" and {stmts['definition']} use the company's own definition of a standard measure." if stmts["definition"] else "."))
+    return {"rows": rows, "pending": pending, "judged": n, "outcomes": outcomes, "first": first,
+            "avg_vs_mid": (sum(vs) / len(vs)) if vs else None, "avg_first_vs_mid": (sum(fvs) / len(fvs)) if fvs else None,
+            "revisions": rev, "statements": stmts, "small": n < SMALL, "lines": lines}
 
 
 def export_docs(con, budget: int = 2_600_000) -> dict:

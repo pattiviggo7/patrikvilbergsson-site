@@ -72,7 +72,7 @@ def fix_units(doc):
 def analyze(con, fy_end_month: int = 12, llm=None, company: str = "") -> dict:
     db.reset_analysis(con)
     docs = db.df(con, "SELECT id, name, kind, title, filed, period_end, source_url, fmt FROM documents ORDER BY filed, id")
-    pas = db.df(con, "SELECT id, doc_id, ord, kind, section, page, text, bold FROM passages ORDER BY doc_id, ord")
+    pas = db.df(con, "SELECT id, doc_id, ord, kind, section, page, text, bold, rows_json FROM passages ORDER BY doc_id, ord")
     fig = db.df(con, "SELECT * FROM figures")
     stats = {"documents": len(docs), "passages": len(pas), "figures": len(fig), "llm_items": 0, "llm_dropped": 0}
 

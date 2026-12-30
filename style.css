@@ -1444,12 +1444,26 @@ td.wh-base { background: var(--panel); font-weight: 600; }
 .rc-docpage .rc-srctable { margin: 0 0 10px; }
 .rc-hitp { border-left: 2px solid var(--mark); padding-left: 10px; }
 .rc-dl { display: flex; flex-wrap: wrap; gap: 8px; }
+.rc-tr-teaser { border-left: 2px solid var(--accent); padding: 2px 0 4px 14px; margin: 18px 0 6px; }
+.rc-tr-teaser .rc-h { margin-top: 0; }
+.rc-tr-teaser p { margin: 0 0 8px; max-width: 72ch; }
+.rc-warn { border-left: 2px solid var(--bad); padding-left: 12px; color: var(--ink); margin: 0 0 12px; }
+.rc-div { display: grid; gap: 6px; max-width: 760px; margin: 4px 0 8px; }
+.rc-div-row { display: grid; grid-template-columns: minmax(9rem, 17rem) 1fr 4rem; gap: 10px; align-items: center; font-size: 0.85rem; }
+.rc-div-t { position: relative; height: 12px; background: var(--panel); border-radius: 2px; }
+.rc-div-t.two::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--ink-soft); }
+.rc-div-t i { position: absolute; top: 0; bottom: 0; background: var(--mark); }
+.rc-div-t i.neg { background: var(--bad); }
+.rc-sub { display: block; font-size: 0.72rem; color: var(--ink-soft); }
+.rc-path { margin: 0 0 8px; font-size: 0.9rem; }
+.rc-path .rc-sub { display: inline; margin-left: 4px; }
 @media (max-width: 640px) {
   .rc-out { padding: 14px; margin-left: -8px; margin-right: -8px; }
   .rc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rc-table th, .rc-table td { padding: 6px 8px; font-size: 0.8rem; }
   .rc-table td:first-child { white-space: normal; min-width: 9rem; }
   .rc-bar { grid-template-columns: 7.5rem 1fr 1.6rem; font-size: 0.8rem; }
+  .rc-div-row { grid-template-columns: 8.5rem 1fr 3.4rem; font-size: 0.78rem; }
 }
 /* On fair value ranges the dot is always the market price. */
 .viz-ev .vdot { background: var(--blue); }
