@@ -340,7 +340,7 @@ def company(t, CC):
                  + dl(d, "One page summary", f"{DOCS}{file}-one-page-summary.pdf") + dl(d, "Excel model", model, download=True)
                  + dl(d, "Slides (PowerPoint)", f"{DOCS}{file}-deck.pptx", download=True)
                  + '<a class="jump" href="#dashboard">Jump to the fair value explorer</a></div>')
-    hero = (f'{cover(t)}<div class="wrap stack">\n{shell.logos({"NEE": "nextera", "DUK": "duke"}[t])}\n<p class="eyebrow">Equity research · NYSE: {t} · data to 19 Dec 2026</p>\n'
+    hero = (f'{cover(t)}<div class="wrap stack">\n{shell.logos({"NEE": "nextera", "DUK": "duke"}[t])}\n<p class="eyebrow">Utilities equity research, NYSE: {t}, data to 19 Dec 2026</p>\n'
             f'<h1>{esc(title)}</h1>\n<p class="lede">{lede}</p>\n{stats_html}\n{NEUTRAL}\n{downloads}\n'
             f'<p class="note">Part of a two company study: <a href="nee-vs-duk.html">NextEra or Duke, which pays better for the risk?</a></p>\n</div>\n</section>\n')
 
@@ -429,7 +429,7 @@ def comparison(CC):
                  + dl(d, "Excel comparison", "projects/equity-research/comparison/nee_vs_duk.xlsx", download=True)
                  + dl(d, "Slides (PowerPoint)", f"{DOCS}NEE-vs-DUK-deck.pptx", download=True)
                  + '<a class="jump" href="#dashboard">Jump to the comparison dashboard</a></div>')
-    hero = (f'{cover("both")}<div class="wrap stack">\n{shell.logos("nextera", "duke")}\n<p class="eyebrow">Equity research · NEE vs DUK · data to 19 Dec 2026</p>\n'
+    hero = (f'{cover("both")}<div class="wrap stack">\n{shell.logos("nextera", "duke")}\n<p class="eyebrow">Utilities equity research, NEE against DUK, data to 19 Dec 2026</p>\n'
             f'<h1>{esc(title)}</h1>\n<p class="lede">{lede}</p>\n{stats_html}\n{NEUTRAL}\n{downloads}\n'
             f'<p class="note">Company pages: <a href="nextera.html">NextEra Energy</a> and <a href="duke.html">Duke Energy</a>. '
             f'All coverage: <a href="equity-research.html">Equity research</a>.</p>\n</div>\n</section>\n')
@@ -563,7 +563,7 @@ def utilities(CC):
 </div>
 </article>
 </div>"""
-    hero = (f'{cover("both")}<div class="wrap stack">\n{shell.logos("nextera", "duke", "eversource")}\n<p class="eyebrow">Equity research · Power and utilities · public filings</p>\n'
+    hero = (f'{cover("both")}<div class="wrap stack">\n{shell.logos("nextera", "duke", "eversource")}\n<p class="eyebrow">Equity research on power and utilities, from public filings</p>\n'
             f'<h1>{esc(title)}</h1>\n<p class="lede">NextEra, Duke and Eversource all trade above my base fair value. NextEra grows fastest and needs the most outside money; '
             f'Duke pays slightly better for the risk.</p>\n{NEUTRAL}\n</div>\n</section>\n')
     body = (head(title + " | Patrik Vilbergsson", desc, "utilities", "utilities") + hero

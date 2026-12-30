@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..', '..');
 
 // Thumbnail name: the chart on that page it shows.
 const CHARTS = {
-  'nee-vs-duk': '.chart', 'big-banks': '[aria-labelledby^="c1"]', 'oil-majors': '[aria-labelledby^="c2"]', whoop: '.chart', 'hubspot-plan': '.chart', eversource: '.chart',
+  'nee-vs-duk': '.chart', 'big-banks': '[aria-labelledby^="c1"]', 'oil-majors': '[aria-labelledby^="c2"]', whoop: '.chart', 'hubspot-plan': '.chart', eversource: '.chart', 'client-portfolio': '.chart',
   portfolio: '#op-p-frontier svg', 'break-even': '.ci-chart svg', 'compound-interest': '.ci-chart svg'
 };
 
@@ -30,20 +30,41 @@ const PAGES = { dcf: ['dcf.html', '#dcf-headline'], explainer: ['explainer.html?
     await p.close();
   };
 
+  // At thumbnail size a chart's labels are too small to read, so the picture shows the marks alone,
+  // cropped to them and drawn heavier. The title and finding beside it say what they mean.
   for (const [name, sel] of Object.entries(CHARTS)) {
     await shot(1200, 750, name + '.html', (sel) => {
       const svg = [...document.querySelectorAll(sel)].find(e => e.querySelectorAll('*').length > 5);
       if (!svg) return false;
       const box = document.createElement('div'), wrap = document.createElement('div'), clone = svg.cloneNode(true);
       box.style.cssText = 'position:fixed;inset:0;z-index:999;background:var(--band);display:grid;place-items:center';
-      clone.classList.add('on'); clone.style.cssText = 'width:1080px;height:640px;max-width:none;min-width:0';
+      clone.classList.add('on'); clone.style.cssText = 'width:1080px;height:640px;max-width:none;min-width:0;overflow:visible';
       wrap.className = svg.parentElement.className; wrap.style.cssText = 'border:0;background:none;margin:0;max-width:none;overflow:visible';
       wrap.appendChild(clone); box.appendChild(wrap); document.body.appendChild(box);
+      clone.querySelectorAll('text, title').forEach(t => t.remove());
+      clone.querySelectorAll('*').forEach(e => { e.style.transition = 'none'; });
+      // Legend keys sit above the plot; without their labels they would read as data.
+      const tops = [...clone.querySelectorAll('.grid')].map(g => g.getBBox().y), top = tops.length ? Math.min(...tops) : -1e9;
+      clone.querySelectorAll('rect, circle, line').forEach(e => { const b = e.getBBox(); if (b.y + b.height < top) e.remove(); });
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      const grid = e => /grid|axis/.test(e.getAttribute('class') || '');
+      clone.querySelectorAll('rect, circle, line, path, polyline, polygon').forEach(e => {
+        const b = e.getBBox(), st = getComputedStyle(e);
+        if (grid(e) || st.display === 'none' || (st.fill === 'none' && st.stroke === 'none') || (!b.width && !b.height)) return;
+        if (st.fill === 'rgba(0, 0, 0, 0)' || st.fillOpacity === '0') return;
+        x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
+      });
+      clone.setAttribute('viewBox', [x0 - 6, y0 - 6, x1 - x0 + 12, y1 - y0 + 12].join(' '));
+      clone.removeAttribute('width'); clone.removeAttribute('height');
+      const heavier = 1.5;
+      clone.querySelectorAll('circle').forEach(c => { if (+c.getAttribute('r') > 2) c.setAttribute('r', c.getAttribute('r') * heavier); });
+      clone.querySelectorAll('polyline, path, .line').forEach(e => { const w = parseFloat(getComputedStyle(e).strokeWidth); if (w >= 2 && getComputedStyle(e).fill === 'none') e.style.strokeWidth = w * heavier; });
     }, sel, `thumb-${name}.png`);
   }
 
   for (const [name, [url, sel]] of Object.entries(PAGES)) {
-    const p = await b.newPage({ viewport: { width: 1200, height: 750 }, reducedMotion: 'reduce' });
+    // Drawn at 800px wide so the words stay readable in a small picture.
+    const p = await b.newPage({ viewport: { width: 800, height: 500 }, deviceScaleFactor: 1.5, reducedMotion: 'reduce' });
     await p.goto(BASE + '/' + url); await p.waitForTimeout(name === 'explainer' ? 9000 : 2500);
     const ok = await p.evaluate(sel => {
       const el = document.querySelector(sel); if (!el || !el.offsetHeight) return false;

@@ -1537,7 +1537,7 @@ input[type="range"], input[type="radio"], input[type="checkbox"] { accent-color:
 .rv-work .fig { font: 500 1.9rem/1 var(--font-display); }
 .rv-work h2 { font-size: 1.3rem; }
 /* Tableau screenshots have a white page: let the card colour show through it. */
-.thumb img:is([src$="/client-portfolio.webp"], [src$="/hubspot.webp"]) { mix-blend-mode: multiply; }
+.thumb img[src$="/hubspot.webp"] { mix-blend-mode: multiply; }
 :root[data-theme="dark"] :is(.rows:not(.collection), .rows.collection) .row .thumb { background: #F4EEE2; }
 pre, code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.86em; }
 @media (max-width: 620px) { main > section > .wrap > h2::after { min-width: 0; max-width: 40%; } }
@@ -1759,4 +1759,114 @@ h3.sub:not(:first-of-type) { margin-top: 20px; }
   .bk-val { text-align: right; }
   .bk-val strong { font-size: 1.5rem; }
   .bk-axis > div:not(.bk-track) { display: none; }
+}
+
+/* ---------- Design pass, Dec 29 2026 ----------
+   Quieter labels, the key figures beside the headline, projects grouped by theme, one style for
+   every row of result figures, and floating buttons that step aside while the visitor reads. */
+
+/* Labels are plain sentences. Only the home page keeps its small capitals. */
+.eyebrow { font-size: 0.95rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--ink-soft); }
+.home-hero .eyebrow { text-transform: uppercase; font-weight: 500; }
+.pa-presets > span, .pa-head .pa-h3, .rc-docpage .rc-srcdoc { letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
+
+/* Tool lists wrap without a stray dot at the start of a line. */
+.meta { gap: 4px 20px; }
+.chip { font-size: 0.93rem; }
+.chip + .chip::before { content: none; }
+
+/* Covers without a photo: headline on the left, the key figures as a ledger on the right. */
+@media (min-width: 1021px) {
+  .hero:not(.photo) > .stack:has(> :is(.stats, .wh-big)) { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-rows: repeat(9, auto) 1fr; column-gap: clamp(56px, 7vw, 112px); }
+  .hero:not(.photo) > .stack:has(> :is(.stats, .wh-big)) > * { grid-column: 1; justify-self: start; }
+  .hero:not(.photo) > .stack > :is(.stats, .wh-big) { grid-column: 2; grid-row: 1 / span 10; justify-self: stretch; align-self: start; display: block; margin: 0; padding: 0; border-block: 0; border-top: 2px solid var(--mark); }
+  .hero:not(.photo) > .stack > :is(.stats, .wh-big) > div, .hero:not(.photo) > .stack > .stats > div + div { padding: 20px 0 22px; border-left: 0; border-top: 0; border-bottom: 1px solid var(--rule); }
+  .hero:not(.photo) > .stack > .wh-big > .wh-big-vs { display: none; }
+  .hero:not(.photo) > .stack > .stats span { max-width: 40ch; }
+}
+
+/* Projects page: a theme on the left that stays in view, its projects as ruled rows on the right. */
+.work-group { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 80px); align-items: start; }
+.work-head { position: sticky; top: 108px; }
+.work-head p { margin-top: 10px; color: var(--ink-soft); }
+.work .rows { gap: 0; }
+.work .rows:not(.collection) .row { position: relative; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) auto; gap: 32px; padding: 28px 0; overflow: visible; background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; align-items: start; }
+.work .rows .row:first-child { padding-top: 0; }
+.work .rows .row:last-child { border-bottom: 0; padding-bottom: 0; }
+.work .rows:not(.collection) .row .thumb { aspect-ratio: 16 / 10; min-height: 0; height: auto; grid-area: auto; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+.work .rows:not(.collection) .row > div { padding-block: 0; grid-area: auto; }
+.work .row h3 { font-size: 1.6rem; }
+.work .row h3 a::after { content: ""; position: absolute; inset: 0; }
+.work .row:hover h3 a { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.work .rows:not(.collection) .row p.tool { padding: 0; margin-top: 12px; text-align: left; font: 0.9rem/1.5 var(--font-body); color: var(--ink-soft); }
+.work .row > .co { display: flex; flex-wrap: wrap; justify-content: flex-end; width: 82px; gap: 10px; }
+.work .row > .co img { width: 36px; height: 36px; }
+@media (max-width: 1020px) {
+  .work-group { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .work-head { position: static; }
+}
+@media (max-width: 620px) {
+  .work .rows:not(.collection) .row { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 28px 0; }
+  .work .rows:not(.collection) .row:has(.co) .thumb { order: 0; }
+  .work .rows:not(.collection) .row:has(.co) > div { padding: 0; }
+  .work .rows:not(.collection) .row > div { padding-inline: 0; }
+  .work .row > .co { width: auto; justify-content: flex-start; order: 1; }
+  .work .row > div { order: 2; }
+}
+
+/* Tools page: what it answers, what it found, then the method for those who want it. */
+.collection .finding { margin-top: 10px; }
+.tool-how { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 0.95rem; }
+.tool-how summary { cursor: pointer; color: var(--ink-soft); width: fit-content; }
+.tool-how summary:hover { color: var(--ink); }
+.tool-how p { margin-top: 10px; }
+.row .tool-how .tool { font: 0.9rem/1.5 var(--font-body); text-align: left; }
+.rows.collection .row:first-child { grid-template-areas: "thumb body"; grid-template-rows: auto; align-items: center; }
+@media (max-width: 860px) { .rows.collection .row:first-child { grid-template-areas: "thumb" "body"; } }
+
+/* One style for every row of result figures: serif numbers between rules, no boxes. */
+.ci-kpis:not(.pa-kpis, .rc-kpis) { grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); }
+.ci-kpis { gap: 0 24px; border-top: 1px solid var(--rule); margin-block: 18px 24px; }
+.ci-kpis div { background: none; border-radius: 0; padding: 12px 0 12px; border-bottom: 1px solid var(--rule); }
+.ci-kpis dt { font-size: 0.85rem; line-height: 1.35; }
+.ci-kpis dd, .ci-kpis .fx-key dd { margin-top: 4px; font: 500 1.5rem/1.15 var(--font-display); color: var(--accent); }
+.rc-kpis dd.rc-vs { font-size: 0.85rem; }
+
+/* Headlines above results are short sentences: keep them off the controls above. */
+main section .wrap > p + :is(.ci-scenarios, .ci-kpis, .table-wrap, .embed, video, figure, .er-dash) { margin-top: 20px; }
+main :is(p, h2, h3) + :is(.table-wrap, .ci-chart, .pa-chart, figure, .bk-board) { margin-top: 16px; }
+.how-body p + h3 { margin-top: 24px; }
+.takes > .take + .chart-fig { margin-top: 0; }
+@media (max-width: 1020px) { .takes > .take + .chart-fig { margin-top: 24px; } }
+
+/* Wide charts on phones show a soft edge while there is more to swipe to. */
+section { --here: var(--paper); }
+section.band { --here: var(--band); }
+@media (max-width: 700px) {
+  .chart-scroll {
+    background:
+      linear-gradient(90deg, var(--here) 40%, transparent) 0 0 / 32px 100% no-repeat local,
+      linear-gradient(270deg, var(--here) 40%, transparent) 100% 0 / 32px 100% no-repeat local,
+      linear-gradient(90deg, color-mix(in srgb, var(--ink) 22%, transparent), transparent) 0 0 / 12px 100% no-repeat scroll,
+      linear-gradient(270deg, color-mix(in srgb, var(--ink) 22%, transparent), transparent) 100% 0 / 12px 100% no-repeat scroll;
+  }
+}
+
+/* Nothing is cut off at the right edge: chart labels may overhang, notes in tables wrap. */
+.ci-chart svg { overflow: visible; }
+.grid-2 td:last-child:not(.num) { white-space: normal; }
+
+/* Floating buttons step aside while the page scrolls down and return on the way up. */
+.chat-open { transition: background-color 0.2s, opacity 0.2s, transform 0.2s; }
+.reading .chat-open:not(:focus-visible), .reading .to-top:not(:focus-visible) { opacity: 0; transform: translateY(10px); pointer-events: none; }
+
+/* Reduced motion: chart lines appear finished. */
+@media (prefers-reduced-motion: reduce) { .js .chart .line.actual, .js .chart .line.naive { transition: none; } .chat-open { transition: none; } }
+
+/* Tablets: the footer and the tool cards stack instead of squeezing into a narrow column. */
+@media (max-width: 1020px) { .site-foot .wrap.foot-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .rows.collection .row > :is(.thumb, div) { grid-column: 1; grid-row: auto; }
+  .rows.collection .row:first-child { grid-template-areas: none; }
+  .rows.collection .row:first-child > :is(.thumb, div) { grid-area: auto; }
 }

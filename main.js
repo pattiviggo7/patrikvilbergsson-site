@@ -225,9 +225,12 @@ document.querySelectorAll('[data-copy]').forEach(function (btn) {
   top.setAttribute('aria-label', 'Back to top');
   top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
   document.body.appendChild(top);
-  var ticking = false;
+  var ticking = false, last = window.scrollY || 0;
   function onScroll() {
     var y = window.scrollY || 0;
+    // The chat and Top buttons step aside while the page scrolls down, so they never cover what is being read.
+    var end = y + window.innerHeight > document.documentElement.scrollHeight - 120;
+    if (Math.abs(y - last) > 6) { document.body.classList.toggle('reading', y > last && y > 80 && !end); last = y; }
     if (head) head.classList.toggle('scrolled', y > 8);
     top.classList.toggle('show', y > window.innerHeight);
     ticking = false;
