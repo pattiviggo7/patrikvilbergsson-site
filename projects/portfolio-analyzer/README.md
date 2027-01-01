@@ -9,7 +9,7 @@ The page is `portfolio.html` at the site root. Everything behind it lives here.
 | `data.js` | Monthly returns for every holding, July 1990 to September 2026 (built by `build.py`). |
 | `analyzer.js` | The original analyzer: growth, drawdowns, risk share, correlation, rolling figures. |
 | `optimizer.js` | The optimisation engine: Markowitz frontier (active set quadratic programming), maximum Sharpe, lowest volatility, target volatility, holding limits, VaR and CVaR, stress windows, block bootstrap Monte Carlo, walk forward backtest with trading costs. |
-| `optimizer-ui.js` | The "Optimise the mix" section: objectives, controls and the six tabs. |
+| `optimizer-ui.js` | The "Optimise the mix" section: objectives, controls and the six tabs. "Use these weights" puts the selected mix into the holdings above (`applyWeights` in `analyzer.js`), with the original weights kept for comparison, for "Restore my weights" and in the page link. |
 
 ## What checks it
 
@@ -20,6 +20,7 @@ The page is `portfolio.html` at the site root. Everything behind it lives here.
 | `run_optimizer.js` | Lets Python call the JavaScript engine with the same inputs. |
 | `build_excel.py` | Builds `docs/portfolio-optimizer-validation.xlsx`, an Excel check with live formulas (needs LibreOffice to recalculate). |
 | `build_report.py` | Builds `docs/methodology-and-validation.pdf` and `docs/METHODOLOGY.md`. |
+| `apply.test.js` | Node test of the weights "Use these weights" fills in: they add to exactly 100%, respect the limits and give the risk and return the optimiser showed. Runs with `npm test`. |
 | `checks.py` | Runs every analyzer check and then `validate.py`. |
 
 ## Rebuild everything

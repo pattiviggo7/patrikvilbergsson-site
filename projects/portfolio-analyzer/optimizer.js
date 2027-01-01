@@ -431,7 +431,11 @@
       paybackMonths: gain > 0 ? 12 * cost / gain : null };
   }
 
-  var api = { moments: moments, solveQP: solveQP, project: project, trace: trace, maxSharpe: maxSharpe,
+  // The holding limit in force: the one chosen, unless n holdings at that limit cannot add to 100%.
+  // Then the next 5% step above an equal split, so the optimiser still has a choice to make.
+  function fitCap(cap, n) { return cap * n >= 1 - 1e-9 ? cap : Math.min(100, 5 * (Math.floor(20 / n + 1e-9) + 1)) / 100; }
+
+  var api = { fitCap: fitCap, moments: moments, solveQP: solveQP, project: project, trace: trace, maxSharpe: maxSharpe,
     targetVol: targetVol, maxReturn: maxReturn, optimise: optimise, bounds: bounds, measures: measures,
     tailRisk: tailRisk, quantile: quantile, monteCarlo: monteCarlo, mulberry32: mulberry32,
     portSeries: portSeries, pathStats: pathStats, backtest: backtest, stress: stress, STRESS: STRESS, trades: trades };

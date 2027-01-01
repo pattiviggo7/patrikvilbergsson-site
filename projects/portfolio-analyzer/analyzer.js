@@ -140,7 +140,18 @@
     };
   }
 
-  var api = { compute: compute, stats: stats, PRESETS: PRESETS, label: label, indexOf: indexOf, refresh: function () { if (typeof update === 'function') update(); } };
+  // Optimiser weights (decimals adding to 1) as percents with one decimal that add to exactly 100.
+  // The largest remainders are rounded up, so no weight passes a whole percent cap or floor.
+  function roundWeights(w) {
+    var raw = w.map(function (x) { return Math.max(0, x) * 1000; });
+    var out = raw.map(function (x) { return Math.floor(x + 1e-6); });
+    var left = 1000 - out.reduce(function (s, x) { return s + x; }, 0);
+    raw.map(function (x, i) { return [x - out[i], i]; }).sort(function (a, b) { return b[0] - a[0]; })
+      .slice(0, Math.max(0, left)).forEach(function (p) { out[p[1]]++; });
+    return out.map(function (x) { return x / 10; });
+  }
+
+  var api = { compute: compute, stats: stats, roundWeights: roundWeights, PRESETS: PRESETS, label: label, indexOf: indexOf, refresh: function () { if (typeof update === 'function') update(); } };
   window.PortfolioAnalyzer = api;
   if (typeof document === 'undefined') return;
 
@@ -158,6 +169,47 @@
   var state = { holdings: PRESETS.multi.h.map(function (h) { return { key: h[0], weight: h[1] }; }), start: Y0, end: yearOf(D.n - 1), rebalance: 'm' };
   var last = null;
 
+  // Optimised weights in use. applied = {fit, edited, from}: fit says which objective and months the
+  // weights came from, from is what to go back to ({holdings, applied}). Until the visitor edits them,
+  // the optimiser keeps measuring from the original weights, so dropped holdings stay on its menu.
+  var applied = null, restored = false;
+  function copy(hs) { return hs.map(function (h) { return { key: h.key, weight: h.weight }; }); }
+  function inUse() { return applied && !applied.edited; }
+  function markWas() {
+    var total = applied.from.holdings.reduce(function (s, h) { return s + h.weight; }, 0);
+    state.holdings.forEach(function (h, i) { h.was = applied.from.holdings[i].weight / total; });
+  }
+  // w: decimals, one per holding with a weight above zero in the original mix.
+  function applyWeights(w, fit) {
+    var from = inUse() ? applied.from : { holdings: copy(state.holdings), applied: applied };
+    var pcts = roundWeights(w), j = 0;
+    state.holdings = from.holdings.map(function (h) { return { key: h.key, weight: h.weight > 0 ? pcts[j++] : 0 }; });
+    applied = { fit: fit, edited: false, from: from }; restored = false;
+    markWas(); renderHoldings(); update();
+  }
+  function restoreWeights() {
+    if (!applied) return;
+    var from = applied.from;
+    state.holdings = copy(from.holdings); applied = from.applied; restored = true;
+    renderHoldings(); update();
+  }
+  function forgetApplied() { applied = null; restored = false; }
+  function edited() { if (applied) applied.edited = true; restored = false; }
+  api.applyWeights = applyWeights; api.restoreWeights = restoreWeights; api.writeUrl = writeUrl;
+  // The weights in use, in the order applyWeights takes them, or null.
+  api.appliedWeights = function () {
+    return inUse() ? state.holdings.filter(function (h, i) { return applied.from.holdings[i].weight > 0; }).map(function (h) { return h.weight; }) : null;
+  };
+  function renderApplied() {
+    var fit = applied && applied.fit;
+    $('pa-applied').hidden = !applied && !restored;
+    $('pa-restore').hidden = !applied;
+    $('pa-rows').classList.toggle('compared', !!inUse());
+    $('pa-applied-h').textContent = !applied ? 'Your weights are back' : applied.edited ? 'Optimised weights, edited by you' : 'Optimised weights in use';
+    $('pa-applied-t').textContent = !applied ? '' : applied.edited ? 'The optimiser now starts from this mix.'
+      : window.PAOptimizerUI.fitName(fit) + ', fitted to ' + label(fit.a) + ' to ' + label(fit.b) + '. Change the years below to see how they did outside the period they were fitted to.';
+  }
+
   function assetOptions(sel) {
     var groups = {};
     assets().forEach(function (a) { (groups[a.group] = groups[a.group] || []).push(a); });
@@ -174,7 +226,8 @@
         '<select aria-label="Holding ' + (i + 1) + '" data-i="' + i + '" data-f="key">' + assetOptions(h.key) + '</select>' +
         '<label class="pa-w"><span class="sr-only">Weight of holding ' + (i + 1) + ' in percent</span><input type="number" inputmode="decimal" min="0" max="100" step="5" value="' + h.weight + '" data-i="' + i + '" data-f="weight"><span aria-hidden="true">%</span></label>' +
         '<button type="button" class="btn pa-x" data-del="' + i + '" aria-label="Remove ' + esc(assetLabel(h.key)) + '"' + (state.holdings.length === 1 ? ' disabled' : '') + '>×</button>' +
-        '<span class="pa-wbar" aria-hidden="true"><i></i></span></div>';
+        '<span class="pa-wbar" aria-hidden="true"><i></i>' + (h.was === undefined ? '' : '<b style="left:' + (100 * h.was).toFixed(1) + '%"></b>') + '</span>' +
+        (h.was === undefined ? '' : '<span class="pa-was">was ' + Math.round(1000 * h.was) / 10 + '%</span>') + '</div>';
     }).join('');
     $('pa-add').disabled = state.holdings.length >= MAX_HOLDINGS;
   }
@@ -209,10 +262,16 @@
       bar.style.width = (100 * w).toFixed(1) + '%';
     });
     var s = Math.min(state.start, state.end), e = Math.max(state.start, state.end);
-    var res = compute(state.holdings, {
+    var opts = {
       start: Math.max(0, indexOf(s, 0)), end: Math.min(D.n - 1, indexOf(e, 11)),
       rebalance: state.rebalance, series: custom
-    });
+    };
+    renderApplied();
+    // With optimised weights in use, the original mix is the yardstick, over exactly the same months.
+    var before = inUse() ? compute(applied.from.holdings, opts) : null;
+    if (before && !before.error) { opts.start = before.months[0]; opts.end = before.months[before.months.length - 1]; }
+    var res = before && before.error ? before : compute(state.holdings, opts);
+    res.before = before;
     last = res;
     $('pa-error').textContent = res.error || '';
     $('pa-results').hidden = !!res.error;
@@ -223,7 +282,7 @@
     $('pa-headline').textContent = headline(res);
     $('pa-sub').textContent = period + ', ' + m.length + ' months, ' +
       { m: 'rebalanced every month', y: 'rebalanced every December', n: 'bought and held, never rebalanced' }[state.rebalance] +
-      '. Compared with the whole US stock market.';
+      '. Compared with ' + (before ? 'your original weights' : 'the whole US stock market') + '.';
     var rows = [
       ['$10,000 grew to', money(10000 * p.growth), money(10000 * b.growth)],
       ['Return a year', pct(p.cagr), pct(b.cagr)],
@@ -235,16 +294,20 @@
       ['Best calendar year', p.best ? pct(p.best.r) + ' (' + p.best.year + ')' : 'n/a', b.best ? pct(b.best.r) + ' (' + b.best.year + ')' : 'n/a'],
       ['Months with a loss', pct(p.negShare, 0), pct(b.negShare, 0)]
     ];
-    $('pa-kpis').innerHTML = rows.slice(0, 6).map(function (r) {
-      return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd><dd class="pa-vs">Market ' + r[2] + '</dd></div>';
+    var o = before && before.p;
+    var was = o && [money(10000 * o.growth), pct(o.cagr), pct(o.vol), o.sharpe.toFixed(2), o.beta.toFixed(2), pct(o.maxdd)];
+    $('pa-kpis').innerHTML = rows.slice(0, 6).map(function (r, i) {
+      return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd><dd class="pa-vs">' + (was ? 'Your weights ' + was[i] : 'Market ' + r[2]) + '</dd></div>';
     }).join('');
+    $('pa-leg-before').hidden = !was;
+    $('pa-leg-port').textContent = was ? 'Optimised weights' : 'Your portfolio';
     $('pa-stats').innerHTML = rows.map(function (r) {
       return '<tr><td>' + r[0] + '</td><td class="num">' + r[1] + '</td><td class="num">' + r[2] + '</td></tr>';
     }).join('');
     $('pa-ddnote').textContent = ddText(p, m, 'This portfolio') + ' ' + ddText(b, m, 'The market');
     drawGrowth(res); drawDrawdown(res); drawRisk(res); drawCorr(res); drawYears(res);
     // The optimiser (optimizer-ui.js) uses these holdings as its menu and their weights as the start.
-    if (window.PAOptimizerUI) window.PAOptimizerUI.update(res, { series: function (k) { return custom[k] || D.r[k]; }, label: assetLabel, monthLabel: label, monthOf: monthOf, indexOf: indexOf });
+    if (window.PAOptimizerUI) window.PAOptimizerUI.update(before || res, { series: function (k) { return custom[k] || D.r[k]; }, label: assetLabel, monthLabel: label, monthOf: monthOf, indexOf: indexOf });
     writeUrl();
   }
 
@@ -303,7 +366,8 @@
     var L = 54, Rm = W < 500 ? 70 : 96, T = 14, B = 28, n = res.months.length;
     var pv = [10000].concat(res.p.path.map(function (v) { return v * 10000; }));
     var bv = [10000].concat(res.b.path.map(function (v) { return v * 10000; }));
-    var all = pv.concat(bv), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
+    var ov = res.before ? [10000].concat(res.before.p.path.map(function (v) { return v * 10000; })) : null;
+    var all = pv.concat(bv, ov || []), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all);
     var lmin = Math.log(lo * 0.95), lmax = Math.log(hi * 1.05);
     var x = function (i) { return L + (W - L - Rm) * i / n; };
     var y = function (v) { return T + (H - T - B) * (1 - (Math.log(v) - lmin) / (lmax - lmin)); };
@@ -318,11 +382,19 @@
       g += '<circle class="pa-dot" cx="' + x(pd + 1) + '" cy="' + y(pv[pd + 1]) + '" r="4"/>' +
         '<text class="pa-note" x="' + x(pd + 1) + '" y="' + (y(pv[pd + 1]) + 18) + '" text-anchor="middle">' + pct(res.p.maxdd, 0) + ' low</text>';
     }
+    if (ov) g += '<path class="pa-before" d="' + line(ov, x, y) + '"/>';
     g += '<path class="pa-mkt" d="' + line(bv, x, y) + '"/><path class="pa-port" d="' + line(pv, x, y) + '"/>';
-    var ey = [y(pv[n]), y(bv[n])];
-    if (Math.abs(ey[0] - ey[1]) < 30) { var mid = (ey[0] + ey[1]) / 2, up = ey[0] <= ey[1] ? -1 : 1; ey = [mid + up * 15, mid - up * 15]; }
-    g += '<text class="pa-end port" x="' + (W - Rm + 6) + '" y="' + ey[0] + '"><tspan x="' + (W - Rm + 6) + '">' + shortMoneyRound(pv[n]) + '</tspan><tspan x="' + (W - Rm + 6) + '" dy="13" class="ci-tick">Portfolio</tspan></text>';
-    g += '<text class="pa-end mkt" x="' + (W - Rm + 6) + '" y="' + ey[1] + '"><tspan x="' + (W - Rm + 6) + '">' + shortMoneyRound(bv[n]) + '</tspan><tspan x="' + (W - Rm + 6) + '" dy="13" class="ci-tick">US market</tspan></text>';
+    var ends = [[pv[n], 'port', ov ? 'Optimised' : 'Portfolio'], [bv[n], 'mkt', 'US market']];
+    if (ov) ends.push([ov[n], 'before', 'Your weights']);
+    ends = ends.map(function (e) { return { y: y(e[0]), v: e[0], cls: e[1], t: e[2] }; }).sort(function (a, b) { return a.y - b.y; });
+    // Push labels closer than 30 pixels apart, equally in both directions.
+    for (var pass = 0; pass < 30; pass++) for (var i = 1; i < ends.length; i++) {
+      var gap = 30 - (ends[i].y - ends[i - 1].y);
+      if (gap > 0) { ends[i - 1].y -= gap / 2; ends[i].y += gap / 2; }
+    }
+    ends.forEach(function (e) {
+      g += '<text class="pa-end ' + e.cls + '" x="' + (W - Rm + 6) + '" y="' + e.y + '"><tspan x="' + (W - Rm + 6) + '">' + shortMoneyRound(e.v) + '</tspan><tspan x="' + (W - Rm + 6) + '" dy="13" class="ci-tick">' + e.t + '</tspan></text>';
+    });
     el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Growth of $10,000 in the portfolio and the US stock market, log scale">' + g + '</svg>';
   }
   function shortMoneyRound(v) { return v >= 1e6 ? '$' + (v / 1e6).toFixed(1) + 'M' : '$' + Math.round(v / 1e3) + 'k'; }
@@ -400,7 +472,10 @@
 
   function writeUrl() {
     if (customAssets.length) return; // uploaded data cannot go in a link
-    var q = 'h=' + state.holdings.map(function (h) { return h.key + ':' + h.weight; }).join(',') +
+    var list = function (hs) { return hs.map(function (h) { return h.key + ':' + h.weight; }).join(','); };
+    var f = applied && applied.fit;
+    var q = 'h=' + list(state.holdings) +
+      (f ? '&was=' + list(applied.from.holdings) + '&fit=' + [f.obj, f.tv, f.cap, f.floor, f.a, f.b, applied.edited ? 1 : 0].join('~') : '') +
       '&s=' + state.start + '&e=' + state.end + '&rb=' + state.rebalance +
       (window.PAOptimizerUI ? window.PAOptimizerUI.hash() : '');
     history.replaceState(null, '', '#' + q);
@@ -408,10 +483,19 @@
   function readUrl() {
     var q = {};
     location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[1]) q[p[0]] = decodeURIComponent(p[1]); });
-    if (q.h) {
-      var hs = q.h.split(',').map(function (s) { var p = s.split(':'); return { key: p[0], weight: Number(p[1]) }; })
+    var parse = function (v) {
+      return (v || '').split(',').map(function (s) { var p = s.split(':'); return { key: p[0], weight: Number(p[1]) }; })
         .filter(function (h) { return D.r[h.key] && isFinite(h.weight) && h.weight >= 0; }).slice(0, MAX_HOLDINGS);
-      if (hs.length) state.holdings = hs;
+    };
+    var hs = parse(q.h), was = parse(q.was), f = (q.fit || '').split('~');
+    if (hs.length) state.holdings = hs;
+    // Optimised weights in the link: bring back the way to the original weights too.
+    var nums = f.slice(1).map(Number), known = window.PAOptimizerUI && window.PAOptimizerUI.isObjective(f[0]);
+    var valid = known && nums.length === 6 && nums.every(function (v) { return isFinite(v) && v >= 0; }) && nums[3] <= nums[4] && nums[4] < D.n;
+    if (hs.length && valid && was.some(function (h) { return h.weight > 0; })) {
+      var same = was.length === hs.length && was.every(function (h, i) { return h.key === hs[i].key; });
+      applied = { fit: { obj: f[0], tv: nums[0], cap: nums[1], floor: nums[2], a: nums[3], b: nums[4] }, edited: nums[5] === 1 || !same, from: { holdings: was, applied: null } };
+      if (!applied.edited) markWas();
     }
     var yr = function (v, d) { v = Number(v); return isFinite(v) && v >= Y0 && v <= yearOf(D.n - 1) ? v : d; };
     state.start = yr(q.s, state.start); state.end = yr(q.e, state.end);
@@ -496,22 +580,22 @@
       var i = Number(e.target.dataset.i), f = e.target.dataset.f;
       if (f === 'weight') { var v = Number(e.target.value); state.holdings[i].weight = isFinite(v) && v > 0 ? Math.min(v, 1000) : 0; }
       if (f === 'key') state.holdings[i].key = e.target.value;
-      update();
+      edited(); update();
     });
     $('pa-rows').addEventListener('click', function (e) {
       var d = e.target.closest('[data-del]'); if (!d) return;
-      state.holdings.splice(Number(d.dataset.del), 1); renderHoldings(); update();
+      state.holdings.splice(Number(d.dataset.del), 1); edited(); renderHoldings(); update();
     });
     $('pa-add').addEventListener('click', function () {
       var used = state.holdings.map(function (h) { return h.key; });
       var next = assets().filter(function (a) { return used.indexOf(a.key) < 0; })[0];
-      state.holdings.push({ key: next ? next.key : BENCH, weight: 10 }); renderHoldings(); update();
+      state.holdings.push({ key: next ? next.key : BENCH, weight: 10 }); edited(); renderHoldings(); update();
       var sel = document.querySelectorAll('#pa-rows select'); sel[sel.length - 1].focus();
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'), function (b) {
       b.addEventListener('click', function () {
         state.holdings = PRESETS[b.dataset.preset].h.map(function (h) { return { key: h[0], weight: h[1] }; });
-        renderHoldings(); update();
+        forgetApplied(); renderHoldings(); update();
       });
     });
     ['pa-start', 'pa-end', 'pa-rebal'].forEach(function (id) {
@@ -541,15 +625,16 @@
       if (f.size > 5e6) { msg.textContent = 'That file is over 5 MB. Monthly or daily prices for a few holdings are far smaller.'; return; }
       var rd = new FileReader();
       rd.onload = function () {
-        try { msg.textContent = loadCsv(String(rd.result), $('pa-kind').value); msg.className = 'pa-msg ok'; renderHoldings(); update(); }
+        try { msg.textContent = loadCsv(String(rd.result), $('pa-kind').value); msg.className = 'pa-msg ok'; forgetApplied(); renderHoldings(); update(); }
         catch (err) { msg.textContent = err.message; msg.className = 'pa-msg warn'; }
       };
       rd.readAsText(f);
     });
     $('pa-clear').addEventListener('click', function () {
       customAssets = []; custom = {}; $('pa-file').value = ''; $('pa-upload-msg').textContent = '';
-      state.holdings = PRESETS.multi.h.map(function (h) { return { key: h[0], weight: h[1] }; }); renderHoldings(); update();
+      state.holdings = PRESETS.multi.h.map(function (h) { return { key: h[0], weight: h[1] }; }); forgetApplied(); renderHoldings(); update();
     });
+    $('pa-restore').addEventListener('click', function () { restoreWeights(); $('pa-applied').focus({ preventScroll: true }); });
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (last && !last.error) { drawGrowth(last); drawDrawdown(last); } }, 150); });
     update();
   }
