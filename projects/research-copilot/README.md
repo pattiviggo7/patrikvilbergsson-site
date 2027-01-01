@@ -45,6 +45,13 @@ and nothing to wake up:
   flagged as too few. Guidance is read from sentences, outlook headings ("First Quarter 2026 Outlook:"),
   "plus or minus 2%" bands and guidance tables ("Q1 FY27 Guidance"); the result is the value most reads agree on,
   so a segment column headed "Revenue" is not taken for the total.
+* **What changed** (`copilot/changes.py`): the newest earnings release against the previous one, and the newest
+  10-Q or 10-K against the previous report of the same form. Sentences are compared after masking numbers, dates
+  and period words, and sorted into unchanged, numbers or dates only, reworded (shown as a redline), new and
+  removed. "Read these first" lists new or removed passages on topics analysts check first (regulators and
+  lawsuits, management changes, guidance, one off items, restructuring, write downs, deals, segments,
+  accounting), skipping risk factor text, which has its own heading comparison. Also the newest quarter against
+  the one before, and the guidance moves in the newest release. Rules only, about half a second.
 * **Test a statement**: a visitor types what management said and picks a quarter; the page posts the sentence
   with the figures it already holds, and `copilot/livecheck.py` runs the same `claims_in_sentence` and
   `check` the filings get ("than last quarter" compares with the prior quarter). Nothing is stored.

@@ -92,7 +92,7 @@
   });
 
   /* ---------- rendering ---------- */
-  var TABS = [["overview", "Overview"], ["track", "Track record"], ["numbers", "Numbers"], ["guidance", "Guidance"], ["claims", "Commentary check"],
+  var TABS = [["overview", "Overview"], ["changed", "What changed"], ["track", "Track record"], ["numbers", "Numbers"], ["guidance", "Guidance"], ["claims", "Commentary check"],
               ["risks", "Risks"], ["docs", "Documents"], ["report", "Report"]];
   var FLAG = ["Contradicted", "Mixed", "Differs from filing", "Definition differs"];
   var VERDICTS = ["Contradicted", "Mixed", "Differs from filing", "Definition differs", "Supported", "Matches filing", "Not checkable"];
@@ -109,13 +109,14 @@
     TABS.forEach(function (t) {
       if (t[0] === "guidance" && !D.guidance.length) return;
       if (t[0] === "track" && !D.track) return;
+      if (t[0] === "changed" && !D.changed) return;
       bar.appendChild(el("button", { type: "button", role: "tab", cls: "rc-tab", id: "rc-tab-" + t[0], "aria-selected": String(tab === t[0]),
         "aria-controls": "rc-panel", on: { click: function () { tab = t[0]; render(); track("copilot_tab", { tab: t[0] }); } } },
         t[1], t[0] === "claims" && c.flagged ? el("span", { cls: "rc-count", text: String(c.flagged) }) : null));
     });
     out.appendChild(bar);
     var panel = el("div", { id: "rc-panel", role: "tabpanel", "aria-labelledby": "rc-tab-" + tab, cls: "rc-panel" });
-    ({ overview: overview, track: trackRecord, numbers: numbers, guidance: guidance, claims: claims, risks: risks, docs: documents, report: report })[tab](panel);
+    ({ overview: overview, changed: whatChanged, track: trackRecord, numbers: numbers, guidance: guidance, claims: claims, risks: risks, docs: documents, report: report })[tab](panel);
     out.appendChild(panel);
   }
 
@@ -236,6 +237,12 @@
         t.d ? el("dd", { cls: "rc-vs", text: t.d }) : null));
     });
     if (D.tiles.length) p.appendChild(kpis);
+    if (D.changed && D.changed.lines.length) {
+      p.appendChild(el("div", { cls: "rc-tr-teaser" },
+        el("h4", { cls: "rc-h", text: "Since the last filing" }),
+        el("p", { text: D.changed.lines.slice(0, 2).join(" ") }),
+        el("button", { type: "button", cls: "rc-src", on: { click: function () { tab = "changed"; render(); track("copilot_tab", { tab: "changed" }); } } }, "See what changed, sentence by sentence")));
+    }
     if (D.track && D.track.lines.length) {
       p.appendChild(el("div", { cls: "rc-tr-teaser" },
         el("h4", { cls: "rc-h", text: "Management track record" }),
@@ -248,6 +255,111 @@
       return el("li", null, el("strong", { text: i[0] }), " " + i[1]);
     })));
     p.appendChild(el("p", { cls: "rc-note", text: "Read by code from the filings: XBRL tags first, then the tables, checked against each other. Not investment advice." }));
+  }
+
+
+  /* ---------- What changed: the newest filing of each kind against the one before it ---------- */
+  var KIND_LABEL = { "new": "New", removed: "Removed", reworded: "Reworded" };
+  function shortTitle(t) { return t.replace(/ \(8-K Exhibit 99\.1\)/, "").replace(/^Form /, ""); }
+  function redline(diff) {
+    return el("span", { cls: "rc-red" }, diff.map(function (d) {
+      return d[0] === "=" ? d[1] : el(d[0] === "-" ? "del" : "ins", { text: d[1] });
+    }));
+  }
+  function changeItem(x, withTopic) {
+    var li = el("li", { cls: "rc-chg rc-chg-" + x.kind });
+    li.appendChild(el("span", { cls: "rc-chg-tag", text: (withTopic && x.topic ? x.topic + " \u00b7 " : "") + KIND_LABEL[x.kind] + (x.sec ? " \u00b7 " + x.sec : "") }));
+    var body = x.kind === "reworded" ? redline(x.diff) : el("span", { text: x.s });
+    li.appendChild(el("p", { cls: "rc-chg-s" }, body));
+    li.appendChild(srcBtn(x.kind === "removed" ? "In the older filing" : "In the filing", function () { showPassage(x.pid, x.s, ""); }));
+    if (x.kind === "reworded") li.appendChild(srcBtn("Before", function () { showPassage(x.was_pid, x.was, ""); }));
+    return li;
+  }
+  function mixBar(c) {
+    var parts = [["same", "Unchanged", c.same], ["numbers", "Only numbers or dates", c.numbers], ["reworded", "Reworded", c.reworded], ["new", "New", c["new"]]];
+    var tot = c.sentences || 1;
+    return el("div", { cls: "rc-mix" },
+      el("div", { cls: "rc-mix-bar", role: "img", "aria-label": parts.map(function (x) { return x[2] + " " + x[1].toLowerCase(); }).join(", ") + " of " + c.sentences + " sentences" },
+        parts.map(function (x) { return x[2] ? el("i", { cls: "rc-mix-" + x[0], style: "width:" + (x[2] / tot * 100).toFixed(2) + "%" }) : null; })),
+      el("ul", { cls: "rc-mix-key" }, parts.map(function (x) {
+        return el("li", null, el("b", { cls: "rc-mix-" + x[0] }), x[1] + " ", el("strong", { text: String(x[2]) }));
+      }).concat([el("li", null, "Removed ", el("strong", { text: String(c.removed) }))])));
+  }
+  function whatChanged(p) {
+    var C = D.changed;
+    p.appendChild(el("p", { cls: "rc-lead", text: "What is different in the newest filings, each compared with the one before it of the same kind." }));
+    if (C.lines.length) p.appendChild(el("ul", { cls: "rc-insights" }, C.lines.map(function (l) { return el("li", { text: l }); })));
+
+    var first = [];
+    C.filings.forEach(function (f) { f.lead.forEach(function (x) { first.push([f, x]); }); });
+    if (first.length) {
+      p.appendChild(el("h4", { cls: "rc-h", text: "Read these first" }));
+      p.appendChild(el("p", { cls: "rc-note rc-tight", text: "New, removed or reworded sentences on topics analysts check before anything else: regulators and lawsuits, management changes, guidance, one off items, restructuring, write downs, deals, segments and accounting." }));
+      p.appendChild(el("ul", { cls: "rc-chgs" }, first.map(function (fx) {
+        var li = changeItem(fx[1], true);
+        li.firstChild.textContent = fx[1].topic + " \u00b7 " + KIND_LABEL[fx[1].kind] + " in the " + fx[0].name;
+        return li;
+      })));
+    }
+
+    if (C.figures.length) {
+      var f0 = C.figures[0];
+      p.appendChild(el("h4", { cls: "rc-h", text: "The numbers: " + f0.p_now + " against " + f0.p_prev }));
+      var body = el("tbody");
+      C.figures.forEach(function (r) {
+        var m = function (end, v, ids) {
+          var mm = D.metrics.filter(function (x) { return x.k === r.k && x.mo === 3 && x.p === end; })[0];
+          return mm ? el("button", { type: "button", cls: "rc-num", on: { click: function () { showMetric(mm); } } }, fmt(v, r.u)) : fmt(v, r.u);
+        };
+        var chg = r.u === "pct" ? ((r.now - r.prev) * 100 >= 0 ? "+" : "") + ((r.now - r.prev) * 100).toFixed(1) + " pts"
+          : (r.prev > 0 ? pct(r.now / r.prev - 1) : "");
+        body.appendChild(el("tr", null, el("td", { text: D.labels[r.k] }),
+          el("td", { cls: "num" }, m(r.p_prev, r.prev)), el("td", { cls: "num" }, m(r.p_now, r.now)),
+          el("td", { cls: "num", text: chg }),
+          el("td", { cls: "num", text: r.g_now != null ? Math.round(r.g_prev * 100) + "% \u2192 " + Math.round(r.g_now * 100) + "%" : "" })));
+      });
+      p.appendChild(el("div", { cls: "table-wrap rc-table" }, el("table", null, el("thead", null, el("tr", null,
+        ["Metric", f0.p_prev, f0.p_now, "Quarter on quarter", "Growth vs a year earlier"].map(function (h, i) { return el("th", { cls: i ? "num" : null, text: h }); }))), body)));
+    }
+
+    if (C.guidance.length) {
+      p.appendChild(el("h4", { cls: "rc-h", text: "Guidance in the " + shortTitle(C.guidance_doc) }));
+      var GN = { Raised: "raised", Lowered: "lowered", Narrowed: "narrowed", Widened: "widened", Initiated: "first given", Maintained: "kept", "Not repeated": "not repeated" };
+      p.appendChild(el("ul", { cls: "rc-insights" }, C.guidance.map(function (g) {
+        return el("li", null, el("strong", { text: g.metric + ", " + g.target + ": " }), (GN[g.status] || g.status.toLowerCase()) + ", ",
+          el("button", { type: "button", cls: "rc-num", title: "Show the sentence", on: { click: function () { showPassage(g.pid, null, ""); } } },
+            g.lo === g.hi ? fmt(g.lo, "USD") : fmt(g.lo, "USD") + " to " + fmt(g.hi, "USD")));
+      })));
+    }
+    if (C.risk.length) {
+      p.appendChild(el("h4", { cls: "rc-h", text: C.risk.length + " risk factor heading" + (C.risk.length > 1 ? "s" : "") + " new, reworded or dropped in the newest report" }));
+      var rl = el("ul", { cls: "rc-insights" }, C.risk.slice(0, 8).map(function (r) {
+        return el("li", null, el("strong", { text: r.status + ": " }), r.pid ? el("button", { type: "button", cls: "rc-link", on: { click: function () { showPassage(r.pid, null, ""); } } }, r.h) : r.h);
+      }));
+      p.appendChild(rl);
+      if (C.risk.length > 8) p.appendChild(el("details", { cls: "rc-more" }, el("summary", { text: "The other " + (C.risk.length - 8) }),
+        el("ul", { cls: "rc-insights" }, C.risk.slice(8).map(function (r) { return el("li", null, el("strong", { text: r.status + ": " }), r.h); }))));
+    } else if (C.risk_note) p.appendChild(el("p", { cls: "rc-note", text: C.risk_note }));
+    if (C.flags) p.appendChild(el("p", null, C.flags + " statement" + (C.flags > 1 ? "s" : "") + " in the newest filings disagree" + (C.flags > 1 ? "" : "s") + " with the reported figures. ",
+      el("button", { type: "button", cls: "rc-src", on: { click: function () { tab = "claims"; render(); } } }, "See the Commentary check")));
+
+    C.filings.forEach(function (f) {
+      p.appendChild(el("h4", { cls: "rc-h", text: "The wording: " + shortTitle(f.to.t) + " against " + shortTitle(f.from.t) }));
+      p.appendChild(mixBar(f.counts));
+      [["new", "new sentences"], ["removed", "removed sentences"], ["reworded", "reworded sentences, marked up"]].forEach(function (g) {
+        var xs = f[g[0]], n = f.counts[g[0]];
+        if (!n) return;
+        p.appendChild(el("details", { cls: "rc-more" }, el("summary", { text: "All " + n + " " + g[1] + (n > xs.length ? " (first " + xs.length + " shown)" : "") }),
+          el("ul", { cls: "rc-chgs" }, xs.map(function (x) { return changeItem(x, false); }))));
+      });
+    });
+
+    p.appendChild(el("details", { cls: "rc-more rc-gap" }, el("summary", { text: "How this is compared, and what it cannot tell you" }),
+      el("ul", { cls: "rc-insights" },
+        el("li", { text: "The newest earnings release is compared with the previous release, and the newest 10-Q or 10-K with the previous report of the same form (a 10-K with the 10-K a year before)." }),
+        el("li", { text: "The narrative text is split into sentences. Numbers, dates and period words are masked first, so \u201csix months ended June 30\u201d and \u201cnine months ended September 30\u201d count as the same words. Tables are left to the Numbers tab." }),
+        el("li", { text: "\u201cRead these first\u201d picks sentences by topic words. It can miss a change worded in an unusual way and can pick up a sentence that only mentions a topic, so the full lists are kept below it." }),
+        el("li", { text: "A new sentence says what the company chose to say now, not that something happened this quarter, and a removed sentence is not always a reversal." }))));
   }
 
   /* ---------- Track record: how management's words compared with what it reported. Counts, not a grade. ---------- */
