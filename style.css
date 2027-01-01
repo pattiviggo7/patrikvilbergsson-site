@@ -1617,6 +1617,24 @@ section.pa-tool { padding-top: 12px; border-top: 0; }
 .pa-gh { margin: 0 0 4px; }
 .pa-gh .pa-scale { text-transform: none; letter-spacing: 0; margin-left: 6px; }
 .pa-go { margin-top: 18px; }
+/* Optimised weights in use: notice above the holdings, the original weight as a tick on each bar */
+.pa-applied { display: flex; gap: 12px 20px; align-items: center; justify-content: space-between; border-left: 2px solid var(--mark); padding: 2px 0 2px 14px; margin: 0 0 18px; scroll-margin-top: 96px; }
+.pa-applied[hidden], .pa-applied .btn[hidden] { display: none; }
+.pa-applied:focus { outline: none; }
+.pa-applied p { margin: 0; font-size: 0.92rem; line-height: 1.45; color: var(--ink-soft); }
+.pa-applied b { display: block; color: var(--ink); font-weight: 600; }
+.pa-applied .btn { flex: none; }
+.pa-was, .pa-wbar b { display: none; }
+.compared .pa-was { display: block; grid-column: 2 / -1; font-size: 0.8rem; line-height: 1; color: var(--ink-soft); padding: 2px 0 0 10px; font-variant-numeric: tabular-nums; }
+.pa-tool .compared .pa-wbar { grid-column: 1; align-self: center; position: relative; overflow: visible; margin-top: 0; }
+.compared .pa-wbar b { display: block; position: absolute; top: -4px; width: 2px; height: 11px; margin-left: -1px; background: var(--ink-soft); }
+.pa-before { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.pa-end.before { fill: var(--ink-soft); }
+.ci-legend .pa-sw-before { margin-right: 10px; height: 0; border-top: 2px dashed var(--ink-soft); vertical-align: middle; }
+.op-apply { display: flex; gap: 12px 20px; align-items: center; margin: 0 0 24px; }
+.op-apply .btn { flex: none; }
+.op-apply p { margin: 0; max-width: 68ch; font-size: 0.92rem; color: var(--ink-soft); }
+@media (max-width: 600px) { .pa-applied, .op-apply { flex-direction: column; align-items: flex-start; } }
 @media (max-width: 560px) {
   :is(.pa-tool, .op-sec) .pa-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   :is(.pa-tool, .op-sec) .pa-kpis div:not(:nth-child(3n + 1)) { padding-left: 0; border-left: 0; }

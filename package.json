@@ -6,7 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test projects/explainer/explainer.test.js projects/chat/chat.test.js"
+    "test": "node --test projects/explainer/explainer.test.js projects/chat/chat.test.js projects/portfolio-analyzer/apply.test.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.19.0",

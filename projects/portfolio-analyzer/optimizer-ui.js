@@ -24,6 +24,10 @@
       target: 'Target ' + pct(opt.tv, 0) + ' volatility', limited: 'Best within ' + limitText()
     }[id];
   }
+  // The same names for weights already in use, which may come from earlier settings.
+  function fitName(f) {
+    return { minVol: 'Lowest volatility', maxSharpe: 'Best risk adjusted', target: 'Target ' + f.tv + '% volatility', limited: 'Best within ' + (f.floor > 0 ? f.floor + '% to ' : '') + f.cap + '% limits' }[f.obj];
+  }
   function shortName(id) { return { current: 'Yours', equal: 'Equal', minVol: 'Min vol', maxSharpe: 'Max Sharpe', target: 'Target ' + pct(opt.tv, 0), limited: 'Limits ' + pct(opt.cap, 0) }[id]; }
   function limitText() { return (opt.floor > 0 ? pct(opt.floor, 0) + ' to ' : '') + pct(opt.cap, 0) + ' limits'; }
 
@@ -79,6 +83,30 @@
     $('op-kpis').innerHTML = rows.map(function (r) {
       return '<div><dt>' + r[0] + '</dt><dd>' + r[2] + '</dd><dd class="pa-vs">Yours ' + r[1] + '</dd></div>';
     }).join('');
+  }
+
+  // ---------- Use these weights ----------
+  function same(a, b) { return !!a && a.length === b.length && a.every(function (x, i) { return Math.abs(x - b[i]) < 0.051; }); }
+  function drawApply() {
+    var A = window.PortfolioAnalyzer, w = A.roundWeights(model.P[opt.objective].w), b = $('op-apply');
+    var using = same(A.appliedWeights(), w), already = !using && !A.appliedWeights() && same(model.P.current.w.map(function (x) { return x * 100; }), w);
+    b.textContent = using ? 'Restore my weights' : 'Use these weights';
+    b.dataset.act = using ? 'restore' : 'apply';
+    b.classList.toggle('primary', !using);
+    b.disabled = already;
+    $('op-apply-t').textContent = using ? 'These weights are in your portfolio above.' : already ? 'Your portfolio already holds these weights.' : 'Puts them in your portfolio above. You can restore yours at any time.';
+  }
+  function apply() {
+    var A = window.PortfolioAnalyzer;
+    if (!model || model.error) return;
+    if ($('op-apply').dataset.act === 'restore') { A.restoreWeights(); return; }
+    var pc = function (x) { return Math.round(x * 100); };
+    A.applyWeights(model.P[opt.objective].w, { obj: opt.objective, tv: pc(opt.tv), cap: pc(opt.cap), floor: pc(opt.floor), a: model.months[0], b: model.months[model.months.length - 1] });
+    if (window.pvTrack) window.pvTrack('Optimised weights used', { objective: opt.objective });
+    // The change happens further up the page, so go and show it.
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('pa-applied').focus({ preventScroll: true });
+    $('pa-applied').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   }
 
   // ---------- Frontier ----------
@@ -390,6 +418,7 @@
     $('op-floor-out').textContent = pct(opt.floor, 0);
     Array.prototype.forEach.call(document.querySelectorAll('[data-obj]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.obj === opt.objective)); });
     headline();
+    drawApply();
     drawTab();
   }
   function drawTab() {
@@ -419,6 +448,7 @@
         e.preventDefault(); var nb = tabs[(j + tabs.length) % tabs.length]; nb.focus(); nb.click();
       });
     });
+    $('op-apply').addEventListener('click', apply);
     var timer;
     var onInput = function () {
       opt.tv = num('op-tv', 1, 40, 10) / 100; opt.cap = num('op-cap', 5, 100, 25) / 100; opt.floor = num('op-floor', 0, 20, 0) / 100;
@@ -433,7 +463,7 @@
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (model && !model.error) drawTab(); }, 150); });
     if (last) render();
   }
-  function notify() { if (window.PortfolioAnalyzer && last) { try { history.replaceState(null, '', location.hash.replace(/&op=[^&]*/, '') + hash()); } catch (e) { /* ignore */ } } }
+  function notify() { if (last) window.PortfolioAnalyzer.writeUrl(); }
   function hash() { return '&op=' + [opt.objective, Math.round(opt.tv * 100), Math.round(opt.cap * 100), Math.round(opt.floor * 100), opt.shrink].join('~'); }
   function readHash(q) {
     if (!q.op) return;
@@ -448,6 +478,7 @@
 
   window.PAOptimizerUI = {
     update: function (res, c) { last = res; ctx = c; if ($('op-body')) render(); },
+    fitName: fitName, isObjective: function (id) { return OBJ.indexOf(id) >= 0; },
     hash: hash, readHash: function (q) { readHash(q); if ($('op-tv')) { $('op-tv').value = Math.round(opt.tv * 100); $('op-cap').value = Math.round(opt.cap * 100); $('op-floor').value = Math.round(opt.floor * 100); $('op-shrink').value = String(opt.shrink); } }
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

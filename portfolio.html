@@ -76,6 +76,10 @@
             <button type="button" class="btn" data-preset="tech">Tech heavy</button>
             <button type="button" class="btn" data-preset="defensive">Defensive</button>
           </div>
+          <div id="pa-applied" class="pa-applied" role="status" tabindex="-1" hidden>
+            <p><b id="pa-applied-h"></b> <span id="pa-applied-t"></span></p>
+            <button type="button" class="btn sm" id="pa-restore">Restore my weights</button>
+          </div>
           <div class="pa-head"><h3 class="pa-h3">Holding</h3><span class="pa-h3">Weight</span></div>
           <div id="pa-rows" class="pa-rows"></div>
           <div class="pa-under">
@@ -111,7 +115,7 @@
             <dl id="pa-kpis" class="ci-kpis pa-kpis"></dl>
             <h3 class="pa-h3 pa-gh">Growth of $10,000 <span class="pa-scale">log scale</span></h3>
             <div id="pa-growth" class="pa-chart"></div>
-            <div class="ci-legend"><span class="ci-sw pa-sw-port"></span>Your portfolio <span class="ci-sw pa-sw-mkt"></span>US stock market</div>
+            <div class="ci-legend"><span class="ci-sw pa-sw-port"></span><span id="pa-leg-port">Your portfolio</span> <span id="pa-leg-before" hidden><span class="ci-sw pa-sw-before"></span>Your weights</span> <span class="ci-sw pa-sw-mkt"></span>US stock market</div>
             <a class="btn primary pa-go" href="#optimize">Optimise this mix <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -142,6 +146,10 @@
         <p id="op-head" class="ci-headline" aria-live="polite"></p>
         <p id="op-note" class="ci-sub"></p>
         <dl id="op-kpis" class="ci-kpis pa-kpis"></dl>
+        <div class="op-apply">
+          <button type="button" class="btn primary" id="op-apply">Use these weights</button>
+          <p><span id="op-apply-t" aria-live="polite"></span> They are fitted to past returns and are not a recommendation: in <a href="#findings">the backtest</a>, the best eight asset mix promised a Sharpe ratio of 1.35 and delivered 0.37.</p>
+        </div>
 
         <div class="op-tabs" role="tablist" aria-label="Optimiser views">
           <button type="button" role="tab" id="op-t-frontier" aria-controls="op-p-frontier" data-optab="frontier">Efficient frontier</button>
@@ -364,7 +372,7 @@
         <div class="label">Analyzer method</div>
         <div class="body"><ol>
           <li><strong>Return</strong> is the compound annual growth rate. <strong>Volatility (sigma)</strong> is the standard deviation of monthly returns times the square root of 12.</li>
-          <li><strong>Sharpe ratio</strong> is the average monthly return above Treasury bills, divided by the standard deviation of that excess return, annualised (Sharpe, 1994). <strong>Beta</strong> is the covariance of the portfolio with the US market divided by the market's variance.</li>
+          <li><strong>Sharpe ratio</strong> is the average monthly return above Treasury bills, divided by the standard deviation of that excess return, annualised (Sharpe, 1994). The optimiser divides by the portfolio's own volatility instead, the usual frontier definition, so very calm mixes read slightly lower there (0.82 against 0.86 for the best risk adjusted eight asset mix). <strong>Beta</strong> is the covariance of the portfolio with the US market divided by the market's variance.</li>
           <li><strong>Maximum drawdown</strong> is the largest fall from a previous high in month end values. Calendar years count only when all 12 months are in the chosen period.</li>
           <li><strong>Risk contribution.</strong> Each holding's share of portfolio variance is its weight times its covariance with the portfolio, divided by the portfolio's variance; the shares add up to 100% (Maillard et al., 2010).</li>
           <li><strong>Reconciliation of the analyzer.</strong> <code>projects/portfolio-analyzer/checks.py</code> recomputes every statistic with pandas for each example portfolio, two periods and all three rebalancing rules, and compares it with this page's code: 1,138 checks, all tie. It also recomputes the bond returns with Swinkels' duration and convexity formula; the two methods differ by 0.01 percentage points a month on average.</li>
