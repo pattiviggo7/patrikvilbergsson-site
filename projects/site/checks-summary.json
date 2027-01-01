@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-30",
-  "live_total": 21381,
+  "date": "2027-01-01",
+  "live_total": 23639,
   "projects": [
     {
       "slug": "research-copilot",
       "name": "Research Copilot",
       "page": "research-copilot.html",
-      "checks": 208
+      "checks": 213
     },
     {
       "slug": "whoop",
@@ -27,6 +27,12 @@
       "checks": 789
     },
     {
+      "slug": "sports-teams",
+      "name": "Sports teams research",
+      "page": "sports-teams.html",
+      "checks": 2158
+    },
+    {
       "slug": "big-banks",
       "name": "Big US banks research",
       "page": "big-banks.html",
@@ -42,7 +48,7 @@
       "slug": "equity-research",
       "name": "NextEra and Duke research",
       "page": "nee-vs-duk.html",
-      "checks": 5883
+      "checks": 5887
     },
     {
       "slug": "eversource",
@@ -96,7 +102,7 @@
       "slug": "site",
       "name": "The site itself",
       "page": "index.html",
-      "checks": 3009
+      "checks": 3100
     }
   ]
 }

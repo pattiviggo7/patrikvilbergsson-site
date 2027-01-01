@@ -17,6 +17,7 @@ Duke, ExxonMobil, Chevron or ConocoPhillips site, and the bank pages show the ci
 | `pumpjack-wide.webp` | Pumpjack, ConocoPhillips report | f8e698373bea276acf5f3f4dd36c0300 | https://pd12m.s3.us-west-2.amazonaws.com/images/ec39d202-6e9f-5303-8f90-47cd261bf0c8.jpeg |
 | `rockefeller-wide.webp` | Midtown office tower seen from the street, financial services sector page | 42611af07cc98f517de40c15d2168ef5 | https://pd12m.s3.us-west-2.amazonaws.com/images/d9086a9a-e0c8-5f08-aaa0-e2ea1518359b.jpeg |
 | `midtown-wide.webp` | Midtown Manhattan, home of JPMorgan's head office | 10ddcf566d48cdeaef46373a7835f42b | https://pd12m.s3.us-west-2.amazonaws.com/images/e21fc0d4-52b6-5da5-96bf-a431338fb93a.jpeg |
+| `stadium-wide.webp` | Football stadium on a match day, sports teams page. Not the ground of any team covered | 6243bebb4108945c06a360956d2374df | https://pd12m.s3.us-west-2.amazonaws.com/images/11421edb-975c-5b3f-8573-b29b8f6dcc99.jpeg |
 | `charlotte-wide.webp` | Charlotte skyline, home of Bank of America's head office | 02757d3efaee439add21108693557ac9 | https://pd12m.s3.us-west-2.amazonaws.com/images/8bbaa809-c3d6-50ab-9097-b85efd883ef2.jpeg |
 | `san-francisco-wide.webp` | San Francisco skyline, home of Wells Fargo's head office | 3c2cdd1b670c03765f3047fd4b742f05 | https://pd12m.s3.us-west-2.amazonaws.com/images/3da0e8be-6a4b-542e-8ca0-05646c16d919.jpeg |
 | `downtown-wide.webp` | Lower Manhattan, home of Citigroup's head office | ba92de31b9b2d9b2d7668412415d0b53 | https://pd12m.s3.us-west-2.amazonaws.com/images/dcd0949d-d895-52e8-9252-a1f1f4953162.jpeg |

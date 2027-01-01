@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Does the Stock Market Say a Sports Team Is Worth? | Patrik Vilbergsson</title>
+<meta name="description" content="Equity research on the four listed teams I cover, the New York Knicks (MSGK), New York Rangers (MSGR), Atlanta Braves (BATRK) and Manchester United (MANU): the team value inside each share price, against published estimates and real team sales, with fair value ranges, an Excel model and an interactive board.">
+<link rel="canonical" href="https://patrikvilbergsson.com/sports-teams">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F9F5EC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patrik Vilbergsson">
+<meta property="og:title" content="What Does the Stock Market Say a Sports Team Is Worth? | Patrik Vilbergsson">
+<meta property="og:description" content="Equity research on the four listed teams I cover, the New York Knicks (MSGK), New York Rangers (MSGR), Atlanta Braves (BATRK) and Manchester United (MANU): the team value inside each share price, against published estimates and real team sales, with fair value ranges, an Excel model and an interactive board.">
+<meta property="og:url" content="https://patrikvilbergsson.com/sports-teams">
+<meta property="og:image" content="https://patrikvilbergsson.com/img/social/sports-teams.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What Does the Stock Market Say a Sports Team Is Worth?, by Patrik Vilbergsson">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Patrik Vilbergsson, home"><svg class="mark" viewBox="0 0 121 76" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 21.1Q50 15.9 47.8 12.4Q45.7 8.8 40.7 6.9Q35.8 5.1 27.3 5.1H15.9L16.1 1.5H35.5Q44.8 1.5 50.4 4Q56.1 6.6 58.7 10.9Q61.3 15.2 61.3 20.5Q61.3 26 58.6 30.6Q55.9 35.2 50.3 37.9Q44.6 40.7 35.5 40.7H16.1L15.9 37H33.1Q37.9 37 41.7 35.2Q45.6 33.4 47.8 29.9Q50 26.3 50 21.1ZM23.3 1.5V68.2L31.8 70.4V72H3.5V70.4L12 68.2V5.3L3.5 3.1V1.5ZM52.3 5.4 44.6 3.1V1.5H73.2V3.1L64.2 5.3L88.4 61.1L86.4 61.3L106.7 5.5L97.6 3.1V1.5H118.1V3.1L110.5 5.6L85.3 72.9H82Z"/></svg><b>Patrik Vilbergsson</b></a>
+    <button class="menu-open" type="button" data-menu aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <details class="nav-group">
+        <summary>Projects</summary>
+        <div class="nav-panel">
+          <a href="projects.html"><b>All projects</b><small>Research and models</small></a>
+          <a href="tools.html"><b>Tools</b><small>Calculators you can use</small></a>
+          <a href="process.html"><b>Process</b><small>How every number is checked</small></a>
+          <a href="recruiter.html"><b>Recruiter view</b><small>The 60 second version</small></a>
+        </div>
+      </details>
+      <a href="equity-research.html" class="in">Equity Research</a>
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
+    </nav>
+    <div class="head-cta">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#theme"/></svg></button>
+      <a class="btn primary" href="Patrik-Vilbergsson-CV.pdf">Download CV <svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero photo">
+<div class="cover-photo"><img src="img/photos/stadium-wide.webp" alt="" width="1500" height="1130"></div>
+<div class="wrap stack">
+<p class="eyebrow">Sports equity research, prices of 31 Dec 2026</p>
+<h1>What Does the Stock Market Say a Sports Team Is Worth?</h1>
+<p class="lede">The Knicks' share price values the team at $8.2bn. Forbes says $12.6bn, and buyers of whole teams have lately paid more than Forbes's figures. The price makes sense if a sale is about 12 years away. The Braves' price leaves almost no wait at all.</p>
+<div class="stats"><div><b>-35%</b><span>Knicks, share price against the published value of the team</span></div><div><b>-3%</b><span>Braves, the same comparison</span></div><div><b>+25%</b><span>what buyers of whole teams paid against Forbes, median</span></div><div><b>12 years</b><span>wait for a sale that the Knicks' price assumes</span></div></div>
+<p class="note"><strong>An analytical study, not investment advice.</strong> It gives an estimated fair value range with its assumptions, not a rating, a recommendation or a price target.</p>
+<div class="downloads"><a class="btn primary" href="projects/sports-teams/sports_teams_model.xlsx" download>Excel model <small>20 KB</small></a><a class="jump" href="#explorer">Jump to the waiting board</a></div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="takes">
+<h2>Key findings</h2>
+<div class="take"><span class="take-n">1</span><div><h3>Three of the four shares price the team well below its published value. The Braves' does not</h3><p>I take market value, add debt, and remove cash and property. What is left is the team. The gap is -35% for the Knicks, -27% for Manchester United and -22% for the Rangers. For the Braves it is -3%, after taking out $1.2bn for the property around the ballpark, the company's own estimate.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>Team value inside each share price, against published values.</strong> The tick is the middle estimate. Forbes, CNBC and Sportico for three teams, Forbes and CNBC for the Braves. Prices of 31 Dec 2026.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 310" role="img" aria-labelledby="c1-t c1-d">
+<title id="c1-t">Three of the four shares price the team well below its published value. The Braves&#x27; does not</title>
+<desc id="c1-d">Implied team value against the range of published values for four teams.</desc>
+<circle class="dot big" style="--i:0;--dy:0px" cx="99" cy="12" r="7"/><text class="tick" x="114.0" y="16.0" text-anchor="start">Inside the share price</text>
+<rect class="dot short" style="--i:0;--dy:0px" x="282" y="6" width="26" height="12" rx="2"/><text class="tick" x="316.0" y="16.0" text-anchor="start">Published values, lowest to highest</text>
+<line class="grid" x1="92.0" x2="92.0" y1="38" y2="282"/>
+<text class="tick" x="92.0" y="300.0" text-anchor="middle">$2bn</text>
+<line class="grid" x1="191.7" x2="191.7" y1="38" y2="282"/>
+<text class="tick" x="191.7" y="300.0" text-anchor="middle">$4bn</text>
+<line class="grid" x1="291.3" x2="291.3" y1="38" y2="282"/>
+<text class="tick" x="291.3" y="300.0" text-anchor="middle">$6bn</text>
+<line class="grid" x1="391.0" x2="391.0" y1="38" y2="282"/>
+<text class="tick" x="391.0" y="300.0" text-anchor="middle">$8bn</text>
+<line class="grid" x1="490.7" x2="490.7" y1="38" y2="282"/>
+<text class="tick" x="490.7" y="300.0" text-anchor="middle">$10bn</text>
+<line class="grid" x1="590.3" x2="590.3" y1="38" y2="282"/>
+<text class="tick" x="590.3" y="300.0" text-anchor="middle">$12bn</text>
+<line class="grid" x1="690.0" x2="690.0" y1="38" y2="282"/>
+<text class="tick" x="690.0" y="300.0" text-anchor="middle">$14bn</text>
+<text class="lbl" x="78.0" y="85.0" text-anchor="end">Knicks</text>
+<rect class="dot short" style="--i:0;--dy:0px" x="495.7" y="71" width="134.6" height="18" rx="2"><title>Knicks: published values</title></rect>
+<line class="axis" x1="620.2" x2="620.2" y1="67" y2="93"/>
+<circle class="dot big" style="--i:0;--dy:0px" cx="399.7" cy="80" r="8"><title>Knicks: inside the share price</title></circle>
+<text class="lbl big" style="--i:0" x="399.7" y="65.0" text-anchor="middle">$8.2bn</text>
+<text class="lbl" style="--i:0" x="640.2" y="85.0" text-anchor="start">-35.1%</text>
+<text class="lbl" x="78.0" y="143.0" text-anchor="end">Man United</text>
+<rect class="dot short" style="--i:1;--dy:0px" x="306.3" y="129" width="44.9" height="18" rx="2"><title>Man United: published values</title></rect>
+<line class="axis" x1="314.8" x2="314.8" y1="125" y2="151"/>
+<circle class="dot big" style="--i:1;--dy:0px" cx="227.5" cy="138" r="8"><title>Man United: inside the share price</title></circle>
+<text class="lbl big" style="--i:1" x="227.5" y="123.0" text-anchor="middle">$4.7bn</text>
+<text class="lbl" style="--i:1" x="361.1" y="143.0" text-anchor="start">-27.1%</text>
+<text class="lbl" x="78.0" y="201.0" text-anchor="end">Rangers</text>
+<rect class="dot short" style="--i:2;--dy:0px" x="199.1" y="187" width="32.4" height="18" rx="2"><title>Rangers: published values</title></rect>
+<line class="axis" x1="226.6" x2="226.6" y1="183" y2="209"/>
+<circle class="dot big" style="--i:2;--dy:0px" cx="173.9" cy="196" r="8"><title>Rangers: inside the share price</title></circle>
+<text class="lbl big" style="--i:2" x="173.9" y="181.0" text-anchor="middle">$3.6bn</text>
+<text class="lbl" style="--i:2" x="241.5" y="201.0" text-anchor="start">-22.5%</text>
+<text class="lbl" x="78.0" y="259.0" text-anchor="end">Braves</text>
+<rect class="dot short" style="--i:3;--dy:0px" x="154.3" y="245" width="5.0" height="18" rx="2"><title>Braves: published values</title></rect>
+<line class="axis" x1="156.8" x2="156.8" y1="241" y2="267"/>
+<circle class="dot big" style="--i:3;--dy:0px" cx="152.3" cy="254" r="8"><title>Braves: inside the share price</title></circle>
+<text class="lbl big" style="--i:3" x="152.3" y="239.0" text-anchor="middle">$3.2bn</text>
+<text class="lbl" style="--i:3" x="169.3" y="259.0" text-anchor="start">-2.7%</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">2</span><div><h3>The published values do not look too high: 9 of 10 recent buyers paid more</h3><p>The median buyer of control paid 25% more than Forbes's latest figure. Ten sales is a small sample, and values were rising between each list and each sale, so read the direction. My reading is that the gap comes less from the teams than from what a shareholder owns: a slice, with no say on when the team is sold.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>Price paid for control of a team, against Forbes.</strong> Sales agreed since October 2024 in the NBA, NHL and MLB. The Lakers were sold twice; the second sale awaits approval. The Angels' price includes a regional sports network.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 370" role="img" aria-labelledby="c2-t c2-d">
+<title id="c2-t">The published values do not look too high: 9 of 10 recent buyers paid more</title>
+<desc id="c2-d">Ten team sales compared with Forbes&#x27;s value before each deal.</desc>
+<line class="grid" x1="262.0" x2="262.0" y1="14" y2="324"/>
+<text class="tick" x="262.0" y="342.0" text-anchor="middle">-10%</text>
+<line class="grid" x1="328.3" x2="328.3" y1="14" y2="324"/>
+<text class="tick" x="328.3" y="342.0" text-anchor="middle">0%</text>
+<line class="grid" x1="394.7" x2="394.7" y1="14" y2="324"/>
+<text class="tick" x="394.7" y="342.0" text-anchor="middle">+10%</text>
+<line class="grid" x1="461.0" x2="461.0" y1="14" y2="324"/>
+<text class="tick" x="461.0" y="342.0" text-anchor="middle">+20%</text>
+<line class="grid" x1="527.3" x2="527.3" y1="14" y2="324"/>
+<text class="tick" x="527.3" y="342.0" text-anchor="middle">+30%</text>
+<line class="grid" x1="593.7" x2="593.7" y1="14" y2="324"/>
+<text class="tick" x="593.7" y="342.0" text-anchor="middle">+40%</text>
+<line class="grid" x1="660.0" x2="660.0" y1="14" y2="324"/>
+<text class="tick" x="660.0" y="342.0" text-anchor="middle">+50%</text>
+<line class="axis" x1="328.3" x2="328.3" y1="14" y2="324"/>
+<text class="tick" x="250.0" y="35.0" text-anchor="end">Tampa Bay Lightning, Oct 2024</text>
+<rect class="dot" style="--i:0;--dy:0px" x="328.3" y="22" width="291.9" height="18" rx="2"><title>Tampa Bay Lightning, Oct 2024</title></rect>
+<text class="lbl" style="--i:0" x="627.2" y="36.0" text-anchor="start">+44.0%</text>
+<text class="tick" x="250.0" y="65.0" text-anchor="end">Boston Celtics, Mar 2025</text>
+<rect class="dot" style="--i:1;--dy:0px" x="328.3" y="52" width="11.1" height="18" rx="2"><title>Boston Celtics, Mar 2025</title></rect>
+<text class="lbl" style="--i:1" x="346.4" y="66.0" text-anchor="start">+1.7%</text>
+<text class="tick" x="250.0" y="95.0" text-anchor="end">Los Angeles Lakers, Jun 2025</text>
+<rect class="dot" style="--i:2;--dy:0px" x="328.3" y="82" width="270.9" height="18" rx="2"><title>Los Angeles Lakers, Jun 2025</title></rect>
+<text class="lbl" style="--i:2" x="606.3" y="96.0" text-anchor="start">+40.8%</text>
+<text class="tick" x="250.0" y="125.0" text-anchor="end">Tampa Bay Rays, Jul 2025</text>
+<rect class="dot" style="--i:3;--dy:0px" x="328.3" y="112" width="238.8" height="18" rx="2"><title>Tampa Bay Rays, Jul 2025</title></rect>
+<text class="lbl" style="--i:3" x="574.1" y="126.0" text-anchor="start">+36.0%</text>
+<text class="tick" x="250.0" y="155.0" text-anchor="end">Portland Trail Blazers, Sep 2025</text>
+<rect class="dot" style="--i:4;--dy:0px" x="328.3" y="142" width="142.1" height="18" rx="2"><title>Portland Trail Blazers, Sep 2025</title></rect>
+<text class="lbl" style="--i:4" x="503.8" y="156.0" text-anchor="start">+21.4%</text>
+<text class="tick" x="250.0" y="185.0" text-anchor="end">Pittsburgh Penguins, Dec 2025</text>
+<rect class="dot" style="--i:5;--dy:0px" x="309.4" y="172" width="19.0" height="18" rx="2"><title>Pittsburgh Penguins, Dec 2025</title></rect>
+<text class="lbl" style="--i:5" x="335.3" y="186.0" text-anchor="start">-2.9%</text>
+<text class="tick" x="250.0" y="215.0" text-anchor="end">San Diego Padres, May 2026</text>
+<rect class="dot" style="--i:6;--dy:0px" x="328.3" y="202" width="171.2" height="18" rx="2"><title>San Diego Padres, May 2026</title></rect>
+<text class="lbl" style="--i:6" x="506.5" y="216.0" text-anchor="start">+25.8%</text>
+<text class="tick" x="250.0" y="245.0" text-anchor="end">Los Angeles Lakers, Aug 2026</text>
+<rect class="dot" style="--i:7;--dy:0px" x="328.3" y="232" width="165.8" height="18" rx="2"><title>Los Angeles Lakers, Aug 2026</title></rect>
+<text class="lbl" style="--i:7" x="503.8" y="246.0" text-anchor="start">+25.0%</text>
+<text class="tick" x="250.0" y="275.0" text-anchor="end">Minnesota Timberwolves, Aug 2026</text>
+<rect class="dot" style="--i:8;--dy:0px" x="328.3" y="262" width="165.8" height="18" rx="2"><title>Minnesota Timberwolves, Aug 2026</title></rect>
+<text class="lbl" style="--i:8" x="503.8" y="276.0" text-anchor="start">+25.0%</text>
+<text class="tick" x="250.0" y="305.0" text-anchor="end">Los Angeles Angels, Sep 2026</text>
+<rect class="dot" style="--i:9;--dy:0px" x="328.3" y="292" width="284.3" height="18" rx="2"><title>Los Angeles Angels, Sep 2026</title></rect>
+<text class="lbl" style="--i:9" x="619.6" y="306.0" text-anchor="start">+42.9%</text>
+<line class="line naive" pathLength="1" x1="496.8" x2="496.8" y1="14" y2="324"/>
+<text class="tick" x="461.0" y="362.0" text-anchor="middle">Price paid against Forbes's latest value before the deal. Dashed: the median</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">3</span><div><h3>So each price holds a waiting time: 12 years for the Knicks, under one for the Braves</h3><p>Until a sale, a holder earns little but growth in the team's value, which I put at 5% a year against the 9.0% investors want. Every year of waiting costs the difference. The Braves' wait is the shortest in all 12 tests. The Knicks' lead is less safe: with CNBC's older, lower value it falls to 5.7 years, below United's.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>One changed assumption per row.</strong> A mark further left means the price leaves less time to wait.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 440" role="img" aria-labelledby="c3-t c3-d">
+<title id="c3-t">So each price holds a waiting time: 12 years for the Knicks, under one for the Braves</title>
+<desc id="c3-d">Years until a sale that each share price assumes, under twelve tests.</desc>
+<circle class="dot big" style="--i:0;--dy:0px" cx="20.0" cy="12" r="7"><title>Knicks</title></circle>
+<text class="tick" x="33.0" y="16.0" text-anchor="start">Knicks</text>
+<circle class="dot" style="--i:0;--dy:0px" cx="110.4" cy="12" r="5"><title>Man United</title></circle>
+<text class="tick" x="123.4" y="16.0" text-anchor="start">Man United</text>
+<rect class="dot" style="--i:0;--dy:0px" x="225.4" y="7" width="10" height="10" rx="1"><title>Rangers</title></rect>
+<text class="tick" x="243.4" y="16.0" text-anchor="start">Rangers</text>
+<circle class="dot short" style="--i:0;--dy:0px" cx="328.2" cy="12" r="7"><title>Braves</title></circle>
+<text class="tick" x="341.2" y="16.0" text-anchor="start">Braves</text>
+<line class="grid" x1="282.0" x2="282.0" y1="36" y2="394"/>
+<text class="tick" x="282.0" y="412.0" text-anchor="middle">0</text>
+<line class="grid" x1="350.0" x2="350.0" y1="36" y2="394"/>
+<text class="tick" x="350.0" y="412.0" text-anchor="middle">3</text>
+<line class="grid" x1="418.0" x2="418.0" y1="36" y2="394"/>
+<text class="tick" x="418.0" y="412.0" text-anchor="middle">6</text>
+<line class="grid" x1="486.0" x2="486.0" y1="36" y2="394"/>
+<text class="tick" x="486.0" y="412.0" text-anchor="middle">9</text>
+<line class="grid" x1="554.0" x2="554.0" y1="36" y2="394"/>
+<text class="tick" x="554.0" y="412.0" text-anchor="middle">12</text>
+<line class="grid" x1="622.0" x2="622.0" y1="36" y2="394"/>
+<text class="tick" x="622.0" y="412.0" text-anchor="middle">15</text>
+<line class="grid" x1="690.0" x2="690.0" y1="36" y2="394"/>
+<text class="tick" x="690.0" y="412.0" text-anchor="middle">18</text>
+<text class="tick" x="268.0" y="60.0" text-anchor="end">Base case</text>
+<circle class="dot big" style="--i:0;--dy:0px" cx="547.5" cy="56" r="7"><title>Knicks: 11.7</title></circle>
+<circle class="dot" style="--i:0;--dy:0px" cx="475.5" cy="56" r="5"><title>Man United: 8.5</title></circle>
+<rect class="dot" style="--i:0;--dy:0px" x="433.2" y="51" width="10" height="10" rx="1"><title>Rangers: 6.9</title></rect>
+<circle class="dot short" style="--i:0;--dy:0px" cx="299.0" cy="56" r="7"><title>Braves: 0.8</title></circle>
+<text class="tick" x="268.0" y="89.0" text-anchor="end">Discount rate 1 point lower</text>
+<circle class="dot big" style="--i:1;--dy:0px" cx="635.8" cy="85" r="7"><title>Knicks: 15.6</title></circle>
+<circle class="dot" style="--i:1;--dy:0px" cx="539.8" cy="85" r="5"><title>Man United: 11.4</title></circle>
+<rect class="dot" style="--i:1;--dy:0px" x="485.1" y="80" width="10" height="10" rx="1"><title>Rangers: 9.2</title></rect>
+<circle class="dot short" style="--i:1;--dy:0px" cx="304.7" cy="85" r="7"><title>Braves: 1.0</title></circle>
+<text class="tick" x="268.0" y="118.0" text-anchor="end">Discount rate 1 point higher</text>
+<circle class="dot big" style="--i:2;--dy:0px" cx="494.9" cy="114" r="7"><title>Knicks: 9.4</title></circle>
+<circle class="dot" style="--i:2;--dy:0px" cx="437.1" cy="114" r="5"><title>Man United: 6.8</title></circle>
+<rect class="dot" style="--i:2;--dy:0px" x="402.2" y="109" width="10" height="10" rx="1"><title>Rangers: 5.5</title></rect>
+<circle class="dot short" style="--i:2;--dy:0px" cx="295.6" cy="114" r="7"><title>Braves: 0.6</title></circle>
+<text class="tick" x="268.0" y="147.0" text-anchor="end">Team values grow 4% a year</text>
+<circle class="dot big" style="--i:3;--dy:0px" cx="492.9" cy="143" r="7"><title>Knicks: 9.3</title></circle>
+<circle class="dot" style="--i:3;--dy:0px" cx="435.7" cy="143" r="5"><title>Man United: 6.8</title></circle>
+<rect class="dot" style="--i:3;--dy:0px" x="401.1" y="138" width="10" height="10" rx="1"><title>Rangers: 5.5</title></rect>
+<circle class="dot short" style="--i:3;--dy:0px" cx="295.5" cy="143" r="7"><title>Braves: 0.6</title></circle>
+<text class="tick" x="268.0" y="176.0" text-anchor="end">Team values grow 6% a year</text>
+<circle class="dot big" style="--i:4;--dy:0px" cx="639.1" cy="172" r="7"><title>Knicks: 15.8</title></circle>
+<circle class="dot" style="--i:4;--dy:0px" cx="542.3" cy="172" r="5"><title>Man United: 11.5</title></circle>
+<rect class="dot" style="--i:4;--dy:0px" x="487.1" y="167" width="10" height="10" rx="1"><title>Rangers: 9.3</title></rect>
+<circle class="dot short" style="--i:4;--dy:0px" cx="304.9" cy="172" r="7"><title>Braves: 1.0</title></circle>
+<text class="tick" x="268.0" y="205.0" text-anchor="end">Forbes&#x27;s value for every team</text>
+<circle class="dot big" style="--i:5;--dy:0px" cx="547.5" cy="201" r="7"><title>Knicks: 11.7</title></circle>
+<circle class="dot" style="--i:5;--dy:0px" cx="541.1" cy="201" r="5"><title>Man United: 11.4</title></circle>
+<rect class="dot" style="--i:5;--dy:0px" x="446.1" y="196" width="10" height="10" rx="1"><title>Rangers: 7.5</title></rect>
+<circle class="dot short" style="--i:5;--dy:0px" cx="308.2" cy="201" r="7"><title>Braves: 1.2</title></circle>
+<text class="tick" x="268.0" y="234.0" text-anchor="end">CNBC&#x27;s value for every team</text>
+<circle class="dot big" style="--i:6;--dy:0px" cx="411.8" cy="230" r="7"><title>Knicks: 5.7</title></circle>
+<circle class="dot" style="--i:6;--dy:0px" cx="459.2" cy="230" r="5"><title>Man United: 7.8</title></circle>
+<rect class="dot" style="--i:6;--dy:0px" x="433.2" y="225" width="10" height="10" rx="1"><title>Rangers: 6.9</title></rect>
+<circle class="dot short" style="--i:6;--dy:0px" cx="289.6" cy="230" r="7"><title>Braves: 0.3</title></circle>
+<text class="tick" x="268.0" y="263.0" text-anchor="end">Lowest published value</text>
+<circle class="dot big" style="--i:7;--dy:0px" cx="411.8" cy="259" r="7"><title>Knicks: 5.7</title></circle>
+<circle class="dot" style="--i:7;--dy:0px" cx="459.2" cy="259" r="5"><title>Man United: 7.8</title></circle>
+<rect class="dot" style="--i:7;--dy:0px" x="356.8" y="254" width="10" height="10" rx="1"><title>Rangers: 3.5</title></rect>
+<circle class="dot short" style="--i:7;--dy:0px" cx="289.6" cy="259" r="7"><title>Braves: 0.3</title></circle>
+<text class="tick" x="268.0" y="292.0" text-anchor="end">Highest published value</text>
+<circle class="dot big" style="--i:8;--dy:0px" cx="557.1" cy="288" r="7"><title>Knicks: 12.1</title></circle>
+<circle class="dot" style="--i:8;--dy:0px" cx="541.1" cy="288" r="5"><title>Man United: 11.4</title></circle>
+<rect class="dot" style="--i:8;--dy:0px" x="446.1" y="283" width="10" height="10" rx="1"><title>Rangers: 7.5</title></rect>
+<circle class="dot short" style="--i:8;--dy:0px" cx="308.2" cy="288" r="7"><title>Braves: 1.2</title></circle>
+<text class="tick" x="268.0" y="321.0" text-anchor="end">Low value for the Braves&#x27; property</text>
+<circle class="dot big" style="--i:9;--dy:0px" cx="547.5" cy="317" r="7"><title>Knicks: 11.7</title></circle>
+<circle class="dot" style="--i:9;--dy:0px" cx="475.5" cy="317" r="5"><title>Man United: 8.5</title></circle>
+<rect class="dot" style="--i:9;--dy:0px" x="433.2" y="312" width="10" height="10" rx="1"><title>Rangers: 6.9</title></rect>
+<circle class="dot short" style="--i:9;--dy:0px" cx="282.0" cy="317" r="7"><title>Braves: 0.0</title></circle>
+<text class="tick" x="268.0" y="350.0" text-anchor="end">High value for the Braves&#x27; property</text>
+<circle class="dot big" style="--i:10;--dy:0px" cx="547.5" cy="346" r="7"><title>Knicks: 11.7</title></circle>
+<circle class="dot" style="--i:10;--dy:0px" cx="475.5" cy="346" r="5"><title>Man United: 8.5</title></circle>
+<rect class="dot" style="--i:10;--dy:0px" x="433.2" y="341" width="10" height="10" rx="1"><title>Rangers: 6.9</title></rect>
+<circle class="dot short" style="--i:10;--dy:0px" cx="336.4" cy="346" r="7"><title>Braves: 2.4</title></circle>
+<text class="tick" x="268.0" y="379.0" text-anchor="end">United&#x27;s unpaid transfer fees as debt</text>
+<circle class="dot big" style="--i:11;--dy:0px" cx="547.5" cy="375" r="7"><title>Knicks: 11.7</title></circle>
+<circle class="dot" style="--i:11;--dy:0px" cx="407.6" cy="375" r="5"><title>Man United: 5.5</title></circle>
+<rect class="dot" style="--i:11;--dy:0px" x="433.2" y="370" width="10" height="10" rx="1"><title>Rangers: 6.9</title></rect>
+<circle class="dot short" style="--i:11;--dy:0px" cx="299.0" cy="375" r="7"><title>Braves: 0.8</title></circle>
+<text class="tick" x="486.0" y="432.0" text-anchor="middle">Years until a sale that each share price assumes</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">4</span><div><h3>The discount on the two New York teams has shrunk from a half to a third. Splitting them did not close it</h3><p>MSG Sports owned both teams until October 2026. Its shares priced them 53% below Forbes at the widest, in June 2025, and 29% below a year later. Two months after the split the two new shares together are 32% below. Part of the June 2026 figure is timing, because Forbes's values were then eight months old.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>MSG Sports against Forbes's value of its two teams.</strong> 30 June each year, against the lists published before that date. Last pair: both new companies together.</figcaption>
+<div class="chart-scroll">
+<svg class="chart" viewBox="0 0 720 334" role="img" aria-labelledby="c4-t c4-d">
+<title id="c4-t">The discount on the two New York teams has shrunk from a half to a third. Splitting them did not close it</title>
+<desc id="c4-d">Implied value and Forbes value of the Knicks and Rangers together at six dates.</desc>
+<rect class="dot short" style="--i:0;--dy:0px" x="56" y="4" width="12" height="12" rx="2"/><text class="tick" x="76.0" y="15.0" text-anchor="start">Forbes, both teams</text>
+<rect class="dot big" style="--i:0;--dy:0px" x="226" y="4" width="12" height="12" rx="2"/><text class="tick" x="246.0" y="15.0" text-anchor="start">Inside the share price, with the gap</text>
+<line class="axis" x1="56" x2="700" y1="290.0" y2="290.0"/>
+<text class="tick" x="48.0" y="294.0" text-anchor="end">$0bn</text>
+<line class="grid" x1="56" x2="700" y1="206.7" y2="206.7"/>
+<text class="tick" x="48.0" y="210.7" text-anchor="end">$6bn</text>
+<line class="grid" x1="56" x2="700" y1="123.3" y2="123.3"/>
+<text class="tick" x="48.0" y="127.3" text-anchor="end">$12bn</text>
+<line class="grid" x1="56" x2="700" y1="40.0" y2="40.0"/>
+<text class="tick" x="48.0" y="44.0" text-anchor="end">$18bn</text>
+<rect class="dot short" style="--i:0;--dy:108px" x="68.9" y="181.7" width="38.6" height="108.3" rx="2"><title>Jun 2022</title></rect>
+<rect class="dot big" style="--i:1;--dy:53px" x="110.5" y="237.0" width="38.6" height="53.0" rx="2"><title>Jun 2022</title></rect>
+<text class="lbl big" style="--i:1" x="129.8" y="230.0" text-anchor="middle">-51%</text>
+<text class="tick" x="108.5" y="310.0" text-anchor="middle">Jun 2022</text>
+<rect class="dot short" style="--i:2;--dy:115px" x="176.2" y="174.7" width="38.6" height="115.3" rx="2"><title>Jun 2023</title></rect>
+<rect class="dot big" style="--i:3;--dy:66px" x="217.9" y="223.6" width="38.6" height="66.4" rx="2"><title>Jun 2023</title></rect>
+<text class="lbl big" style="--i:3" x="237.2" y="216.6" text-anchor="middle">-42%</text>
+<text class="tick" x="215.9" y="310.0" text-anchor="middle">Jun 2023</text>
+<rect class="dot short" style="--i:4;--dy:128px" x="283.5" y="161.5" width="38.6" height="128.5" rx="2"><title>Jun 2024</title></rect>
+<rect class="dot big" style="--i:5;--dy:66px" x="325.2" y="224.4" width="38.6" height="65.6" rx="2"><title>Jun 2024</title></rect>
+<text class="lbl big" style="--i:5" x="344.5" y="217.4" text-anchor="middle">-49%</text>
+<text class="tick" x="323.2" y="310.0" text-anchor="middle">Jun 2024</text>
+<rect class="dot short" style="--i:6;--dy:153px" x="390.9" y="137.2" width="38.6" height="152.8" rx="2"><title>Jun 2025</title></rect>
+<rect class="dot big" style="--i:7;--dy:72px" x="432.5" y="218.3" width="38.6" height="71.7" rx="2"><title>Jun 2025</title></rect>
+<text class="lbl big" style="--i:7" x="451.8" y="211.3" text-anchor="middle">-53%</text>
+<text class="tick" x="430.5" y="310.0" text-anchor="middle">Jun 2025</text>
+<rect class="dot short" style="--i:8;--dy:191px" x="498.2" y="99.0" width="38.6" height="191.0" rx="2"><title>Jun 2026</title></rect>
+<rect class="dot big" style="--i:9;--dy:136px" x="539.9" y="154.3" width="38.6" height="135.7" rx="2"><title>Jun 2026</title></rect>
+<text class="lbl big" style="--i:9" x="559.2" y="147.3" text-anchor="middle">-29%</text>
+<text class="tick" x="537.9" y="310.0" text-anchor="middle">Jun 2026</text>
+<rect class="dot short" style="--i:10;--dy:242px" x="605.5" y="48.3" width="38.6" height="241.7" rx="2"><title>Dec 2026</title></rect>
+<rect class="dot big" style="--i:11;--dy:164px" x="647.2" y="125.9" width="38.6" height="164.1" rx="2"><title>Dec 2026</title></rect>
+<text class="lbl big" style="--i:11" x="666.5" y="118.9" text-anchor="middle">-32%</text>
+<text class="tick" x="645.2" y="310.0" text-anchor="middle">Dec 2026</text>
+</svg>
+</div>
+</figure>
+</div>
+</div>
+</section>
+<section class="band" id="explorer">
+<div class="wrap">
+<h2 style="margin:0 0 .5rem">How long would you wait?</h2>
+<p style="max-width:68ch;color:var(--ink-soft)">Drag each dot to the year you think the team will be sold. Left of the line, the share is worth more than it costs. The model runs in your browser and matches the Excel file.</p>
+<div class="er-dash bk-dash" data-teams></div>
+<script type="application/json" id="sport-data">{"MSGK":{"name":"New York Knicks","short":"Knicks","values":{"base":12600.0,"low":10100.0,"high":12800.0,"deal":15800.806451612902},"rf":0.0521,"erp":0.0462,"beta":0.81,"shift":0.0,"g":0.05,"wait":10.0,"team":12600.0,"property":0.0,"debt":312.0,"cash":50.951,"shares":24.119018,"price":328.07},"MSGR":{"name":"New York Rangers","short":"Rangers","values":{"base":4700.0,"low":4150.0,"high":4800.0,"deal":6019.354838709677},"rf":0.0521,"erp":0.0462,"beta":0.81,"shift":0.0,"g":0.05,"wait":10.0,"team":4700.0,"property":0.0,"debt":16.5,"cash":19.146,"shares":12.059509,"price":302.35},"BATRK":{"name":"Atlanta Braves","short":"Braves","values":{"base":3300.0,"low":3250.0,"high":3350.0,"deal":4201.008064516129},"rf":0.0521,"erp":0.0462,"beta":0.81,"shift":0.0,"g":0.05,"wait":10.0,"team":3300.0,"property":1250.0,"debt":827.476,"cash":121.525,"shares":64.499016,"price":58.2},"MANU":{"name":"Manchester United","short":"Man United","values":{"base":6470.0,"low":6300.0,"high":7200.0,"deal":9029.032258064515},"rf":0.0521,"erp":0.0462,"beta":0.81,"shift":0.0,"g":0.05,"wait":10.0,"team":6470.0,"property":0.0,"debt":1041.738,"cash":73.698,"shares":172.491393,"price":21.75}}</script>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 .5rem">What each share is worth</h2>
+<p style="max-width:68ch;color:var(--ink-soft)">The same wait for all four: 15 years and the lowest published value in the bear case, 10 years and the middle value in the base case, 3 years and the highest in the bull case.</p>
+<div class="table-wrap"><table class="wrap-first"><thead><tr><th></th><th class="num">New York Knicks</th><th class="num">Manchester United</th><th class="num">New York Rangers</th><th class="num">Atlanta Braves</th></tr></thead><tbody><tr><td>Share price</td><td class="num">$328.07</td><td class="num">$21.75</td><td class="num">$302.35</td><td class="num">$58.20</td></tr><tr><td>Fair value, bear</td><td class="num">$230</td><td class="num">$15</td><td class="num">$198</td><td class="num">$34</td></tr><tr><td>Fair value, base</td><td class="num">$350</td><td class="num">$20</td><td class="num">$270</td><td class="num">$44</td></tr><tr><td>Fair value, bull</td><td class="num">$464</td><td class="num">$32</td><td class="num">$356</td><td class="num">$58</td></tr><tr><td>Base value against the price</td><td class="num">+6.7%</td><td class="num">-6.6%</td><td class="num">-10.8%</td><td class="num">-24.8%</td></tr><tr><td>Wait the price assumes, years</td><td class="num">11.7</td><td class="num">8.5</td><td class="num">6.9</td><td class="num">0.8</td></tr></tbody></table></div><div class="er-two"><div><h3>What to watch</h3><div class="table-wrap"><table class="text-cells wrap-first"><thead><tr><th>When</th><th>What</th></tr></thead><tbody><tr><td>February 2027</td><td>Until then, a full sale of Manchester United has to pay Jim Ratcliffe at least $33 a share, the price paid in 2024. Press reports in December of a Saudi led bid at $8bn to $10bn are not confirmed by the club.</td></tr><tr><td>Spring 2027</td><td>The baseball lockout, which began on 2 December 2026. The owners want a salary cap. Lost games would hurt the Braves; a cap could raise team values.</td></tr><tr><td>Early 2027</td><td>The NBA's vote on the $12.5bn Lakers sale, the best price test there is for the Knicks.</td></tr><tr><td>Autumn 2027</td><td>The next Forbes lists. If the gap closes, it should be because the shares rise, not because the estimates fall.</td></tr></tbody></table></div></div><div><h3>What would change my mind</h3><p>The Knicks look cheap if a sale is nearer than the 12 years in the price: sold today at the published value, a share would be worth about $512 before tax and costs, against $328.07. They look expensive if team values stop growing. The Braves need a sale soon, or property worth more than the company says: even my bull case of $58 only about matches the price of $58.20.</p></div></div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 1rem">The project in brief</h2>
+<dl class="brief">
+<div><dt>Business question</dt><dd>Four big teams can be bought on the stock market. What does each share price say the team is worth, and what would have to be true for that to be right?</dd></div>
+<div><dt>Data</dt><dd>Public: quarterly and annual filings, share prices of 31 Dec 2026, team values published by Forbes, CNBC and Sportico (estimates, cited), and press reports of ten team sales. No licensed data.</dd></div>
+<div><dt>Method</dt><dd>Take the team value out of the share price, compare it with published values and real sales, then solve for the years of waiting that explain the gap. Tested twelve ways.</dd></div>
+<div><dt>Tools</dt><dd><div class="meta"><span class="chip">Excel (formula driven model)</span><span class="chip">Python (engine and checks)</span><span class="chip">JavaScript</span><span class="chip">SEC EDGAR XBRL</span></div></dd></div>
+<div><dt>What I would do next</dt><dd>Separate head office costs from the wait for each company, and add Juventus and Borussia Dortmund to see whether European clubs carry the same discount.</dd></div>
+</dl>
+<details class="how" id="how">
+<summary><b>How I did it</b><small>The bridge from price to team, the model, every test and the sources</small></summary>
+<div class="how-body">
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">From share price to team value</h2>
+<div class="table-wrap"><table><thead><tr><th>$ billions</th><th class="num">New York Knicks</th><th class="num">Manchester United</th><th class="num">New York Rangers</th><th class="num">Atlanta Braves</th></tr></thead><tbody><tr><td>Market value</td><td class="num">$7.9bn</td><td class="num">$3.8bn</td><td class="num">$3.6bn</td><td class="num">$3.8bn</td></tr><tr><td>Plus debt and other claims</td><td class="num">$0.3bn</td><td class="num">$1.0bn</td><td class="num">$0.0bn</td><td class="num">$0.8bn</td></tr><tr><td>Less cash</td><td class="num">$0.1bn</td><td class="num">$0.1bn</td><td class="num">$0.0bn</td><td class="num">$0.1bn</td></tr><tr><td>Less property</td><td class="num">$0.0bn</td><td class="num">$0.0bn</td><td class="num">$0.0bn</td><td class="num">$1.2bn</td></tr><tr><td>Team value inside the price</td><td class="num">$8.2bn</td><td class="num">$4.7bn</td><td class="num">$3.6bn</td><td class="num">$3.2bn</td></tr><tr><td>Middle published value</td><td class="num">$12.6bn</td><td class="num">$6.5bn</td><td class="num">$4.7bn</td><td class="num">$3.3bn</td></tr><tr><td>Gap</td><td class="num">-35.1%</td><td class="num">-27.1%</td><td class="num">-22.5%</td><td class="num">-2.7%</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">The model</h2>
+<p>A published value is what a whole team might fetch in a sale. I let it grow 5% a year until an assumed sale date, then discount it at 9.0%: the 5.21% Treasury yield plus 0.81 times a 4.62% equity risk premium. Property and cash are added and debt is taken off at today's value. Solving backwards gives the wait at which value equals the price. The ten years in the base case are about the wait that explains the discount on both New York teams together in 2026, so it is the market's habit, not a forecast.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Every test</h2>
+<div class="table-wrap"><table><thead><tr><th>Test, years until a sale</th><th class="num">Knicks</th><th class="num">Man United</th><th class="num">Rangers</th><th class="num">Braves</th></tr></thead><tbody><tr><td>Base case</td><td class="num">11.7</td><td class="num">8.5</td><td class="num">6.9</td><td class="num">0.8</td></tr><tr><td>Discount rate 1 point lower</td><td class="num">15.6</td><td class="num">11.4</td><td class="num">9.2</td><td class="num">1.0</td></tr><tr><td>Discount rate 1 point higher</td><td class="num">9.4</td><td class="num">6.8</td><td class="num">5.5</td><td class="num">0.6</td></tr><tr><td>Team values grow 4% a year</td><td class="num">9.3</td><td class="num">6.8</td><td class="num">5.5</td><td class="num">0.6</td></tr><tr><td>Team values grow 6% a year</td><td class="num">15.8</td><td class="num">11.5</td><td class="num">9.3</td><td class="num">1.0</td></tr><tr><td>Forbes's value for every team</td><td class="num">11.7</td><td class="num">11.4</td><td class="num">7.5</td><td class="num">1.2</td></tr><tr><td>CNBC's value for every team</td><td class="num">5.7</td><td class="num">7.8</td><td class="num">6.9</td><td class="num">0.3</td></tr><tr><td>Lowest published value</td><td class="num">5.7</td><td class="num">7.8</td><td class="num">3.5</td><td class="num">0.3</td></tr><tr><td>Highest published value</td><td class="num">12.1</td><td class="num">11.4</td><td class="num">7.5</td><td class="num">1.2</td></tr><tr><td>Low value for the Braves' property</td><td class="num">11.7</td><td class="num">8.5</td><td class="num">6.9</td><td class="num">0.0</td></tr><tr><td>High value for the Braves' property</td><td class="num">11.7</td><td class="num">8.5</td><td class="num">6.9</td><td class="num">2.4</td></tr><tr><td>United's unpaid transfer fees as debt</td><td class="num">11.7</td><td class="num">5.5</td><td class="num">6.9</td><td class="num">0.8</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">What the model gets wrong</h2>
+<p>The wait is a way to read the discount, not the only cause. Head office costs, family control, tax on a sale and thin profits all push the same way, and the model puts them all into one number. MSG Sports made $28.9m of operating profit on $1.15bn of revenue in fiscal 2026, so there is little income to hold for.</p><p>Published values are estimates, and the three publishers differ by up to 27% for the Knicks, mostly because CNBC's figure is from February, before the title and the second Lakers sale. Sportico's $4.11bn for the Braves is left out because I could not confirm whether it includes property. The list of sales is the one I could find, not an official record. Manchester United's unpaid transfer fees are tested as debt but not in the base case.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Reconciliation</h2>
+<p>The Python engine, the Excel model and the board on this page are three separate builds of the same model, compared in every case, and a fourth calculation walks the value forward year by year. Every number on this page is traced to the model or a source. See <a href="projects/sports-teams/METHODOLOGY.md">the methodology</a>.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Sources</h2>
+<div class='refs'><ul class="refs"><li>Advisor Perspectives. (2026, December 31). Treasury yields snapshot: December 31, 2026. https://www.advisorperspectives.com/dshort/updates/2026/12/31/treasury-yields-snapshot-december-31-2026</li><li>The Angels sell for a record $4 billion. (2026). FanGraphs. https://blogs.fangraphs.com/the-angels-sell-for-a-record-4-billion/</li><li>Atlanta Braves Holdings, Inc. (2025, June 18). Investor day presentation (Form 8-K, Exhibit 99.1). https://www.sec.gov/Archives/edgar/data/1958140/000155837025008713/batra-20250618xex99d1.htm</li><li>Atlanta Braves Holdings, Inc. (2026, November 4). Quarterly report on Form 10-Q and third quarter 2026 results. https://www.sec.gov/Archives/edgar/data/1958140/000110465926122382/batra-20260930x10q.htm</li><li>Big money: The most expensive sports team sales of 2026. (2026, December 30). 97.5 The Fanatic. https://975thefanatic.com/2026/12/30/big-money-the-most-expensive-sports-team-sales-of-2026/</li><li>CNBC. (2026a, February 13). Official NBA team valuations 2026, as reported by NBC New York. https://www.nbcnewyork.com/nba/2026-nba-franchise-valuations/6453102/</li><li>CNBC. (2026b, November 13). Official NHL team valuations 2026, as reported by The Hockey News. https://sports.yahoo.com/articles/canucks-ranked-15th-cnbc-2026-200034959.html</li><li>CNBC. (2026c, March 13). Official MLB team valuations 2026, as reported by NBC Los Angeles. https://www.nbclosangeles.com/news/sports/mlb/mlb-franchise-valuations-2026/3860253/</li><li>CNBC. (2026d, May 29). Official global soccer team valuations 2026, as reported by Yahoo Sports. https://sports.yahoo.com/articles/cnbc-soccer-franchise-valuations-2026-094923299.html</li><li>Damodaran, A. (2026). Implied equity risk premiums: December 1, 2026 [Data set]. NYU Stern School of Business. https://pages.stern.nyu.edu/~adamodar/New_Home_Page/home.htm</li><li>Forbes. (2024 to 2026). Team valuation pages: Knicks, Rangers, Lightning, Rays and Trail Blazers [Data set]. https://www.forbes.com/teams/new-york-knicks/</li><li>Forbes. (2024, December 20). The NHL&#x27;s most valuable teams 2024. https://www.forbes.com/sites/brettknight/2024/12/20/the-nhls-most-valuable-teams-2024/</li><li>Forbes. (2025, October 23). The most valuable NBA teams 2025. https://www.forbes.com/sites/justinteitelbaum/2025/10/23/the-most-valuable-nba-teams-2025/</li><li>Forbes. (2026a, October 16). The most valuable NBA teams 2026. https://www.forbes.com/sites/justinteitelbaum/2026/10/16/the-most-valuable-nba-teams-2026/</li><li>Forbes. (2026b, December 10). The NHL&#x27;s most valuable teams 2026. https://www.forbes.com/sites/justinteitelbaum/2026/12/10/the-nhls-most-valuable-teams-2026-hockey-has-its-first-5-billion-franchise/</li><li>Forbes. (2026c, March 20). Baseball&#x27;s most valuable teams 2026. https://www.forbes.com/sites/justinteitelbaum/2026/03/20/baseballs-most-valuable-teams-2026/</li><li>Forbes. (2026d, May 29). The world&#x27;s most valuable soccer teams 2026, as reported by Quartz. https://qz.com/most-valuable-soccer-clubs-2026-forbes</li><li>Lightning sell at $1.8B valuation, nearly double prior NHL record. (2024). Front Office Sports. https://frontofficesports.com/article/lightning-sell-at-1-8b-valuation-nearly-double-prior-nhl-record/</li><li>Major League Baseball lockout, 2026. (2026). In Wikipedia. https://en.wikipedia.org/wiki/2026_Major_League_Baseball_lockout</li><li>Manchester United plc. (2026a, November 19). First quarter fiscal 2027 results. https://www.businesswire.com/news/home/20261119829643/en/Manchester-United-PLC-Reports-First-Quarter-Fiscal-2027-Results</li><li>Manchester United plc. (2026b, September 24). Annual report on Form 20-F for fiscal 2026. https://www.sec.gov/Archives/edgar/data/1549107/000110465926110384/manu-20260630x20f.htm</li><li>MLB owners approve the sale of the Tampa Bay Rays. (2025). CBS Sports. https://www.cbssports.com/mlb/news/tampa-bay-rays-sale-mlb-owners-unanimously-approve-patrick-zalupski-deal-reportedly-worth-1-7-billion</li><li>MSG Knickerbockers Corp. (2026, November 6). Quarterly report on Form 10-Q. https://www.sec.gov/Archives/edgar/data/1636519/000162828026071322/msgk-20260930.htm</li><li>MSG Rangers Corp. (2026, November 6). Quarterly report on Form 10-Q. https://www.sec.gov/Archives/edgar/data/2132873/000162828026071325/msgr-20260930.htm</li><li>MSG Sports Corp. (2026, August 13). Fiscal 2026 results (Form 8-K, Exhibit 99.1). https://www.sec.gov/Archives/edgar/data/1636519/000162828026056478/msgsportscorpex991forearni.htm</li><li>Nacionale. (2026a). Ratcliffe can be made to sell in a full Man Utd takeover. https://www.nacionale.com/en/articles/what-happens-to-jim-ratcliffe-if-man-utd-is-sold-drag-along-clause-33-dollars</li><li>Nacionale. (2026b). Are the Glazers delaying a Manchester United sale? https://www.nacionale.com/en/articles/is-man-utd-being-sold-saudi-consortium-takeover-bid-glazers-shares-rise</li><li>NHL approves Penguins sale to Hoffmann family. (2026). Sportico. https://www.sportico.com/business/team-sales/2026/nhl-approves-penguins-sale-hoffmann-family-1234936872/</li><li>Owners club: The Timberwolves. (2026). FanClub Sports. https://fanclubsports.substack.com/p/owners-club-the-timberwolves-just</li><li>Sportico. (2026a, December 9). Top 100 most valuable sports teams, as reported by Bleacher Report. https://bleacherreport.com/articles/25543289-cowboys-warriors-knicks-headline-sportico-list-2026s-top-100-most-valuable-sports-teams</li><li>Sportico. (2026b, September 29). NHL franchise valuations 2026, as reported by Bleacher Report. https://bleacherreport.com/articles/25504524-maple-leafs-rangers-canadiens-top-sporticos-2026-nhl-franchise-valuations-full-rankings-revealed</li><li>Sportico. (2026c, April 22). Club valuations 2026, as reported by RealGM. https://soccer.realgm.com/wiretap/12170/Madrid-Barca-Lead-2026-Club-Valuations-Premier-League-Dominate-List</li><li>StockAnalysis. (2026). Share prices of December 31, 2026, betas and market values [Data set]. https://stockanalysis.com/stocks/msgk/history/</li><li>Tribuna. (2026, November 21). Manchester United owe other clubs £416m in outstanding transfer fees. https://tribuna.com/en/news/2026-11-21-manchester-united-owe-other-clubs-416m-in-outstanding-transfer-fees-for-recent-signings/</li><li>Tucker, H. (2026, August 13). The Los Angeles Lakers&#x27; record $12.5 billion sale resets the market for sports teams. Forbes. https://www.forbes.com/sites/hanktucker/2026/08/13/the-los-angeles-lakers-record-125-billion-sale-resets-the-market-for-sports-teams/</li><li>U.S. Securities and Exchange Commission. (2026). EDGAR company facts: MSG Knickerbockers Corp. (CIK 1636519) [Data set]. https://data.sec.gov/</li></ul></div><!--/refs-->
+</div>
+</div>
+</details>
+
+</div>
+</section>
+</main>
+
+<footer class="site-foot forest">
+  <div class="wrap foot-grid">
+    <div class="foot-id">
+      <b>Patrik Vilbergsson</b>
+      <p>Master of Finance candidate, Hult International Business School, Boston. Open to analyst roles from 2027.</p>
+    </div>
+    <ul class="foot-links" aria-label="Pages">
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="equity-research.html">Equity research</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="process.html">Process</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="recruiter.html">Recruiter view</a></li>
+    </ul>
+    <ul class="foot-links" aria-label="Contact">
+      <li><a href="mailto:pattiviggo7@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="Patrik-Vilbergsson-CV.pdf">CV (PDF)</a></li>
+    </ul>
+    <p class="foot-note">© <span data-year>2026</span> Patrik Vilbergsson. Data on this page: public filings by the four companies, public market prices, and published estimates and reports of team values. An analytical study, not investment advice. Visits are counted anonymously, without cookies.</p>
+    <p class="foot-note foot-marks">Company names and logos belong to their owners, who have no link to this site and do not endorse it.</p>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="projects/sports-teams/sport_dash.js" defer></script>
+
+</body>
+</html>

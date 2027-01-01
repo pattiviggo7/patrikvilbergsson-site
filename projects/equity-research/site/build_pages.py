@@ -578,8 +578,9 @@ def utilities(CC):
 
 
 # ------------------------------------------------------------------ hub, by sector
-SECTORS = [("banks", "Financial services", "big-banks", "rockefeller-wide"), ("oil", "Oil and gas", "oil-majors", "platform-wide"), ("utilities", "Power and utilities", "utilities", "pylons-wide")]
-COVERAGE = [os.path.join(REPO, "projects", p, "data", "coverage.json") for p in ("big-banks", "visa-mastercard", "oil-majors")]  # each written by that project's site/build_pages.py
+SECTORS = [("banks", "Financial services", "big-banks", "rockefeller-wide"), ("oil", "Oil and gas", "oil-majors", "platform-wide"), ("utilities", "Power and utilities", "utilities", "pylons-wide"),
+           ("sports", "Sports teams", "sports-teams", "stadium-wide")]
+COVERAGE = [os.path.join(REPO, "projects", p, "data", "coverage.json") for p in ("big-banks", "visa-mastercard", "oil-majors", "sports-teams")]  # each written by that project's site/build_pages.py
 
 
 def covered(CC):
@@ -602,12 +603,13 @@ def hub(CC):
     n = d.n
     rows = covered(CC)
     title = "Equity Research, by Sector"
-    desc = ("Independent equity research by sector from public filings: JPMorgan, Bank of America, Wells Fargo, Citigroup, Visa, Mastercard, ExxonMobil, Chevron, ConocoPhillips, NextEra Energy, Duke Energy and Eversource, "
+    desc = ("Independent equity research by sector from public filings: JPMorgan, Bank of America, Wells Fargo, Citigroup, Visa, Mastercard, ExxonMobil, Chevron, ConocoPhillips, NextEra Energy, Duke Energy, Eversource, the New York Knicks and Rangers, the Atlanta Braves and Manchester United, "
             "each with a fair value range, an Excel model and an interactive tool.")
     o = {r["ticker"]: r for r in rows}
     says = {"banks": (f"JPMorgan's share price needs a {n(o['JPM']['implied'], 'pct0')} return on equity for good. Citigroup's needs {n(o['C']['implied'], 'pct0')}. Visa's and Mastercard's need about {n(o['V']['implied'], 'pct0')} to {n(o['MA']['implied'], 'pct0')} growth a year."),
             "oil": (f"Chevron's share price needs {n(o['CVX']['implied'], 'usd0')} oil for good. ExxonMobil's needs {n(o['XOM']['implied'], 'usd0')}."),
-            "utilities": ("NextEra grows fastest and needs the most outside money. Duke pays slightly better for the risk.")}
+            "utilities": ("NextEra grows fastest and needs the most outside money. Duke pays slightly better for the risk."),
+            "sports": (f"The Knicks' share price values the team {n(-o['MSGK']['gap'], 'pct0')} below published estimates. The Braves' leaves almost no gap.")}
     inside = lambda k: sorted((r for r in rows if r["sector"] == k), key=lambda q: -(q["base"] / q["price"]))  # noqa: E731
     LO, HI = -0.7, 0.7
     X = lambda v: round((v - LO) / (HI - LO) * 100, 2)  # noqa: E731
@@ -622,7 +624,7 @@ def hub(CC):
 
     def line(r):
         gap = r["base"] / r["price"] - 1
-        return (f'<li class="pl-row" data-gap="{gap:.4f}">{shell.logos(r.get("logo", r["slug"]))}<div class="pl-name"><h3><a href="{r["slug"]}.html">{r["name"]}</a></h3><p>{r["view"]}</p></div>'
+        return (f'<li class="pl-row" data-gap="{gap:.4f}">{shell.logos(r.get("logo", r["slug"])) if r.get("logo", r["slug"]) else f"<span class=\"co co-tick\" aria-hidden=\"true\">{r["ticker"]}</span>"}<div class="pl-name"><h3><a href="{r["slug"]}.html">{r["name"]}</a></h3><p>{r["view"]}</p></div>'
                 f'{bar(r)}<div class="pl-num"><b>{n(r["base"], "usd0")}</b><small>{n(r["price"], "usd")} price</small></div><div class="pl-gap">{n(gap, "spct")}</div></li>\n')
 
     groups = "".join(
@@ -637,8 +639,8 @@ def hub(CC):
              + groups +
              '<div class="pl-group" data-pl-ranked hidden><div class="pl-sector"><div><h2>All sectors together</h2><p>Ordered by the gap between the base case and the share price. '
              'The order follows from each report\'s assumptions, so it is not a list of what to buy.</p></div></div><ul class="pl-rows"></ul></div>\n'
-             '<p class="chart-note">Prices of 18 Dec 2026, banks, Visa and Mastercard 24 Dec 2026, Eversource 3 Dec 2026. A wider bar means the value depends more on something nobody controls, '
-             'such as the oil price or the return on equity investors believe in.</p>\n</div>\n</section>\n')
+             '<p class="chart-note">Prices of 18 Dec 2026, banks, Visa and Mastercard 24 Dec 2026, Eversource 3 Dec 2026, sports teams 31 Dec 2026. A wider bar means the value depends more on something nobody controls, '
+             'such as the oil price, the return on equity investors believe in or the year a team is sold.</p>\n</div>\n</section>\n')
     # the opening explains the chart with one real company: the one whose base case is furthest above its price, so the labels have room
     x = max(rows, key=lambda q: q["base"] / q["price"])
     key = (f'<figure class="pl-key forest"><figcaption>How to read it: {x["name"]}</figcaption>\n<div class="pl-demo"><span class="pl-at price" style="right:{round(100 - X(0), 2)}%">Share price<b>{n(x["price"], "usd")}</b></span>'
@@ -648,11 +650,11 @@ def hub(CC):
     hero = ('<section class="hero pl-hero">\n<div class="wrap">\n<div class="stack">\n<h1>What is each share price already paying for?</h1>\n'
             '<p class="lede">Equity research by sector, from public filings. Each report works out what a company has to deliver to be worth its price, then estimates a range of fair value.</p>\n'
             f'<nav class="pl-jump" aria-label="Sectors">{"".join(f"<a href=\"#{k}\">{lab}</a>" for k, lab, *_ in SECTORS)}</nav>\n{NEUTRAL}\n</div>\n{key}\n</div>\n</section>\n')
-    steps = brief([("One question", "Start from the one thing the share price depends on: the return on equity for banks, revenue growth for card networks, the oil price for producers, funded growth for utilities."),
+    steps = brief([("One question", "Start from the one thing the share price depends on: the return on equity for banks, revenue growth for card networks, the oil price for producers, funded growth for utilities, the wait for a sale for sports teams."),
                    ("More than one method", "Use the valuation model that fits the business, then multiples as a check, in bear, base and bull cases."),
                    ("Try to break it", "Change the assumptions and run the models on past years where possible. Drop what does not hold."),
                    ("Trace every number", "Label each figure Reported, Guidance, Market or Assumption, and trace it to a model or a source by a script. Methods: "
-                    '<a href="projects/big-banks/METHODOLOGY.md">banks</a>, <a href="projects/visa-mastercard/METHODOLOGY.md">card networks</a>, <a href="projects/oil-majors/METHODOLOGY.md">oil and gas</a>, <a href="projects/equity-research/METHODOLOGY.md">utilities</a>.')]).replace("The project in brief", "How I research a company")
+                    '<a href="projects/big-banks/METHODOLOGY.md">banks</a>, <a href="projects/visa-mastercard/METHODOLOGY.md">card networks</a>, <a href="projects/oil-majors/METHODOLOGY.md">oil and gas</a>, <a href="projects/equity-research/METHODOLOGY.md">utilities</a>, <a href="projects/sports-teams/METHODOLOGY.md">sports teams</a>.')]).replace("The project in brief", "How I research a company")
     body = (head(title + " | Patrik Vilbergsson", desc, "equity-research", "equity-research") + hero + board + section(steps, "band pl-how")
             + foot("Data on these pages: public SEC filings and releases by the companies covered and public market prices. Analytical studies, not investment advice.", dash=False))
     return write("equity-research", d, body)

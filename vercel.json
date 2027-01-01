@@ -61,6 +61,11 @@
       "permanent": false
     },
     {
+      "source": "/projects/sports-teams",
+      "destination": "/sports-teams",
+      "permanent": false
+    },
+    {
       "source": "/projects/big-banks",
       "destination": "/big-banks",
       "permanent": false

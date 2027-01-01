@@ -1,0 +1,62 @@
+[
+ {
+  "slug": "sports-teams",
+  "logo": null,
+  "ticker": "MSGK",
+  "name": "New York Knicks",
+  "sector": "sports",
+  "price": 328.07,
+  "date": "31 Dec 2026",
+  "base": 350.2071160439429,
+  "bear": 229.75754980802907,
+  "bull": 464.1948140530758,
+  "implied": 11.712551184539553,
+  "gap": -0.35128767974126973,
+  "view": "Priced as if a sale is more than a decade away"
+ },
+ {
+  "slug": "sports-teams",
+  "logo": null,
+  "ticker": "MSGR",
+  "name": "New York Rangers",
+  "sector": "sports",
+  "price": 302.35,
+  "date": "31 Dec 2026",
+  "base": 269.5596140645353,
+  "bear": 197.92452233256213,
+  "bull": 356.48304822110055,
+  "implied": 6.890731510674489,
+  "gap": -0.22477733060638294,
+  "view": "The smaller discount of the two New York teams"
+ },
+ {
+  "slug": "sports-teams",
+  "logo": null,
+  "ticker": "BATRK",
+  "name": "Atlanta Braves",
+  "sector": "sports",
+  "price": 58.2,
+  "date": "31 Dec 2026",
+  "base": 43.79349427428675,
+  "bear": 34.437957581439576,
+  "bull": 57.8699279757191,
+  "implied": 0.7501113363112362,
+  "gap": -0.027335232969696865,
+  "view": "Priced as if a sale is close"
+ },
+ {
+  "slug": "sports-teams",
+  "logo": null,
+  "ticker": "MANU",
+  "name": "Manchester United",
+  "sector": "sports",
+  "price": 21.75,
+  "date": "31 Dec 2026",
+  "base": 20.30997117050628,
+  "bear": 15.371133731660962,
+  "bull": 31.749449623580315,
+  "implied": 8.536788599737177,
+  "gap": -0.2705212059119011,
+  "view": "Takeover reports have not closed the gap"
+ }
+]
