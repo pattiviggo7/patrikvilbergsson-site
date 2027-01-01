@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-30",
-  "live_total": 21381,
+  "date": "2027-01-01",
+  "live_total": 26946,
   "projects": [
     {
       "slug": "research-copilot",
       "name": "Research Copilot",
       "page": "research-copilot.html",
-      "checks": 208
+      "checks": 213
     },
     {
       "slug": "whoop",
@@ -19,6 +19,12 @@
       "name": "HubSpot 2026 budget",
       "page": "hubspot-plan.html",
       "checks": 161
+    },
+    {
+      "slug": "nextera-dominion",
+      "name": "NextEra and Dominion merger model",
+      "page": "nextera-dominion.html",
+      "checks": 5473
     },
     {
       "slug": "visa-mastercard",
@@ -96,7 +102,7 @@
       "slug": "site",
       "name": "The site itself",
       "page": "index.html",
-      "checks": 3009
+      "checks": 3096
     }
   ]
 }

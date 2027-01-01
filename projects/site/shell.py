@@ -11,7 +11,7 @@ import glob, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RESEARCH = {"equity-research", "nextera", "duke", "nee-vs-duk", "eversource", "utilities", "oil-majors", "exxonmobil", "chevron",
-            "conocophillips", "big-banks", "jpmorgan", "bank-of-america", "wells-fargo", "citigroup", "visa-vs-mastercard"}
+            "conocophillips", "big-banks", "jpmorgan", "bank-of-america", "wells-fargo", "citigroup", "visa-vs-mastercard", "nextera-dominion"}
 PROJECTS = {"projects", "tools", "process", "recruiter", "client-portfolio", "first-cheque-to-exit", "follow-the-money",
             "hubspot", "hubspot-plan", "ma-form-d", "ma-sports-betting", "next-round", "research-copilot", "time-to-exit",
             "whoop", "break-even", "compound-interest", "dcf", "explainer", "portfolio"}
@@ -57,7 +57,7 @@ def header(slug):
 </header>"""
 
 
-LOGOS = {"nextera": ("NextEra Energy", "webp"), "duke": ("Duke Energy", "webp"), "eversource": ("Eversource", "webp"),
+LOGOS = {"nextera": ("NextEra Energy", "webp"), "dominion": ("Dominion Energy", "webp"), "duke": ("Duke Energy", "webp"), "eversource": ("Eversource", "webp"),
          "hubspot": ("HubSpot", "webp"), "whoop": ("WHOOP", "svg"), "exxonmobil": ("ExxonMobil", "webp"), "chevron": ("Chevron", "webp"),
          "conocophillips": ("ConocoPhillips", "webp"), "jpmorgan": ("JPMorgan Chase", "webp"), "bank-of-america": ("Bank of America", "webp"),
          "wells-fargo": ("Wells Fargo", "webp"), "citigroup": ("Citigroup", "webp"),
