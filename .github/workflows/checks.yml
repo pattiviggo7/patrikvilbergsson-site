@@ -26,12 +26,12 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install LibreOffice (recalculates the Excel models)
-        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libreoffice-calc
+      - name: Install LibreOffice (recalculates the Excel models) and Poppler (reads the PDF reports)
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libreoffice-calc poppler-utils
 
       - name: Install Python and Node packages
         run: |
-          pip install --quiet pandas numpy openpyxl beautifulsoup4 lxml pdfplumber pytest reportlab anthropic scipy matplotlib
+          pip install --quiet pandas numpy openpyxl beautifulsoup4 lxml pdfplumber pytest reportlab anthropic scipy matplotlib python-pptx
           npm ci
 
       - name: Explainer unit tests
@@ -42,5 +42,9 @@ jobs:
 
       - name: Every project's checks
         run: |
-          python3 projects/site/run_checks.py | tee checks.md
+          # A pipe returns tee's result, so keep the runner's own and end the step with it.
+          result=0
+          python3 projects/site/run_checks.py > checks.md || result=$?
+          cat checks.md
           { echo "## Checks"; echo; grep '^|' checks.md; echo; tail -1 checks.md; } >> "$GITHUB_STEP_SUMMARY"
+          exit $result

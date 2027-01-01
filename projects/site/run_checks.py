@@ -54,9 +54,10 @@ for slug in [s for s, _, _ in LIVE] + others:
     t = time.time()
     p = subprocess.run([sys.executable, f"projects/{slug}/checks.py"], capture_output=True, text=True)
     out = p.stdout + p.stderr
-    rows.append({"slug": slug, "checks": count(out), "passed": p.returncode == 0,
+    passed = p.returncode == 0 and count(out) > 0   # a script that reports no checks did not run
+    rows.append({"slug": slug, "checks": count(out), "passed": passed,
                  "live": slug in live_slugs, "seconds": round(time.time() - t, 1)})
-    if p.returncode != 0:
+    if not passed:
         failed.append(slug)
         print(f"--- {slug} failed ---\n" + "\n".join(out.splitlines()[-30:]))
 
