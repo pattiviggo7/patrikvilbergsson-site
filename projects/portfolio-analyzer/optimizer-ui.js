@@ -16,6 +16,7 @@
   var opt = { objective: 'maxSharpe', tv: 0.10, cap: 0.25, floor: 0, shrink: 0, value: 100000, bps: 10, sims: 5000, years: 10, lookback: 60, tab: 'frontier' };
   var OBJ = ['maxSharpe', 'minVol', 'target', 'limited'];
   var ORDER = ['current', 'equal', 'minVol', 'maxSharpe', 'target', 'limited'];
+  var capUsed = opt.cap; // opt.cap, raised when too few holdings could not reach 100% under it
   var last = null, ctx = null, model = null, btCache = {}, mcCache = {};
 
   function name(id) {
@@ -28,8 +29,8 @@
   function fitName(f) {
     return { minVol: 'Lowest volatility', maxSharpe: 'Best risk adjusted', target: 'Target ' + f.tv + '% volatility', limited: 'Best within ' + (f.floor > 0 ? f.floor + '% to ' : '') + f.cap + '% limits' }[f.obj];
   }
-  function shortName(id) { return { current: 'Yours', equal: 'Equal', minVol: 'Min vol', maxSharpe: 'Max Sharpe', target: 'Target ' + pct(opt.tv, 0), limited: 'Limits ' + pct(opt.cap, 0) }[id]; }
-  function limitText() { return (opt.floor > 0 ? pct(opt.floor, 0) + ' to ' : '') + pct(opt.cap, 0) + ' limits'; }
+  function shortName(id) { return { current: 'Yours', equal: 'Equal', minVol: 'Min vol', maxSharpe: 'Max Sharpe', target: 'Target ' + pct(opt.tv, 0), limited: 'Limits ' + pct(capUsed, 0) }[id]; }
+  function limitText() { return (opt.floor > 0 ? pct(opt.floor, 0) + ' to ' : '') + pct(capUsed, 0) + ' limits'; }
 
   // ---------- Model ----------
   function build() {
@@ -39,9 +40,9 @@
     if (buyable < 2) return { error: 'Add at least two holdings other than cash to optimise. Cash is the risk free asset that the Sharpe ratio is measured against, so it is never bought.' };
     var R = keys.map(function (k) { var s = ctx.series(k); return res.months.map(function (t) { return s[t] / 100; }); });
     var m = O.moments(R, res.rf, opt.shrink, exclude);
-    if (opt.cap * buyable < 1 - 1e-9) return { error: 'With ' + buyable + ' holdings to buy, the most per holding must be at least ' + pct(1 / buyable, 0) + ' so the weights can add to 100%.' };
+    capUsed = O.fitCap(opt.cap, buyable);
     if (opt.floor * buyable > 1 + 1e-9) return { error: 'The minimum per holding times ' + buyable + ' holdings is over 100%. Lower the minimum.' };
-    var o = O.optimise(m, { targetVol: opt.tv, cap: opt.cap, floor: opt.floor, exclude: exclude });
+    var o = O.optimise(m, { targetVol: opt.tv, cap: capUsed, floor: opt.floor, exclude: exclude });
     var P = { current: { w: res.weights.slice() }, equal: o.equal, minVol: o.minVol, maxSharpe: o.maxSharpe, target: o.target, limited: o.limited };
     ORDER.forEach(function (id) {
       var p = P[id], w = p.w, meas = O.measures(w, m), r = O.portSeries(R, w);
@@ -67,8 +68,8 @@
     else if (s.note === 'above') note = 'Even the highest return mix only reaches ' + pct(s.vol) + ' volatility, so this is it.';
     else if (opt.objective === 'maxSharpe' && s.vol < c.vol * 0.6) note = 'It is the tangency portfolio: the best return per unit of risk, but at ' + pct(s.vol) + ' volatility it earns less than your mix. To keep your level of risk, use the target volatility objective.';
     else if (opt.objective === 'limited') {
-      var bind = model.labels.filter(function (l, i) { return !model.exclude[i] && s.w[i] >= opt.cap - 1e-6; });
-      note = bind.length ? 'The ' + pct(opt.cap, 0) + ' cap binds on ' + joinList(bind) + ', giving up ' + (P.maxSharpe.sharpe - s.sharpe).toFixed(2) + ' of Sharpe ratio on paper. In the backtest, limits like these held up better out of sample.' : 'No limit binds, so this equals the unconstrained best mix.';
+      var bind = model.labels.filter(function (l, i) { return !model.exclude[i] && s.w[i] >= capUsed - 1e-6; });
+      note = bind.length ? 'The ' + pct(capUsed, 0) + ' cap binds on ' + joinList(bind) + ', giving up ' + (P.maxSharpe.sharpe - s.sharpe).toFixed(2) + ' of Sharpe ratio on paper. ' + (capUsed > opt.cap ? '' : 'In the backtest, limits like these held up better out of sample.') : 'No limit binds, so this equals the unconstrained best mix.';
     }
     $('op-head').textContent = txt;
     $('op-note').textContent = note;
@@ -87,6 +88,12 @@
 
   // ---------- Use these weights ----------
   function same(a, b) { return !!a && a.length === b.length && a.every(function (x, i) { return Math.abs(x - b[i]) < 0.051; }); }
+  // Say so, beside the slider and below it, when the limit in force is not the one chosen.
+  function drawCap() {
+    var n = model.exclude.filter(function (x) { return !x; }).length, raised = capUsed > opt.cap;
+    $('op-cap-out').textContent = pct(capUsed, 0) + (raised ? ', raised from ' + pct(opt.cap, 0) : '');
+    $('op-cap-note').textContent = raised ? n + ' holdings at ' + pct(opt.cap, 0) + ' each cannot add to 100%, so the limit is raised to ' + pct(capUsed, 0) + ' for this portfolio.' : '';
+  }
   function drawApply() {
     var A = window.PortfolioAnalyzer, w = A.roundWeights(model.P[opt.objective].w), b = $('op-apply');
     var using = same(A.appliedWeights(), w), already = !using && !A.appliedWeights() && same(model.P.current.w.map(function (x) { return x * 100; }), w);
@@ -101,7 +108,7 @@
     if (!model || model.error) return;
     if ($('op-apply').dataset.act === 'restore') { A.restoreWeights(); return; }
     var pc = function (x) { return Math.round(x * 100); };
-    A.applyWeights(model.P[opt.objective].w, { obj: opt.objective, tv: pc(opt.tv), cap: pc(opt.cap), floor: pc(opt.floor), a: model.months[0], b: model.months[model.months.length - 1] });
+    A.applyWeights(model.P[opt.objective].w, { obj: opt.objective, tv: pc(opt.tv), cap: pc(capUsed), floor: pc(opt.floor), a: model.months[0], b: model.months[model.months.length - 1] });
     if (window.pvTrack) window.pvTrack('Optimised weights used', { objective: opt.objective });
     // The change happens further up the page, so go and show it.
     var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -339,7 +346,7 @@
     $('op-bt-status').textContent = 'Running the backtest: reoptimising every January…';
     setTimeout(function () {
       var bt = O.backtest(model.R, last.rf, model.months, ctx.monthOf, {
-        lookback: opt.lookback, costBps: opt.bps, targetVol: opt.tv, cap: opt.cap, floor: opt.floor, shrink: opt.shrink,
+        lookback: opt.lookback, costBps: opt.bps, targetVol: opt.tv, cap: capUsed, floor: opt.floor, shrink: opt.shrink,
         exclude: model.exclude, current: model.P.current.w, strategies: ORDER
       });
       btCache = {}; btCache[key] = bt || { error: true };
@@ -406,15 +413,15 @@
   }
 
   // ---------- Glue ----------
-  function sig() { return JSON.stringify([last.holdings, last.months[0], last.months.length, opt.shrink, opt.tv, opt.cap, opt.floor]); }
+  function sig() { return JSON.stringify([last.holdings, last.months[0], last.months.length, opt.shrink, opt.tv, capUsed, opt.floor]); }
   function render() {
     if (!last || last.error) return;
     model = build();
     $('op-error').textContent = model.error || '';
     $('op-body').hidden = !!model.error;
-    if (model.error) return;
+    if (model.error) { $('op-cap-note').textContent = ''; return; }
     $('op-tv-out').textContent = pct(opt.tv, 0);
-    $('op-cap-out').textContent = pct(opt.cap, 0);
+    drawCap();
     $('op-floor-out').textContent = pct(opt.floor, 0);
     Array.prototype.forEach.call(document.querySelectorAll('[data-obj]'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.obj === opt.objective)); });
     headline();
@@ -454,7 +461,7 @@
       opt.tv = num('op-tv', 1, 40, 10) / 100; opt.cap = num('op-cap', 5, 100, 25) / 100; opt.floor = num('op-floor', 0, 20, 0) / 100;
       opt.shrink = Number($('op-shrink').value) || 0; opt.value = num('op-value', 1000, 1e9, 100000); opt.bps = num('op-bps', 0, 200, 10);
       opt.sims = Number($('op-sims').value) || 5000; opt.years = Math.round(num('op-years', 1, 30, 10)); opt.lookback = Number($('op-lookback').value) || 60;
-      $('op-tv-out').textContent = pct(opt.tv, 0); $('op-cap-out').textContent = pct(opt.cap, 0); $('op-floor-out').textContent = pct(opt.floor, 0);
+      $('op-tv-out').textContent = pct(opt.tv, 0); $('op-floor-out').textContent = pct(opt.floor, 0);
       clearTimeout(timer); timer = setTimeout(function () { render(); notify(); }, 120);
     };
     ['op-tv', 'op-cap', 'op-floor', 'op-shrink', 'op-value', 'op-bps', 'op-sims', 'op-years', 'op-lookback'].forEach(function (id) { $(id).addEventListener('input', onInput); $(id).addEventListener('change', onInput); });

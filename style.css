@@ -1631,6 +1631,8 @@ section.pa-tool { padding-top: 12px; border-top: 0; }
 .pa-before { fill: none; stroke: var(--ink-soft); stroke-width: 1.6; stroke-dasharray: 5 4; }
 .pa-end.before { fill: var(--ink-soft); }
 .ci-legend .pa-sw-before { margin-right: 10px; height: 0; border-top: 2px dashed var(--ink-soft); vertical-align: middle; }
+.op-cap-note { margin: 14px 0 0; border-left: 2px solid var(--mark); padding-left: 14px; font-size: 0.92rem; }
+.op-cap-note:empty { display: none; }
 .op-apply { display: flex; gap: 12px 20px; align-items: center; margin: 0 0 24px; }
 .op-apply .btn { flex: none; }
 .op-apply p { margin: 0; max-width: 68ch; font-size: 0.92rem; color: var(--ink-soft); }
