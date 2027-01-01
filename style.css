@@ -1944,3 +1944,25 @@ section.band { --here: var(--band); }
   .rows.collection .row:first-child { grid-template-areas: none; }
   .rows.collection .row:first-child > :is(.thumb, div) { grid-area: auto; }
 }
+
+/* Research Copilot: what changed since the last filing */
+.rc-chgs { list-style: none; padding: 0; margin: 6px 0 14px; display: grid; gap: 12px; max-width: 80ch; }
+.rc-chg { border-left: 2px solid var(--rule); padding: 0 0 0 12px; }
+.rc-chg-new { border-left-color: var(--mark); }
+.rc-chg-removed { border-left-color: var(--bad); }
+.rc-chg-removed .rc-chg-s { color: var(--ink-soft); }
+.rc-chg-tag { display: block; font-size: 0.72rem; letter-spacing: 0.02em; color: var(--ink-soft); margin-bottom: 2px; }
+.rc-chg-s { margin: 0 0 4px; }
+.rc-chg .rc-src { margin-right: 8px; }
+.rc-red del { color: var(--bad); text-decoration: line-through; }
+.rc-red ins { text-decoration: none; background: var(--panel); border-bottom: 1px solid var(--mark); }
+.rc-mix { margin: 4px 0 10px; max-width: 760px; }
+.rc-mix-bar { display: flex; height: 12px; border-radius: 2px; overflow: hidden; background: var(--panel); }
+.rc-mix-bar i { display: block; height: 100%; }
+.rc-mix-same { background: var(--rule); }
+.rc-mix-numbers { background: var(--ink-soft); opacity: 0.45; }
+.rc-mix-reworded { background: var(--ink-soft); }
+.rc-mix-new { background: var(--mark); }
+.rc-mix-key { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8rem; color: var(--ink-soft); }
+.rc-mix-key b { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.rc-mix-key strong { color: var(--ink); font-weight: 600; }

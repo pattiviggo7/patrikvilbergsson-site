@@ -15,7 +15,7 @@ import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-from copilot import claims as C, db, extract as E, guidance as G, metrics as M, sec, webexport  # noqa: E402
+from copilot import changes as CH, claims as C, db, extract as E, guidance as G, metrics as M, sec, webexport  # noqa: E402
 
 
 def test_unit_ids_are_normalised():
@@ -197,3 +197,56 @@ def test_track_record_counts_and_sentences():
     assert t["statements"]["checked"] == sum(v for k, v in t["statements"].items() if k != "checked")
     assert any(l.startswith("Still open: the FY 2026 Adjusted EBITDA outlook, raised 3 times") for l in t["lines"])
     assert not any(w in " ".join(t["lines"]).lower() for w in ("grade", "score", "rating"))
+
+
+def _txt(*paras, section="Item 2. Management's Discussion and Analysis"):
+    return pd.DataFrame([{"id": i + 1, "kind": "text", "section": section, "text": t} for i, t in enumerate(paras)])
+
+
+def test_changes_mask_numbers_dates_and_period_words():
+    a = "During the six months ended June 30, 2026, the Company repurchased $159 million of its Class A common stock."
+    b = "During the nine months ended September 30, 2026, the Company repurchased $486 million of its Class A common stock."
+    assert CH.key(a) == CH.key(b)
+    assert CH.key("In the second quarter of 2026 revenue grew 23% to $1.9 billion for Example Co.") == \
+        CH.key("In the third quarter of 2026 revenue grew 21% to $2.0 billion for Example Co.")
+
+
+def test_changes_sort_sentences_and_lead_with_first_read_topics():
+    old = _txt("Example Co sells software to restaurants across the United States and Canada. "
+               "During the six months ended June 30, 2026, the Company repurchased $159 million of its common stock. "
+               "The Company has one reportable segment and one operating segment for all periods. "
+               "Example Co has been engaged in ongoing discussions with the FTC about its fee disclosures.",
+               "Gross margin improved because of lower hardware costs and better pricing on payments.presentation.These changes had no impact on results.")
+    new = _txt("Example Co sells software to restaurants across the United States and Canada. "
+               "During the nine months ended September 30, 2026, the Company repurchased $486 million of its common stock. "
+               "Example Co engaged in negotiations with the FTC, but these negotiations were unsuccessful after several months. "
+               "On October 29, 2026, the FTC filed a complaint against Example Co in federal court seeking monetary relief.",
+               "Gross margin improved because of lower hardware costs and stronger pricing on payments.")
+    c = CH.compare_docs(old, new)
+    n = c["counts"]
+    assert n["same"] == 1 and n["numbers"] == 1 and n["reworded"] == 1 and n["new"] == 2
+    assert any("one reportable segment" in x["s"] for x in c["removed"])
+    rw = c["reworded"][0]
+    assert ["-", "better "] in rw["diff"] and ["+", "stronger "] in rw["diff"]
+    lead = CH.lead({**c, "_all": c["new"] + c["removed"] + c["reworded"]})
+    assert lead[0]["topic"] == "Litigation or regulator" and "filed a complaint" in lead[0]["s"] and "negotiations" in lead[0]["s"]
+    assert len(lead) == 1  # one item per topic: the removed FTC paragraph does not repeat the topic
+
+
+def test_changes_skip_risk_factor_text_in_the_lead_and_pair_one_release_per_quarter():
+    old = _txt("Stockholders have brought securities class action lawsuits against software companies like us before.",
+               section="Item 1A. RI SK FACTORS > Risks Related to Our Common Stock")
+    new = _txt("Stockholders have recently brought many new securities class action lawsuits against software companies like us.",
+               "Stockholders may also bring derivative lawsuits in the Court of Chancery against our directors, which is costly.",
+               section="Item 1A. RI SK FACTORS > Risks Related to Our Common Stock")
+    c = CH.compare_docs(old, new)
+    assert c["counts"]["new"] >= 1 and CH.lead({**c, "_all": c["new"] + c["removed"] + c["reworded"]}) == []
+    docs = pd.DataFrame([
+        {"id": 1, "kind": "earnings_release", "title": "Q2 release", "filed": "2026-08-04", "period_end": "2026-06-30"},
+        {"id": 2, "kind": "earnings_release", "title": "Q3 release", "filed": "2026-11-03", "period_end": "2026-09-30"},
+        {"id": 3, "kind": "earnings_release", "title": "Q3 letter to staff", "filed": "2026-11-03", "period_end": "2026-09-30"},
+        {"id": 4, "kind": "10-Q", "title": "10-Q Q2", "filed": "2026-08-05", "period_end": "2026-06-30"},
+        {"id": 5, "kind": "10-K", "title": "10-K FY25", "filed": "2026-02-18", "period_end": "2025-12-31"},
+        {"id": 6, "kind": "10-Q", "title": "10-Q Q3", "filed": "2026-11-04", "period_end": "2026-09-30"}])
+    prs = CH.pairs(docs, {1: 100, 2: 110, 3: 12})
+    assert [(k, a["id"], b["id"]) for k, a, b in prs] == [("earnings_release", 1, 2), ("10-Q", 4, 6)]

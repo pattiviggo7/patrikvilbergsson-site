@@ -12,7 +12,7 @@ from datetime import date
 
 import pandas as pd
 
-from . import db, guidance as G, report
+from . import changes as CH, db, guidance as G, report
 from .metrics import ALL_LABELS, _sub_months, norm_end, period_label
 
 TILES = [("revenue", "growth"), ("operating_margin", "pts"), ("adj_ebitda", "growth"), ("sbc_pct_revenue", "pts"), ("fcf", "growth")]
@@ -181,6 +181,18 @@ def export(con, max_passage_chars=2400) -> dict:
     if not insights:
         insights.append(["No statement disagrees with the reported figures.", "See the comparison table for the trend."])
 
+    # ---- what changed since the last filing
+    changed = CH.what_changed(con, docs, fy, guid, rows, changes, claims)
+    if changed:
+        for f in changed["filings"]:
+            for grp in ("lead", "new", "removed", "reworded"):
+                for x in f[grp]:
+                    want_pas.add(x["pid"])
+                    if x.get("was_pid"):
+                        want_pas.add(x["was_pid"])
+        for r in changed["figures"]:
+            want_fig.update(r["ids"]); want_fig.update(r["prev_ids"])
+
     # ---- management track record: counts, not a grade
     track = track_record(gtrack, claims, con)
     for r in track["rows"]:
@@ -217,7 +229,7 @@ def export(con, max_passage_chars=2400) -> dict:
         "docs": [{"id": int(r.id), "t": r.title, "k": r.kind, "filed": r.filed, "pe": r.period_end, "url": r.source_url or ""}
                  for r in docs.itertuples()],
         "tiles": tiles, "insights": insights, "labels": labels, "table": TABLE, "metrics": rows,
-        "guidance": guid, "claims": cl, "track": track,
+        "guidance": guid, "claims": cl, "track": track, "changed": changed,
         "risks": {"changes": changes, "headwinds": headwinds, "counts": rf_counts, "all": all_rf},
         "figures": figures, "passages": passages, "report": rep["html"], "report_md": rep["markdown"],
     }

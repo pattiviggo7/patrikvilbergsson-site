@@ -209,6 +209,35 @@ ok(sum(_t["statements"].values()) - _t["statements"]["checked"] == _t["statement
 print(f"PASS  track record: above the final range {_above} of {_judged}, {sum(_vs) / len(_vs) * 100:.1f}% above the midpoint on average, "
       f"6 updates all raises, 68 statements (60 consistent, 8 own definition, 0 disagree)")
 
+# What changed since the last filing (the page's What changed tab): check it against the raw text
+# of the filings, independent of changes.compare_docs.
+_w = _we.export(con)["changed"]
+ok(_w is not None and [f["kind"] for f in _w["filings"]] == ["earnings_release", "10-Q"], "what changed: release and 10-Q pairs")
+_raw = lambda doc_id: " ".join(r[0] for r in con.execute("SELECT text FROM passages WHERE doc_id=? AND kind='text'", (doc_id,)))
+_sq = lambda x: _re.sub(r"\s+", "", x)
+for _f in _w["filings"]:
+    _c = _f["counts"]
+    ok(_c["same"] + _c["numbers"] + _c["reworded"] + _c["new"] == _c["sentences"], f"what changed: sentence groups add up {_c}")
+    _old, _new = _sq(_raw(_f["from"]["id"])), _sq(_raw(_f["to"]["id"]))
+    ok(all(_sq(x["s"]) in _new and _sq(x["s"]) not in _old for x in _f["new"]), f"what changed: every new sentence is new ({_f['kind']})")
+    ok(all(_sq(x["s"]) in _old and _sq(x["s"]) not in _new for x in _f["removed"]), f"what changed: every removed sentence is gone ({_f['kind']})")
+    ok(all("".join(t for op, t in x["diff"] if op != "+") == x["was"] and "".join(t for op, t in x["diff"] if op != "-") == x["s"]
+           for x in _f["reworded"]), "what changed: each redline rebuilds both sentences")
+_rel, _q = _w["filings"]
+ok(_rel["from"]["t"].startswith("Q2 2026") and _rel["to"]["t"].startswith("Q3 2026") and _q["from"]["t"].endswith("Q2 2026"), "what changed: filings paired")
+ok(any("Senno will succeed" in x["s"] for x in _rel["lead"]), "what changed: CFO change leads the release")
+ok(any("FTC" in x["s"] and "filed a complaint" in x["s"] for x in _q["lead"]), "what changed: FTC complaint leads the 10-Q")
+ok(any("tariff refund" in x["s"] and x["kind"] == "removed" for x in _rel["lead"]), "what changed: the one-time tariff benefit is gone")
+_rv = {e: v for e, v in con.execute("SELECT period_end, value FROM metrics WHERE metric='revenue' AND months=3")}
+_g_now, _g_prev = _rv["2026-09-30"] / _rv["2025-09-30"] - 1, _rv["2026-06-30"] / _rv["2025-06-30"] - 1
+_fr = next(r for r in _w["figures"] if r["k"] == "revenue")
+ok(abs(_fr["g_now"] - _g_now) < 1e-12 and abs(_fr["g_prev"] - _g_prev) < 1e-12 and round(_g_now * 100) == 21 and round(_g_prev * 100) == 23,
+   f"what changed: revenue growth {_g_prev} -> {_g_now}")
+_gs = sorted((g["metric"], g["target"], g["status"]) for g in _w["guidance"])
+ok(sorted(x[2] for x in _gs) == ["Initiated", "Initiated", "Raised", "Raised"], f"what changed: guidance {_gs}")
+print(f"PASS  what changed: release {_rel['counts']}, 10-Q {_q['counts']}; every new and removed sentence checked against the raw text; "
+      f"revenue growth {_g_prev * 100:.0f}% to {_g_now * 100:.0f}%; guidance 2 raised, 2 first given")
+
 # PDF upload path: the same Q3 2026 release printed to PDF must give the same numbers as the SEC XBRL API
 from copilot import pipeline as _pl, db as _db
 from pathlib import Path as _P
