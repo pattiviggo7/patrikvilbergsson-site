@@ -1565,6 +1565,7 @@ pre, code, kbd { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospac
 
 /* Company logos (img/logos/SOURCES.md): the marks are never recoloured, so dark mode gives them an ivory tile. */
 .co { display: inline-flex; gap: 10px; }
+.co-tick { font: 600 0.78rem/1 var(--font-body); letter-spacing: 0.03em; color: var(--ink-soft); }
 .co img { width: 40px; height: 40px; object-fit: contain; flex: none; }
 .hero .co { margin-bottom: 18px; }
 .hero .co img { width: 52px; height: 52px; }
@@ -1822,7 +1823,8 @@ h3.sub:not(:first-of-type) { margin-top: 20px; }
 .bk-track input::-moz-range-thumb { box-sizing: border-box; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); border: 3px solid var(--band); }
 .bk-axis { padding: 4px 0 0; }
 .bk-axis .bk-track { height: 22px; }
-.bk-axis span { transform: translateX(-50%); font-size: 0.8rem; color: var(--ink-soft); }
+.sp-pick { margin: 18px 0 8px; }
+.bk-axis span { white-space: nowrap; transform: translateX(-50%); font-size: 0.8rem; color: var(--ink-soft); }
 .bk-dash .ci-kpis { margin: 18px 0 0; }
 .bk-note { margin: 18px 0 0; max-width: 72ch; }
 @media (max-width: 760px) {

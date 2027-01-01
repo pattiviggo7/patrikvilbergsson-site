@@ -1,0 +1,31 @@
+key,company,description,unit,bear,base,bull,label,source
+rf,ALL,10 year US Treasury yield (31 Dec 2026),%,0.0521,0.0521,0.0521,Market,Advisor Perspectives (2026)
+erp,ALL,Implied equity risk premium (1 Dec 2026),%,0.0462,0.0462,0.0462,Market,Damodaran (2026)
+beta,ALL,"Beta, the same for all four",x,0.81,0.81,0.81,Assumption,"Published betas are 0.62 (Knicks), 0.76 (Braves) and 0.77 (Manchester United), StockAnalysis (2026). Their average moved a third of the way to 1, the usual adjustment. The Rangers have no history yet"
+shift,ALL,Shift in the discount rate (sensitivity),%,0,0,0,Assumption,Zero in every case; used by the tests and the tool
+g,ALL,Growth in team values a year until a sale,%,0.05,0.05,0.05,Assumption,"Close to the Treasury yield. Published values grew far faster in the last ten years, which I do not extend"
+wait,ALL,Years until the whole team is sold,n,15,10,3,Assumption,"Base: about the wait that the market's own discount on MSG Sports has matched in 2026 (see history.csv)"
+team,MSGK,Published value of the team,$m,10100,12600,12800,Estimate,"Lowest, middle and highest of CNBC (2026a), Forbes (2026a) and Sportico (2026a)"
+team,MSGR,Published value of the team,$m,4150,4700,4800,Estimate,"Lowest, middle and highest of Sportico (2026b), CNBC (2026b) and Forbes (2026b)"
+team,BATRK,Published value of the team,$m,3250,3300,3350,Estimate,"CNBC (2026c) and Forbes (2026c); base is their average. Sportico's $4.11bn is left out because it may include real estate"
+team,MANU,Published value of the team,$m,6300,6470,7200,Estimate,"Lowest, middle and highest of CNBC (2026d), Sportico (2026c) and Forbes (2026d)"
+property,MSGK,Property and other businesses,$m,0,0,0,Reported,None of size: the arena belongs to another company
+property,MSGR,Property and other businesses,$m,0,0,0,Reported,None of size: the arena belongs to another company
+property,BATRK,The Battery Atlanta and nearby offices,$m,1060,1250,1440,Company estimate,"Low, middle and high of Atlanta Braves Holdings (2025)"
+property,MANU,Property and other businesses,$m,0,0,0,Reported,Old Trafford is counted with the team
+debt,MSGK,Debt and other claims,$m,312,312,312,Reported,"MSG Knickerbockers (2026): 282 at 30 Sep 2026 plus 30 borrowed on 22 Oct 2026"
+debt,MSGR,Debt and other claims,$m,16.5,16.5,16.5,Reported,MSG Rangers (2026) at 30 Sep 2026
+debt,BATRK,Debt and other claims,$m,827.476,827.476,827.476,Reported,"Atlanta Braves Holdings (2026): debt 815.135 plus minority interest 12.341 at 30 Sep 2026"
+debt,MANU,Debt and other claims,$m,1041.738,1041.738,1041.738,Reported,"Manchester United (2026): £577.4m plus £207.1m at 30 Sep 2026, at 1.3279 dollars"
+cash,MSGK,Cash,$m,50.951,50.951,50.951,Reported,"MSG Knickerbockers (2026): 40.046 plus 30 borrowed less 19.095 paid to the Rangers company"
+cash,MSGR,Cash,$m,19.146,19.146,19.146,Reported,"MSG Rangers (2026): 0.051 plus 19.095 received in October"
+cash,BATRK,Cash,$m,121.525,121.525,121.525,Reported,Atlanta Braves Holdings (2026) at 30 Sep 2026
+cash,MANU,Cash,$m,73.698,73.698,73.698,Reported,"Manchester United (2026): £55.5m at 30 Sep 2026, at 1.3279 dollars"
+shares,MSGK,"Shares, every class",m,24.119018,24.119018,24.119018,Reported,MSG Knickerbockers (2026) at 30 Oct 2026
+shares,MSGR,"Shares, every class",m,12.059509,12.059509,12.059509,Reported,MSG Rangers (2026) at 30 Oct 2026
+shares,BATRK,"Shares, every class",m,64.499016,64.499016,64.499016,Reported,Atlanta Braves Holdings (2026) at 31 Oct 2026
+shares,MANU,"Shares, every class",m,172.491393,172.491393,172.491393,Reported,Manchester United (2026b) at 30 Jun 2026
+price,MSGK,Share price (close 31 Dec 2026),$,328.07,328.07,328.07,Market,StockAnalysis (2026)
+price,MSGR,Share price (close 31 Dec 2026),$,302.35,302.35,302.35,Market,StockAnalysis (2026)
+price,BATRK,Share price (close 31 Dec 2026),$,58.20,58.20,58.20,Market,"StockAnalysis (2026), class C, used for every class"
+price,MANU,Share price (close 31 Dec 2026),$,21.75,21.75,21.75,Market,StockAnalysis (2026)

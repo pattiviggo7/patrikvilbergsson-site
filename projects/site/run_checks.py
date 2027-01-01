@@ -23,6 +23,7 @@ LIVE = [
     ("whoop", "WHOOP reverse valuation", "whoop.html"),
     ("hubspot-plan", "HubSpot 2026 budget", "hubspot-plan.html"),
     ("visa-mastercard", "Visa and Mastercard research", "visa-vs-mastercard.html"),
+    ("sports-teams", "Sports teams research", "sports-teams.html"),
     ("big-banks", "Big US banks research", "big-banks.html"),
     ("oil-majors", "US oil majors research", "oil-majors.html"),
     ("equity-research", "NextEra and Duke research", "nee-vs-duk.html"),

@@ -4,14 +4,15 @@
 //   python3 -m http.server 8123 &
 //   node projects/site/images.js http://localhost:8123 /tmp/site-images
 //   python3 projects/site/images.py /tmp/site-images
+// A third argument, a page name such as sports-teams, draws that page's thumbnail and sharing card only.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const [, , BASE, OUT] = process.argv;
+const [, , BASE, OUT, ONLY] = process.argv;
 const ROOT = path.join(__dirname, '..', '..');
 
 // Thumbnail name: the chart on that page it shows.
 const CHARTS = {
-  'nee-vs-duk': '.chart', 'visa-vs-mastercard': '[aria-labelledby^="c2"]', 'big-banks': '[aria-labelledby^="c1"]', 'oil-majors': '[aria-labelledby^="c2"]', whoop: '.chart', 'hubspot-plan': '.chart', eversource: '.chart', 'client-portfolio': '.chart',
+  'nee-vs-duk': '.chart', 'sports-teams': '[aria-labelledby^="c1"]', 'visa-vs-mastercard': '[aria-labelledby^="c2"]', 'big-banks': '[aria-labelledby^="c1"]', 'oil-majors': '[aria-labelledby^="c2"]', whoop: '.chart', 'hubspot-plan': '.chart', eversource: '.chart', 'client-portfolio': '.chart',
   portfolio: '#op-p-frontier svg', 'break-even': '.ci-chart svg', 'compound-interest': '.ci-chart svg'
 };
 
@@ -33,6 +34,7 @@ const PAGES = { dcf: ['dcf.html', '#dcf-headline'], explainer: ['explainer.html?
   // At thumbnail size a chart's labels are too small to read, so the picture shows the marks alone,
   // cropped to them and drawn heavier. The title and finding beside it say what they mean.
   for (const [name, sel] of Object.entries(CHARTS)) {
+    if (ONLY && name !== ONLY) continue;
     await shot(1200, 750, name + '.html', (sel) => {
       const svg = [...document.querySelectorAll(sel)].find(e => e.querySelectorAll('*').length > 5);
       if (!svg) return false;
@@ -63,6 +65,7 @@ const PAGES = { dcf: ['dcf.html', '#dcf-headline'], explainer: ['explainer.html?
   }
 
   for (const [name, [url, sel]] of Object.entries(PAGES)) {
+    if (ONLY && name !== ONLY) continue;
     // Drawn at 800px wide so the words stay readable in a small picture.
     const p = await b.newPage({ viewport: { width: 800, height: 500 }, deviceScaleFactor: 1.5, reducedMotion: 'reduce' });
     await p.goto(BASE + '/' + url); await p.waitForTimeout(name === 'explainer' ? 9000 : 2500);
@@ -77,7 +80,7 @@ const PAGES = { dcf: ['dcf.html', '#dcf-headline'], explainer: ['explainer.html?
   }
 
   // Home page picture of the Explainer: its headline and the "every $100" chart, as a phone shows them, dark theme.
-  {
+  if (!ONLY) {
     const p = await b.newPage({ viewport: { width: 300, height: 1400 }, deviceScaleFactor: 3, reducedMotion: 'reduce' });
     await p.addInitScript(() => localStorage.setItem('theme', 'dark'));
     await p.goto(BASE + '/explainer.html?t=AAPL'); await p.waitForTimeout(9000);
@@ -110,14 +113,15 @@ const PAGES = { dcf: ['dcf.html', '#dcf-headline'], explainer: ['explainer.html?
   };
   const PHOTO = { nextera: 'wind', duke: 'pylons', 'nee-vs-duk': 'wind', portfolio: 'frontier', utilities: 'pylons',
     'oil-majors': 'platform-wide', exxonmobil: 'refinery-wide', chevron: 'refinery-bay-wide', conocophillips: 'pumpjack-wide',
-    'big-banks': 'rockefeller-wide', jpmorgan: 'midtown-wide', 'bank-of-america': 'charlotte-wide', 'wells-fargo': 'san-francisco-wide', citigroup: 'downtown-wide' };
-  await shot(1200, 630, 'about.html', card, ['Patrik Vilbergsson', 'Investment analysis and financial research', 'tower-1800'], 'social-card.png');
-  for (const f of fs.readdirSync(path.join(ROOT, 'img', 'social'))) {
+    'sports-teams': 'stadium-wide', 'big-banks': 'rockefeller-wide', jpmorgan: 'midtown-wide', 'bank-of-america': 'charlotte-wide', 'wells-fargo': 'san-francisco-wide', citigroup: 'downtown-wide' };
+  if (!ONLY) await shot(1200, 630, 'about.html', card, ['Patrik Vilbergsson', 'Investment analysis and financial research', 'tower-1800'], 'social-card.png');
+  for (const f of ONLY ? [ONLY + '.png'] : fs.readdirSync(path.join(ROOT, 'img', 'social'))) {
     const slug = f.replace('.png', ''), html = fs.readFileSync(path.join(ROOT, slug + '.html'), 'utf8');
     const title = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#8209;/g, '-').replace(/&#x27;/g, "'").trim();
     await shot(1200, 630, 'about.html', card, [title, 'Patrik Vilbergsson', PHOTO[slug] || 'tower-1800'], `social-${f}`);
   }
 
+  if (ONLY) { await b.close(); return; }
   const icon = fs.readFileSync(path.join(ROOT, 'favicon.svg'), 'utf8');
   for (const [size, file, square] of [[180, 'apple-touch-icon.png', true], [48, 'favicon-48.png', false]]) {
     await shot(size, size, '404.html', ([svg, square]) => {
