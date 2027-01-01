@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..', '..');
 
 // Thumbnail name: the chart on that page it shows.
 const CHARTS = {
-  'nee-vs-duk': '.chart', 'visa-vs-mastercard': '[aria-labelledby^="c2"]', 'big-banks': '[aria-labelledby^="c1"]', 'oil-majors': '[aria-labelledby^="c2"]', whoop: '.chart', 'hubspot-plan': '.chart', eversource: '.chart', 'client-portfolio': '.chart',
+  'nee-vs-duk': '.chart', 'nextera-dominion': '[aria-labelledby^="c1"]', 'visa-vs-mastercard': '[aria-labelledby^="c2"]', 'big-banks': '[aria-labelledby^="c1"]', 'oil-majors': '[aria-labelledby^="c2"]', whoop: '.chart', 'hubspot-plan': '.chart', eversource: '.chart', 'client-portfolio': '.chart',
   portfolio: '#op-p-frontier svg', 'break-even': '.ci-chart svg', 'compound-interest': '.ci-chart svg'
 };
 
@@ -108,7 +108,7 @@ const PAGES = { dcf: ['dcf.html', '#dcf-headline'], explainer: ['explainer.html?
       return Promise.all([...document.images].map(i => i.decode()));
     }).then(() => true);
   };
-  const PHOTO = { nextera: 'wind', duke: 'pylons', 'nee-vs-duk': 'wind', portfolio: 'frontier', utilities: 'pylons',
+  const PHOTO = { nextera: 'wind', 'nextera-dominion': 'pylons', duke: 'pylons', 'nee-vs-duk': 'wind', portfolio: 'frontier', utilities: 'pylons',
     'oil-majors': 'platform-wide', exxonmobil: 'refinery-wide', chevron: 'refinery-bay-wide', conocophillips: 'pumpjack-wide',
     'big-banks': 'rockefeller-wide', jpmorgan: 'midtown-wide', 'bank-of-america': 'charlotte-wide', 'wells-fargo': 'san-francisco-wide', citigroup: 'downtown-wide' };
   await shot(1200, 630, 'about.html', card, ['Patrik Vilbergsson', 'Investment analysis and financial research', 'tower-1800'], 'social-card.png');

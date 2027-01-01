@@ -56,6 +56,11 @@
   ],
   "redirects": [
     {
+      "source": "/projects/nextera-dominion",
+      "destination": "/nextera-dominion",
+      "permanent": false
+    },
+    {
       "source": "/projects/visa-mastercard",
       "destination": "/visa-vs-mastercard",
       "permanent": false

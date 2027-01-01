@@ -567,7 +567,7 @@ def utilities(CC):
             f'<h1>{esc(title)}</h1>\n<p class="lede">NextEra, Duke and Eversource all trade above my base fair value. NextEra grows fastest and needs the most outside money; '
             f'Duke pays slightly better for the risk.</p>\n{NEUTRAL}\n</div>\n</section>\n')
     body = (head(title + " | Patrik Vilbergsson", desc, "utilities", "utilities") + hero
-            + section('<h2 style="margin:0 0 1rem">Reports</h2>\n' + cards)
+            + section('<h2 style="margin:0 0 1rem">Reports</h2>\n' + cards + '<p class="note" style="margin-top:20px">Also on utilities: <a href="nextera-dominion.html">Does the Dominion deal pay off for NextEra\'s own shareholders?</a></p>')
             + section('<h2 style="margin:0 0 .5rem">Sector monitor</h2>\n<p style="max-width:68ch;color:var(--ink-soft)">Nine listed utilities and '
                       'power companies on one pricing date, the rates that drive their cost of capital, and the dated regulatory events after the '
                       'research cutoff.</p>\n<div class="er-dash" data-er-sector></div>', "band", "monitor")

@@ -1,0 +1,29 @@
+key,description,unit,cautious,base,company,label,source
+nee_ni_2028,NextEra alone: adjusted net income 2028,$m,8795.626663,9960.657857,10422.0,Assumption; company forecast,"projects/equity-research/nextera model, bear and base cases; company case is NextEra management's forecast in the Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585)"
+nee_ni_2029,NextEra alone: adjusted net income 2029,$m,9523.004121,10959.52556,11522.0,Assumption; company forecast,"projects/equity-research/nextera model, bear and base cases; company case is NextEra management's forecast in the Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585)"
+nee_ni_2030,NextEra alone: adjusted net income 2030,$m,10244.435417,11967.464239,12680.0,Assumption; company forecast,"projects/equity-research/nextera model, bear and base cases; company case is NextEra management's forecast in the Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585)"
+nee_sh_2028,NextEra alone: average diluted shares 2028,m,2202.492965,2184.253665,2184.253665,Assumption,projects/equity-research/nextera model; base share count also used for the company case
+nee_sh_2029,NextEra alone: average diluted shares 2029,m,2251.472064,2221.073232,2221.073232,Assumption,projects/equity-research/nextera model; base share count also used for the company case
+nee_sh_2030,NextEra alone: average diluted shares 2030,m,2300.451163,2257.892798,2257.892798,Assumption,projects/equity-research/nextera model; base share count also used for the company case
+d_ni_2028,Dominion: adjusted net income 2028,$m,3709.0,3709.0,3709.0,Management forecast,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585)"
+d_ni_2029,Dominion: adjusted net income 2029,$m,4061.0,4061.0,4061.0,Management forecast,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585)"
+d_ni_2030,Dominion: adjusted net income 2030,$m,4547.0,4547.0,4547.0,Management forecast,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585)"
+d_real,Share of its forecast Dominion delivers,x,0.95,1,1,Assumption,Cautious case as in the NextEra report
+d_ni_2027,Dominion: adjusted net income 2027,$m,3454.0,3454.0,3454.0,Management forecast,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585)"
+d_eps_2027,Dominion: adjusted EPS 2027,$,3.78,3.78,3.78,Management forecast,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585)"
+ratio,NextEra shares per Dominion share,x,0.8138,0.8138,0.8138,Reported,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585)"
+cash,"Cash paid to Dominion holders, total",$m,360,360,360,Reported,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585)"
+cash_ps,Cash per Dominion share,$,0.4082,0.4082,0.4082,Reported,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585), on shares at 14 May 2026"
+new_sh_proxy,New NextEra shares on the announcement date count,m,731.1,731.1,731.1,Reported,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585), pro forma note 4N"
+extra_sh,Extra NextEra shares to fund Dominion's plan after closing,m,0,0,0,Assumption,Base assumes none; tested at Dominion's 2026 to 2027 pace
+costs,Deal costs,$m,500,500,500,Reported,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585), pro forma note 4F"
+costs_tax,Tax saved on deal costs,$m,88,88,88,Reported,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585), pro forma note 4H"
+credits,"Customer bill credits, total",$m,2250,2250,2250,Reported,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585), pro forma note 4J"
+credit_years,Years the credits are spread over,years,2,2,2,Reported,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585), pro forma note 4J"
+savings,"Yearly cost savings kept by shareholders, before tax",$m,0,0,0,Assumption,The companies have published no figure
+tax,Tax rate,%,0.25,0.25,0.25,Reported,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585), pro forma note 4H"
+rate,Interest rate on cash the deal uses,%,0.056,0.056,0.056,Assumption,"projects/equity-research/nextera model, cost of new debt"
+nee_price,"NextEra share price, 15 May 2026",$,93.36,93.36,93.36,Market,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585)"
+d_price,"Dominion share price, 15 May 2026",$,61.73,61.73,61.73,Market,"Joint proxy statement (DEFM14A, 28 July 2026, accession 0001104659-26-087585)"
+nee_dps_2028,NextEra dividend a share 2028,$,2.80091,2.80091,2.80091,Guidance,projects/equity-research/nextera model: 6% a year through 2028
+d_dps,Dominion dividend a share,$,2.67,2.67,2.67,Reported,"projects/equity-research/shared/data/database.csv, FY2025"

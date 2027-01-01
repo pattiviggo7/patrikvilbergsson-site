@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Does the Dominion Deal Pay Off for NextEra&#x27;s Own Shareholders? | Patrik Vilbergsson</title>
+<meta name="description" content="Merger model of NextEra Energy&#x27;s pending all stock purchase of Dominion Energy from public SEC filings: earnings per share before and after customer bill credits, who gains and who pays, and what has to be true for the deal to pay off. Excel model and interactive deal board.">
+<link rel="canonical" href="https://patrikvilbergsson.com/nextera-dominion">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#F9F5EC">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patrik Vilbergsson">
+<meta property="og:title" content="Does the Dominion Deal Pay Off for NextEra&#x27;s Own Shareholders? | Patrik Vilbergsson">
+<meta property="og:description" content="Merger model of NextEra Energy&#x27;s pending all stock purchase of Dominion Energy from public SEC filings: earnings per share before and after customer bill credits, who gains and who pays, and what has to be true for the deal to pay off. Excel model and interactive deal board.">
+<meta property="og:url" content="https://patrikvilbergsson.com/nextera-dominion">
+<meta property="og:image" content="https://patrikvilbergsson.com/img/social/nextera-dominion.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Does the Dominion Deal Pay Off for NextEra&#x27;s Own Shareholders?, by Patrik Vilbergsson">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js");try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link rel="preload" href="fonts/newsreader-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Patrik Vilbergsson, home"><svg class="mark" viewBox="0 0 121 76" aria-hidden="true" focusable="false"><path fill="currentColor" d="M50 21.1Q50 15.9 47.8 12.4Q45.7 8.8 40.7 6.9Q35.8 5.1 27.3 5.1H15.9L16.1 1.5H35.5Q44.8 1.5 50.4 4Q56.1 6.6 58.7 10.9Q61.3 15.2 61.3 20.5Q61.3 26 58.6 30.6Q55.9 35.2 50.3 37.9Q44.6 40.7 35.5 40.7H16.1L15.9 37H33.1Q37.9 37 41.7 35.2Q45.6 33.4 47.8 29.9Q50 26.3 50 21.1ZM23.3 1.5V68.2L31.8 70.4V72H3.5V70.4L12 68.2V5.3L3.5 3.1V1.5ZM52.3 5.4 44.6 3.1V1.5H73.2V3.1L64.2 5.3L88.4 61.1L86.4 61.3L106.7 5.5L97.6 3.1V1.5H118.1V3.1L110.5 5.6L85.3 72.9H82Z"/></svg><b>Patrik Vilbergsson</b></a>
+    <button class="menu-open" type="button" data-menu aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <details class="nav-group">
+        <summary>Projects</summary>
+        <div class="nav-panel">
+          <a href="projects.html"><b>All projects</b><small>Research and models</small></a>
+          <a href="tools.html"><b>Tools</b><small>Calculators you can use</small></a>
+          <a href="process.html"><b>Process</b><small>How every number is checked</small></a>
+          <a href="recruiter.html"><b>Recruiter view</b><small>The 60 second version</small></a>
+        </div>
+      </details>
+      <a href="equity-research.html" class="in">Equity Research</a>
+      <a href="about.html">About</a>
+      <a href="about.html#contact">Contact</a>
+    </nav>
+    <div class="head-cta">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode"><svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#theme"/></svg></button>
+      <a class="btn primary" href="Patrik-Vilbergsson-CV.pdf">Download CV <svg class="ic" aria-hidden="true" focusable="false"><use href="img/icons.svg#download"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+<div class="wrap stack">
+<span class="co"><img src="img/logos/nextera.webp" alt="NextEra Energy logo" width="128" height="128"><img src="img/logos/dominion.webp" alt="Dominion Energy logo" width="128" height="128"></span>
+<p class="eyebrow">Merger model, NEE and D, data to 31 Dec 2026</p>
+<h1>Does the Dominion Deal Pay Off for NextEra&#x27;s Own Shareholders?</h1>
+<p class="lede">It adds 2.0% to 2028 earnings per share. But at the prices before the deal, a NextEra share is worth 5.7% less, unless the market values Dominion far higher or the merger saves about $1.1 billion a year.</p>
+<div class="stats"><div><b>+2.0%</b><span>2028 earnings per share, before customer bill credits</span></div><div><b>-4.3%</b><span>2028 earnings per share, after them</span></div><div><b>-5.7%</b><span>worth of a NextEra share, at the prices before the deal</span></div><div><b>$1.1 billion</b><span>yearly savings needed to break even</span></div></div>
+<p class="note"><strong>The deal is pending, and this is an analytical study, not investment advice.</strong> It estimates values from stated assumptions. It gives no rating, recommendation or price target.</p>
+<div class="downloads"><a class="btn primary" href="projects/nextera-dominion/nextera_dominion_model.xlsx" download>Excel merger model <small>21 KB</small></a><a class="jump" href="#explorer">Jump to the deal board</a></div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="takes">
+<h2>Key findings</h2>
+<div class="take"><span class="take-n">1</span><div><h3>Earnings per share rise, until the customer bill credits are counted</h3><p>NextEra has promised Dominion's customers $2.25 billion off their bills, paid by shareholders. Spread over two years, as in the companies' own accounts, that turns a 2.0% gain into a 4.3% loss in 2028. By 2030 the credits are over and the gain is 3.2%.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>Change in earnings per share against NextEra alone.</strong> Deal assumed to close at the end of 2027.</figcaption>
+<div class="chart-scroll">
+<svg class="chart fit md-fig" viewBox="0 0 440 300" role="img" aria-labelledby="c1-t c1-d">
+<title id="c1-t">Earnings per share rise, until the customer bill credits are counted</title>
+<desc id="c1-d">Change in NextEra&#x27;s earnings per share in 2028, 2029 and 2030, before and after customer bill credits.</desc>
+<rect class="dot" style="--i:0;--dy:0px" x="46" y="5" width="12" height="12" rx="2"/><text class="tick" x="64.0" y="16.0" text-anchor="start">Left: before credits</text>
+<rect class="dot big" style="--i:0;--dy:0px" x="246" y="5" width="12" height="12" rx="2"/><text class="tick" x="264.0" y="16.0" text-anchor="start">Right: after credits</text>
+<line class="grid" x1="46" x2="436" y1="270.0" y2="270.0"/>
+<text class="tick" x="38.0" y="274.0" text-anchor="end">-6%</text>
+<line class="grid" x1="46" x2="436" y1="225.2" y2="225.2"/>
+<text class="tick" x="38.0" y="229.2" text-anchor="end">-4%</text>
+<line class="grid" x1="46" x2="436" y1="180.4" y2="180.4"/>
+<text class="tick" x="38.0" y="184.4" text-anchor="end">-2%</text>
+<line class="axis" x1="46" x2="436" y1="135.6" y2="135.6"/>
+<text class="tick" x="38.0" y="139.6" text-anchor="end">0%</text>
+<line class="grid" x1="46" x2="436" y1="90.8" y2="90.8"/>
+<text class="tick" x="38.0" y="94.8" text-anchor="end">+2%</text>
+<line class="grid" x1="46" x2="436" y1="46.0" y2="46.0"/>
+<text class="tick" x="38.0" y="50.0" text-anchor="end">+4%</text>
+<rect class="dot" style="--i:0;--dy:45px" x="57.0" y="90.7" width="52" height="44.9" rx="2"><title>2028 before bill credits</title></rect>
+<text class="lbl" style="--i:0" x="83.0" y="83.7" text-anchor="middle">+2.0%</text>
+<rect class="dot big" style="--i:1;--dy:0px" x="113.0" y="135.6" width="52" height="96.6" rx="2"><title>2028 after bill credits</title></rect>
+<text class="lbl big" style="--i:1" x="139.0" y="249.2" text-anchor="middle">-4.3%</text>
+<text class="tick" x="111.0" y="294.0" text-anchor="middle">2028</text>
+<rect class="dot" style="--i:2;--dy:47px" x="187.0" y="88.7" width="52" height="46.9" rx="2"><title>2029 before bill credits</title></rect>
+<text class="lbl" style="--i:2" x="213.0" y="81.7" text-anchor="middle">+2.1%</text>
+<rect class="dot big" style="--i:3;--dy:0px" x="243.0" y="135.6" width="52" height="82.3" rx="2"><title>2029 after bill credits</title></rect>
+<text class="lbl big" style="--i:3" x="269.0" y="234.9" text-anchor="middle">-3.7%</text>
+<text class="tick" x="241.0" y="294.0" text-anchor="middle">2029</text>
+<rect class="dot" style="--i:4;--dy:71px" x="317.0" y="64.9" width="52" height="70.7" rx="2"><title>2030 before bill credits</title></rect>
+<text class="lbl" style="--i:4" x="343.0" y="57.9" text-anchor="middle">+3.2%</text>
+<rect class="dot big" style="--i:5;--dy:71px" x="373.0" y="64.9" width="52" height="70.7" rx="2"><title>2030 after bill credits</title></rect>
+<text class="lbl big" style="--i:5" x="399.0" y="57.9" text-anchor="middle">+3.2%</text>
+<text class="tick" x="371.0" y="294.0" text-anchor="middle">2030</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">2</span><div><h3>The gain comes from the price, not from the merger making anything better</h3><p>NextEra traded at 20.5x 2028 earnings and pays 18.8x for Dominion. Buying cheaper earnings with more expensive shares lifts earnings per share by arithmetic alone. It would do so up to 0.88 NextEra shares per Dominion share. The deal gives 0.8138.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>What a dollar of 2028 earnings costs.</strong> Share prices of 15 May 2026, the last day before the announcement.</figcaption>
+<div class="chart-scroll">
+<svg class="chart fit md-fig" viewBox="0 0 440 272" role="img" aria-labelledby="c2-t c2-d">
+<title id="c2-t">The gain comes from the price, not from the merger making anything better</title>
+<desc id="c2-d">Price to 2028 earnings: Dominion before the deal, the offer, the level needed to break even, and NextEra.</desc>
+<line class="grid" x1="16.0" x2="16.0" y1="4" y2="220"/>
+<text class="tick" x="16.0" y="238.0" text-anchor="middle">12x</text>
+<line class="grid" x1="96.8" x2="96.8" y1="4" y2="220"/>
+<text class="tick" x="96.8" y="238.0" text-anchor="middle">14x</text>
+<line class="grid" x1="177.6" x2="177.6" y1="4" y2="220"/>
+<text class="tick" x="177.6" y="238.0" text-anchor="middle">16x</text>
+<line class="grid" x1="258.4" x2="258.4" y1="4" y2="220"/>
+<text class="tick" x="258.4" y="238.0" text-anchor="middle">18x</text>
+<line class="grid" x1="339.2" x2="339.2" y1="4" y2="220"/>
+<text class="tick" x="339.2" y="238.0" text-anchor="middle">20x</text>
+<line class="grid" x1="420.0" x2="420.0" y1="4" y2="220"/>
+<text class="tick" x="420.0" y="238.0" text-anchor="middle">22x</text>
+<text class="lbl halo" x="16.0" y="24.0" text-anchor="start">Dominion before the deal</text>
+<line class="grid" x1="16" x2="145.6" y1="42" y2="42"/>
+<circle class="dot short" style="--i:0;--dy:0px" cx="145.6" cy="42" r="8"><title>Dominion before the deal</title></circle>
+<text class="lbl halo short" style="--i:0" x="159.6" y="47.0" text-anchor="start">15.2x</text>
+<text class="lbl halo" x="16.0" y="78.0" text-anchor="start">The offer for Dominion</text>
+<line class="grid" x1="16" x2="291.5" y1="96" y2="96"/>
+<circle class="dot big" style="--i:1;--dy:0px" cx="291.5" cy="96" r="8"><title>The offer for Dominion</title></circle>
+<text class="lbl halo big" style="--i:1" x="305.5" y="101.0" text-anchor="start">18.8x</text>
+<text class="lbl halo" x="16.0" y="132.0" text-anchor="start">Needed to break even</text>
+<line class="grid" x1="16" x2="314.2" y1="150" y2="150"/>
+<circle class="dot " style="--i:2;--dy:0px" cx="314.2" cy="150" r="8"><title>Needed to break even</title></circle>
+<text class="lbl halo " style="--i:2" x="328.2" y="155.0" text-anchor="start">19.4x</text>
+<text class="lbl halo" x="16.0" y="186.0" text-anchor="start">NextEra</text>
+<line class="grid" x1="16" x2="358.3" y1="204" y2="204"/>
+<circle class="dot short" style="--i:3;--dy:0px" cx="358.3" cy="204" r="8"><title>NextEra</title></circle>
+<text class="lbl halo short" style="--i:3" x="372.3" y="209.0" text-anchor="start">20.5x</text>
+<text class="tick" x="218.0" y="262.0" text-anchor="middle">Share price / 2028 earnings per share</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">3</span><div><h3>With no savings, about $9.5bn moves from NextEra's shareholders to Dominion's</h3><p>The offer was 24% above Dominion's share price. If the merger creates nothing new, one side's premium is the other side's cost. The market agreed on the direction: NextEra's shares fell 4.6% on the day.</p></div></div>
+<figure class="chart-fig">
+<figcaption><strong>Who gains and who pays if nothing else changes.</strong> The gains add up to what NextEra's shareholders give up.</figcaption>
+<div class="chart-scroll">
+<svg class="chart fit md-fig" viewBox="0 0 440 214" role="img" aria-labelledby="c3-t c3-d">
+<title id="c3-t">With no savings, about $9.5bn moves from NextEra&#x27;s shareholders to Dominion&#x27;s</title>
+<desc id="c3-d">Change in value for NextEra shareholders, Dominion shareholders, and customers and advisers.</desc>
+<line class="grid" x1="28.0" x2="28.0" y1="4" y2="184"/>
+<text class="tick" x="28.0" y="204.0" text-anchor="middle">-$12bn</text>
+<line class="grid" x1="124.0" x2="124.0" y1="4" y2="184"/>
+<text class="tick" x="124.0" y="204.0" text-anchor="middle">-$6bn</text>
+<line class="axis" x1="220.0" x2="220.0" y1="4" y2="184"/>
+<text class="tick" x="220.0" y="204.0" text-anchor="middle">$0</text>
+<line class="grid" x1="316.0" x2="316.0" y1="4" y2="184"/>
+<text class="tick" x="316.0" y="204.0" text-anchor="middle">+$6bn</text>
+<line class="grid" x1="412.0" x2="412.0" y1="4" y2="184"/>
+<text class="tick" x="412.0" y="204.0" text-anchor="middle">+$12bn</text>
+<text class="lbl halo" x="28.0" y="21.0" text-anchor="start">NextEra shareholders</text>
+<rect class="dot" style="--i:0;--dy:0px" x="35.3" y="28" width="184.7" height="26" rx="2"><title>NextEra shareholders</title></rect>
+<text class="lbl big" style="--i:0" x="228.0" y="46.0" text-anchor="start">-$11.5bn</text>
+<text class="lbl halo" x="28.0" y="81.0" text-anchor="start">Dominion shareholders</text>
+<rect class="dot big" style="--i:1;--dy:0px" x="220.0" y="88" width="151.4" height="26" rx="2"><title>Dominion shareholders</title></rect>
+<text class="lbl big" style="--i:1" x="212.0" y="106.0" text-anchor="end">+$9.5bn</text>
+<text class="lbl halo" x="28.0" y="141.0" text-anchor="start">Customers and deal costs</text>
+<rect class="dot big" style="--i:2;--dy:0px" x="220.0" y="148" width="33.4" height="26" rx="2"><title>Customers and deal costs</title></rect>
+<text class="lbl big" style="--i:2" x="212.0" y="166.0" text-anchor="end">+$2.1bn</text>
+</svg>
+</div>
+</figure>
+<div class="take"><span class="take-n">4</span><div><h3>To break even, Dominion's earnings must be valued at 19.4x, not 15.2x</h3><p>Or the merger must save about $1.1 billion a year, 31% of Dominion's $3.5 billion operating and maintenance costs in 2025, and keep it from customers. The 1.5 million character merger document does not contain the word synergy or put a number on savings. The promised faster growth, 9% a year instead of 8%, would get there by 2034.</p></div></div>
+</div>
+</div>
+</section>
+<section class="band" id="explorer">
+<div class="wrap">
+<h2 style="margin:0 0 .5rem">Change the deal</h2>
+<p style="max-width:68ch;color:var(--ink-soft)">Move the price, the savings, the bill credits or the market's view of Dominion, and see who comes out ahead. The model runs in your browser and matches the Excel file.</p>
+<div class="er-dash md-dash" data-deal></div>
+<script type="application/json" id="deal-data">{"base":{"nee_ni_2028":9960.657857,"nee_ni_2029":10959.52556,"nee_ni_2030":11967.464239,"nee_sh_2028":2184.253665,"nee_sh_2029":2221.073232,"nee_sh_2030":2257.892798,"d_ni_2028":3709.0,"d_ni_2029":4061.0,"d_ni_2030":4547.0,"d_real":1.0,"d_ni_2027":3454.0,"d_eps_2027":3.78,"ratio":0.8138,"cash":360.0,"cash_ps":0.4082,"new_sh_proxy":731.1,"extra_sh":0.0,"costs":500.0,"costs_tax":88.0,"credits":2250.0,"credit_years":2.0,"savings":0.0,"tax":0.25,"rate":0.056,"nee_price":93.36,"d_price":61.73,"nee_dps_2028":2.80091,"d_dps":2.67},"gov":{"credits":5470,"credit_years":4}}</script>
+</div>
+</section>
+<section>
+<div class="wrap">
+<div class="er-two"><div><h2 style="margin:0 0 .5rem">What to watch</h2><div class="table-wrap"><table class="text-cells wrap-first"><thead><tr><th>When</th><th>What</th></tr></thead><tbody><tr><td>By 11 January 2027</td><td>Virginia's decision. Its regulator's staff advised against the deal as first proposed, and the companies have since accepted most of the conditions.</td></tr><tr><td>About 29 January 2027</td><td>South Carolina's decision, after a settlement worth $499 million to customers.</td></tr><tr><td>From 23 February 2027</td><td>North Carolina's hearings. Federal energy and nuclear approvals are also open.</td></tr><tr><td>Second half of 2027</td><td>Expected closing. If regulators block the deal, NextEra could owe Dominion $4.83 billion.</td></tr></tbody></table></div></div><div><h2 style="margin:0 0 .5rem">The other side of the trade</h2><p style="margin-bottom:1rem">Dominion's holders gain 17% in value but give up income. Each share would have 6.7% less 2028 earnings behind it and pay a 14.6% lower dividend, before a one time $0.41 in cash.</p><p>On 31 December 2026 Dominion closed at $65.65, 2.5% below the $67.34 the deal was worth that day. So small a gap says investors expect it to close.</p></div></div>
+</div>
+</section>
+<section>
+<div class="wrap">
+<h2 style="margin:0 0 1rem">The project in brief</h2>
+<dl class="brief">
+<div><dt>Business question</dt><dd>NextEra is buying Dominion with its own shares. Are NextEra's existing shareholders better off, and if not, what would have to change?</dd></div>
+<div><dt>Data</dt><dd>Public: the joint merger proxy statement, Rule 425 filings, both companies' SEC filings and closing share prices. No licensed data.</dd></div>
+<div><dt>Method</dt><dd>A merger model: new shares, combined earnings, one time costs, then value at the prices before the deal. Solved backwards for what each side needs, and tested eight ways.</dd></div>
+<div><dt>Tools</dt><dd><div class="meta"><span class="chip">Excel (formula driven merger model)</span><span class="chip">Python (engine and checks)</span><span class="chip">JavaScript</span><span class="chip">SEC filings</span></div></dd></div>
+<div><dt>What I would do next</dt><dd>Put the final bill credits in once Virginia and South Carolina decide, then update both forecasts after the February 2027 results.</dd></div>
+</dl>
+<details class="how" id="how">
+<summary><b>How I did it</b><small>The model year by year, the value test, every test and the sources</small></summary>
+<div class="how-body">
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">The model</h2>
+<p>NextEra alone comes from <a href="nextera.html">my NextEra report</a>, Dominion from its own forecast in the merger document. NextEra issues 744 million shares: 0.8138 for each of the 914 million Dominion shares its forecast implies by closing. Interest is charged on the cash the deal uses. Goodwill of $37.9 billion does not reduce earnings, and regulated plant is not marked up, so there is no extra depreciation.</p><div class="table-wrap"><table><thead><tr><th>Base case</th><th class="num">2028</th><th class="num">2029</th><th class="num">2030</th></tr></thead><tbody><tr><td>NextEra net income</td><td class="num">$10.0bn</td><td class="num">$11.0bn</td><td class="num">$12.0bn</td></tr><tr><td>Dominion net income</td><td class="num">$3.7bn</td><td class="num">$4.1bn</td><td class="num">$4.5bn</td></tr><tr><td>Interest on cash used, after tax</td><td class="num">$0.1bn</td><td class="num">$0.1bn</td><td class="num">$0.1bn</td></tr><tr><td>Bill credits, after tax</td><td class="num">$0.8bn</td><td class="num">$0.8bn</td><td class="num">$0.0bn</td></tr><tr><td>Shares, combined (millions)</td><td class="num">2,928</td><td class="num">2,965</td><td class="num">3,002</td></tr><tr><td>EPS, NextEra alone</td><td class="num">$4.56</td><td class="num">$4.93</td><td class="num">$5.30</td></tr><tr><td>EPS with Dominion, before credits</td><td class="num">$4.65</td><td class="num">$5.04</td><td class="num">$5.47</td></tr><tr><td>EPS with Dominion, after credits</td><td class="num">$4.36</td><td class="num">$4.75</td><td class="num">$5.47</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">The value test</h2>
+<p>Each company's 2028 earnings are valued at the multiple it had on 15 May 2026, the last prices without the deal in them. One time costs of $2.5 billion after tax come off, and the rest is divided by all shares. Every dollar of savings is valued at the combined multiple, as if it lasted, which is generous to the deal.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Every test</h2>
+<p>Before credits the deal adds to 2028 earnings per share in every test, and after credits it subtracts unless there are none. A NextEra share is worth between 5.0% and 6.5% less throughout. Each test uses no savings.</p><div class="table-wrap"><table><thead><tr><th>Test</th><th class="num">2028 EPS before credits</th><th class="num">2028 EPS after credits</th><th class="num">Worth of a NextEra share</th><th class="num">Savings to break even</th></tr></thead><tbody><tr><td>Base case</td><td class="num">+2.0%</td><td class="num">-4.3%</td><td class="num">-5.7%</td><td class="num">$1.1 billion</td></tr><tr><td>NextEra earns what its managers forecast</td><td class="num">+0.8%</td><td class="num">-5.2%</td><td class="num">-5.7%</td><td class="num">$1.1 billion</td></tr><tr><td>Cautious case for both companies</td><td class="num">+4.3%</td><td class="num">-2.9%</td><td class="num">-5.6%</td><td class="num">$1.0 billion</td></tr><tr><td>Dominion keeps issuing shares after closing</td><td class="num">+1.1%</td><td class="num">-5.1%</td><td class="num">-6.5%</td><td class="num">$1.3 billion</td></tr><tr><td>Share count of announcement day</td><td class="num">+2.4%</td><td class="num">-3.9%</td><td class="num">-5.3%</td><td class="num">$1.0 billion</td></tr><tr><td>Virginia credits at the latest offer, four years</td><td class="num">+2.1%</td><td class="num">-1.2%</td><td class="num">-5.7%</td><td class="num">$1.1 billion</td></tr><tr><td>The Governor's credits, over four years</td><td class="num">+2.0%</td><td class="num">-5.7%</td><td class="num">-6.5%</td><td class="num">$1.3 billion</td></tr><tr><td>No bill credits at all</td><td class="num">+2.1%</td><td class="num">+2.1%</td><td class="num">-5.0%</td><td class="num">$1.0 billion</td></tr></tbody></table></div>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">What the model gets wrong</h2>
+<p>The bill credits keep changing. Virginia's share rose from $1.78 billion to $1.87 billion and its households would now be paid over four years, so the early loss would be smaller and last longer. The Governor's office asked for over $5 billion. South Carolina's newer settlement is not added, because the split by state is not published.</p><p>A lower borrowing cost for Dominion and faster growth are real possible gains. I leave them out of the base case because neither has a published dollar figure. The first day fall in NextEra's shares also includes whatever else moved the market that day.</p><p>My NextEra report puts the 2028 gain at 3.2%. This model is stricter: it counts the shares Dominion still has to issue before closing, and the interest on the bill credits.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Reconciliation</h2>
+<p>The Python engine, the Excel model and the deal board are three separate builds, compared in every case, and a fourth calculation rebuilds the result from each shareholder's side. The same share count and adjustments reproduce the companies' own combined accounts for 2025: $3.19 a share against $3.30 for NextEra alone. Every number on this page is traced to the model or a source. See <a href="projects/nextera-dominion/METHODOLOGY.md">the methodology</a>.</p>
+</div>
+<div class="how-part">
+<h2 style="margin:0 0 .5rem">Sources</h2>
+<div class='refs'><ul class="refs"><li>Dominion Energy, Inc., &amp; NextEra Energy, Inc. (2026, July 28). Joint proxy statement/prospectus (Form DEFM14A). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/715957/000110465926087585/tm2621467-2_defm14a.htm</li><li>Insurance Journal. (2026, May 19). NextEra to buy Dominion for $67 billion to form power giant. https://www.insurancejournal.com/news/southeast/2026/05/19/870580.htm</li><li>NextEra Energy, Inc. (2026a, May 18). NextEra Energy and Dominion Energy to combine [Press release]. https://www.investor.nexteraenergy.com/</li><li>NextEra Energy, Inc. (2026b, November 3). Joint petitioners&#x27; rebuttal testimony, Virginia case PUR-2026-00112 (Rule 425 communication). https://www.sec.gov/Archives/edgar/data/753308/000110465926122035/tm2627455d4_425.htm</li><li>NextEra Energy, Inc. (2026c, November 6). Virginia Chamber of Commerce analysis of the combination (Rule 425 communication). https://www.sec.gov/Archives/edgar/data/753308/000110465926123900/tm2627455d7_425.htm</li><li>NextEra Energy, Inc. (2026d, December 9). South Carolina settlement (Rule 425 communication). https://www.sec.gov/Archives/edgar/data/753308/000110465926135787/tm2627455d15_425.htm</li><li>NextEra Energy, Inc. (2026e, December 17). Regulatory update on the combination (Rule 425 communication). https://www.sec.gov/Archives/edgar/data/753308/000110465926138570/tm2627455d17_425.htm</li><li>StockAnalysis. (2026). Dominion Energy and NextEra Energy: Historical prices [Data set]. https://stockanalysis.com/stocks/d/history/</li></ul></div><!--/refs-->
+</div>
+</div>
+</details>
+
+</div>
+</section>
+</main>
+
+<footer class="site-foot forest">
+  <div class="wrap foot-grid">
+    <div class="foot-id">
+      <b>Patrik Vilbergsson</b>
+      <p>Master of Finance candidate, Hult International Business School, Boston. Open to analyst roles from 2027.</p>
+    </div>
+    <ul class="foot-links" aria-label="Pages">
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="equity-research.html">Equity research</a></li>
+      <li><a href="tools.html">Tools</a></li>
+      <li><a href="process.html">Process</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="recruiter.html">Recruiter view</a></li>
+    </ul>
+    <ul class="foot-links" aria-label="Contact">
+      <li><a href="mailto:pattiviggo7@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/patrikvilbergsson/" rel="noopener" target="_blank">LinkedIn</a></li>
+      <li><a href="Patrik-Vilbergsson-CV.pdf">CV (PDF)</a></li>
+    </ul>
+    <p class="foot-note">© <span data-year>2026</span> Patrik Vilbergsson. Data on this page: public filings by NextEra Energy and Dominion Energy and public market prices. An analytical study, not investment advice. Visits are counted anonymously, without cookies.</p>
+    <p class="foot-note foot-marks">Company names and logos belong to their owners, who have no link to this site and do not endorse it.</p>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="projects/nextera-dominion/deal_dash.js" defer></script>
+
+</body>
+</html>

@@ -1944,3 +1944,25 @@ section.band { --here: var(--band); }
   .rows.collection .row:first-child { grid-template-areas: none; }
   .rows.collection .row:first-child > :is(.thumb, div) { grid-area: auto; }
 }
+
+/* Deal board (NextEra and Dominion): four results as bars either side of zero, then four levers */
+.md-board { margin-top: 16px; }
+.md-row { display: grid; grid-template-columns: 230px minmax(0, 1fr) 96px; gap: 20px; align-items: center; padding: 14px 0; border-top: 1px solid var(--rule); }
+.md-name strong { display: block; font: 500 1.15rem/1.2 var(--font-display); }
+.md-name span, .md-tip { font-size: 0.88rem; color: var(--ink-soft); }
+.md-track { position: relative; height: 30px; }
+.md-zero { position: absolute; top: -8px; bottom: -8px; border-left: 1px solid var(--ink-soft); }
+.md-bar { position: absolute; top: 3px; bottom: 3px; border-radius: 2px; }
+.md-bar.pos { background: var(--accent); }
+.md-bar.neg { background: var(--bad); }
+.md-val { text-align: right; font: 500 1.6rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.chart.fit.md-fig { max-width: 640px; }
+.dcf-in.md-in { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.md-in input { width: 100%; }
+@media (max-width: 1000px) { .dcf-in.md-in { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .md-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; }
+  .chart.fit.md-fig text { font-size: 15.5px; }
+  .md-track { grid-column: 1 / -1; grid-row: 2; height: 24px; }
+  .dcf-in.md-in { grid-template-columns: minmax(0, 1fr); }
+}

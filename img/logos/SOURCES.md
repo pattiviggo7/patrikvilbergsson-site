@@ -7,6 +7,7 @@ asks for a logo to come down, delete the file and the `co` tags that use it.
 | File | Mark | From |
 |---|---|---|
 | `nextera.webp` | NextEra Energy symbol | npm package `us-stock-logos` 1.0.1, `dist/png/NEE.png` |
+| `dominion.webp` | Dominion Energy symbol | the same package, `D.png` |
 | `duke.webp` | Duke Energy symbol | the same package, `DUK.png` |
 | `eversource.webp` | Eversource symbol | the same package, `ES.png` |
 | `hubspot.webp` | HubSpot sprocket | the same package, `HUBS.png` |
